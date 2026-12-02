@@ -10,19 +10,23 @@
 #p226Reader button,#p226Reader select,#p226Reader input{font:inherit;color:inherit;background:#fffdf8;border:1px solid #b9b4a7;border-radius:8px;min-height:36px;padding:4px 8px}
 #p226Reader button[aria-pressed="true"]{background:var(--p226-dark);color:white;border-color:var(--p226-gold)}
 #p226Reader .p226-color{border-bottom:4px solid var(--swatch)}
-#p226Reader .p226-viewport{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;direction:ltr;touch-action:pan-y pinch-zoom;padding:4px 0}
-#p226Reader .p226-card{position:relative;margin:0 auto 4px;display:block;background:#fffdf6;border:3px solid var(--p226-main);outline:1px solid var(--p226-gold);box-shadow:inset 0 0 0 1px var(--p226-gold);padding:2px;max-width:none}
-/* Opening spread: a full-height centered slot, same palette, quiet corners. */
-#p226Reader .p226-opening-sheet{display:grid;place-items:center;position:relative;margin:0;min-width:100%;padding:2px 4px;box-sizing:border-box}
-#p226Reader .p226-card[data-kind="opening"]{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;border-width:4px;padding:4px;margin:0;background:#fffdf6}
-#p226Reader .p226-opening-center{display:flex;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;background:#fffdf6}
-#p226Reader .p226-opening-center>.p226-raster{flex:0 0 auto;max-width:100%;height:auto;object-fit:contain}
-#p226Reader .p226-card[data-kind="opening"] .p226-trim::after{opacity:.32}
-#p226Reader .p226-card[data-kind="multi"]{border-width:3px}
-#p226Reader .p226-trim{height:7px;background:linear-gradient(to bottom,var(--p226-gold) 0 14%,var(--p226-dark) 14% 36%,var(--p226-main) 36% 72%,var(--p226-light) 72% 85%,var(--p226-gold) 85%);border-radius:0;margin:0;position:relative;flex:none}
-#p226Reader .p226-trim::after{content:"";position:absolute;inset:1px 0;background:repeating-linear-gradient(135deg,transparent 0 12px,#e7cb7e 12px 13px,transparent 13px 24px);opacity:.55}
-#p226Reader .p226-card[data-kind="opening"] .p226-trim{height:12px}
+/* Edge-to-edge: no exterior padding, margins or inter-page gaps. */
+#p226Reader .p226-viewport{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;direction:ltr;touch-action:pan-y pinch-zoom;padding:0;margin:0;background:var(--p226-dark)}
+#p226Reader .p226-card{position:relative;display:flex;flex-direction:column;align-items:stretch;margin:0;padding:0;max-width:none;box-sizing:border-box;border:3px solid var(--p226-main);background:var(--p226-dark);box-shadow:none}
+#p226Reader .p226-trim{height:8px;flex:0 0 8px;margin:0;background:linear-gradient(to bottom,#e2c77c 0 12%,var(--p226-dark) 12% 32%,var(--p226-main) 32% 70%,#c5a04d 70% 88%,var(--p226-dark) 88%);position:relative}
+#p226Reader .p226-page-center,#p226Reader .p226-opening-center{display:flex;flex:1 1 auto;min-height:0;align-items:center;justify-content:center;background:var(--p226-dark);background-image:repeating-linear-gradient(45deg,transparent 0 15px,#c5a04d28 15px 16px,transparent 16px 30px),repeating-linear-gradient(-45deg,transparent 0 15px,#c5a04d28 15px 16px,transparent 16px 30px)}
+#p226Reader .p226-artwork{position:relative;flex:0 0 auto;max-width:100%;padding:0;margin:0;line-height:0;background:#fff}
 #p226Reader .p226-raster{display:block;width:100%;height:auto;max-width:none;margin:0;object-fit:contain;filter:none;transform:none}
+#p226Reader .p226-ornament{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;filter:hue-rotate(var(--p226-ornament-hue,85deg)) saturate(1.55)}
+/* Four non-overlapping peripheral regions. Keep the inner title and verse
+   field (including all medallions) outside these color effects. */
+#p226Reader .p226-ornament-top{clip-path:inset(0 0 91% 0)}
+#p226Reader .p226-ornament-bottom{clip-path:inset(90% 0 0 0)}
+#p226Reader .p226-ornament-left{clip-path:inset(9% 80% 10% 0)}
+#p226Reader .p226-ornament-right{clip-path:inset(9% 0 10% 80%)}
+#p226Reader[data-theme="blue"]{--p226-ornament-hue:190deg}
+#p226Reader[data-theme="brown"]{--p226-ornament-hue:0deg}
+#p226Reader[data-theme="brown"] .p226-ornament{display:none}
 #p226Reader .p226-status{font-size:12px;min-height:16px;text-align:center;background:#fffdf7;padding:3px;flex:none}
 #p226Reader .p226-page{width:64px;direction:ltr;text-align:center}
 #p226Reader .p226-title{font-size:14px;font-weight:bold;color:var(--p226-dark)}
