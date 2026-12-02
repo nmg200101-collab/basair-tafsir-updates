@@ -1,0 +1,24 @@
+/* P226 decorative layer: outside the intact Quran raster, not a text filter. */
+#p226Reader{--p226-main:#087b38;--p226-dark:#064c2b;--p226-light:#30a35f;--p226-gold:#c5a04d;position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;direction:rtl;background:#eeeae0;color:#20392d;font-family:Tahoma,Arial,sans-serif;box-sizing:border-box}
+#p226Reader[data-theme="blue"]{--p226-main:#185b9c;--p226-dark:#103b71;--p226-light:#438bc4}
+#p226Reader[data-theme="brown"]{--p226-main:#81512e;--p226-dark:#51301a;--p226-light:#b38655}
+#p226Reader[hidden]{display:none!important}
+#p226Reader *{box-sizing:border-box}
+#p226Reader .p226-top,#p226Reader .p226-controls{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;padding:6px;background:#fffdf7;flex:0 0 auto}
+#p226Reader .p226-top{padding-top:max(6px,env(safe-area-inset-top));border-bottom:1px solid #d6cfbf}
+#p226Reader .p226-controls{padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid #d6cfbf}
+#p226Reader button,#p226Reader select,#p226Reader input{font:inherit;color:inherit;background:#fffdf8;border:1px solid #b9b4a7;border-radius:8px;min-height:36px;padding:4px 8px}
+#p226Reader button[aria-pressed="true"]{background:var(--p226-dark);color:white;border-color:var(--p226-gold)}
+#p226Reader .p226-color{border-bottom:4px solid var(--swatch)}
+#p226Reader .p226-viewport{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;direction:ltr;touch-action:pan-y pinch-zoom;padding:4px 0}
+#p226Reader .p226-card{position:relative;margin:0 auto 4px;display:block;background:#fffdf6;border:3px solid var(--p226-main);outline:1px solid var(--p226-gold);box-shadow:inset 0 0 0 1px var(--p226-gold);padding:2px;max-width:none}
+#p226Reader .p226-card[data-kind="opening"]{border-width:5px;padding:3px}
+#p226Reader .p226-card[data-kind="multi"]{border-width:3px}
+#p226Reader .p226-trim{height:7px;background:linear-gradient(to bottom,var(--p226-gold) 0 14%,var(--p226-dark) 14% 36%,var(--p226-main) 36% 72%,var(--p226-light) 72% 85%,var(--p226-gold) 85%);border-radius:0;margin:0;position:relative;flex:none}
+#p226Reader .p226-trim::after{content:"";position:absolute;inset:1px 0;background:repeating-linear-gradient(135deg,transparent 0 12px,#e7cb7e 12px 13px,transparent 13px 24px);opacity:.55}
+#p226Reader .p226-card[data-kind="opening"] .p226-trim{height:12px}
+#p226Reader .p226-raster{display:block;width:100%;height:auto;max-width:none;margin:0;object-fit:contain;filter:none;transform:none}
+#p226Reader .p226-status{font-size:12px;min-height:16px;text-align:center;background:#fffdf7;padding:3px;flex:none}
+#p226Reader .p226-page{width:64px;direction:ltr;text-align:center}
+#p226Reader .p226-title{font-size:14px;font-weight:bold;color:var(--p226-dark)}
+#p226Reader .p226-note{font-size:11px;color:#5e665e}
