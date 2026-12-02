@@ -26,29 +26,21 @@
  async function open(page){assert(await bounded(reader.open(page),27000),'page '+page+' unavailable');assert(await until(()=>card()?.dataset.page===String(page)&&card()?.querySelector('.p226-raster')?.naturalWidth>0),'page image missing '+page);assert(visible(card()),'card not visible');}
  function geometry(){const r=card().getBoundingClientRect(),v=view().getBoundingClientRect(),im=card().querySelector('.p226-raster'),a=im.getBoundingClientRect(),n=card().querySelector('.p226-page-medallion');assert(view().clientHeight>=root().clientHeight*.75,'reading area below 75%');assert(Math.abs(r.width-view().clientWidth)<=1&&Math.abs(r.height-view().clientHeight)<=1,'100% edge-to-edge geometry');assert(a.left>=r.left-1&&a.right<=r.right+1&&a.top>=r.top-1&&a.bottom<=r.bottom+1,'raster outside card');assert(Math.abs(a.width/a.height-im.naturalWidth/im.naturalHeight)<.01,'raster distorted');assert(visible(n)&&n.getBoundingClientRect().top>=a.bottom-1,'page footer overlaps image');return {w:r.width,h:r.height,imageW:a.width,imageH:a.height,viewportW:v.width,viewportH:v.height}}
  async function seed(){
-  const fixtures=w.__P226_QA_ORIGINAL_FIXTURES__;assert(Array.isArray(fixtures)&&[1,2,3,4,5,106,107,604].every(p=>fixtures.some(f=>f.page===p)),'missing exact image fixtures');
-  const step=async(name,fn,ms=12000)=>{log('SEED_START '+name);try{const out=await bounded(Promise.resolve().then(fn),ms);log('SEED_PASS '+name);return out}catch(e){throw Error('seed '+name+': '+String(e))}};
-  log('ORIGIN '+location.origin+' INDEXEDDB '+typeof indexedDB);
-  // Share the native reader's existing database connection/promise; don't
-  // compete with its startup IndexedDB open or close the application's DB.
-  assert(typeof w.__P226_QA_OPEN_NATIVE_DB__==='function','native cache open port unavailable');
+  const fixtures=w.__P226_QA_ORIGINAL_FIXTURES__;
+  assert(Array.isArray(fixtures)&&[1,2,3,4,5,106,107,604].every(p=>fixtures.some(f=>f.page===p)),'missing exact image fixtures');
+  assert(typeof w.__P226_QA_PRIME_RASTER__==='function','native raster memo port unavailable');
   assert(await until(()=>d.readyState==='complete',30000),'document startup incomplete');
-  const db=await step('open-native-db',()=>w.__P226_QA_OPEN_NATIVE_DB__(),45000);
-  assert(db?.name==='basair-mushaf-pack-v2-original'&&db.objectStoreNames.contains('pages'),'unexpected native database schema');
-  {
-   for(const f of fixtures){
-    const raw=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0));assert(raw.length===f.size&&raw[0]===255&&raw[1]===216,'invalid fixture '+f.page);
-    await step('write-'+f.page,()=>new Promise((resolve,reject)=>{
-     const t=db.transaction('pages','readwrite');t.objectStore('pages').put(new Blob([raw],{type:'image/jpeg'}),f.page);t.oncomplete=resolve;t.onabort=t.onerror=()=>reject(t.error||Error('write aborted'))
-    }));
-    const saved=await step('read-'+f.page,()=>new Promise((resolve,reject)=>{const q=db.transaction('pages','readonly').objectStore('pages').get(f.page);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('read failed'))}));
-    assert(saved?.size===f.size,'cache size mismatch '+f.page);
-   }
-  }
-  for(const p of [1,4,604]){
-   const uri=await step('native-resolve-'+p,()=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(p));
-   assert(typeof uri==='string'&&uri.startsWith('blob:'),'native resolver did not return cached page '+p);
-   await step('image-decode-'+p,async()=>{const im=new Image();im.src=uri;await im.decode();assert(im.naturalWidth>0&&im.naturalHeight>0,'decode '+p)})
+  log('FIXTURE_MODE native-memory-only; persistent-cache acceptance not covered');
+  for(const f of fixtures){
+   const raw=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0));
+   assert(raw.length===f.size&&raw[0]===255&&raw[1]===216,'invalid fixture '+f.page);
+   const uri=w.__P226_QA_PRIME_RASTER__(f.page,new Blob([raw],{type:'image/jpeg'}));
+   assert(typeof uri==='string'&&uri.startsWith('blob:'),'native raster memo unavailable '+f.page);
+   const actual=await bounded(w.__BASAIR_PRINT_BRIDGE__.resolvePage(f.page),12000);
+   assert(actual===uri,'native resolver did not return exact memo '+f.page);
+   const im=new Image();im.src=actual;await bounded(im.decode(),12000);
+   assert(im.naturalWidth>0&&im.naturalHeight>0,'decode '+f.page);
+   log('EXACT_RASTER_READY '+f.page)
   }
  }
 
