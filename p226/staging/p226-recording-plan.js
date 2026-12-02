@@ -1,6 +1,7 @@
 /* P226 read-only recording source resolver. Reuses verified provider contracts, never the old playback engine. Page audio only; no inferred durations or exact-verse repeat claims. */
 (function(root){
  'use strict';
+ const PAGE_RECITERS=Object.freeze(['alafasy','husary','minshawy','abdulbasit','sudais','maher','shuraym']);
  const validPage=p=>Number.isInteger(p)&&p>=1&&p<=604;
  const num=n=>Number.isFinite(Number(n))?Number(n):NaN;
  const url=u=>typeof u==='string'&&u.trim()?u:'';
@@ -46,6 +47,9 @@
     if(!Number.isFinite(initial)||initial<0||initial>=end)throw Error('invalid teacher start');
     return {page,reciter,segments:[{sources:[src],start:0,end}],index:0,initial};
    }
+   // V695 packUrl and pageAudioUrls default to Alafasy for unknown keys.
+   // Do not use them for any key outside the verified native pack catalog.
+   if(!PAGE_RECITERS.includes(reciter))throw Error('recording provider unavailable for selected reciter');
    let sources=[];
    const add=x=>{x=url(x);if(x&&!sources.includes(x))sources.push(x)};
    if(pageProvider){
@@ -53,7 +57,7 @@
     try{if(typeof pageProvider.warm==='function')add(await pageProvider.warm(page,reciter))}catch(_){}
     try{if(typeof pageProvider.packUrl==='function')add(pageProvider.packUrl(reciter,page))}catch(_){}
    }
-   if(!sources.length&&typeof fallbackProvider==='function'){
+   if(typeof fallbackProvider==='function'){
     const list=await fallbackProvider(page,reciter);
     if(Array.isArray(list))list.forEach(add);
    }
