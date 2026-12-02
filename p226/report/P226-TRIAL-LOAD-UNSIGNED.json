@@ -6,7 +6,7 @@
   "loadOrder": [
     {
       "path": "p226/staging/p226-print-reader.css",
-      "gitBlob": "4c7f89b4dbb15ee27ad2c2849e013d8446f6d79d"
+      "gitBlob": "33b63c2569488325720d9520fa578d8388fd94c7"
     },
     {
       "path": "p226/staging/p226-print-core.js",
@@ -30,16 +30,28 @@
     },
     {
       "path": "p226/staging/p226-opening-artwork.js",
-      "gitBlob": "75ded6e38bdfb5f68489443fce59e5bb662acda1"
+      "gitBlob": "f798b52c90637baeaa1e74fc61a4af390f0c863d"
+    },
+    {
+      "path": "p226/staging/p226-page-artwork.js",
+      "gitBlob": "d0905afd933ab1a051fc70cd971acc4ad489cf84"
     },
     {
       "path": "p226/staging/p226-print-reader.js",
-      "gitBlob": "b16138056e1452aade0a25d8cb59f634b529d1b3"
+      "gitBlob": "3b1e31f1f8b9d368ebb17b6ca3ef249263e0156c"
     }
   ],
   "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
   "productionPublish": false,
   "acceptance": "pending real Android display and media",
   "openingArtworkEnabled": false,
-  "paletteModel": "single original edition; extensible color catalog; green default; local preference"
+  "paletteModel": "single original edition; extensible color catalog; green default; local preference",
+  "auditedArtworkPages": [
+    1,
+    2,
+    4,
+    106,
+    604
+  ],
+  "pageArtworkEnabled": false
 }
