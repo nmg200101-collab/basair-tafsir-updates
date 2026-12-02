@@ -42,3 +42,8 @@
 #p226Reader .p226-page{width:64px;direction:ltr;text-align:center}
 #p226Reader .p226-title{font-size:14px;font-weight:bold;color:var(--p226-dark)}
 #p226Reader .p226-note{font-size:11px;color:#5e665e}
+
+/* Exact-scope settings remain compact and are hidden for whole-page follow. */
+#p226Reader .p226-exact-controls{display:flex;align-items:center;justify-content:center;gap:5px;flex:1 0 100%;min-width:0}
+#p226Reader .p226-exact-controls[hidden]{display:none!important}
+#p226Reader .p226-exact-controls select{max-width:70%;min-width:0}
