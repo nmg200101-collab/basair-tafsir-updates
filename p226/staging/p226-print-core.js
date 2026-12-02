@@ -43,7 +43,7 @@
    }catch(e){if(token===generation&&alive){state.phase='error';state.error=String(e);emit()}return false}
   }
   async function advance(){
-   if(!alive||state.page>=604||!['ready','running','paused'].includes(state.phase))return false;
+   if(!alive||state.mode==='audio'||state.page>=604||!['ready','running','paused'].includes(state.phase))return false;
    const token=generation,p=state.page+1,wasRunning=state.phase==='running';
    clearTimer();
    if(!nextData&&nextPromise)await nextPromise;
@@ -74,17 +74,34 @@
    queue();
   }
   function startSilent(speed=0.5){
-   if(!alive||!['ready','paused'].includes(state.phase)||!Number.isFinite(speed)||speed<.25||speed>3)return false;
+   if(!alive||state.mode==='audio'||!['ready','paused'].includes(state.phase)||!Number.isFinite(speed)||speed<.25||speed>3)return false;
    ppm=speed;state.mode='silent';state.phase='running';last=now();emit();queue();return true
   }
-  function pause(){if(state.phase!=='running')return false;clearTimer();state.phase='paused';emit();return true}
-  function resume(){return state.phase==='paused'&&startSilent(ppm)}
-  function stop(){if(!alive||!['running','paused'].includes(state.phase))return false;clearTimer();state.phase='ready';state.mode='manual';emit();return true}
+  // External recording clock owns audio progress; no silent timer may run.
+  function beginAudio(){
+   if(!alive||state.phase!=='ready')return false;
+   clearTimer();state.mode='audio';state.phase='running';state.progress=0;state.error='';manualUntil=0;view.scroll(0);emit();return true
+  }
+  function audioProgress(page,value){
+   if(!alive||state.mode!=='audio'||state.phase!=='running'||state.page!==page||!Number.isFinite(value))return false;
+   state.progress=clamp(value,0,1);
+   if(now()>=manualUntil)view.scroll(state.progress);
+   emit();return true
+  }
+  function audioPause(){if(state.mode!=='audio'||state.phase!=='running')return false;state.phase='paused';emit();return true}
+  function audioResume(){if(state.mode!=='audio'||state.phase!=='paused')return false;state.phase='running';emit();return true}
+  function audioEnd(error=''){
+   if(!alive||state.mode!=='audio')return false;
+   clearTimer();state.mode='manual';state.phase=error?'error':'ready';state.error=String(error||'');emit();return true
+  }
+  function pause(){if(state.mode==='audio'||state.phase!=='running')return false;clearTimer();state.phase='paused';emit();return true}
+  function resume(){return state.mode==='silent'&&state.phase==='paused'&&startSilent(ppm)}
+  function stop(){if(!alive||state.mode==='audio'||!['running','paused'].includes(state.phase))return false;clearTimer();state.phase='ready';state.mode='manual';emit();return true}
   function setTheme(theme){if(!THEMES.includes(theme))return false;state.theme=theme;view.setTheme(theme);emit();return true}
   function setZoom(zoom){if(!Number.isFinite(zoom)||zoom<100||zoom>200)return false;state.zoom=zoom;view.setZoom(zoom);emit();return true}
   function manual(progress){if(!alive||!Number.isFinite(progress))return false;state.progress=clamp(progress,0,1);manualUntil=now()+600;emit();return true}
   function close(){++generation;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
-  return Object.freeze({open,advance,startSilent,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
+  return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
  }
  root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,multiPages:Object.freeze([...MULTI])});
 })(typeof window!=='undefined'?window:globalThis);
