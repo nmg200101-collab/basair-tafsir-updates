@@ -33,12 +33,8 @@
       "gitBlob": "f798b52c90637baeaa1e74fc61a4af390f0c863d"
     },
     {
-      "path": "p226/staging/p226-page-artwork.js",
-      "gitBlob": "d0905afd933ab1a051fc70cd971acc4ad489cf84"
-    },
-    {
       "path": "p226/staging/p226-print-reader.js",
-      "gitBlob": "ac2e13906f7ea15ba6afa0a9ec1d2ac398b6e1e2"
+      "gitBlob": "702afb9aae24c393654f596ff167b7038a2da4bb"
     }
   ],
   "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
@@ -48,10 +44,8 @@
   "paletteModel": "single original edition; extensible color catalog; green default; local preference",
   "auditedArtworkPages": [
     1,
-    2,
-    4,
-    106,
-    604
+    2
   ],
-  "pageArtworkEnabled": false
+  "pageArtworkEnabled": false,
+  "ordinaryArtworkPolicy": "Owner approved: same simple external frame, no additional internal ornamentation, intact source images for pages 3–604"
 }
