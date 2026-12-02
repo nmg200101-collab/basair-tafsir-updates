@@ -1,0 +1,39 @@
+{
+  "kind": "unsigned-local-QA-inventory",
+  "app": "app.basair.qurv2",
+  "base": "V695/Seq146",
+  "enabled": false,
+  "loadOrder": [
+    {
+      "path": "p226/staging/p226-print-reader.css",
+      "gitBlob": "b23109ae2a42c520ba2dec28a6c1715d4073d95f"
+    },
+    {
+      "path": "p226/staging/p226-print-core.js",
+      "gitBlob": "aea1da663b6a69376762c9e67a406e20cb02c9a6"
+    },
+    {
+      "path": "p226/staging/p226-recording-plan.js",
+      "gitBlob": "01c4958d655480422ba5048ff15efe9c8dad05ce"
+    },
+    {
+      "path": "p226/staging/p226-exact-plan.js",
+      "gitBlob": "3eb9f4bda9a39c2834a6c6008aa77eab8b39f53c"
+    },
+    {
+      "path": "p226/staging/p226-audio-clock.js",
+      "gitBlob": "101e2b74c0d00191e7d083bffc67dc66a4872ad8"
+    },
+    {
+      "path": "p226/staging/p226-follow-controller.js",
+      "gitBlob": "2fe434353ea59a3bc74716b7ab87abcb06776ece"
+    },
+    {
+      "path": "p226/staging/p226-print-reader.js",
+      "gitBlob": "31a2bdab8ca550ffaf1a95c3bfc5896867c5b136"
+    }
+  ],
+  "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
+  "productionPublish": false,
+  "acceptance": "pending real Android display and media"
+}
