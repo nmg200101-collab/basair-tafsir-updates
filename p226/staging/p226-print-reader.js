@@ -3,20 +3,21 @@
  'use strict';
  if(w.__BASAIR_P226_READER__)return;
  const E=id=>d.getElementById(id), el=(tag,cls,text)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
- let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='',exact=null,scope=null,surah=null,ayah=null,exactControls=null;
+ let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='',exact=null,scope=null,surah=null,ayah=null,exactControls=null,reciterChoice=null;
  function nativeReady(){
   const b=d.body, a=E('tilawaAudio'), n=w.__BASAIR_B345_SEQUENCE__,p=w.__BASAIR_P212_TAJWID_STATIC_FOLLOW__;
   return !!(b?.classList.contains('reader-active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c))&&
     typeof w.__BASAIR_PRINT_BRIDGE__?.resolvePage==='function'&&!n?.state?.running&&!p?.status?.()?.running&&!w.__BASAIR_P213_FOLLOW__?.status()&&(!a||a.paused));
  }
- function selectedReciter(){return E('sequenceReciterV17')?.value||w.localStorage.getItem('v170Reciter')||'alafasy'}
+ function nativeReciter(){return E('sequenceReciterV17')?.value||w.localStorage.getItem('v170Reciter')||'alafasy'}
+ function selectedReciter(){return reciterChoice?.value||nativeReciter()}
  function audioAvailable(){return !!(w.__BASAIR_P226_FOLLOW__&&w.__BASAIR_P226_AUDIO__&&w.__BASAIR_P226_RECORDING_PLAN__&&(w.__BASAIR_V180_TEST__||w.__BASAIR_SPECIAL_RECITER_R62__||w.__BASAIR_V173_TEST__))}
  function syncAudio(){
   if(!core||!buttons.audio)return;
   const state=audioFollow?.status(),a=state?.audio,active=!!state?.active,p=core.status();
   buttons.audio.textContent=active?(state.transition||a?.phase==='loading'?'تهيئة الصوت…':a?.phase==='paused'?'استئناف الصوت':'إيقاف مؤقت للصوت'):'متابعة بالصوت';
   buttons.audio.disabled=!audioFollow||(!active&&p.phase!=='ready')||!!(active&&(state.transition||a?.phase==='loading'));
-  buttons.audio.setAttribute('aria-pressed',String(active));repeat.disabled=rate.disabled=active;if(scope){scope.disabled=active;surah.disabled=active;ayah.disabled=active||scope.value==='surah';}
+  buttons.audio.setAttribute('aria-pressed',String(active));repeat.disabled=rate.disabled=active;if(reciterChoice)reciterChoice.disabled=active;if(scope){scope.disabled=active;surah.disabled=active;ayah.disabled=active||scope.value==='surah';}
   buttons.follow.disabled=active||!['ready','running','paused'].includes(p.phase);
   buttons.stop.disabled=!active&&!['running','paused'].includes(p.phase);
   if(active)status.textContent='متابعة بالصوت · صفحة '+p.page+(state.target?' · آية '+state.target.a:'')+' · تكرار '+(state.request?.repeatMode==='surah'?state.round:a?.round||1);
@@ -151,6 +152,10 @@
    else {const ok=await audioFollow.start({reciter:selectedReciter(),repeatMode:scope?.value||'page',surah:Number(surah?.value),ayah:Number(ayah?.value),repeatCount:repeat.value==='loop'?Infinity:Number(repeat.value),rate:Number(rate.value)});if(!ok&&!followError&&!audioFollow.status().active)followError='تعذر بدء النطاق المطلوب للقارئ المحدد';}
    syncAudio()
   });
+  const nativeOptions=Array.from(E('sequenceReciterV17')?.options||[]);
+  const known=new Set(['alafasy','husary','minshawy','abdulbasit','sudais','maher','shuraym','arkani','minshawy_teacher']);
+  const options=nativeOptions.filter(o=>known.has(o.value)).map(o=>[o.value,o.textContent.trim()]);
+  if(options.length){reciterChoice=select(controls,'القارئ',options);if(options.some(o=>o[0]===nativeReciter()))reciterChoice.value=nativeReciter()}
   repeat=select(controls,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
   rate=select(controls,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
   try{
@@ -166,7 +171,7 @@
   status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,status);d.body.appendChild(host);
   core=w.__BASAIR_P226_PRINT_CORE__.create({resolvePage:p=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(p),loadPage,view,onChange:change});
   if(audioAvailable()){
-   const plan=w.__BASAIR_P226_RECORDING_PLAN__.create({pageProvider:w.__BASAIR_V180_TEST__,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__,fallbackProvider:(p,k)=>k===selectedReciter()&&typeof w.__BASAIR_V173_TEST__?.pageAudioUrls==='function'?w.__BASAIR_V173_TEST__.pageAudioUrls(p):[]});
+   const plan=w.__BASAIR_P226_RECORDING_PLAN__.create({pageProvider:w.__BASAIR_V180_TEST__,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__,fallbackProvider:(p,k)=>k===nativeReciter()&&typeof w.__BASAIR_V173_TEST__?.pageAudioUrls==='function'?w.__BASAIR_V173_TEST__.pageAudioUrls(p):[]});
    audioFollow=w.__BASAIR_P226_FOLLOW__.create({core,exact,eligible:()=>!!host&&!host.hidden&&nativeReady(),onState:syncAudio,onError:m=>{followError='تعذر تشغيل الصوت: '+m;syncAudio()},makeAudio:callbacks=>w.__BASAIR_P226_AUDIO__.create({...callbacks,resolvePlan:req=>req.repeatMode==='ayah'&&exact?exact.resolve(req):plan.resolve(req),createMedia:()=>new w.Audio()})});
   }
   const start=()=>{dragging=true;dragUntil=Date.now()+800},end=()=>{dragging=false;dragUntil=Date.now()+800};
@@ -187,7 +192,7 @@
   const pane=E('v140FontPane');if(!pane||!w.__BASAIR_P226_PRINT_CORE__)return false;
   entry=button(pane,'الطبعة الأصلية الجديدة — تجريبية',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}open()});entry.id='p226Entry';return true
  }
- function uninstall(){close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=null;return true}
+ function uninstall(){close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
  w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,status:()=>core?.status()||{phase:'closed'}});
 })(window,document);
