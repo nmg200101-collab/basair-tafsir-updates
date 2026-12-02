@@ -1,0 +1,89 @@
+/* P226 isolated printed reader foundation. Opt-in only. No native reader mutations. */
+(function(root){
+ 'use strict';
+ if(root.__BASAIR_P226_PRINT_CORE__)return;
+ const THEMES=Object.freeze(['green','blue','brown']);
+ const MULTI=new Set([106,221,235,255,267,293,312,359,385,396,404,434,440,458,467,489,502,515,520,523,528,531,534,537,545,551,554,564,566,568,570,575,577,578,580,583,587,589,591,592,594,595,596,597,598,599,600,601,602,603,604]);
+ const valid=p=>Number.isInteger(p)&&p>=1&&p<=604;
+ const kind=p=>{if(!valid(p))throw Error('invalid page');return p<=2?'opening':MULTI.has(p)?'multi':'standard'};
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ function create({resolvePage,loadPage,view,now=()=>performance.now(),schedule=f=>setTimeout(f,50),cancel=clearTimeout,onChange=()=>{}}){
+  if(typeof resolvePage!=='function'||typeof loadPage!=='function'||!view)throw Error('reader ports required');
+  let generation=0,timer=null,alive=false,state={page:1,theme:'green',zoom:100,phase:'closed',mode:'manual',progress:0,error:''};
+  let last=0,ppm=0.5,nextPromise=null,nextData=null,manualUntil=0;
+  const snapshot=()=>({...state});
+  function emit(){onChange(snapshot())}
+  function clearTimer(){if(timer!==null)cancel(timer);timer=null}
+  async function get(page,token){
+   const src=await resolvePage(page);
+   if(token!==generation||!alive)return null;
+   if(typeof src!=='string'||!src)throw Error('page source unavailable');
+   const data=await loadPage(src,page);
+   if(token!==generation||!alive)return null;
+   if(!data)throw Error('image not decoded');
+   return {page,kind:kind(page),data};
+  }
+  function preload(token){
+   nextPromise=null;nextData=null;
+   if(state.page===604||!alive)return;
+   const p=state.page+1;
+   nextPromise=get(p,token).then(item=>{
+    if(item&&alive&&generation===token&&state.page===p-1){nextData=item;view.append(item)}
+    return item;
+   }).catch(()=>null);
+  }
+  async function open(page){
+   if(!valid(page))return false;
+   const token=++generation;alive=true;clearTimer();nextData=nextPromise=null;manualUntil=0;
+   state={...state,page,phase:'loading',mode:'manual',progress:0,error:''};view.clear();emit();
+   try{
+    const item=await get(page,token);if(!item)return false;
+    view.replace(item);view.setTheme(state.theme);view.setZoom(state.zoom);view.scroll(0);
+    state.phase='ready';emit();preload(token);return true;
+   }catch(e){if(token===generation&&alive){state.phase='error';state.error=String(e);emit()}return false}
+  }
+  async function advance(){
+   if(!alive||state.page>=604)return false;
+   const token=generation,p=state.page+1,wasRunning=state.phase==='running';
+   clearTimer();
+   if(!nextData&&nextPromise)await nextPromise;
+   if(!alive||token!==generation||state.page!==p-1)return false;
+   if(!nextData){
+    const ok=await open(p);
+    if(ok&&wasRunning)startSilent(ppm);
+    return ok;
+   }
+   const item=nextData;
+   ++generation;nextData=nextPromise=null;
+   view.replace(item);view.scroll(0);
+   state.page=p;state.progress=0;state.phase=wasRunning?'running':'ready';state.error='';last=now();emit();preload(generation);
+   if(wasRunning)queue();return true;
+  }
+  function queue(){clearTimer();if(alive&&state.phase==='running')timer=schedule(tick)}
+  function tick(){
+   timer=null;if(!alive||state.phase!=='running')return;
+   const t=now(),delta=clamp(t-last,0,250);last=t;
+   if(t<manualUntil){queue();return}
+   state.progress=clamp(state.progress+delta*ppm/60000,0,1);
+   view.scroll(state.progress);emit();
+   if(state.progress>=1){
+    if(state.page===604){state.phase='ready';state.mode='manual';emit();return}
+    advance().catch(e=>{state.phase='error';state.error=String(e);emit()});return
+   }
+   queue();
+  }
+  function startSilent(speed=0.5){
+   if(!alive||!['ready','paused'].includes(state.phase)||!Number.isFinite(speed)||speed<.25||speed>3)return false;
+   ppm=speed;state.mode='silent';state.phase='running';last=now();emit();queue();return true
+  }
+  function pause(){if(state.phase!=='running')return false;clearTimer();state.phase='paused';emit();return true}
+  function resume(){return state.phase==='paused'&&startSilent(ppm)}
+  function stop(){if(!alive||!['running','paused'].includes(state.phase))return false;clearTimer();state.phase='ready';state.mode='manual';emit();return true}
+  function setTheme(theme){if(!THEMES.includes(theme))return false;state.theme=theme;view.setTheme(theme);emit();return true}
+  function setZoom(zoom){if(!Number.isFinite(zoom)||zoom<100||zoom>200)return false;state.zoom=zoom;view.setZoom(zoom);emit();return true}
+  function manual(progress){if(!alive||!Number.isFinite(progress))return false;state.progress=clamp(progress,0,1);manualUntil=now()+600;emit();return true}
+  function close(){++generation;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
+  return Object.freeze({open,advance,startSilent,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
+ }
+ root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,multiPages:Object.freeze([...MULTI])});
+})(typeof window!=='undefined'?window:globalThis);
