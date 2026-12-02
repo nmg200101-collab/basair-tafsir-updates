@@ -11,17 +11,40 @@
  }
  function button(parent,text,action){const x=el('button','',text);x.type='button';x.addEventListener('click',action);parent.appendChild(x);return x}
  function select(parent,label,values){const x=el('select');x.setAttribute('aria-label',label);for(const [v,t] of values){const o=el('option','',t);o.value=v;x.appendChild(o)}parent.appendChild(x);return x}
+ // Opening pair: same outer proportions, centred intact raster, no crop or redraw.
+ function openingGeometry(vw,vh,iw,ih,zoom){
+  if(![vw,vh,iw,ih,zoom].every(Number.isFinite)||vw<64||vh<64||iw<=0||ih<=0||zoom<100||zoom>200)return null;
+  const aspect=.72,scale=zoom/100;
+  const baseWidth=Math.min(vw-8,(vh-8)*aspect);
+  const width=Math.floor(baseWidth*scale),height=Math.floor(baseWidth/aspect*scale);
+  // CSS frame: 4px border + 4px padding on both sides; two 12px trims.
+  const imageWidth=Math.max(1,Math.floor(Math.min((width-16)*.94,(height-40)*.96*iw/ih)));
+  return {width,height,imageWidth,slotWidth:Math.max(vw,width+8),slotHeight:Math.max(vh-8,height+4)};
+ }
  function card(item){
   const c=el('article','p226-card');c.dataset.kind=item.kind;c.dataset.page=String(item.page);
   c.setAttribute('aria-label','صفحة '+item.page);
   const a=el('div','p226-trim'),z=el('div','p226-trim');a.setAttribute('aria-hidden','true');z.setAttribute('aria-hidden','true');
   const img=item.data;img.className='p226-raster';img.alt='صورة المصحف الأصلية، صفحة '+item.page;
+  if(item.kind==='opening'){
+   const slot=el('div','p226-opening-sheet');slot.dataset.kind='opening';slot.dataset.page=String(item.page);
+   const center=el('div','p226-opening-center');center.appendChild(img);
+   c.append(a,center,z);slot.appendChild(c);return slot;
+  }
   c.append(a,img,z);return c;
  }
  function fit(c){
   if(!c||!viewport)return;
   const img=c.querySelector('img');if(!img?.naturalWidth||!img.naturalHeight)return;
-  const extra=c.dataset.kind==='opening'?44:24;
+  if(c.dataset.kind==='opening'){
+   const frame=c.querySelector('.p226-card');
+   const g=openingGeometry(viewport.clientWidth,viewport.clientHeight,img.naturalWidth,img.naturalHeight,zoomValue);
+   if(!g||!frame)return;
+   c.style.width=g.slotWidth+'px';c.style.minHeight=g.slotHeight+'px';
+   frame.style.width=g.width+'px';frame.style.height=g.height+'px';img.style.width=g.imageWidth+'px';
+   return;
+  }
+  const extra=24;
   const available=Math.max(1,viewport.clientHeight-8-extra);
   const fitWidth=Math.max(1,Math.min(viewport.clientWidth-8,available*img.naturalWidth/img.naturalHeight+10));
   c.style.width=Math.floor(fitWidth*zoomValue/100)+'px';
