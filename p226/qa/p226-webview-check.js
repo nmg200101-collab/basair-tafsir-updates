@@ -31,9 +31,9 @@
   log('ORIGIN '+location.origin+' INDEXEDDB '+typeof indexedDB);
   // Share the native reader's existing database connection/promise; don't
   // compete with its startup IndexedDB open or close the application's DB.
-  assert(typeof w.openMushafDb==='function','native cache open port unavailable');
+  assert(typeof w.__P226_QA_OPEN_NATIVE_DB__==='function','native cache open port unavailable');
   assert(await until(()=>d.readyState==='complete',30000),'document startup incomplete');
-  const db=await step('open-native-db',()=>w.openMushafDb(),45000);
+  const db=await step('open-native-db',()=>w.__P226_QA_OPEN_NATIVE_DB__(),45000);
   assert(db?.name==='basair-mushaf-pack-v2-original'&&db.objectStoreNames.contains('pages'),'unexpected native database schema');
   {
    for(const f of fixtures){
