@@ -90,6 +90,17 @@
   }
   center.appendChild(artwork);c.append(a,center,z);return c;
  }
+ function decorateOpening(c){
+  if(c?.dataset.kind!=='opening')return;
+  const art=c.querySelector('.p226-artwork'),img=c.querySelector('.p226-raster');
+  w.__BASAIR_P226_OPENING__?.decorate(Number(c.dataset.page),art,img).catch(()=>{});
+ }
+ function setOpeningTrial(on){
+  const api=w.__BASAIR_P226_OPENING__;
+  if(!api?.setTrial(on))return false;
+  if(on){decorateOpening(current);decorateOpening(following)}
+  return true
+ }
  function fit(c){
   if(!c||!viewport)return;
   const img=c.querySelector('.p226-raster');if(!img?.naturalWidth||!img.naturalHeight)return;
@@ -102,11 +113,14 @@
  function span(){if(!current)return 0;return following?Math.max(1,following.offsetTop-current.offsetTop):Math.max(0,current.offsetHeight-viewport.clientHeight)}
  const view={
   clear(){current=following=null;viewport.replaceChildren();viewport.scrollTop=0},
-  replace(item){current=card(item);following=null;viewport.replaceChildren(current);resize()},
-  append(item){if(!current||following)return;following=card(item);viewport.appendChild(following);resize()},
+  replace(item){current=card(item);following=null;viewport.replaceChildren(current);resize();decorateOpening(current)},
+  append(item){if(!current||following)return;following=card(item);viewport.appendChild(following);resize();decorateOpening(following)},
   setTheme(v){theme=v;host.dataset.theme=v;for(const k of ['green','blue','brown'])buttons[k]?.setAttribute('aria-pressed',String(v===k))},
   setZoom(v){zoomValue=v;resize()},
   focus(target){
+   // Native hit rows are digital-layout positions, not the opening raster.
+   // No misleading automatic ayah focus on the decorated opening pages.
+   if(target.page<=2)return false;
    const image=current?.querySelector('.p226-raster'),native=w.__BASAIR_PRINT_BRIDGE__;
    if(!image||typeof native?.hitHTML!=='function')return false;
    const box=el('div');box.innerHTML=String(native.hitHTML(target.page,false)||'');
@@ -192,7 +206,7 @@
   const pane=E('v140FontPane');if(!pane||!w.__BASAIR_P226_PRINT_CORE__)return false;
   entry=button(pane,'الطبعة الأصلية الجديدة — تجريبية',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}open()});entry.id='p226Entry';return true
  }
- function uninstall(){close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=null;return true}
+ function uninstall(){setOpeningTrial(false);close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
- w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,status:()=>core?.status()||{phase:'closed'}});
+ w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,setOpeningTrial,status:()=>core?.status()||{phase:'closed'}});
 })(window,document);
