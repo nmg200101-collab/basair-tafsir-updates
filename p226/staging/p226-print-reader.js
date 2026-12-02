@@ -240,7 +240,7 @@
  function install(){
   if(entry?.isConnected)return true;
   const pane=E('v140FontPane');if(!pane||!w.__BASAIR_P226_PRINT_CORE__)return false;
-  entry=button(pane,'الطبعة الأصلية الجديدة — تجريبية',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}open()});entry.id='p226Entry';return true
+  entry=button(pane,'الطبعة الأصلية الجديدة',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}setOpeningTrial(true);open()});entry.id='p226Entry';return true
  }
  function uninstall(){setOpeningTrial(false);close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=paletteChoice=palettePanel=settingsPanel=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
