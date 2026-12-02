@@ -2,14 +2,23 @@
 (function(root){
  'use strict';
  if(root.__BASAIR_P226_PRINT_CORE__)return;
- const THEMES=Object.freeze(['green','blue','brown']);
+ // One original edition, independent visual palette catalog.
+ const DEFAULT_THEME='green';
+ const PALETTES=Object.freeze([
+  {id:'green',label:'الأخضر الإسلامي',main:'#087b38',dark:'#064c2b',light:'#30a35f',gold:'#c5a04d',hue:85,tint:true},
+  {id:'blue',label:'الأزرق الملكي',main:'#185b9c',dark:'#103b71',light:'#438bc4',gold:'#c5a04d',hue:190,tint:true},
+  {id:'brown',label:'البني التراثي',main:'#81512e',dark:'#51301a',light:'#b38655',gold:'#c5a04d',hue:0,tint:false}
+ ].map(Object.freeze));
+ const THEMES=Object.freeze(PALETTES.map(p=>p.id));
+ const palette=id=>PALETTES.find(p=>p.id===id)||null;
+ const normalizeTheme=id=>palette(id)?.id||DEFAULT_THEME;
  const MULTI=new Set([106,221,235,255,267,293,312,359,385,396,404,434,440,458,467,489,502,515,520,523,528,531,534,537,545,551,554,564,566,568,570,575,577,578,580,583,587,589,591,592,594,595,596,597,598,599,600,601,602,603,604]);
  const valid=p=>Number.isInteger(p)&&p>=1&&p<=604;
  const kind=p=>{if(!valid(p))throw Error('invalid page');return p<=2?'opening':MULTI.has(p)?'multi':'standard'};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
- function create({resolvePage,loadPage,view,now=()=>performance.now(),schedule=f=>setTimeout(f,50),cancel=clearTimeout,onChange=()=>{}}){
+ function create({resolvePage,loadPage,view,initialTheme=DEFAULT_THEME,now=()=>performance.now(),schedule=f=>setTimeout(f,50),cancel=clearTimeout,onChange=()=>{}}){
   if(typeof resolvePage!=='function'||typeof loadPage!=='function'||!view)throw Error('reader ports required');
-  let generation=0,timer=null,alive=false,state={page:1,theme:'green',zoom:100,phase:'closed',mode:'manual',progress:0,error:''};
+  let generation=0,timer=null,alive=false,state={page:1,theme:normalizeTheme(initialTheme),zoom:100,phase:'closed',mode:'manual',progress:0,error:''};
   let last=0,ppm=0.5,nextPromise=null,nextData=null,manualUntil=0;
   const snapshot=()=>({...state});
   function emit(){onChange(snapshot())}
@@ -104,5 +113,5 @@
   function close(){++generation;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
   return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioFocus,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
  }
- root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,multiPages:Object.freeze([...MULTI])});
+ root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,palettes:PALETTES,palette,normalizeTheme,defaultTheme:DEFAULT_THEME,multiPages:Object.freeze([...MULTI])});
 })(typeof window!=='undefined'?window:globalThis);
