@@ -43,11 +43,12 @@
    }catch(e){if(token===generation&&alive){state.phase='error';state.error=String(e);emit()}return false}
   }
   async function advance(){
-   if(!alive||state.page>=604)return false;
+   if(!alive||state.page>=604||!['ready','running','paused'].includes(state.phase))return false;
    const token=generation,p=state.page+1,wasRunning=state.phase==='running';
    clearTimer();
    if(!nextData&&nextPromise)await nextPromise;
    if(!alive||token!==generation||state.page!==p-1)return false;
+   if(wasRunning&&state.phase!=='running')return false;
    if(!nextData){
     const ok=await open(p);
     if(ok&&wasRunning)startSilent(ppm);
