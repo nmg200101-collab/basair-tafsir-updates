@@ -86,14 +86,7 @@
   const img=item.data;img.className='p226-raster';img.alt='صورة المصحف الأصلية، صفحة '+item.page;
   const center=el('div',item.kind==='opening'?'p226-opening-center':'p226-page-center');
   const artwork=el('div','p226-artwork');artwork.appendChild(img);
-  if(item.kind==='opening'){
-   // Recolor only the peripheral ornament. The original central title,
-   // entire verse field and verse medallions remain unobstructed.
-   for(const edge of ['top','bottom','left','right']){
-    const layer=img.cloneNode(false);layer.className='p226-ornament p226-ornament-'+edge;
-    layer.alt='';layer.setAttribute('aria-hidden','true');layer.draggable=false;artwork.appendChild(layer);
-   }
-  }
+  // Without the pinned artwork trial, retain the entire original image unfiltered.
   center.appendChild(artwork);c.append(a,center,z);return c;
  }
  function decorateOpening(c){
@@ -146,6 +139,10 @@
   },
   scroll(v){const max=Math.max(0,viewport.scrollHeight-viewport.clientHeight);viewport.scrollTop=Math.min(max,Math.max(0,span()*v))}
  };
+ function resolveOriginal(page){
+  let timer;
+  return Promise.race([Promise.resolve().then(()=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(page)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('انتهت مهلة جلب الصفحة '+page)),12000)})]).finally(()=>clearTimeout(timer))
+ }
  function loadPage(src,page){
   return new Promise((resolve,reject)=>{
    const img=new Image();const timer=setTimeout(()=>reject(Error('انتهت مهلة تحميل الصفحة '+page)),12000);
@@ -207,7 +204,7 @@
   }
   buttons.stop=button(controls,'إيقاف',stopFollow);
   status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,status);d.body.appendChild(host);
-  core=w.__BASAIR_P226_PRINT_CORE__.create({resolvePage:p=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(p),loadPage,view,initialTheme:savedTheme(),onChange:change});
+  core=w.__BASAIR_P226_PRINT_CORE__.create({resolvePage:resolveOriginal,loadPage,view,initialTheme:savedTheme(),onChange:change});
   view.setTheme(core.status().theme);
   if(audioAvailable()){
    const plan=w.__BASAIR_P226_RECORDING_PLAN__.create({pageProvider:w.__BASAIR_V180_TEST__,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__,fallbackProvider:(p,k)=>k===nativeReciter()&&typeof w.__BASAIR_V173_TEST__?.pageAudioUrls==='function'?w.__BASAIR_V173_TEST__.pageAudioUrls(p):[]});
@@ -217,7 +214,14 @@
   viewport.addEventListener('pointerdown',start,{passive:true});viewport.addEventListener('pointerup',end,{passive:true});viewport.addEventListener('pointercancel',end,{passive:true});
   viewport.addEventListener('touchstart',start,{passive:true});viewport.addEventListener('touchend',end,{passive:true});viewport.addEventListener('touchcancel',end,{passive:true});
   viewport.addEventListener('wheel',()=>{dragUntil=Date.now()+800},{passive:true});
-  viewport.addEventListener('scroll',()=>{if((dragging||Date.now()<dragUntil)&&span()>0){const f=Math.min(1,viewport.scrollTop/span());core.manual(f)}},{passive:true});
+  viewport.addEventListener('scroll',()=>{
+   if(!(dragging||Date.now()<dragUntil)||span()<=0)return;
+   const distance=span(),f=Math.min(1,viewport.scrollTop/distance);
+   core.manual(f);
+   if(following&&viewport.scrollTop>=distance-1&&core.status().mode!=='audio'){
+    core.manualCross().then(ok=>{if(ok)defaultExact(core.status().page)}).catch(()=>{})
+   }
+  },{passive:true});
   host.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close()}});
   if(w.ResizeObserver){observer=new ResizeObserver(resize);observer.observe(viewport)}
  }
