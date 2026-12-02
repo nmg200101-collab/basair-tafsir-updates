@@ -11,19 +11,40 @@
  }
  function button(parent,text,action){const x=el('button','',text);x.type='button';x.addEventListener('click',action);parent.appendChild(x);return x}
  function select(parent,label,values){const x=el('select');x.setAttribute('aria-label',label);for(const [v,t] of values){const o=el('option','',t);o.value=v;x.appendChild(o)}parent.appendChild(x);return x}
+ // Vector ornaments contain no Quran text and never overlap the original image.
+ function arabicPage(p){if(!Number.isInteger(p)||p<1||p>604)throw Error('invalid page');return String(p).replace(/[0-9]/g,n=>'٠١٢٣٤٥٦٧٨٩'[Number(n)])}
+ function starPoints(outer=10,inner=6){
+  return Array.from({length:16},(_,i)=>{const a=i*Math.PI/8-Math.PI/2,r=i%2?inner:outer;return (12+Math.cos(a)*r).toFixed(2)+','+(12+Math.sin(a)*r).toFixed(2)}).join(' ');
+ }
+ function ornament(){
+  const ns='http://www.w3.org/2000/svg',svg=d.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('class','p226-islamic-star');svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+  for(const [outer,inner,cls] of [[10,6,'outer'],[6,3.5,'inner']]){
+   const poly=d.createElementNS(ns,'polygon');poly.setAttribute('points',starPoints(outer,inner));poly.setAttribute('class','p226-star-'+cls);svg.appendChild(poly);
+  }
+  return svg;
+ }
+ function rail(page,footer,opening){
+  const x=el('div','p226-trim '+(footer?'p226-footer':'p226-heading-rail'));x.dataset.opening=String(opening);
+  x.appendChild(ornament());
+  if(footer){
+   const n=el('span','p226-page-medallion',arabicPage(page));n.setAttribute('aria-label','رقم الصفحة '+arabicPage(page));x.appendChild(n);
+  }else x.setAttribute('aria-hidden','true');
+  x.appendChild(ornament());return x;
+ }
  // The frame fills the reading viewport; the original raster keeps its aspect.
  // Surplus space belongs to the ornamental frame, never to an empty outer margin.
  function pageGeometry(vw,vh,iw,ih,zoom){
   if(![vw,vh,iw,ih,zoom].every(Number.isFinite)||vw<64||vh<64||iw<=0||ih<=0||zoom<100||zoom>200)return null;
   const scale=zoom/100,width=Math.floor(vw*scale),height=Math.floor(vh*scale);
-  // Frame: 3px on each side, with two 8px decorative rails.
-  const imageWidth=Math.max(1,Math.floor(Math.min(width-6,(height-22)*iw/ih)));
+  // Frame: 3px each side, 12px heading, 24px numbered footer.
+  const imageWidth=Math.max(1,Math.floor(Math.min(width-6,(height-42)*iw/ih)));
   return {width,height,imageWidth,imageHeight:imageWidth*ih/iw};
  }
  function card(item){
   const c=el('article','p226-card');c.dataset.kind=item.kind;c.dataset.page=String(item.page);
   c.setAttribute('aria-label','صفحة '+item.page);
-  const a=el('div','p226-trim'),z=el('div','p226-trim');a.setAttribute('aria-hidden','true');z.setAttribute('aria-hidden','true');
+  const a=rail(item.page,false,item.kind==='opening'),z=rail(item.page,true,item.kind==='opening');
   const img=item.data;img.className='p226-raster';img.alt='صورة المصحف الأصلية، صفحة '+item.page;
   const center=el('div',item.kind==='opening'?'p226-opening-center':'p226-page-center');
   const artwork=el('div','p226-artwork');artwork.appendChild(img);
