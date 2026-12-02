@@ -97,13 +97,15 @@
   center.appendChild(artwork);c.append(a,center,z);return c;
  }
  function decorateOpening(c){
-  if(c?.dataset.kind!=='opening')return;
+  if(!c)return;
   const art=c.querySelector('.p226-artwork'),img=c.querySelector('.p226-raster');
-  w.__BASAIR_P226_OPENING__?.decorate(Number(c.dataset.page),art,img).catch(()=>{});
+  const api=c.dataset.kind==='opening'?w.__BASAIR_P226_OPENING__:w.__BASAIR_P226_PAGE_ARTWORK__;
+  api?.decorate(Number(c.dataset.page),art,img).catch(()=>{});
  }
  function setOpeningTrial(on){
   const api=w.__BASAIR_P226_OPENING__;
   if(!api?.setTrial(on))return false;
+  w.__BASAIR_P226_PAGE_ARTWORK__?.setTrial(on);
   if(on){decorateOpening(current);decorateOpening(following)}
   return true
  }
