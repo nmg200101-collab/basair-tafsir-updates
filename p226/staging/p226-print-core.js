@@ -82,12 +82,13 @@
    if(!alive||state.phase!=='ready')return false;
    clearTimer();state.mode='audio';state.phase='running';state.progress=0;state.error='';manualUntil=0;view.scroll(0);emit();return true
   }
-  function audioProgress(page,value){
+  function audioProgress(page,value,scroll=true){
    if(!alive||state.mode!=='audio'||state.phase!=='running'||state.page!==page||!Number.isFinite(value))return false;
    state.progress=clamp(value,0,1);
-   if(now()>=manualUntil)view.scroll(state.progress);
+   if(scroll&&now()>=manualUntil)view.scroll(state.progress);
    emit();return true
   }
+  function audioFocus(target){if(!alive||state.mode!=='audio'||state.page!==target?.page||typeof view.focus!=='function')return false;return view.focus(target)!==false}
   function audioPause(){if(state.mode!=='audio'||state.phase!=='running')return false;state.phase='paused';emit();return true}
   function audioResume(){if(state.mode!=='audio'||state.phase!=='paused')return false;state.phase='running';emit();return true}
   function audioEnd(error=''){
@@ -101,7 +102,7 @@
   function setZoom(zoom){if(!Number.isFinite(zoom)||zoom<100||zoom>200)return false;state.zoom=zoom;view.setZoom(zoom);emit();return true}
   function manual(progress){if(!alive||!Number.isFinite(progress))return false;state.progress=clamp(progress,0,1);manualUntil=now()+600;emit();return true}
   function close(){++generation;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
-  return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
+  return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioFocus,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
  }
  root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,multiPages:Object.freeze([...MULTI])});
 })(typeof window!=='undefined'?window:globalThis);
