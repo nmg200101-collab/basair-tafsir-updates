@@ -3,7 +3,7 @@
  'use strict';
  if(w.__BASAIR_P226_READER__)return;
  const E=id=>d.getElementById(id), el=(tag,cls,text)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
- let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='';
+ let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='',exact=null,scope=null,surah=null,ayah=null,exactControls=null;
  function nativeReady(){
   const b=d.body, a=E('tilawaAudio'), n=w.__BASAIR_B345_SEQUENCE__,p=w.__BASAIR_P212_TAJWID_STATIC_FOLLOW__;
   return !!(b?.classList.contains('reader-active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c))&&
@@ -16,14 +16,30 @@
   const state=audioFollow?.status(),a=state?.audio,active=!!state?.active,p=core.status();
   buttons.audio.textContent=active?(state.transition||a?.phase==='loading'?'تهيئة الصوت…':a?.phase==='paused'?'استئناف الصوت':'إيقاف مؤقت للصوت'):'متابعة بالصوت';
   buttons.audio.disabled=!audioFollow||(!active&&p.phase!=='ready')||!!(active&&(state.transition||a?.phase==='loading'));
-  buttons.audio.setAttribute('aria-pressed',String(active));repeat.disabled=rate.disabled=active;
+  buttons.audio.setAttribute('aria-pressed',String(active));repeat.disabled=rate.disabled=active;if(scope){scope.disabled=active;surah.disabled=active;ayah.disabled=active||scope.value==='surah';}
   buttons.follow.disabled=active||!['ready','running','paused'].includes(p.phase);
   buttons.stop.disabled=!active&&!['running','paused'].includes(p.phase);
-  if(active)status.textContent='متابعة بالصوت · صفحة '+p.page+' · تكرار '+(a?.round||1);
+  if(active)status.textContent='متابعة بالصوت · صفحة '+p.page+(state.target?' · آية '+state.target.a:'')+' · تكرار '+(state.request?.repeatMode==='surah'?state.round:a?.round||1);
   else if(followError)status.textContent=followError;
  }
+ function syncScope(){
+  if(!scope||!exactControls)return;
+  exactControls.hidden=scope.value==='page';
+  ayah.disabled=scope.value==='surah'||!!audioFollow?.status().active;
+ }
+ function fillAyahs(){
+  const rows=w.LOCAL_QURAN?.[Number(surah.value)-1]?.ayahs||[];
+  ayah.replaceChildren();for(let i=1;i<=rows.length;i++){const o=el('option','',arabicPage(i));o.value=String(i);ayah.appendChild(o)}
+  syncScope()
+ }
+ function defaultExact(page){
+  if(!exact||!surah||!ayah)return;
+  const g=Number(w.LOCAL_PAGE_RANGES?.[page-1]?.[0]);
+  const row=w.LOCAL_QURAN.find(x=>x.ayahs?.some(a=>Number(a.g)===g));
+  if(row){surah.value=String(row.n);fillAyahs();const a=row.ayahs.find(x=>Number(x.g)===g);if(a)ayah.value=String(a.n)}
+ }
  function stopFollow(){followError='';if(audioFollow?.status().active)audioFollow.stop();else core?.stop();syncAudio()}
- async function navigate(page){if(!w.__BASAIR_P226_PRINT_CORE__.valid(page))return false;stopFollow();return core.open(page)}
+ async function navigate(page){if(!w.__BASAIR_P226_PRINT_CORE__.valid(page))return false;stopFollow();defaultExact(page);return core.open(page)}
  function button(parent,text,action){const x=el('button','',text);x.type='button';x.addEventListener('click',action);parent.appendChild(x);return x}
  function select(parent,label,values){const x=el('select');x.setAttribute('aria-label',label);for(const [v,t] of values){const o=el('option','',t);o.value=v;x.appendChild(o)}parent.appendChild(x);return x}
  // Vector ornaments contain no Quran text and never overlap the original image.
@@ -89,6 +105,16 @@
   append(item){if(!current||following)return;following=card(item);viewport.appendChild(following);resize()},
   setTheme(v){theme=v;host.dataset.theme=v;for(const k of ['green','blue','brown'])buttons[k]?.setAttribute('aria-pressed',String(v===k))},
   setZoom(v){zoomValue=v;resize()},
+  focus(target){
+   const image=current?.querySelector('.p226-raster'),native=w.__BASAIR_PRINT_BRIDGE__;
+   if(!image||typeof native?.hitHTML!=='function')return false;
+   const box=el('div');box.innerHTML=String(native.hitHTML(target.page,false)||'');
+   const hits=Array.from(box.querySelectorAll('.ayahHit[data-s][data-selectayah]')).filter(n=>Number(n.getAttribute('data-s'))===target.s&&Number(n.getAttribute('data-selectayah'))===target.a&&n.style.top.endsWith('%')&&n.style.height.endsWith('%')).map(n=>({top:parseFloat(n.style.top)/100,height:parseFloat(n.style.height)/100})).filter(n=>Number.isFinite(n.top)&&Number.isFinite(n.height)&&n.top>=0&&n.height>0&&n.top+n.height<=1.001);
+   if(!hits.length)return false;
+   const y=Math.min(...hits.map(n=>n.top+n.height/2)),ir=image.getBoundingClientRect(),vr=viewport.getBoundingClientRect();
+   const start=viewport.scrollTop+ir.top-vr.top+ir.height*y-viewport.clientHeight/2;
+   viewport.scrollTop=Math.max(0,Math.min(Math.max(0,current.offsetHeight-viewport.clientHeight),start));return true
+  },
   scroll(v){const max=Math.max(0,viewport.scrollHeight-viewport.clientHeight);viewport.scrollTop=Math.min(max,Math.max(0,span()*v))}
  };
  function loadPage(src,page){
@@ -122,17 +148,26 @@
    if(!audioFollow)return;followError='';
    const st=audioFollow.status();
    if(st.active){if(st.audio.phase==='paused')await audioFollow.resume();else audioFollow.pause()}
-   else await audioFollow.start({reciter:selectedReciter(),repeatMode:'page',repeatCount:repeat.value==='loop'?Infinity:Number(repeat.value),rate:Number(rate.value)});
+   else {const ok=await audioFollow.start({reciter:selectedReciter(),repeatMode:scope?.value||'page',surah:Number(surah?.value),ayah:Number(ayah?.value),repeatCount:repeat.value==='loop'?Infinity:Number(repeat.value),rate:Number(rate.value)});if(!ok&&!followError&&!audioFollow.status().active)followError='تعذر بدء النطاق المطلوب للقارئ المحدد';}
    syncAudio()
   });
-  repeat=select(controls,'تكرار الصفحة',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
+  repeat=select(controls,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
   rate=select(controls,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
+  try{
+   if(w.__BASAIR_P226_EXACT__)exact=w.__BASAIR_P226_EXACT__.create({catalog:w.LOCAL_QURAN,ranges:w.LOCAL_PAGE_RANGES,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__})
+  }catch(_){exact=null}
+  if(exact){
+   scope=select(controls,'نطاق التكرار',[['page','الصفحة'],['ayah','الآية'],['surah','السورة']]);scope.addEventListener('change',syncScope);
+   exactControls=el('div','p226-exact-controls');
+   surah=select(exactControls,'السورة',w.LOCAL_QURAN.map(x=>[x.n,x.name]));surah.addEventListener('change',fillAyahs);
+   ayah=select(exactControls,'الآية',[]);fillAyahs();controls.appendChild(exactControls)
+  }
   buttons.stop=button(controls,'إيقاف',stopFollow);
   status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,status);d.body.appendChild(host);
   core=w.__BASAIR_P226_PRINT_CORE__.create({resolvePage:p=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(p),loadPage,view,onChange:change});
   if(audioAvailable()){
    const plan=w.__BASAIR_P226_RECORDING_PLAN__.create({pageProvider:w.__BASAIR_V180_TEST__,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__,fallbackProvider:(p,k)=>k===selectedReciter()&&typeof w.__BASAIR_V173_TEST__?.pageAudioUrls==='function'?w.__BASAIR_V173_TEST__.pageAudioUrls(p):[]});
-   audioFollow=w.__BASAIR_P226_FOLLOW__.create({core,eligible:()=>!!host&&!host.hidden&&nativeReady(),onState:syncAudio,onError:m=>{followError='تعذر تشغيل الصوت: '+m;syncAudio()},makeAudio:callbacks=>w.__BASAIR_P226_AUDIO__.create({...callbacks,resolvePlan:req=>plan.resolve(req),createMedia:()=>new w.Audio()})});
+   audioFollow=w.__BASAIR_P226_FOLLOW__.create({core,exact,eligible:()=>!!host&&!host.hidden&&nativeReady(),onState:syncAudio,onError:m=>{followError='تعذر تشغيل الصوت: '+m;syncAudio()},makeAudio:callbacks=>w.__BASAIR_P226_AUDIO__.create({...callbacks,resolvePlan:req=>req.repeatMode==='ayah'&&exact?exact.resolve(req):plan.resolve(req),createMedia:()=>new w.Audio()})});
   }
   const start=()=>{dragging=true;dragUntil=Date.now()+800},end=()=>{dragging=false;dragUntil=Date.now()+800};
   viewport.addEventListener('pointerdown',start,{passive:true});viewport.addEventListener('pointerup',end,{passive:true});viewport.addEventListener('pointercancel',end,{passive:true});
@@ -144,7 +179,7 @@
  }
  async function open(page=Number(E('readerPageInput')?.value)||1){
   if(!nativeReady()||!w.__BASAIR_P226_PRINT_CORE__?.valid(page))return false;
-  build();stopFollow();previousFocus=d.activeElement;host.hidden=false;host.querySelector('button')?.focus();clearInterval(guardTimer);guardTimer=w.setInterval(()=>{if(!nativeReady())close();else audioFollow?.guard()},300);return core.open(page);
+  build();stopFollow();defaultExact(page);previousFocus=d.activeElement;host.hidden=false;host.querySelector('button')?.focus();clearInterval(guardTimer);guardTimer=w.setInterval(()=>{if(!nativeReady())close();else audioFollow?.guard()},300);return core.open(page);
  }
  function close(){if(!host)return false;clearInterval(guardTimer);guardTimer=null;stopFollow();core.close();host.hidden=true;previousFocus?.focus?.();previousFocus=null;return true}
  function install(){
@@ -152,7 +187,7 @@
   const pane=E('v140FontPane');if(!pane||!w.__BASAIR_P226_PRINT_CORE__)return false;
   entry=button(pane,'الطبعة الأصلية الجديدة — تجريبية',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}open()});entry.id='p226Entry';return true
  }
- function uninstall(){close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=null;return true}
+ function uninstall(){close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
  w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,status:()=>core?.status()||{phase:'closed'}});
 })(window,document);
