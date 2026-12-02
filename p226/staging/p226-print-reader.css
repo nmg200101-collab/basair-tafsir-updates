@@ -7,7 +7,8 @@
 #p226Reader .p226-controls{padding-bottom:max(6px,env(safe-area-inset-bottom));border-top:1px solid #d6cfbf}
 #p226Reader button,#p226Reader select,#p226Reader input{font:inherit;color:inherit;background:#fffdf8;border:1px solid #b9b4a7;border-radius:8px;min-height:36px;padding:4px 8px}
 #p226Reader button[aria-pressed="true"]{background:var(--p226-dark);color:white;border-color:var(--p226-gold)}
-#p226Reader .p226-palette-panel{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 0 100%;padding:4px;border-top:1px solid #d6cfbf}
+#p226Reader .p226-top{position:relative;z-index:2}
+#p226Reader .p226-palette-panel{position:absolute;top:100%;right:8px;left:8px;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;background:#fffdf7;border:1px solid #d6cfbf;border-radius:0 0 8px 8px;box-shadow:0 4px 12px #0002}
 #p226Reader .p226-palette-panel[hidden]{display:none!important}
 #p226Reader .p226-palette-panel select{min-width:145px;border-bottom:3px solid var(--p226-main)}
 #p226Reader[data-ornament-tint="false"] .p226-ornament{display:none}
