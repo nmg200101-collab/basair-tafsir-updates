@@ -10,7 +10,7 @@
     },
     {
       "path": "p226/staging/p226-print-core.js",
-      "gitBlob": "cf5d599cbeaacb3d1c6154f0df61a80ddbe9f507"
+      "gitBlob": "9e3abc027a4a8609bbe81f6531cbc5278e9202eb"
     },
     {
       "path": "p226/staging/p226-recording-plan.js",
@@ -38,12 +38,12 @@
     },
     {
       "path": "p226/staging/p226-print-reader.js",
-      "gitBlob": "92d1c33db5a150b89e745a0a700ec4e256ed6450"
+      "gitBlob": "ac2e13906f7ea15ba6afa0a9ec1d2ac398b6e1e2"
     }
   ],
   "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
   "productionPublish": false,
-  "acceptance": "pending actual WebView suite p226/qa/p226-webview-check.js (8 cases)",
+  "acceptance": "pending actual WebView suite p226/qa/p226-webview-check.js (10 cases)",
   "openingArtworkEnabled": false,
   "paletteModel": "single original edition; extensible color catalog; green default; local preference",
   "auditedArtworkPages": [
