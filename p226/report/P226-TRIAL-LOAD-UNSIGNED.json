@@ -38,12 +38,12 @@
     },
     {
       "path": "p226/staging/p226-print-reader.js",
-      "gitBlob": "3b1e31f1f8b9d368ebb17b6ca3ef249263e0156c"
+      "gitBlob": "92d1c33db5a150b89e745a0a700ec4e256ed6450"
     }
   ],
   "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
   "productionPublish": false,
-  "acceptance": "pending real Android display and media",
+  "acceptance": "pending actual WebView suite p226/qa/p226-webview-check.js (8 cases)",
   "openingArtworkEnabled": false,
   "paletteModel": "single original edition; extensible color catalog; green default; local preference",
   "auditedArtworkPages": [
