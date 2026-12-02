@@ -29,11 +29,18 @@
   assert(reader.setOpeningTrial(true),'explicit artwork trial');
   await test('opening-page-pair',async()=>{for(const p of [1,2]){await open(p);change('حجم الصفحة',100);assert(await until(()=>card().querySelector('.p226-opening-overlay')),'verified opening overlay '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()))}});
   await test('ordinary-and-multiple-surah',async()=>{for(const p of [4,106,604]){await open(p);change('حجم الصفحة',100);assert(await until(()=>card().querySelector('.p226-page-overlay')),'verified page overlay '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()))}});
-  await test('palette-and-zoom',async()=>{await open(4);for(const t of ['green','blue','brown']){change('لون زخارف المصحف',t);assert(root().dataset.theme===t,'palette not applied '+t)}change('حجم الصفحة',200);assert(card().offsetWidth>=view().clientWidth*1.99,'200% width');change('حجم الصفحة',100);geometry()});
+  await test('unreviewed-page-fallback',async()=>{await open(5);assert(!card().querySelector('.p226-page-overlay'),'unreviewed source must remain intact');change('حجم الصفحة',100);geometry()});
+  await test('palette-and-zoom',async()=>{await open(4);click('لون الزخارف');for(const t of ['green','blue','brown']){change('لون زخارف المصحف',t);assert(root().dataset.theme===t,'palette not applied '+t)}click('إغلاق');change('حجم الصفحة',200);assert(card().offsetWidth>=view().clientWidth*1.99,'200% width');change('حجم الصفحة',100);geometry()});
   await test('silent-vertical-and-pause',async()=>{await open(4);change('حجم الصفحة',100);assert(await until(()=>root().querySelectorAll('.p226-card').length===2),'next page not preloaded');click('متابعة صامتة');assert(await until(()=>view().scrollTop>3,8000),'silent scroll stationary');click('إيقاف مؤقت');const y=view().scrollTop;await sleep(700);assert(Math.abs(view().scrollTop-y)<=1,'pause still moves');click('استئناف');assert(await until(()=>view().scrollTop>y+2,8000),'resume stationary');click('إيقاف')});
   await test('real-audio-clock-and-pause',async()=>{await open(4);change('حجم الصفحة',100);change('القارئ','alafasy');change('نطاق التكرار','page');click('متابعة بالصوت');assert(await until(()=>reader.status().mode==='audio'&&view().scrollTop>3,35000),'real audio/scroll not established');click('إيقاف مؤقت للصوت');const y=view().scrollTop;await sleep(700);assert(Math.abs(view().scrollTop-y)<=1,'audio pause still scrolls');click('استئناف الصوت');assert(await until(()=>view().scrollTop>y+2,12000),'audio resume stationary');click('إيقاف')});
+  await test('real-ayah-repeat',async()=>{
+   await open(604);change('القارئ','alafasy');change('نطاق التكرار','ayah');change('السورة',112);change('الآية',1);change('عدد مرات التكرار',2);click('متابعة بالصوت');
+   assert(await until(()=>reader.audioStatus()?.audio?.phase==='playing'&&reader.audioStatus()?.target?.s===112,35000),'actual ayah audio unavailable');
+   assert(await until(()=>reader.audioStatus()?.audio?.round===2,35000),'second ayah repeat not reached');
+   assert(await until(()=>!reader.audioStatus()?.active,35000),'ayah repeat did not terminate');assert(reader.status().page===604,'repeat changed page');
+  });
   await test('exit-protection',async()=>{await open(4);reader.uninstall();assert(!E('p226Entry')&&!root(),'cleanup failed');assert(d.body.classList.contains('reader-active'),'native reader not preserved')});
  }catch(e){checks.push({name:'preflight',pass:false,error:String(e)});log('FAIL preflight '+String(e))}
  finally{try{reader?.uninstall()}catch(_){}}
- log('RESULT '+JSON.stringify(checks));log(checks.length===6&&checks.every(c=>c.pass)?'ALL_PASS':'NOT_ALL_PASS')
+ log('RESULT '+JSON.stringify(checks));log(checks.length===8&&checks.every(c=>c.pass)?'ALL_PASS':'NOT_ALL_PASS')
 })(window,document);
