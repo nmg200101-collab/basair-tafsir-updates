@@ -7,6 +7,7 @@
   let epoch=0,media=null,dispose=null,phase='idle',plan=null,index=0,round=1,count=1,rate=1,ending=false,progress=0;
   const status=()=>({phase,page:plan?.page??null,index,round,count,progress,rate});
   const emit=()=>onState(status());
+  function bounded(p,label){let timer;return Promise.race([Promise.resolve(p),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(label+' timeout')),timeoutMs)})]).finally(()=>clearTimeout(timer))}
   function detach(){const old=media;media=null;if(dispose){dispose();dispose=null}if(old){try{old.pause();old.removeAttribute('src');old.load()}catch(_){}}}
   function stop(){++epoch;detach();phase='idle';plan=null;ending=false;progress=0;emit();return true}
   function fail(token,e){if(token!==epoch)return false;++epoch;detach();phase='error';ending=false;emit();onError(String(e));return false}
@@ -34,8 +35,8 @@
    if(token!==epoch||phase!=='playing'||ending)return;
    ending=true;detach();
    if(index+1<plan.segments.length){index++;ending=false;await segment(token);return}
-   progress=1;onProgress(1,status());
-   if(count===Infinity||round<count){round++;index=0;progress=0;onProgress(0,status());ending=false;await segment(token);return}
+   progress=1;onProgress(1,status());if(token!==epoch)return;
+   if(count===Infinity||round<count){round++;index=0;progress=0;onProgress(0,status());if(token!==epoch)return;ending=false;await segment(token);return}
    phase='completed';ending=false;emit();onComplete(status());
   }
   async function segment(token){
@@ -63,7 +64,7 @@
      listen('timeupdate',()=>{if(media===m)tick(token)});
      listen('ended',()=>{if(token===epoch&&media===m&&phase==='playing'){if(m.currentTime+.25>=end)finishSegment(token);else fail(token,Error('recording ended before verified boundary'))}});
      listen('error',()=>{if(token===epoch&&media===m&&phase==='playing')fail(token,Error('recording interrupted'))});
-     await m.play();if(token!==epoch||media!==m)return false;
+     await bounded(m.play(),'play');if(token!==epoch||media!==m)return false;
      phase='playing';emit();tick(token);return true;
     }catch(e){lastError=String(e);if(token!==epoch)return false;detach()}
    }
@@ -78,7 +79,7 @@
    }catch(e){return fail(token,e)}
   }
   function pause(){if(phase!=='playing'||!media)return false;phase='paused';media.pause();emit();return true}
-  async function resume(){if(phase!=='paused'||!media)return false;const token=epoch,m=media;try{await m.play();if(token!==epoch||media!==m)return false;phase='playing';emit();tick(token);return true}catch(e){return fail(token,e)}}
+  async function resume(){if(phase!=='paused'||!media)return false;const token=epoch,m=media;try{await bounded(m.play(),'resume');if(token!==epoch||media!==m)return false;phase='playing';emit();tick(token);return true}catch(e){return fail(token,e)}}
   return Object.freeze({start,pause,resume,stop,status})
  }
  root.__BASAIR_P226_AUDIO__=Object.freeze({create});
