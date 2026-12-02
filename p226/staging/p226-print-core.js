@@ -19,7 +19,7 @@
  function create({resolvePage,loadPage,view,initialTheme=DEFAULT_THEME,now=()=>performance.now(),schedule=f=>setTimeout(f,50),cancel=clearTimeout,onChange=()=>{}}){
   if(typeof resolvePage!=='function'||typeof loadPage!=='function'||!view)throw Error('reader ports required');
   let generation=0,timer=null,alive=false,state={page:1,theme:normalizeTheme(initialTheme),zoom:100,phase:'closed',mode:'manual',progress:0,error:''};
-  let last=0,ppm=0.5,nextPromise=null,nextData=null,manualUntil=0;
+  let last=0,ppm=0.5,nextPromise=null,nextData=null,manualUntil=0,manualPending=false;
   const snapshot=()=>({...state});
   function emit(){onChange(snapshot())}
   function clearTimer(){if(timer!==null)cancel(timer);timer=null}
@@ -43,7 +43,7 @@
   }
   async function open(page){
    if(!valid(page))return false;
-   const token=++generation;alive=true;clearTimer();nextData=nextPromise=null;manualUntil=0;
+   const token=++generation;alive=true;clearTimer();nextData=nextPromise=null;manualUntil=0;manualPending=false;
    state={...state,page,phase:'loading',mode:'manual',progress:0,error:''};view.clear();emit();
    try{
     const item=await get(page,token);if(!item)return false;
@@ -53,7 +53,7 @@
   }
   async function advance(){
    if(!alive||state.mode==='audio'||state.page>=604||!['ready','running','paused'].includes(state.phase))return false;
-   const token=generation,p=state.page+1,wasRunning=state.phase==='running';
+   const token=generation,p=state.page+1,wasRunning=state.phase==='running',wasPaused=state.phase==='paused';
    clearTimer();
    if(!nextData&&nextPromise)await nextPromise;
    if(!alive||token!==generation||state.page!==p-1)return false;
@@ -61,12 +61,13 @@
    if(!nextData){
     const ok=await open(p);
     if(ok&&wasRunning)startSilent(ppm);
+    if(ok&&wasPaused){state.mode='silent';state.phase='paused';emit()}
     return ok;
    }
    const item=nextData;
    ++generation;nextData=nextPromise=null;
    view.replace(item);view.scroll(0);
-   state.page=p;state.progress=0;state.phase=wasRunning?'running':'ready';state.error='';last=now();emit();preload(generation);
+   state.page=p;state.progress=0;state.phase=wasRunning?'running':wasPaused?'paused':'ready';state.error='';last=now();emit();preload(generation);
    if(wasRunning)queue();return true;
   }
   function queue(){clearTimer();if(alive&&state.phase==='running')timer=schedule(tick)}
@@ -110,8 +111,15 @@
   function setTheme(theme){if(!THEMES.includes(theme))return false;state.theme=theme;view.setTheme(theme);emit();return true}
   function setZoom(zoom){if(!Number.isFinite(zoom)||zoom<100||zoom>200)return false;state.zoom=zoom;view.setZoom(zoom);emit();return true}
   function manual(progress){if(!alive||!Number.isFinite(progress))return false;state.progress=clamp(progress,0,1);manualUntil=now()+600;emit();return true}
-  function close(){++generation;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
-  return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioFocus,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,close,status:snapshot})
+  // A user swipe into an already decoded next page promotes it to the current
+  // page without a new fetch, keeping its page number and follow state in sync.
+  async function manualCross(){
+   if(manualPending||!alive||state.mode==='audio'||state.page>=604||!nextData||!['ready','running','paused'].includes(state.phase))return false;
+   const token=generation;manualPending=true;
+   try{return await advance()}finally{if(token===generation||token+1===generation)manualPending=false}
+  }
+  function close(){++generation;manualPending=false;alive=false;clearTimer();nextData=nextPromise=null;view.clear();state.phase='closed';state.mode='manual';emit();return true}
+  return Object.freeze({open,advance,startSilent,beginAudio,audioProgress,audioFocus,audioPause,audioResume,audioEnd,pause,resume,stop,setTheme,setZoom,manual,manualCross,close,status:snapshot})
  }
  root.__BASAIR_P226_PRINT_CORE__=Object.freeze({version:226,create,kind,valid,themes:THEMES,palettes:PALETTES,palette,normalizeTheme,defaultTheme:DEFAULT_THEME,multiPages:Object.freeze([...MULTI])});
 })(typeof window!=='undefined'?window:globalThis);
