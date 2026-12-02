@@ -29,12 +29,13 @@
   const fixtures=w.__P226_QA_ORIGINAL_FIXTURES__;assert(Array.isArray(fixtures)&&[1,2,3,4,5,106,107,604].every(p=>fixtures.some(f=>f.page===p)),'missing exact image fixtures');
   const step=async(name,fn,ms=12000)=>{log('SEED_START '+name);try{const out=await bounded(Promise.resolve().then(fn),ms);log('SEED_PASS '+name);return out}catch(e){throw Error('seed '+name+': '+String(e))}};
   log('ORIGIN '+location.origin+' INDEXEDDB '+typeof indexedDB);
-  const db=await step('open-db',()=>new Promise((resolve,reject)=>{
-   const q=indexedDB.open('basair-mushaf-pack-v2-original',1);
-   q.onupgradeneeded=()=>{log('SEED_UPGRADE');if(!q.result.objectStoreNames.contains('pages'))q.result.createObjectStore('pages')};
-   q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('open error'));q.onblocked=()=>reject(Error('open blocked'))
-  }));
-  try{
+  // Share the native reader's existing database connection/promise; don't
+  // compete with its startup IndexedDB open or close the application's DB.
+  assert(typeof w.openMushafDb==='function','native cache open port unavailable');
+  assert(await until(()=>d.readyState==='complete',30000),'document startup incomplete');
+  const db=await step('open-native-db',()=>w.openMushafDb(),45000);
+  assert(db?.name==='basair-mushaf-pack-v2-original'&&db.objectStoreNames.contains('pages'),'unexpected native database schema');
+  {
    for(const f of fixtures){
     const raw=Uint8Array.from(atob(f.base64),c=>c.charCodeAt(0));assert(raw.length===f.size&&raw[0]===255&&raw[1]===216,'invalid fixture '+f.page);
     await step('write-'+f.page,()=>new Promise((resolve,reject)=>{
@@ -43,7 +44,7 @@
     const saved=await step('read-'+f.page,()=>new Promise((resolve,reject)=>{const q=db.transaction('pages','readonly').objectStore('pages').get(f.page);q.onsuccess=()=>resolve(q.result);q.onerror=()=>reject(q.error||Error('read failed'))}));
     assert(saved?.size===f.size,'cache size mismatch '+f.page);
    }
-  }finally{db.close()}
+  }
   for(const p of [1,4,604]){
    const uri=await step('native-resolve-'+p,()=>w.__BASAIR_PRINT_BRIDGE__.resolvePage(p));
    assert(typeof uri==='string'&&uri.startsWith('blob:'),'native resolver did not return cached page '+p);
