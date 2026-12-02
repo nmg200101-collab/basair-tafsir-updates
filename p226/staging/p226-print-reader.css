@@ -50,3 +50,5 @@
 /* Opening artwork candidate is visible only after exact source verification. */
 #p226Reader .p226-opening-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
 #p226Reader .p226-artwork[data-opening-artwork] .p226-ornament{display:none}
+
+#p226Reader .p226-page-overlay{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
