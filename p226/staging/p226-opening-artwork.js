@@ -37,17 +37,35 @@
   svg.appendChild(node('path',{d:'M288 354 H555 L594 386 L614 424 L646 451 L658 506 V646 L638 690 L616 721 L578 763 L534 787 H309 L265 763 L227 721 L205 690 L185 646 V506 L197 451 L229 424 L249 386 Z',fill:'none',stroke:'#d8b96e','stroke-width':4}));
   return svg;
  }
+ // Git blob identity check; the fallback permits file:// Android WebViews
+ // that do not expose SubtleCrypto. Not used for signing or authentication.
+ function gitBlobSha1(raw){
+  const prefix='blob '+raw.byteLength+'\0',n=prefix.length+raw.byteLength,total=Math.ceil((n+9)/64)*64,bytes=new Uint8Array(total);
+  for(let i=0;i<prefix.length;i++)bytes[i]=prefix.charCodeAt(i);
+  bytes.set(new Uint8Array(raw),prefix.length);bytes[n]=128;
+  const dv=new DataView(bytes.buffer);dv.setUint32(total-8,Math.floor(n*8/4294967296));dv.setUint32(total-4,(n*8)>>>0);
+  const h=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0],words=new Int32Array(80),rol=(v,b)=>(v<<b)|(v>>>(32-b));
+  for(let off=0;off<total;off+=64){
+   for(let i=0;i<16;i++)words[i]=dv.getInt32(off+i*4);
+   for(let i=16;i<80;i++)words[i]=rol(words[i-3]^words[i-8]^words[i-14]^words[i-16],1);
+   let [a,b,c,d,e]=h;
+   for(let i=0;i<80;i++){
+    const f=i<20?(b&c)|(~b&d):i<40?b^c^d:i<60?(b&c)|(b&d)|(c&d):b^c^d,k=i<20?0x5a827999:i<40?0x6ed9eba1:i<60?0x8f1bbcdc:0xca62c1d6,t=(rol(a,5)+f+e+k+words[i])|0;
+    e=d;d=c;c=rol(b,30);b=a;a=t;
+   }
+   [a,b,c,d,e].forEach((v,i)=>h[i]=(h[i]+v)|0);
+  }
+  return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');
+ }
  async function verify(page,img,source=src=>w.fetch(src)){
   const pin=pins[page];
-  if(!pin||!img||img.naturalWidth!==843||img.naturalHeight!==1140||!w.crypto?.subtle||!w.TextEncoder)return false;
+  if(!pin||!img||img.naturalWidth!==843||img.naturalHeight!==1140)return false;
   const src=img.currentSrc||img.src;
   if(typeof src!=='string'||!src.startsWith('blob:'))return false;
   try{
    const response=await source(src);if(!response.ok)return false;
    const raw=await response.arrayBuffer();if(raw.byteLength!==pin.size)return false;
-   const prefix=new w.TextEncoder().encode('blob '+raw.byteLength+'\0'),data=new Uint8Array(prefix.length+raw.byteLength);data.set(prefix);data.set(new Uint8Array(raw),prefix.length);
-   const hash=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-1',data)),b=>b.toString(16).padStart(2,'0')).join('');
-   return hash===pin.sha&&(img.currentSrc||img.src)===src
+   return gitBlobSha1(raw)===pin.sha&&(img.currentSrc||img.src)===src
   }catch(_){return false}
  }
  async function decorate(page,artwork,img){
@@ -61,5 +79,5 @@
   if(!on){for(const n of d.querySelectorAll('.p226-opening-overlay'))n.remove();for(const n of d.querySelectorAll('[data-opening-artwork]'))delete n.dataset.openingArtwork}
   return true
  }
- w.__BASAIR_P226_OPENING__=Object.freeze({version:226,decorate,setTrial,status:()=>({enabled}),pins});
+ w.__BASAIR_P226_OPENING__=Object.freeze({version:226,decorate,setTrial,status:()=>({enabled}),pins,verify});
 })(window,document);
