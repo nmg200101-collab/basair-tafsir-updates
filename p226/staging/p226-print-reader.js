@@ -3,7 +3,7 @@
  'use strict';
  if(w.__BASAIR_P226_READER__)return;
  const E=id=>d.getElementById(id), el=(tag,cls,text)=>{const n=d.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
- let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='',exact=null,scope=null,surah=null,ayah=null,exactControls=null,reciterChoice=null,paletteChoice=null,palettePanel=null;
+ let host=null,entry=null,core=null,previousFocus=null,observer=null,viewport=null,pageInput=null,status=null,buttons={},speed=null,zoom=null,theme='green',zoomValue=100,current=null,following=null,dragging=false,dragUntil=0,audioFollow=null,repeat=null,rate=null,guardTimer=null,reciterLabel=null,followError='',exact=null,scope=null,surah=null,ayah=null,exactControls=null,reciterChoice=null,paletteChoice=null,palettePanel=null,settingsPanel=null;
  function nativeReady(){
   const b=d.body, a=E('tilawaAudio'), n=w.__BASAIR_B345_SEQUENCE__,p=w.__BASAIR_P212_TAJWID_STATIC_FOLLOW__;
   return !!(b?.classList.contains('reader-active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c))&&
@@ -156,12 +156,17 @@
   buttons.stop.disabled=!['running','paused'].includes(s.phase);buttons.prev.disabled=s.page<=1||s.phase==='loading';buttons.next.disabled=s.page>=604||s.phase==='loading';
   status.textContent=s.phase==='loading'?'جاري تحميل الصفحة…':s.phase==='error'?'تعذر تحميل الصفحة أو الصوت — أعد المحاولة':s.phase==='running'?'متابعة '+(s.mode==='audio'?'بالصوت':'صامتة')+' · صفحة '+s.page:'صفحة '+s.page+' من 604 · نسخة تجريبية';syncAudio();
  }
+ function setSettings(on){
+  if(!settingsPanel)return;
+  settingsPanel.hidden=!on;buttons.settings.setAttribute('aria-expanded',String(on));
+  if(on){palettePanel.hidden=true;buttons.colors.setAttribute('aria-expanded','false')}
+ }
  function build(){
   if(host)return;
   host=el('section');host.id='p226Reader';host.hidden=true;host.dataset.theme=theme;host.setAttribute('role','dialog');host.setAttribute('aria-modal','true');host.setAttribute('aria-label','الطبعة الأصلية الجديدة');
   const top=el('div','p226-top');button(top,'رجوع',close);top.appendChild(el('span','p226-title','الطبعة الأصلية الجديدة'));
   buttons.colors=button(top,'لون الزخارف',()=>{
-   palettePanel.hidden=!palettePanel.hidden;
+   const opening=palettePanel.hidden;setSettings(false);palettePanel.hidden=!opening;
    buttons.colors.setAttribute('aria-expanded',String(!palettePanel.hidden));
    if(!palettePanel.hidden)paletteChoice.focus()
   });
@@ -172,12 +177,14 @@
   button(palettePanel,'إغلاق',()=>{palettePanel.hidden=true;buttons.colors.setAttribute('aria-expanded','false');buttons.colors.focus()});
   top.appendChild(palettePanel);
   viewport=el('div','p226-viewport');viewport.tabIndex=0;
-  const controls=el('div','p226-controls');buttons.prev=button(controls,'السابق',()=>navigate(core.status().page-1));
-  pageInput=el('input','p226-page');pageInput.type='number';pageInput.min=1;pageInput.max=604;pageInput.setAttribute('aria-label','رقم الصفحة');controls.appendChild(pageInput);
-  button(controls,'انتقال',()=>{const p=Number(pageInput.value);if(w.__BASAIR_P226_PRINT_CORE__.valid(p))navigate(p)});
-  buttons.next=button(controls,'التالي',()=>navigate(core.status().page+1));
-  zoom=select(controls,'حجم الصفحة',[[100,'100%'],[125,'125%'],[150,'150%'],[175,'175%'],[200,'200%']]);zoom.addEventListener('change',()=>core.setZoom(Number(zoom.value)));
-  speed=select(controls,'سرعة المتابعة',[[.25,'بطيء'],[.5,'متوسط'],[1,'سريع'],[2,'أسرع']]);speed.value='0.5';
+  const controls=el('div','p226-controls');const settings=el('div','p226-settings');settings.id='p226Settings';settings.hidden=true;settingsPanel=settings;
+  buttons.settings=button(top,'الأدوات',()=>setSettings(settings.hidden));buttons.settings.setAttribute('aria-controls',settings.id);buttons.settings.setAttribute('aria-expanded','false');
+  buttons.prev=button(settings,'السابق',()=>navigate(core.status().page-1));
+  pageInput=el('input','p226-page');pageInput.type='number';pageInput.min=1;pageInput.max=604;pageInput.setAttribute('aria-label','رقم الصفحة');settings.appendChild(pageInput);
+  button(settings,'انتقال',()=>{const p=Number(pageInput.value);if(w.__BASAIR_P226_PRINT_CORE__.valid(p)){setSettings(false);navigate(p)}});
+  buttons.next=button(settings,'التالي',()=>navigate(core.status().page+1));
+  zoom=select(settings,'حجم الصفحة',[[100,'100%'],[125,'125%'],[150,'150%'],[175,'175%'],[200,'200%']]);zoom.addEventListener('change',()=>core.setZoom(Number(zoom.value)));
+  speed=select(settings,'سرعة المتابعة',[[.25,'بطيء'],[.5,'متوسط'],[1,'سريع'],[2,'أسرع']]);speed.value='0.5';
   buttons.follow=button(controls,'متابعة صامتة',()=>{const p=core.status().phase;if(p==='running')core.pause();else if(p==='paused')core.resume();else core.startSilent(Number(speed.value))});
   buttons.audio=button(controls,'متابعة بالصوت',async()=>{
    if(!audioFollow)return;followError='';
@@ -189,20 +196,21 @@
   const nativeOptions=Array.from(E('sequenceReciterV17')?.options||[]);
   const known=new Set(['alafasy','husary','minshawy','abdulbasit','sudais','maher','shuraym','arkani','minshawy_teacher']);
   const options=nativeOptions.filter(o=>known.has(o.value)).map(o=>[o.value,o.textContent.trim()]);
-  if(options.length){reciterChoice=select(controls,'القارئ',[['','اختر قارئًا'],...options]);reciterChoice.value=options.some(o=>o[0]===nativeReciter())?nativeReciter():''}
-  repeat=select(controls,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
-  rate=select(controls,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
+  if(options.length){reciterChoice=select(settings,'القارئ',[['','اختر قارئًا'],...options]);reciterChoice.value=options.some(o=>o[0]===nativeReciter())?nativeReciter():''}
+  repeat=select(settings,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
+  rate=select(settings,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
   try{
    if(w.__BASAIR_P226_EXACT__)exact=w.__BASAIR_P226_EXACT__.create({catalog:w.LOCAL_QURAN,ranges:w.BASAIR_PAGE_RANGES||w.LOCAL_PAGE_RANGES,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__})
   }catch(_){exact=null}
   if(exact){
-   scope=select(controls,'نطاق التكرار',[['page','الصفحة'],['ayah','الآية'],['surah','السورة']]);scope.addEventListener('change',syncScope);
+   scope=select(settings,'نطاق التكرار',[['page','الصفحة'],['ayah','الآية'],['surah','السورة']]);scope.addEventListener('change',syncScope);
    exactControls=el('div','p226-exact-controls');
    surah=select(exactControls,'السورة',w.LOCAL_QURAN.map(x=>[x.n,x.name]));surah.addEventListener('change',fillAyahs);
-   ayah=select(exactControls,'الآية',[]);fillAyahs();controls.appendChild(exactControls)
+   ayah=select(exactControls,'الآية',[]);fillAyahs();settings.appendChild(exactControls)
   }
   buttons.stop=button(controls,'إيقاف',stopFollow);
-  status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,status);d.body.appendChild(host);
+  button(settings,'إغلاق الأدوات',()=>setSettings(false));
+  status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,settings,status);d.body.appendChild(host);
   core=w.__BASAIR_P226_PRINT_CORE__.create({resolvePage:resolveOriginal,loadPage,view,initialTheme:savedTheme(),onChange:change});
   view.setTheme(core.status().theme);
   if(audioAvailable()){
@@ -228,13 +236,13 @@
   if(!nativeReady()||!w.__BASAIR_P226_PRINT_CORE__?.valid(page))return false;
   build();stopFollow();defaultExact(page);previousFocus=d.activeElement;host.hidden=false;host.querySelector('button')?.focus();clearInterval(guardTimer);guardTimer=w.setInterval(()=>{if(!nativeReady())close();else audioFollow?.guard()},300);return core.open(page);
  }
- function close(){if(!host)return false;if(palettePanel)palettePanel.hidden=true;buttons.colors?.setAttribute('aria-expanded','false');clearInterval(guardTimer);guardTimer=null;stopFollow();core.close();host.hidden=true;previousFocus?.focus?.();previousFocus=null;return true}
+ function close(){if(!host)return false;setSettings(false);if(palettePanel)palettePanel.hidden=true;buttons.colors?.setAttribute('aria-expanded','false');clearInterval(guardTimer);guardTimer=null;stopFollow();core.close();host.hidden=true;previousFocus?.focus?.();previousFocus=null;return true}
  function install(){
   if(entry?.isConnected)return true;
   const pane=E('v140FontPane');if(!pane||!w.__BASAIR_P226_PRINT_CORE__)return false;
   entry=button(pane,'الطبعة الأصلية الجديدة — تجريبية',()=>{if(!nativeReady()){entry.title='أوقف التلاوة الحالية أولًا';return}open()});entry.id='p226Entry';return true
  }
- function uninstall(){setOpeningTrial(false);close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=paletteChoice=palettePanel=null;return true}
+ function uninstall(){setOpeningTrial(false);close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=paletteChoice=palettePanel=settingsPanel=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
  w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,setOpeningTrial,status:()=>core?.status()||{phase:'closed'},audioStatus:()=>audioFollow?.status()||null});
 })(window,document);
