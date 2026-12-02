@@ -10,7 +10,7 @@
     typeof w.__BASAIR_PRINT_BRIDGE__?.resolvePage==='function'&&!n?.state?.running&&!p?.status?.()?.running&&!w.__BASAIR_P213_FOLLOW__?.status()&&(!a||a.paused));
  }
  function nativeReciter(){return E('sequenceReciterV17')?.value||w.localStorage.getItem('v170Reciter')||'alafasy'}
- function selectedReciter(){return reciterChoice?.value||nativeReciter()}
+ function selectedReciter(){return reciterChoice?reciterChoice.value:nativeReciter()}
  function audioAvailable(){return !!(w.__BASAIR_P226_FOLLOW__&&w.__BASAIR_P226_AUDIO__&&w.__BASAIR_P226_RECORDING_PLAN__&&(w.__BASAIR_V180_TEST__||w.__BASAIR_SPECIAL_RECITER_R62__||w.__BASAIR_V173_TEST__))}
  function syncAudio(){
   if(!core||!buttons.audio)return;
@@ -155,7 +155,7 @@
   const nativeOptions=Array.from(E('sequenceReciterV17')?.options||[]);
   const known=new Set(['alafasy','husary','minshawy','abdulbasit','sudais','maher','shuraym','arkani','minshawy_teacher']);
   const options=nativeOptions.filter(o=>known.has(o.value)).map(o=>[o.value,o.textContent.trim()]);
-  if(options.length){reciterChoice=select(controls,'القارئ',options);if(options.some(o=>o[0]===nativeReciter()))reciterChoice.value=nativeReciter()}
+  if(options.length){reciterChoice=select(controls,'القارئ',[['','اختر قارئًا'],...options]);reciterChoice.value=options.some(o=>o[0]===nativeReciter())?nativeReciter():''}
   repeat=select(controls,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
   rate=select(controls,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
   try{
