@@ -44,10 +44,10 @@
   });
  }
  function change(s){
-  pageInput.value=String(s.page);zoom.value=String(s.zoom);buttons.follow.setAttribute('aria-pressed',String(s.phase==='running'));
+  if(d.activeElement!==pageInput)pageInput.value=String(s.page);zoom.value=String(s.zoom);buttons.follow.setAttribute('aria-pressed',String(s.phase==='running'));
   buttons.follow.textContent=s.phase==='running'?'إيقاف مؤقت':s.phase==='paused'?'استئناف':'متابعة صامتة';
   buttons.follow.disabled=!['ready','running','paused'].includes(s.phase);
-  buttons.stop.disabled=!['running','paused'].includes(s.phase);buttons.prev.disabled=s.page<=1;buttons.next.disabled=s.page>=604;
+  buttons.stop.disabled=!['running','paused'].includes(s.phase);buttons.prev.disabled=s.page<=1||s.phase==='loading';buttons.next.disabled=s.page>=604||s.phase==='loading';
   status.textContent=s.phase==='loading'?'جاري تحميل الصفحة…':s.phase==='error'?'تعذر تحميل الصفحة — أعد المحاولة بعد تنزيلها':s.phase==='running'?'متابعة صامتة · صفحة '+s.page:'صفحة '+s.page+' من 604 · نسخة تجريبية';
  }
  function build(){
@@ -61,7 +61,7 @@
   button(controls,'انتقال',()=>{const p=Number(pageInput.value);if(w.__BASAIR_P226_PRINT_CORE__.valid(p))core.open(p)});
   buttons.next=button(controls,'التالي',()=>core.open(core.status().page+1));
   zoom=select(controls,'حجم الصفحة',[[100,'100%'],[125,'125%'],[150,'150%'],[175,'175%'],[200,'200%']]);zoom.addEventListener('change',()=>core.setZoom(Number(zoom.value)));
-  speed=select(controls,'سرعة المتابعة',[[.25,'بطيء'],[.5,'متوسط'],[1,'سريع'],[2,'أسرع']]);speed.value='.5';speed.value='0.5';
+  speed=select(controls,'سرعة المتابعة',[[.25,'بطيء'],[.5,'متوسط'],[1,'سريع'],[2,'أسرع']]);speed.value='0.5';
   buttons.follow=button(controls,'متابعة صامتة',()=>{const p=core.status().phase;if(p==='running')core.pause();else if(p==='paused')core.resume();else core.startSilent(Number(speed.value))});
   buttons.stop=button(controls,'إيقاف',()=>core.stop());
   status=el('div','p226-status');status.setAttribute('role','status');host.append(top,viewport,controls,status);d.body.appendChild(host);
