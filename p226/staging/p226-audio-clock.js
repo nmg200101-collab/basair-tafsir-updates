@@ -71,11 +71,11 @@
    return fail(token,lastError);
   }
   async function start(request){
-   if(!request||request.repeatMode!=='page'||![1,2,3,5,Infinity].includes(request.repeatCount)||!Number.isFinite(request.rate)||request.rate<.75||request.rate>1.75)return false;
+   if(!request||!['page','ayah'].includes(request.repeatMode)||![1,2,3,5,Infinity].includes(request.repeatCount)||!Number.isFinite(request.rate)||request.rate<.75||request.rate>1.75)return false;
    stop();const token=epoch;phase='loading';rate=request.rate;count=request.repeatCount;round=1;index=0;emit();
    try{
     let timer;const p=await Promise.race([Promise.resolve().then(()=>resolvePlan(request)),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('recording plan timeout')),timeoutMs)})]).finally(()=>clearTimeout(timer));
-    if(token!==epoch)return false;plan=check(p);if(plan.page!==request.page)throw Error('recording page mismatch');return await segment(token);
+    if(token!==epoch)return false;plan=check(p);if(plan.page!==request.page)throw Error('recording page mismatch');if(request.repeatMode==='ayah'&&(plan.scope!=='ayah'||plan.target?.g!==request.target?.g))throw Error('recording ayah mismatch');if(request.repeatMode==='page'&&plan.scope==='ayah')throw Error('page recording scope mismatch');return await segment(token);
    }catch(e){return fail(token,e)}
   }
   function pause(){if(phase!=='playing'||!media)return false;phase='paused';media.pause();emit();return true}
