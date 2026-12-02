@@ -15,7 +15,7 @@
  function openingGeometry(vw,vh,iw,ih,zoom){
   if(![vw,vh,iw,ih,zoom].every(Number.isFinite)||vw<64||vh<64||iw<=0||ih<=0||zoom<100||zoom>200)return null;
   const aspect=.72,scale=zoom/100;
-  const baseWidth=Math.min(vw-8,(vh-8)*aspect);
+  const baseWidth=Math.min(vw-8,(vh-12)*aspect);
   const width=Math.floor(baseWidth*scale),height=Math.floor(baseWidth/aspect*scale);
   // CSS frame: 4px border + 4px padding on both sides; two 12px trims.
   const imageWidth=Math.max(1,Math.floor(Math.min((width-16)*.94,(height-40)*.96*iw/ih)));
