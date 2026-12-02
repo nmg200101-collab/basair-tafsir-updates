@@ -59,9 +59,8 @@
   }
   return h.map(v=>(v>>>0).toString(16).padStart(8,'0')).join('');
  }
- async function verify(page,img,source=src=>w.fetch(src)){
-  const pin=pins[page];
-  if(!pin||!img||img.naturalWidth!==843||img.naturalHeight!==1140)return false;
+ async function verifyPinned(pin,img,source=src=>w.fetch(src)){
+  if(!pin||!img||img.naturalWidth!==pin.width||img.naturalHeight!==pin.height)return false;
   const src=img.currentSrc||img.src;
   if(typeof src!=='string'||!src.startsWith('blob:'))return false;
   try{
@@ -70,6 +69,7 @@
    return gitBlobSha1(raw)===pin.sha&&(img.currentSrc||img.src)===src
   }catch(_){return false}
  }
+ async function verify(page,img,source){const pin=pins[page];return !!pin&&verifyPinned({...pin,width:843,height:1140},img,source)}
  async function decorate(page,artwork,img){
   if(!enabled||!artwork||!await verify(page,img)||!enabled||!artwork.isConnected||!artwork.contains(img))return false;
   if(artwork.querySelector('.p226-opening-overlay'))return true;
@@ -81,5 +81,5 @@
   if(!on){for(const n of d.querySelectorAll('.p226-opening-overlay'))n.remove();for(const n of d.querySelectorAll('[data-opening-artwork]'))delete n.dataset.openingArtwork}
   return true
  }
- w.__BASAIR_P226_OPENING__=Object.freeze({version:226,decorate,setTrial,status:()=>({enabled}),pins,verify});
+ w.__BASAIR_P226_OPENING__=Object.freeze({version:226,decorate,setTrial,status:()=>({enabled}),pins,verify,verifyPinned});
 })(window,document);
