@@ -34,7 +34,7 @@
  }
  function defaultExact(page){
   if(!exact||!surah||!ayah)return;
-  const g=Number(w.LOCAL_PAGE_RANGES?.[page-1]?.[0]);
+  const g=Number((w.BASAIR_PAGE_RANGES||w.LOCAL_PAGE_RANGES)?.[page-1]?.[0]);
   const row=w.LOCAL_QURAN.find(x=>x.ayahs?.some(a=>Number(a.g)===g));
   if(row){surah.value=String(row.n);fillAyahs();const a=row.ayahs.find(x=>Number(x.g)===g);if(a)ayah.value=String(a.n)}
  }
@@ -154,7 +154,7 @@
   repeat=select(controls,'عدد مرات التكرار',[[1,'مرة'],[2,'مرتان'],[3,'٣ مرات'],[5,'٥ مرات'],['loop','تكرار مستمر']]);
   rate=select(controls,'سرعة الصوت',[[.75,'0.75×'],[1,'1×'],[1.25,'1.25×'],[1.5,'1.5×'],[1.75,'1.75×']]);rate.value='1';
   try{
-   if(w.__BASAIR_P226_EXACT__)exact=w.__BASAIR_P226_EXACT__.create({catalog:w.LOCAL_QURAN,ranges:w.LOCAL_PAGE_RANGES,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__})
+   if(w.__BASAIR_P226_EXACT__)exact=w.__BASAIR_P226_EXACT__.create({catalog:w.LOCAL_QURAN,ranges:w.BASAIR_PAGE_RANGES||w.LOCAL_PAGE_RANGES,specialProvider:w.__BASAIR_SPECIAL_RECITER_R62__})
   }catch(_){exact=null}
   if(exact){
    scope=select(controls,'نطاق التكرار',[['page','الصفحة'],['ayah','الآية'],['surah','السورة']]);scope.addEventListener('change',syncScope);
