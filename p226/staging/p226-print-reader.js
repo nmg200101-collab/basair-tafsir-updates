@@ -233,5 +233,5 @@
  }
  function uninstall(){setOpeningTrial(false);close();entry?.remove();entry=null;observer?.disconnect();observer=null;host?.remove();host=core=viewport=current=following=audioFollow=exact=scope=surah=ayah=exactControls=reciterChoice=paletteChoice=palettePanel=null;return true}
  w.addEventListener('pagehide',close,{passive:true});
- w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,setOpeningTrial,status:()=>core?.status()||{phase:'closed'}});
+ w.__BASAIR_P226_READER__=Object.freeze({version:226,install,uninstall,open,close,setOpeningTrial,status:()=>core?.status()||{phase:'closed'},audioStatus:()=>audioFollow?.status()||null});
 })(window,document);
