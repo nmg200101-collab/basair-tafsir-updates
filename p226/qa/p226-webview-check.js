@@ -13,6 +13,14 @@
  function card(){return root()?.querySelector('.p226-card')}
  function view(){return root()?.querySelector('.p226-viewport')}
  function visible(n){if(!n)return false;const r=n.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(n).display!=='none'}
+ async function capture(name){
+  assert(/^[a-z0-9-]{1,40}$/.test(name),'invalid capture name');
+  w.__P226_QA_CAPTURE_ACK__=null;
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  log('CAPTURE '+name);
+  assert(await until(()=>w.__P226_QA_CAPTURE_ACK__?.name===name,8000),'capture unavailable '+name);
+  assert(w.__P226_QA_CAPTURE_ACK__.ok===true,'capture failed '+name);
+ }
  let reader;
  async function test(name,fn){log('CASE_START '+name);try{await fn();checks.push({name,pass:true});log('PASS '+name)}catch(e){checks.push({name,pass:false,error:String(e)});log('FAIL '+name+' '+String(e))}finally{reader?.close();await sleep(200)}}
  async function open(page){assert(await bounded(reader.open(page)),'page '+page+' unavailable');assert(await until(()=>card()?.dataset.page===String(page)&&card()?.querySelector('.p226-raster')?.naturalWidth>0),'page image missing '+page);assert(visible(card()),'card not visible');}
@@ -27,10 +35,10 @@
   reader=w.__BASAIR_P226_READER__;assert(!E('p226Entry')&&!root(),'default off');
   await seed();w.openPage(4);assert(await until(()=>d.body.classList.contains('reader-active')),'reader not active');assert(reader.install(),'entry mount');
   assert(reader.setOpeningTrial(true),'explicit artwork trial');
-  await test('opening-page-pair',async()=>{for(const p of [1,2]){await open(p);change('حجم الصفحة',100);assert(await until(()=>card().querySelector('.p226-opening-overlay')),'verified opening overlay '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()))}});
-  await test('ordinary-and-multiple-surah',async()=>{for(const p of [4,106,604]){await open(p);change('حجم الصفحة',100);assert(!card().querySelector('.p226-page-overlay')&&!card().querySelector('.p226-opening-overlay'),'ordinary/multi page must have no added internal artwork '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()))}});
+  await test('opening-page-pair',async()=>{for(const p of [1,2]){await open(p);change('حجم الصفحة',100);assert(await until(()=>card().querySelector('.p226-opening-overlay')),'verified opening overlay '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()));await capture('opening-'+p)}});
+  await test('ordinary-and-multiple-surah',async()=>{for(const p of [4,106,604]){await open(p);change('حجم الصفحة',100);assert(!card().querySelector('.p226-page-overlay')&&!card().querySelector('.p226-opening-overlay'),'ordinary/multi page must have no added internal artwork '+p);log('GEOMETRY '+p+' '+JSON.stringify(geometry()));await capture('page-'+p)}});
   await test('unreviewed-page-fallback',async()=>{await open(5);assert(!card().querySelector('.p226-page-overlay'),'unreviewed source must remain intact');change('حجم الصفحة',100);geometry()});
-  await test('palette-and-zoom',async()=>{await open(4);click('لون الزخارف');for(const t of ['green','blue','brown']){change('لون زخارف المصحف',t);assert(root().dataset.theme===t,'palette not applied '+t)}click('إغلاق');change('حجم الصفحة',200);assert(card().offsetWidth>=view().clientWidth*1.99,'200% width');change('حجم الصفحة',100);geometry()});
+  await test('palette-and-zoom',async()=>{await open(4);click('لون الزخارف');for(const t of ['green','blue','brown']){change('لون زخارف المصحف',t);assert(root().dataset.theme===t,'palette not applied '+t);await capture('palette-'+t)}click('إغلاق');change('حجم الصفحة',200);assert(card().offsetWidth>=view().clientWidth*1.99,'200% width');change('حجم الصفحة',100);geometry()});
   await test('silent-vertical-and-pause',async()=>{await open(4);change('حجم الصفحة',100);assert(await until(()=>root().querySelectorAll('.p226-card').length===2),'next page not preloaded');click('متابعة صامتة');assert(await until(()=>view().scrollTop>3,8000),'silent scroll stationary');click('إيقاف مؤقت');const y=view().scrollTop;await sleep(700);assert(Math.abs(view().scrollTop-y)<=1,'pause still moves');click('استئناف');assert(await until(()=>view().scrollTop>y+2,8000),'resume stationary');click('إيقاف')});
   await test('real-audio-clock-and-pause',async()=>{await open(4);change('حجم الصفحة',100);change('القارئ','alafasy');change('نطاق التكرار','page');click('متابعة بالصوت');assert(await until(()=>reader.status().mode==='audio'&&view().scrollTop>3,35000),'real audio/scroll not established');click('إيقاف مؤقت للصوت');const y=view().scrollTop;await sleep(700);assert(Math.abs(view().scrollTop-y)<=1,'audio pause still scrolls');click('استئناف الصوت');assert(await until(()=>view().scrollTop>y+2,12000),'audio resume stationary');click('إيقاف')});
   await test('real-ayah-repeat',async()=>{
