@@ -39,8 +39,21 @@
    assert(await until(()=>reader.audioStatus()?.audio?.round===2,35000),'second ayah repeat not reached');
    assert(await until(()=>!reader.audioStatus()?.active,35000),'ayah repeat did not terminate');assert(reader.status().page===604,'repeat changed page');
   });
+  await test('manual-page-crossing',async()=>{
+   await open(4);change('حجم الصفحة',100);assert(await until(()=>root().querySelectorAll('.p226-card').length===2),'next page missing');
+   const next=root().querySelectorAll('.p226-card')[1],distance=next.offsetTop-card().offsetTop;
+   view().dispatchEvent(new WheelEvent('wheel',{deltaY:distance,bubbles:true}));view().scrollTop=distance;
+   assert(await until(()=>reader.status().page===5&&card()?.dataset.page==='5'),'manual page promotion failed');
+   assert(card().querySelector('.p226-page-medallion')?.textContent==='٥','page number not updated');
+  });
+  await test('real-surah-repeat',async()=>{
+   await open(604);change('القارئ','alafasy');change('نطاق التكرار','surah');change('السورة',112);change('عدد مرات التكرار',2);click('متابعة بالصوت');
+   assert(await until(()=>reader.audioStatus()?.audio?.phase==='playing'&&reader.audioStatus()?.target?.s===112,30000),'surah playback unavailable');
+   assert(await until(()=>reader.audioStatus()?.round===2,65000),'surah second round not reached');
+   assert(await until(()=>!reader.audioStatus()?.active,65000),'surah repeat did not terminate');assert(reader.status().page===604,'surah repeat changed page');
+  });
   await test('exit-protection',async()=>{await open(4);reader.uninstall();assert(!E('p226Entry')&&!root(),'cleanup failed');assert(d.body.classList.contains('reader-active'),'native reader not preserved')});
  }catch(e){checks.push({name:'preflight',pass:false,error:String(e)});log('FAIL preflight '+String(e))}
  finally{try{reader?.uninstall()}catch(_){}}
- log('RESULT '+JSON.stringify(checks));log(checks.length===8&&checks.every(c=>c.pass)?'ALL_PASS':'NOT_ALL_PASS')
+ log('RESULT '+JSON.stringify(checks));log(checks.length===10&&checks.every(c=>c.pass)?'ALL_PASS':'NOT_ALL_PASS')
 })(window,document);
