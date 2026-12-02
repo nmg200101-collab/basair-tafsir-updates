@@ -6,7 +6,7 @@
   "loadOrder": [
     {
       "path": "p226/staging/p226-print-reader.css",
-      "gitBlob": "33b63c2569488325720d9520fa578d8388fd94c7"
+      "gitBlob": "312aaff600abde331d702a85d05add4d453f4efa"
     },
     {
       "path": "p226/staging/p226-print-core.js",
@@ -34,12 +34,16 @@
     },
     {
       "path": "p226/staging/p226-print-reader.js",
-      "gitBlob": "702afb9aae24c393654f596ff167b7038a2da4bb"
+      "gitBlob": "fd4d402675bc0275a9c63eaa45b36c046fc58087"
+    },
+    {
+      "path": "p226/staging/p226-ota-entry.js",
+      "gitBlob": "3a7f52203939689c12fd0122f162558e3d8728cb"
     }
   ],
-  "activation": "Explicit isolated QA only: window.__BASAIR_P226_READER__.install()",
+  "activation": "Optional entry mounted only; reader opens by explicit user selection, native reader unchanged",
   "productionPublish": false,
-  "acceptance": "pending actual WebView suite p226/qa/p226-webview-check.js (10 cases)",
+  "acceptance": "Run 14 passed 10/10 on pre-compact 8-file candidate; compact layout and ninth OTA-entry asset require one focused runtime confirmation",
   "openingArtworkEnabled": false,
   "paletteModel": "single original edition; extensible color catalog; green default; local preference",
   "auditedArtworkPages": [
