@@ -34,9 +34,10 @@
    const route=w.__BASAIR_P228_SOURCE_ROUTE__,api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__;
    if(!route?.active()||!wordGeometry||route.pageFor(wordGeometry.ayahRange[0])!==wordGeometry.page)return reject(img,'source route identity mismatch');
    if(staticLayer&&!api?.prepare(staticLayer,wordGeometry,profile,sourceHash)){
-    if(typeof w.stableBindWords!=='function')return reject(img,'native word binder unavailable');
+    // V695 stableBindWords is private and attaches delegated handlers to the original root.
+    // Preserve that root rather than trying to call a nonexistent global or replacing listeners.
     const nodes=await route.buildNativeWords(wordGeometry.page,wordGeometry);
-    if(!nodes||!img.isConnected||!staticLayer.isConnected||!route.active())return reject(img,'native word reconstruction or attachment failed');
+    if(!nodes||!img.isConnected||!staticLayer.isConnected||staticLayer.parentElement!==host||!route.active())return reject(img,'native word reconstruction or attachment failed');
     const holder=d.createElement('div');holder.className='p228SourceRebuiltWords';holder.append(...nodes);
     if(!api.prepare(holder,wordGeometry,profile,sourceHash))return reject(img,'reconstructed word geometry rejected');
     rebuilt={layer:staticLayer,holder};
@@ -104,7 +105,7 @@
   if(rebuilt){
    const {layer,holder}=rebuilt,originals=Array.from(layer.childNodes);
    q.undo.push(()=>layer.replaceChildren(...originals));
-   try{layer.replaceChildren(holder);w.stableBindWords(holder)}catch(e){restore(img);return reject(img,'native word binding failed: '+String(e?.message||e))}
+   try{layer.replaceChildren(holder)}catch(e){restore(img);return reject(img,'native word reconstruction failed: '+String(e?.message||e))}
   }
   img.insertAdjacentElement('afterend',overlay);
   if(!sync()){restore(img);return reject(img,rejections.get(img)||'initial native layer synchronization failed')}
