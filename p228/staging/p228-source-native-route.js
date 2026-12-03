@@ -19,9 +19,10 @@
  function uninstall(){installed=false;for(const f of undo.reverse())f();undo=[];catalog=null}
  function install(c){
   if(installed)return c===catalog;
-  if(!verify(c)||typeof LOCAL_PAGE_RANGES==='undefined'||!Array.isArray(LOCAL_PAGE_RANGES)||LOCAL_PAGE_RANGES.length!==604)return false;
-  const arrays=[LOCAL_PAGE_RANGES];
-  if(Array.isArray(w.BASAIR_PAGE_RANGES)&&w.BASAIR_PAGE_RANGES!==LOCAL_PAGE_RANGES)arrays.push(w.BASAIR_PAGE_RANGES);
+  if(!verify(c)||!Array.isArray(w.BASAIR_PAGE_RANGES)||w.BASAIR_PAGE_RANGES.length!==604)return false;
+  // Native LOCAL_PAGE_RANGES is private. Only touch the exported shared array.
+  // QA must independently verify the private reader observes this same object.
+  const arrays=[w.BASAIR_PAGE_RANGES];
   // Only exact complete numeric arrays; never partially patch an unknown source.
   for(const a of arrays)if(a.length!==604||a.some((r,i)=>!Array.isArray(r)||r.length!==2||!r.every(Number.isInteger)||!Object.getOwnPropertyDescriptor(a,String(i))?.configurable))return false;
   catalog=c;
@@ -39,12 +40,12 @@
  // Reconstruct only native-word identities from existing native layout markup
  // on neighbouring pages; no external text replaces native Quran metadata.
  async function buildNativeWords(page,entry){
-  if(!active()||!entry||entry.page!==page||typeof loadExactLayout!=='function'||typeof renderExactUnicodePage!=='function')return null;
+  if(!active()||!entry||entry.page!==page||typeof w.__BASAIR_V160_TEST__?.digitalHTML!=='function')return null;
   const wanted=new Set(entry.words.map(r=>r[0])),found=new Map(),selector='.quranWord[data-s][data-selectayah][data-wordpos][data-word]';
   for(const p of [page,Math.max(1,page-1),Math.min(604,page+1)]){
    if(found.size===wanted.size)break;
-   const layout=await loadExactLayout(p);if(!active())return null;
-   const holder=d.createElement('div');holder.innerHTML=renderExactUnicodePage(layout,p);
+   const html=await Promise.resolve(w.__BASAIR_V160_TEST__.digitalHTML(p));if(!active()||typeof html!=='string')return null;
+   const holder=d.createElement('div');holder.innerHTML=html;
    for(const n of holder.querySelectorAll(selector)){const k=[n.dataset.s,n.dataset.selectayah,n.dataset.wordpos].join(':');if(!wanted.has(k))continue;if(found.has(k)&&found.get(k).dataset.word!==n.dataset.word)return null;found.set(k,n)}
   }
   if(found.size!==wanted.size)return null;
