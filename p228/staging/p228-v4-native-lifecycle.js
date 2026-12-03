@@ -18,9 +18,13 @@
   try{if(w.localStorage.getItem('stableFont')!=='original'||!['original','muallam'].includes(w.localStorage.getItem('v129PrintMode')))return null}catch(_){return null}
   return {r,color};
  }
+ // Actual hafs-wasat raster ranges differ from V695 native hit identities on
+ // pages 583–600. See p228-source-page-boundaries-580-604.json.
+ // No bypass or synthetic review flag: these need real source-specific maps.
+ function nativePageIdentityCompatible(page){return positive(page)&&!(page>=583&&page<=600)}
  function validEntry(e){
   const p=e?.profile,a=e?.asset;
-  return !!(positive(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
+  return !!(nativePageIdentityCompatible(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
  }
  function key(page,color){return page+':'+color}
  function source(img){return img.currentSrc||img.src}
@@ -85,5 +89,5 @@
   observer=new w.MutationObserver(queue);observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class','data-p228-skin','data-mushaf-page','data-r33-print-page','data-image-ready','data-b345-ready']});
   d.addEventListener('load',queue,true);w.addEventListener('resize',queue);queue();return true;
  }
- w.__BASAIR_P228_V4_LIFECYCLE__=Object.freeze({start,stop,scan,status:()=>({...stats,running,live:live.size,pending:pending.size,approved:catalog.size})});
+ w.__BASAIR_P228_V4_LIFECYCLE__=Object.freeze({start,stop,scan,nativePageIdentityCompatible,status:()=>({...stats,running,live:live.size,pending:pending.size,approved:catalog.size})});
 })(window,document);
