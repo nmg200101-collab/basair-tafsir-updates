@@ -63,7 +63,7 @@
    const wordGeometry=wordCatalog?.pages?.[e.page-1];
    if(wordCatalog&&(wordCatalog.schema!=='p228-source-word-catalog-v1'||wordGeometry?.page!==e.page||wordGeometry.sourceSha256!==e.sourceHash))throw Error('source word catalog identity mismatch');
    const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,sourceRouteRequired:!nativePageIdentityCompatible(e.page)});
-   if(!ok)throw Error('surface refused');
+   if(!ok)throw Error(w.__BASAIR_P228_V4_SURFACE__.failure?.(img)||'surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
    live.set(img,sig);stats.mounted++;
