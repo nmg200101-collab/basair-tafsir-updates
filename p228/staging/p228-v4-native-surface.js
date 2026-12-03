@@ -5,7 +5,7 @@
  'use strict';
  const registry=new Map();
  const valid=(n)=>Number.isFinite(n)&&n>0;
- const same=(a,b)=>Math.abs(a-b)<1.5;
+ // Source-space affine transform; not a claim of native word-box accuracy.
  function fit(w0,h0,bw,bh,mode){
   if(![w0,h0,bw,bh].every(valid))return null;
   const k=mode==='fill'?null:Math.min(bw/w0,bh/h0),width=k===null?bw:w0*k,height=k===null?bh:h0*k;
@@ -42,14 +42,21 @@
    const m=mapping(src,dst,profile);if(!m)return false;
    for(const [k,v] of Object.entries({left:img.offsetLeft,top:img.offsetTop,width:bw,height:bh}))overlay.style.setProperty(k,v+'px','important');
    const layers=Array.from(host.children).filter(n=>n.matches('.ayahHitLayer,.stableWordLayer'));
-   if(!layers.length)return false;
+   if(!layers.length||!layers.some(n=>n.matches('.stableWordLayer'))||!layers.some(n=>n.matches('.ayahHitLayer')))return false;
+   // Native replacement or removal invalidates previous hit-node binding.
+   if([...q.layers.keys()].some(n=>!layers.includes(n)))return false;
    for(const n of layers){
     if(n.offsetParent!==host)return false;
     if(!q.layers.has(n)){
      const c=w.getComputedStyle(n);
-     if(c.transform!=='none'||!same(n.offsetLeft,src.x)||!same(n.offsetTop,src.y)||!same(n.offsetWidth,src.width)||!same(n.offsetHeight,src.height))return false;
-     const undoOrigin=saveStyle(n,'transform-origin','0 0'),undoTransform=saveStyle(n,'transform','none');
-     q.undo.push(undoOrigin,undoTransform);q.layers.set(n,true);
+     // The native word layer is inset (observed 17,43,316,546 on a 350x627 image).
+     // Both layers share the parent coordinate space, not identical dimensions.
+     if(c.transform!=='none'||!valid(n.offsetWidth)||!valid(n.offsetHeight)||
+        n.offsetLeft<src.x-2||n.offsetTop<src.y-2||
+        n.offsetLeft+n.offsetWidth>src.x+src.width+2||
+        n.offsetTop+n.offsetHeight>src.y+src.height+2)return false;
+     const undoOrigin=saveStyle(n,'transform-origin','0 0'),undoTransform=saveStyle(n,'transform','none'),undoZ=saveStyle(n,'z-index',n.matches('.stableWordLayer')?'4':'3');
+     q.undo.push(undoOrigin,undoTransform,undoZ);q.layers.set(n,true);
     }
     const x=m.tx+(m.sx-1)*n.offsetLeft,y=m.ty+(m.sy-1)*n.offsetTop;
     n.style.setProperty('transform','matrix('+[m.sx,0,0,m.sy,x,y].join(',')+')','important');
