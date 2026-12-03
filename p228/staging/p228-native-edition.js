@@ -11,7 +11,8 @@
  let selected=read(KEY,'off')==='on',palette=read(COLOR,'green'),busy=false,disposed=false,scheduled=false,observer=null,lastError='',pointer=null,epoch=0;
  if(!validColor(palette))palette='green';
  function nativeOriginal(){return read('stableFont','original')==='original'&&['original','muallam'].includes(read('v129PrintMode','original'))}
- function active(){const b=d.body,r=E('mushafReader');return !!(b&&r&&b.classList.contains('reader-active')&&r.classList.contains('active')&&!b.classList.contains('stableDigital')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))}
+ function inReader(){const b=d.body,r=E('mushafReader');return !!(b&&r&&b.classList.contains('reader-active')&&r.classList.contains('active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))}
+ function active(){return inReader()&&!d.body.classList.contains('stableDigital')}
  function setAttr(n,k,v){if(n&&n.getAttribute(k)!==v)n.setAttribute(k,v)}
  function reflect(){
   const r=E('mushafReader'),b=E(ID),c=E(CID),on=selected&&active()&&nativeOriginal();
@@ -31,7 +32,7 @@
   }return null
  }
  async function choose(){
-  if(busy||!active())return false;
+  if(busy||!inReader())return false;
   const api=w.__BASAIR_P189_NATIVE_TOOLS__;
   if(!api||typeof api.select!=='function'){lastError='native-print-api-unavailable';return false}
   const token=++epoch;busy=true;lastError='';
@@ -45,7 +46,7 @@
  function mount(){
   if(disposed)return false;
   if(selected&&!busy&&!nativeOriginal())leave();
-  reflect();if(!active())return false;
+  reflect();if(!inReader())return false;
   const target=group();if(!target)return false;
   let b=E(ID),c=E(CID);
   if(b&&b.parentElement===target.g&&c&&c.parentElement===target.g)return true;
