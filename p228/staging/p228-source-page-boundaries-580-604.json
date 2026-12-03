@@ -1,0 +1,1105 @@
+{
+  "status": "source-image-boundaries-visually-inspected-580-604-only",
+  "source": "QuranHub/quran-pages-images",
+  "commit": "9661ebcedfbac858f1e3b33e9b66be235b200014",
+  "directory": "kfgqpc/hafs-wasat",
+  "nativeHeaderBlob": "3922677b5111b8b3491b2b078b2bea292b863e16",
+  "reviewedPages": 25,
+  "mismatchPages": [
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600
+  ],
+  "notes": "Do not infer physical hit accuracy from page identity. Earlier pages have not been exhaustively visually audited. Native old editions remain untouched.",
+  "rows": [
+    {
+      "page": 580,
+      "gitBlob": "ce9ba06861548293f5afe79d57d5c33e9196a54b",
+      "sourceSurahs": [
+        {
+          "number": 76,
+          "name": "الإنسان",
+          "first": 26,
+          "last": 31
+        },
+        {
+          "number": 77,
+          "name": "المرسلات",
+          "first": 1,
+          "last": 19
+        }
+      ],
+      "sourceRange": [
+        5617,
+        5641
+      ],
+      "nativeRange": [
+        5617,
+        5641
+      ],
+      "nativeSurahs": [
+        {
+          "number": 76,
+          "name": "الإنسان",
+          "first": 26,
+          "last": 31
+        },
+        {
+          "number": 77,
+          "name": "المرسلات",
+          "first": 1,
+          "last": 19
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 581,
+      "gitBlob": "921052a0a091c4815ce56e1cc94b7a8bc935d16a",
+      "sourceSurahs": [
+        {
+          "number": 77,
+          "name": "المرسلات",
+          "first": 20,
+          "last": 50
+        }
+      ],
+      "sourceRange": [
+        5642,
+        5672
+      ],
+      "nativeRange": [
+        5642,
+        5672
+      ],
+      "nativeSurahs": [
+        {
+          "number": 77,
+          "name": "المرسلات",
+          "first": 20,
+          "last": 50
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 582,
+      "gitBlob": "d4144ec5dfe022b7768b626129229123f572381a",
+      "sourceSurahs": [
+        {
+          "number": 78,
+          "name": "النبأ",
+          "first": 1,
+          "last": 30
+        }
+      ],
+      "sourceRange": [
+        5673,
+        5702
+      ],
+      "nativeRange": [
+        5673,
+        5702
+      ],
+      "nativeSurahs": [
+        {
+          "number": 78,
+          "name": "النبأ",
+          "first": 1,
+          "last": 30
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 583,
+      "gitBlob": "49aeaf5e6e91315f06f930f4c0c565d3f033fd3c",
+      "sourceSurahs": [
+        {
+          "number": 78,
+          "name": "النبأ",
+          "first": 31,
+          "last": 40
+        },
+        {
+          "number": 79,
+          "name": "النازعات",
+          "first": 1,
+          "last": 16
+        }
+      ],
+      "sourceRange": [
+        5703,
+        5728
+      ],
+      "nativeRange": [
+        5703,
+        5727
+      ],
+      "nativeSurahs": [
+        {
+          "number": 78,
+          "name": "النبأ",
+          "first": 31,
+          "last": 40
+        },
+        {
+          "number": 79,
+          "name": "النازعات",
+          "first": 1,
+          "last": 15
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 584,
+      "gitBlob": "ab815eb115ce652fd9d1946d819efd97227f01c5",
+      "sourceSurahs": [
+        {
+          "number": 79,
+          "name": "النازعات",
+          "first": 17,
+          "last": 46
+        }
+      ],
+      "sourceRange": [
+        5729,
+        5758
+      ],
+      "nativeRange": [
+        5728,
+        5758
+      ],
+      "nativeSurahs": [
+        {
+          "number": 79,
+          "name": "النازعات",
+          "first": 16,
+          "last": 46
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 585,
+      "gitBlob": "4a2fedaf2613afecc792a2a266c865549c0a5671",
+      "sourceSurahs": [
+        {
+          "number": 80,
+          "name": "عبس",
+          "first": 1,
+          "last": 40
+        }
+      ],
+      "sourceRange": [
+        5759,
+        5798
+      ],
+      "nativeRange": [
+        5759,
+        5800
+      ],
+      "nativeSurahs": [
+        {
+          "number": 80,
+          "name": "عبس",
+          "first": 1,
+          "last": 42
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 586,
+      "gitBlob": "a6867bde05f55aa74c6e8c3e544e57deb7786794",
+      "sourceSurahs": [
+        {
+          "number": 80,
+          "name": "عبس",
+          "first": 41,
+          "last": 42
+        },
+        {
+          "number": 81,
+          "name": "التكوير",
+          "first": 1,
+          "last": 29
+        }
+      ],
+      "sourceRange": [
+        5799,
+        5829
+      ],
+      "nativeRange": [
+        5801,
+        5829
+      ],
+      "nativeSurahs": [
+        {
+          "number": 81,
+          "name": "التكوير",
+          "first": 1,
+          "last": 29
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 587,
+      "gitBlob": "3bf11142c711f0e7c0072db18f80a2cbc7c22494",
+      "sourceSurahs": [
+        {
+          "number": 82,
+          "name": "الانفطار",
+          "first": 1,
+          "last": 19
+        },
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 1,
+          "last": 4
+        }
+      ],
+      "sourceRange": [
+        5830,
+        5852
+      ],
+      "nativeRange": [
+        5830,
+        5854
+      ],
+      "nativeSurahs": [
+        {
+          "number": 82,
+          "name": "الانفطار",
+          "first": 1,
+          "last": 19
+        },
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 1,
+          "last": 6
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 588,
+      "gitBlob": "6dae3654697fa80ca0ab653ca01c2f55475969b3",
+      "sourceSurahs": [
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 5,
+          "last": 33
+        }
+      ],
+      "sourceRange": [
+        5853,
+        5881
+      ],
+      "nativeRange": [
+        5855,
+        5882
+      ],
+      "nativeSurahs": [
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 7,
+          "last": 34
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 589,
+      "gitBlob": "1e15924cc83889d7d21f44c3fc7b87249bc31a54",
+      "sourceSurahs": [
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 34,
+          "last": 36
+        },
+        {
+          "number": 84,
+          "name": "الانشقاق",
+          "first": 1,
+          "last": 24
+        }
+      ],
+      "sourceRange": [
+        5882,
+        5908
+      ],
+      "nativeRange": [
+        5883,
+        5909
+      ],
+      "nativeSurahs": [
+        {
+          "number": 83,
+          "name": "المطففين",
+          "first": 35,
+          "last": 36
+        },
+        {
+          "number": 84,
+          "name": "الانشقاق",
+          "first": 1,
+          "last": 25
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 590,
+      "gitBlob": "6419cb12d38f134f5911a58d754f720f1517395c",
+      "sourceSurahs": [
+        {
+          "number": 84,
+          "name": "الانشقاق",
+          "first": 25,
+          "last": 25
+        },
+        {
+          "number": 85,
+          "name": "البروج",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "sourceRange": [
+        5909,
+        5931
+      ],
+      "nativeRange": [
+        5910,
+        5931
+      ],
+      "nativeSurahs": [
+        {
+          "number": 85,
+          "name": "البروج",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 591,
+      "gitBlob": "9aa2b80e50a052f91630a783948f75a869e526c6",
+      "sourceSurahs": [
+        {
+          "number": 86,
+          "name": "الطارق",
+          "first": 1,
+          "last": 17
+        },
+        {
+          "number": 87,
+          "name": "الأعلى",
+          "first": 1,
+          "last": 10
+        }
+      ],
+      "sourceRange": [
+        5932,
+        5958
+      ],
+      "nativeRange": [
+        5932,
+        5963
+      ],
+      "nativeSurahs": [
+        {
+          "number": 86,
+          "name": "الطارق",
+          "first": 1,
+          "last": 17
+        },
+        {
+          "number": 87,
+          "name": "الأعلى",
+          "first": 1,
+          "last": 15
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 592,
+      "gitBlob": "60f9a8538b5b8a345ff991fdc08b0da321972d3e",
+      "sourceSurahs": [
+        {
+          "number": 87,
+          "name": "الأعلى",
+          "first": 11,
+          "last": 19
+        },
+        {
+          "number": 88,
+          "name": "الغاشية",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "sourceRange": [
+        5959,
+        5989
+      ],
+      "nativeRange": [
+        5964,
+        5993
+      ],
+      "nativeSurahs": [
+        {
+          "number": 87,
+          "name": "الأعلى",
+          "first": 16,
+          "last": 19
+        },
+        {
+          "number": 88,
+          "name": "الغاشية",
+          "first": 1,
+          "last": 26
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 593,
+      "gitBlob": "0eb1d58b7b2621cb47840b9ee4dd8063a3f85d50",
+      "sourceSurahs": [
+        {
+          "number": 88,
+          "name": "الغاشية",
+          "first": 23,
+          "last": 26
+        },
+        {
+          "number": 89,
+          "name": "الفجر",
+          "first": 1,
+          "last": 22
+        }
+      ],
+      "sourceRange": [
+        5990,
+        6015
+      ],
+      "nativeRange": [
+        5994,
+        6016
+      ],
+      "nativeSurahs": [
+        {
+          "number": 89,
+          "name": "الفجر",
+          "first": 1,
+          "last": 23
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 594,
+      "gitBlob": "d0cb0c4796ecb8dd7b5dec45a5cd03324dd17d9d",
+      "sourceSurahs": [
+        {
+          "number": 89,
+          "name": "الفجر",
+          "first": 23,
+          "last": 30
+        },
+        {
+          "number": 90,
+          "name": "البلد",
+          "first": 1,
+          "last": 18
+        }
+      ],
+      "sourceRange": [
+        6016,
+        6041
+      ],
+      "nativeRange": [
+        6017,
+        6043
+      ],
+      "nativeSurahs": [
+        {
+          "number": 89,
+          "name": "الفجر",
+          "first": 24,
+          "last": 30
+        },
+        {
+          "number": 90,
+          "name": "البلد",
+          "first": 1,
+          "last": 20
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 595,
+      "gitBlob": "e36cae6a601ac70e83a06dd6c5dc378bffedfc36",
+      "sourceSurahs": [
+        {
+          "number": 90,
+          "name": "البلد",
+          "first": 19,
+          "last": 20
+        },
+        {
+          "number": 91,
+          "name": "الشمس",
+          "first": 1,
+          "last": 15
+        },
+        {
+          "number": 92,
+          "name": "الليل",
+          "first": 1,
+          "last": 9
+        }
+      ],
+      "sourceRange": [
+        6042,
+        6067
+      ],
+      "nativeRange": [
+        6044,
+        6072
+      ],
+      "nativeSurahs": [
+        {
+          "number": 91,
+          "name": "الشمس",
+          "first": 1,
+          "last": 15
+        },
+        {
+          "number": 92,
+          "name": "الليل",
+          "first": 1,
+          "last": 14
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 596,
+      "gitBlob": "80706efa4bba27633e128b8a2ee6837778bfae05",
+      "sourceSurahs": [
+        {
+          "number": 92,
+          "name": "الليل",
+          "first": 10,
+          "last": 21
+        },
+        {
+          "number": 93,
+          "name": "الضحى",
+          "first": 1,
+          "last": 11
+        },
+        {
+          "number": 94,
+          "name": "الشرح",
+          "first": 1,
+          "last": 2
+        }
+      ],
+      "sourceRange": [
+        6068,
+        6092
+      ],
+      "nativeRange": [
+        6073,
+        6098
+      ],
+      "nativeSurahs": [
+        {
+          "number": 92,
+          "name": "الليل",
+          "first": 15,
+          "last": 21
+        },
+        {
+          "number": 93,
+          "name": "الضحى",
+          "first": 1,
+          "last": 11
+        },
+        {
+          "number": 94,
+          "name": "الشرح",
+          "first": 1,
+          "last": 8
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 597,
+      "gitBlob": "9a78e685e5a955a1edbb7226388e04fdb3eb90f3",
+      "sourceSurahs": [
+        {
+          "number": 94,
+          "name": "الشرح",
+          "first": 3,
+          "last": 8
+        },
+        {
+          "number": 95,
+          "name": "التين",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "number": 96,
+          "name": "العلق",
+          "first": 1,
+          "last": 12
+        }
+      ],
+      "sourceRange": [
+        6093,
+        6118
+      ],
+      "nativeRange": [
+        6099,
+        6125
+      ],
+      "nativeSurahs": [
+        {
+          "number": 95,
+          "name": "التين",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "number": 96,
+          "name": "العلق",
+          "first": 1,
+          "last": 19
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 598,
+      "gitBlob": "0369fe9ed89fe81af16f5ded2f87161bdf70af34",
+      "sourceSurahs": [
+        {
+          "number": 96,
+          "name": "العلق",
+          "first": 13,
+          "last": 19
+        },
+        {
+          "number": 97,
+          "name": "القدر",
+          "first": 1,
+          "last": 5
+        },
+        {
+          "number": 98,
+          "name": "البينة",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "sourceRange": [
+        6119,
+        6135
+      ],
+      "nativeRange": [
+        6126,
+        6137
+      ],
+      "nativeSurahs": [
+        {
+          "number": 97,
+          "name": "القدر",
+          "first": 1,
+          "last": 5
+        },
+        {
+          "number": 98,
+          "name": "البينة",
+          "first": 1,
+          "last": 7
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 599,
+      "gitBlob": "490d54a89e9e7d2ce1217741050d660518289c8f",
+      "sourceSurahs": [
+        {
+          "number": 98,
+          "name": "البينة",
+          "first": 6,
+          "last": 8
+        },
+        {
+          "number": 99,
+          "name": "الزلزلة",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "number": 100,
+          "name": "العاديات",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "sourceRange": [
+        6136,
+        6151
+      ],
+      "nativeRange": [
+        6138,
+        6155
+      ],
+      "nativeSurahs": [
+        {
+          "number": 98,
+          "name": "البينة",
+          "first": 8,
+          "last": 8
+        },
+        {
+          "number": 99,
+          "name": "الزلزلة",
+          "first": 1,
+          "last": 8
+        },
+        {
+          "number": 100,
+          "name": "العاديات",
+          "first": 1,
+          "last": 9
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 600,
+      "gitBlob": "b25821ab7405fa970d8433fe26488a0153094c9f",
+      "sourceSurahs": [
+        {
+          "number": 100,
+          "name": "العاديات",
+          "first": 6,
+          "last": 11
+        },
+        {
+          "number": 101,
+          "name": "القارعة",
+          "first": 1,
+          "last": 11
+        },
+        {
+          "number": 102,
+          "name": "التكاثر",
+          "first": 1,
+          "last": 8
+        }
+      ],
+      "sourceRange": [
+        6152,
+        6176
+      ],
+      "nativeRange": [
+        6156,
+        6176
+      ],
+      "nativeSurahs": [
+        {
+          "number": 100,
+          "name": "العاديات",
+          "first": 10,
+          "last": 11
+        },
+        {
+          "number": 101,
+          "name": "القارعة",
+          "first": 1,
+          "last": 11
+        },
+        {
+          "number": 102,
+          "name": "التكاثر",
+          "first": 1,
+          "last": 8
+        }
+      ],
+      "identityMatches": false,
+      "interactionStatus": "blocked-source-specific-map-required"
+    },
+    {
+      "page": 601,
+      "gitBlob": "cef2de592c7635a3b7f05b8e079cc7e92ae746de",
+      "sourceSurahs": [
+        {
+          "number": 103,
+          "name": "العصر",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "number": 104,
+          "name": "الهمزة",
+          "first": 1,
+          "last": 9
+        },
+        {
+          "number": 105,
+          "name": "الفيل",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "sourceRange": [
+        6177,
+        6193
+      ],
+      "nativeRange": [
+        6177,
+        6193
+      ],
+      "nativeSurahs": [
+        {
+          "number": 103,
+          "name": "العصر",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "number": 104,
+          "name": "الهمزة",
+          "first": 1,
+          "last": 9
+        },
+        {
+          "number": 105,
+          "name": "الفيل",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 602,
+      "gitBlob": "a780c1f45e9aed7655f31cfee3a410f435b30d5a",
+      "sourceSurahs": [
+        {
+          "number": 106,
+          "name": "قريش",
+          "first": 1,
+          "last": 4
+        },
+        {
+          "number": 107,
+          "name": "الماعون",
+          "first": 1,
+          "last": 7
+        },
+        {
+          "number": 108,
+          "name": "الكوثر",
+          "first": 1,
+          "last": 3
+        }
+      ],
+      "sourceRange": [
+        6194,
+        6207
+      ],
+      "nativeRange": [
+        6194,
+        6207
+      ],
+      "nativeSurahs": [
+        {
+          "number": 106,
+          "name": "قريش",
+          "first": 1,
+          "last": 4
+        },
+        {
+          "number": 107,
+          "name": "الماعون",
+          "first": 1,
+          "last": 7
+        },
+        {
+          "number": 108,
+          "name": "الكوثر",
+          "first": 1,
+          "last": 3
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 603,
+      "gitBlob": "aec3dfcb8c793bfafbf41d7f804bb168c8e7fa20",
+      "sourceSurahs": [
+        {
+          "number": 109,
+          "name": "الكافرون",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "number": 110,
+          "name": "النصر",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "number": 111,
+          "name": "المسد",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "sourceRange": [
+        6208,
+        6221
+      ],
+      "nativeRange": [
+        6208,
+        6221
+      ],
+      "nativeSurahs": [
+        {
+          "number": 109,
+          "name": "الكافرون",
+          "first": 1,
+          "last": 6
+        },
+        {
+          "number": 110,
+          "name": "النصر",
+          "first": 1,
+          "last": 3
+        },
+        {
+          "number": 111,
+          "name": "المسد",
+          "first": 1,
+          "last": 5
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    },
+    {
+      "page": 604,
+      "gitBlob": "d3802d3a5335331c5d2ca0ab5e41de6605733cda",
+      "sourceSurahs": [
+        {
+          "number": 112,
+          "name": "الإخلاص",
+          "first": 1,
+          "last": 4
+        },
+        {
+          "number": 113,
+          "name": "الفلق",
+          "first": 1,
+          "last": 5
+        },
+        {
+          "number": 114,
+          "name": "الناس",
+          "first": 1,
+          "last": 6
+        }
+      ],
+      "sourceRange": [
+        6222,
+        6236
+      ],
+      "nativeRange": [
+        6222,
+        6236
+      ],
+      "nativeSurahs": [
+        {
+          "number": 112,
+          "name": "الإخلاص",
+          "first": 1,
+          "last": 4
+        },
+        {
+          "number": 113,
+          "name": "الفلق",
+          "first": 1,
+          "last": 5
+        },
+        {
+          "number": 114,
+          "name": "الناس",
+          "first": 1,
+          "last": 6
+        }
+      ],
+      "identityMatches": true,
+      "interactionStatus": "page-identity-matches-not-coordinate-certified"
+    }
+  ]
+}
