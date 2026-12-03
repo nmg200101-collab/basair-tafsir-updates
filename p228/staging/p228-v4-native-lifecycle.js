@@ -1,0 +1,78 @@
+/* P228 V4 native lifecycle — verified page assets only. No automatic start
+ * until the caller provides its approved source/asset catalog and provider.
+ * The existing native renderer retains all page, scroll and playback ownership. */
+(function(w,d){
+ 'use strict';
+ if(w.__BASAIR_P228_V4_LIFECYCLE__)return;
+ const sel='img[data-mushaf-page],.r33PrintShell[data-print-edition="original"]>img.r33PrintImage';
+ const paletteNames=['green','blue','brown'];
+ const positive=n=>Number.isInteger(n)&&n>=1&&n<=604;
+ const hashOK=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h);
+ let catalog=new Map(),provider=null,observer=null,queued=false,running=false,serial=0;
+ const live=new Map(),pending=new Map(),failed=new WeakMap();
+ const stats={mounted:0,restored:0,failures:0,skipped:0};
+ function pageOf(img){return Number(img.getAttribute('data-mushaf-page')||img.parentElement?.getAttribute('data-r33-print-page'))}
+ function context(){
+  const r=d.getElementById('mushafReader'),b=d.body,color=r?.getAttribute('data-p228-skin');
+  if(!running||!r||!b?.classList.contains('reader-active')||b.classList.contains('stableDigital')||!paletteNames.includes(color)||['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))return null;
+  try{if(w.localStorage.getItem('stableFont')!=='original'||!['original','muallam'].includes(w.localStorage.getItem('v129PrintMode')))return null}catch(_){return null}
+  return {r,color};
+ }
+ function validEntry(e){
+  const p=e?.profile,a=e?.asset;
+  return !!(positive(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0);
+ }
+ function key(page,color){return page+':'+color}
+ function source(img){return img.currentSrc||img.src}
+ function eligible(img,c){
+  return !!(c&&img.isConnected&&c.r.contains(img)&&img.matches(sel)&&img.complete&&img.naturalWidth>0&&img.offsetWidth>0&&img.offsetHeight>0&&positive(pageOf(img)));
+ }
+ function signature(img,c){return key(pageOf(img),c.color)+'|'+source(img)}
+ function restore(img){
+  if(!live.has(img))return;
+  live.delete(img);w.__BASAIR_P228_V4_SURFACE__?.restore(img);stats.restored++;
+ }
+ async function attach(img,c,e,sig){
+  const generation=serial;pending.set(img,sig);
+  try{
+   const blob=await provider(e);
+   const now=context();
+   if(generation!==serial||!eligible(img,now)||signature(img,now)!==sig)return;
+   if(!blob)throw Error('missing approved asset');
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset:e.asset,sourceHash:e.sourceHash,blob});
+   if(!ok)throw Error('surface refused');
+   const after=context();
+   if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
+   live.set(img,sig);stats.mounted++;
+  }catch(_){failed.set(img,sig);stats.failures++}
+  finally{pending.delete(img);queue()}
+ }
+ function scan(){
+  const c=context();
+  for(const [img,sig] of live){
+   if(!eligible(img,c)||signature(img,c)!==sig||!img.parentElement?.querySelector('.p228V4NativeSurface'))restore(img);
+  }
+  if(!c)return;
+  for(const img of c.r.querySelectorAll(sel)){
+   if(!eligible(img,c)||live.has(img)||pending.has(img))continue;
+   const e=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
+   if(!e||failed.get(img)===sig)continue;
+   attach(img,c,e,sig);
+  }
+ }
+ function queue(){if(!running||queued)return;queued=true;w.requestAnimationFrame(()=>{queued=false;if(running)scan()})}
+ function stop(){
+  running=false;serial++;observer?.disconnect();observer=null;
+  d.removeEventListener('load',queue,true);w.removeEventListener('resize',queue);
+  for(const img of [...live.keys()])restore(img);catalog.clear();provider=null;
+ }
+ function start(entries,load){
+  if(running||!w.__BASAIR_P228_V4_SURFACE__||!Array.isArray(entries)||!entries.length||typeof load!=='function'||!d.body)return false;
+  const next=new Map();
+  for(const e of entries){if(!validEntry(e)||next.has(key(e.page,e.palette)))return false;next.set(key(e.page,e.palette),e)}
+  catalog=next;provider=load;running=true;serial++;
+  observer=new w.MutationObserver(queue);observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class','data-p228-skin','data-mushaf-page','data-r33-print-page','data-image-ready','data-b345-ready']});
+  d.addEventListener('load',queue,true);w.addEventListener('resize',queue);queue();return true;
+ }
+ w.__BASAIR_P228_V4_LIFECYCLE__=Object.freeze({start,stop,scan,status:()=>({...stats,running,live:live.size,pending:pending.size,approved:catalog.size})});
+})(window,document);
