@@ -1,0 +1,14 @@
+/* P228 conservative native visual skin. Outline does not affect geometry.
+ * No generated Quran text, no changes to images, scroll owners, hit maps or controls. */
+#mushafReader[data-p228-skin="green"]{--p228-ink:#07583c;--p228-gold:#c4a05c}
+#mushafReader[data-p228-skin="blue"]{--p228-ink:#164770;--p228-gold:#d5bc84}
+#mushafReader[data-p228-skin="brown"]{--p228-ink:#62452e;--p228-gold:#c8a36a}
+#mushafReader[data-p228-skin] .localPageStage>img[data-mushaf-page],
+#mushafReader[data-p228-skin] .continuousImagePage>img[data-mushaf-page],
+#mushafReader[data-p228-skin] .r33PrintShell[data-print-edition="original"]>.r33PrintImage{
+ outline:2px solid var(--p228-ink);outline-offset:-2px;
+}
+#p228NativeEdition{min-width:0;white-space:normal;line-height:1.35}
+#p228NativeEdition[aria-pressed="true"]{background:#e7f2eb;color:#07583c;box-shadow:inset 0 0 0 2px #43876a}
+#p228Palette{max-width:100%;font:inherit}
+#p228Palette[hidden]{display:none!important}
