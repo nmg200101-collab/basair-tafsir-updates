@@ -42,7 +42,10 @@
    const m=mapping(src,dst,profile);if(!m)return false;
    for(const [k,v] of Object.entries({left:img.offsetLeft,top:img.offsetTop,width:bw,height:bh}))overlay.style.setProperty(k,v+'px','important');
    const layers=Array.from(host.children).filter(n=>n.matches('.ayahHitLayer,.stableWordLayer'));
-   if(!layers.length||!layers.some(n=>n.matches('.stableWordLayer'))||!layers.some(n=>n.matches('.ayahHitLayer')))return false;
+   // R33 printed follow owns its ayah highlights and has no static word layer.
+   // Only allow the explicit native original follow shell; static contract stays strict.
+   const follow=host.matches('.r33PrintShell[data-print-edition="original"]')&&img.matches('img.r33PrintImage');
+   if(!layers.some(n=>n.matches('.ayahHitLayer'))||(!follow&&!layers.some(n=>n.matches('.stableWordLayer'))))return false;
    // Native replacement or removal invalidates previous hit-node binding.
    if([...q.layers.keys()].some(n=>!layers.includes(n)))return false;
    for(const n of layers){
@@ -55,7 +58,7 @@
         n.offsetLeft<src.x-2||n.offsetTop<src.y-2||
         n.offsetLeft+n.offsetWidth>src.x+src.width+2||
         n.offsetTop+n.offsetHeight>src.y+src.height+2)return false;
-     const undoOrigin=saveStyle(n,'transform-origin','0 0'),undoTransform=saveStyle(n,'transform','none'),undoZ=saveStyle(n,'z-index',n.matches('.stableWordLayer')?'4':'3');
+     const undoOrigin=saveStyle(n,'transform-origin','0 0'),undoTransform=saveStyle(n,'transform','none'),undoZ=saveStyle(n,'z-index',n.matches('.stableWordLayer')?'4':(follow?'6':'3'));
      q.undo.push(undoOrigin,undoTransform,undoZ);q.layers.set(n,true);
     }
     const x=m.tx+(m.sx-1)*n.offsetLeft,y=m.ty+(m.sy-1)*n.offsetTop;
