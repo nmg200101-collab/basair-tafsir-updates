@@ -1,0 +1,7 @@
+# P226 — Run 18 verified; publication handoff (2026-12-03)
+
+GitHub Actions run 46968593133 (head 13f607f1188ceef78e411c19a707ccd7c25d4f8f), job 143776502166, completed successfully. Logs explicitly show all ten targeted cases passed and SOURCE_READER_WEBVIEW_PASS. Native memory-only fixture; persistent cache and original signed V695 OTA installation are not covered. No repeat of successful tests needed without related code change.
+
+Active owner-qa manifest checked on main: blob 218d2add19085834017b4472be7e29d6e27b889b, Seq146/v259. P226 feature tree contains unsigned templates and staged assets but not signed envelopes. Prior signing report records locally held Seq149/v262 SHA256 fd526705f877c1cf5bc78670e844d0fff5ab133662d5e35e54c6f698668e1af0 and Seq150/v263 rollback SHA256 794caf331a6eed839ceaca3cf6a5f6a15270fc00d491015a195ed58b99ae1dc4; both expire 2026-12-08T20:33:34Z. This session cannot access their bytes. No secret material requested or uploaded; no publication, no APK, no production changes.
+
+Next: recover both exact signed JSON envelopes from previous execution workspace; verify SHA256, signatures with original V695 public keys, approval expiry, sequence/version and all asset digests. Then stage candidate and rollback together and atomically publish only owner-qa after checking active manifest unchanged. Verify served manifest and assets; owner phone acceptance for real installation and persistent cache. Preserve Seq146/P222 as stable reference. Do not publish unsigned templates or replace keys.
