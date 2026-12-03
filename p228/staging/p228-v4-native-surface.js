@@ -3,7 +3,8 @@
  * Never swaps the source resolver or owns playback. Explicit invocation only. */
 (function(w,d){
  'use strict';
- const registry=new Map();
+ const registry=new Map(),rejections=new WeakMap();
+ function reject(img,reason){if(img)rejections.set(img,reason);return false}
  const valid=(n)=>Number.isFinite(n)&&n>0;
  // Source-space affine transform; not a claim of native word-box accuracy.
  function fit(w0,h0,bw,bh,mode){
@@ -20,7 +21,8 @@
  function restore(img){const q=registry.get(img);if(!q)return false;registry.delete(img);q.ro?.disconnect();q.mo?.disconnect();for(const f of q.undo.reverse())f();q.overlay.remove();return true}
  async function hash(blob){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')}
  async function mount(img,options){
-  if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return false;
+  if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return reject(img,'image not ready');
+  rejections.delete(img);
   const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false}=options||{},host=img.parentElement;
   if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
   if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return false;
@@ -30,13 +32,13 @@
   const staticLayer=host.querySelector(':scope>.stableWordLayer');
   if(sourceRouteRequired){
    const route=w.__BASAIR_P228_SOURCE_ROUTE__,api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__;
-   if(!route?.active()||!wordGeometry||route.pageFor(wordGeometry.ayahRange[0])!==wordGeometry.page)return false;
+   if(!route?.active()||!wordGeometry||route.pageFor(wordGeometry.ayahRange[0])!==wordGeometry.page)return reject(img,'source route identity mismatch');
    if(staticLayer&&!api?.prepare(staticLayer,wordGeometry,profile,sourceHash)){
-    if(typeof w.stableBindWords!=='function')return false;
+    if(typeof w.stableBindWords!=='function')return reject(img,'native word binder unavailable');
     const nodes=await route.buildNativeWords(wordGeometry.page,wordGeometry);
-    if(!nodes||!img.isConnected||!staticLayer.isConnected||!route.active())return false;
+    if(!nodes||!img.isConnected||!staticLayer.isConnected||!route.active())return reject(img,'native word reconstruction or attachment failed');
     const holder=d.createElement('div');holder.className='p228SourceRebuiltWords';holder.append(...nodes);
-    if(!api.prepare(holder,wordGeometry,profile,sourceHash))return false;
+    if(!api.prepare(holder,wordGeometry,profile,sourceHash))return reject(img,'reconstructed word geometry rejected');
     rebuilt={layer:staticLayer,holder};
    }
   }
@@ -67,7 +69,7 @@
     if(wordGeometry&&n.matches('.ayahHitLayer')){
      if(!q.exactAyahs){
       const api=w.__BASAIR_P228_EXACT_AYAHS__,rows=api?.prepare(wordGeometry,profile,sourceHash);
-      const a=api?.install(n,rows,follow);if(!a)return false;
+      const a=api?.install(n,rows,follow);if(!a)return reject(img,'exact ayah geometry rejected');
       q.exactAyahs=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
      }
      if(!q.exactAyahs.sync(dst))return false;
@@ -76,7 +78,7 @@
     if(wordGeometry&&n.matches('.stableWordLayer')){
      if(!q.exactWords){
       const api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__,rows=api?.prepare(n,wordGeometry,profile,sourceHash);
-      const a=api?.install(n,rows);if(!a)return false;
+      const a=api?.install(n,rows);if(!a)return reject(img,'exact word geometry rejected');
       q.exactWords=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
      }
      if(!q.exactWords.sync(dst))return false;
@@ -102,15 +104,15 @@
   if(rebuilt){
    const {layer,holder}=rebuilt,originals=Array.from(layer.childNodes);
    q.undo.push(()=>layer.replaceChildren(...originals));
-   try{layer.replaceChildren(holder);w.stableBindWords(holder)}catch(e){restore(img);return false}
+   try{layer.replaceChildren(holder);w.stableBindWords(holder)}catch(e){restore(img);return reject(img,'native word binding failed: '+String(e?.message||e))}
   }
   img.insertAdjacentElement('afterend',overlay);
-  if(!sync()){restore(img);return false}
+  if(!sync()){restore(img);return reject(img,rejections.get(img)||'initial native layer synchronization failed')}
   q.undo.push(saveStyle(img,'opacity','0'));
   for(const n of Array.from(host.children).filter(n=>n.matches('.stableFrame')))q.undo.push(saveStyle(n,'visibility','hidden'));
   q.ro=new ResizeObserver(()=>{if(!sync())restore(img)});q.ro.observe(img);q.ro.observe(host);
   q.mo=new MutationObserver(()=>{if(!sync())restore(img)});q.mo.observe(host,{childList:true});
   return true;
  }
- w.__BASAIR_P228_V4_SURFACE__=Object.freeze({fit,mapping,mount,restore,status:()=>({mounted:registry.size})});
+ w.__BASAIR_P228_V4_SURFACE__=Object.freeze({fit,mapping,mount,restore,failure:img=>rejections.get(img)||'',status:()=>({mounted:registry.size})});
 })(window,document);
