@@ -21,7 +21,7 @@
  async function hash(blob){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')}
  async function mount(img,options){
   if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return false;
-  const {profile,blob,asset,sourceHash}=options||{},host=img.parentElement;
+  const {profile,blob,asset,sourceHash,wordGeometry}=options||{},host=img.parentElement;
   if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
   if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return false;
   const originalSrc=img.currentSrc||img.src;
@@ -31,7 +31,7 @@
   try{await overlay.decode()}catch(e){w.URL.revokeObjectURL(url);return false}
   if(overlay.naturalWidth!==profile.width||overlay.naturalHeight!==profile.height||!img.isConnected||originalSrc!==(img.currentSrc||img.src)){w.URL.revokeObjectURL(url);return false}
   overlay.style.cssText='position:absolute!important;display:block!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:2!important;background:transparent!important;';
-  const q={overlay,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map()};
+  const q={overlay,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null};
   function sync(){
    if(!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
    const st=w.getComputedStyle(img),mode=st.objectFit;
@@ -50,6 +50,15 @@
    if([...q.layers.keys()].some(n=>!layers.includes(n)))return false;
    for(const n of layers){
     if(n.offsetParent!==host)return false;
+    if(wordGeometry&&n.matches('.stableWordLayer')){
+     if(!q.exactWords){
+      const api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__,rows=api?.prepare(n,wordGeometry,profile,sourceHash);
+      const a=api?.install(n,rows);if(!a)return false;
+      q.exactWords=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
+     }
+     if(!q.exactWords.sync(dst))return false;
+     continue;
+    }
     if(!q.layers.has(n)){
      const c=w.getComputedStyle(n);
      // The native word layer is inset (observed 17,43,316,546 on a 350x627 image).
