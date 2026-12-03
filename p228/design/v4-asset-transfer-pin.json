@@ -1,0 +1,16 @@
+{
+  "status": "local-design-assets-transfer-not-ota",
+  "zip": "P228-V4-ASSETS-TRANSFER.zip",
+  "size": 7616083,
+  "sha256": "963a7056dd0b28c9ac31a0bfd58e9ac453edb322816ac5858bbd80c45bab3be2",
+  "manifestSha256": "99e867eecb29b365f111496627b8d421e8181f52c9f8b50b37c3bdf4e52bcb42",
+  "files": 15,
+  "page3ReconstructionPixelExact": true,
+  "templates": {
+    "green": "e4d6ee5f8f997c77da4fea5bbd19a396add80e68368a5685fb1d0979e5812536",
+    "blue": "7083a9f0579297a6ad089ac09a418c18bcf92197a0b3ea254d632e85bb15bfc6",
+    "brown": "dc4259af16f261e7b4b50834a00f75d465847ba273863bae5591a2e4aab35a90"
+  },
+  "requiredUploadPath": "p228/design/P228-V4-ASSETS-TRANSFER.zip",
+  "note": "Binary pack is local, not in repo. No release. Green page 3 reconstructs exact approved preview; other templates and openings are candidates."
+}
