@@ -21,11 +21,25 @@
  async function hash(blob){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')}
  async function mount(img,options){
   if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return false;
-  const {profile,blob,asset,sourceHash,wordGeometry}=options||{},host=img.parentElement;
+  const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false}=options||{},host=img.parentElement;
   if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
   if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return false;
   const originalSrc=img.currentSrc||img.src;
   if(await hash(await (await w.fetch(originalSrc)).blob())!==sourceHash||await hash(blob)!==asset.sha256)return false;
+  let rebuilt=null;
+  const staticLayer=host.querySelector(':scope>.stableWordLayer');
+  if(sourceRouteRequired){
+   const route=w.__BASAIR_P228_SOURCE_ROUTE__,api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__;
+   if(!route?.active()||!wordGeometry||route.pageFor(wordGeometry.ayahRange[0])!==wordGeometry.page)return false;
+   if(staticLayer&&!api?.prepare(staticLayer,wordGeometry,profile,sourceHash)){
+    if(typeof w.stableBindWords!=='function')return false;
+    const nodes=await route.buildNativeWords(wordGeometry.page,wordGeometry);
+    if(!nodes||!img.isConnected||!staticLayer.isConnected||!route.active())return false;
+    const holder=d.createElement('div');holder.className='p228SourceRebuiltWords';holder.append(...nodes);
+    if(!api.prepare(holder,wordGeometry,profile,sourceHash))return false;
+    rebuilt={layer:staticLayer,holder};
+   }
+  }
   const url=w.URL.createObjectURL(blob),overlay=d.createElement('img');overlay.alt='';overlay.setAttribute('aria-hidden','true');overlay.className='p228V4NativeSurface';
   overlay.src=url;
   try{await overlay.decode()}catch(e){w.URL.revokeObjectURL(url);return false}
@@ -33,7 +47,7 @@
   overlay.style.cssText='position:absolute!important;display:block!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:2!important;background:transparent!important;';
   const q={overlay,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null};
   function sync(){
-   if(!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
+   if((sourceRouteRequired&&!w.__BASAIR_P228_SOURCE_ROUTE__?.active())||!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
    const st=w.getComputedStyle(img),mode=st.objectFit;
    if(!['fill','contain','scale-down'].includes(mode)||!['50% 50%','center center'].includes(st.objectPosition)||!img.offsetWidth||!img.offsetHeight)return false;
    const bw=img.offsetWidth,bh=img.offsetHeight,src=fit(profile.sourceWidth,profile.sourceHeight,bw,bh,mode==='fill'?'fill':'contain'),dst=fit(profile.width,profile.height,bw,bh,'contain');
@@ -84,7 +98,13 @@
    }
    return true;
   }
-  registry.set(img,q);img.insertAdjacentElement('afterend',overlay);
+  registry.set(img,q);
+  if(rebuilt){
+   const {layer,holder}=rebuilt,originals=Array.from(layer.childNodes);
+   q.undo.push(()=>layer.replaceChildren(...originals));
+   try{layer.replaceChildren(holder);w.stableBindWords(holder)}catch(e){restore(img);return false}
+  }
+  img.insertAdjacentElement('afterend',overlay);
   if(!sync()){restore(img);return false}
   q.undo.push(saveStyle(img,'opacity','0'));
   for(const n of Array.from(host.children).filter(n=>n.matches('.stableFrame')))q.undo.push(saveStyle(n,'visibility','hidden'));
