@@ -19,9 +19,10 @@
   return {r,color};
  }
  // Actual hafs-wasat raster ranges differ from V695 native hit identities on
- // pages 583–600. See p228-source-page-boundaries-580-604.json.
+ // 36 pages identified by the source companion CSV. See p228-source-page-boundaries-580-604.json.
  // No bypass or synthetic review flag: these need real source-specific maps.
- function nativePageIdentityCompatible(page){return positive(page)&&!(page>=583&&page<=600)}
+ const incompatiblePages=new Set([120,121,122,123,144,145,531,532,533,534,564,565,567,568,569,570,575,576,583,584,585,586,587,588,589,590,591,592,593,594,595,596,597,598,599,600]);
+ function nativePageIdentityCompatible(page){return positive(page)&&!incompatiblePages.has(page)}
  function validEntry(e){
   const p=e?.profile,a=e?.asset;
   return !!(nativePageIdentityCompatible(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
