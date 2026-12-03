@@ -50,6 +50,15 @@
    if([...q.layers.keys()].some(n=>!layers.includes(n)))return false;
    for(const n of layers){
     if(n.offsetParent!==host)return false;
+    if(wordGeometry&&n.matches('.ayahHitLayer')){
+     if(!q.exactAyahs){
+      const api=w.__BASAIR_P228_EXACT_AYAHS__,rows=api?.prepare(wordGeometry,profile,sourceHash);
+      const a=api?.install(n,rows,follow);if(!a)return false;
+      q.exactAyahs=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
+     }
+     if(!q.exactAyahs.sync(dst))return false;
+     continue;
+    }
     if(wordGeometry&&n.matches('.stableWordLayer')){
      if(!q.exactWords){
       const api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__,rows=api?.prepare(n,wordGeometry,profile,sourceHash);
