@@ -28,11 +28,30 @@ ${inside}</svg>`;
   const src=img?.currentSrc||img?.src;
   if(typeof src!=='string'||!src.startsWith('blob:'))return null;
   if(!original||typeof original.verify!=='function'||!await original.verify(page,img)||(img.currentSrc||img.src)!==src)return null;
-  const p='p228proof-'+(++serial)+'-',uri=escape(src);
+  // Embed the exact verified raster bytes. SVG image decoding must not depend on
+  // a live blob URL inside the imported document or a revoked native memo.
+  let raw;
+  try{
+   const response=await w.fetch(src);if(!response.ok)return null;
+   raw=await response.arrayBuffer();
+   const stable=w.__BASAIR_P226_OPENING__;
+   const pinned=stable.pins[page];
+   if(!pinned||raw.byteLength!==pinned.size||(img.currentSrc||img.src)!==src)return null;
+   // Verify again on the exact bytes embedded into the proof.
+   const exact=new Blob([raw],{type:'image/jpeg'});
+   const uri2=w.URL.createObjectURL(exact);
+   try{
+    const check=new w.Image();check.src=uri2;await check.decode();
+    if(!await stable.verify(page,check))return null;
+   }finally{w.URL.revokeObjectURL(uri2)}
+  }catch(_){return null}
+  const bytes=new Uint8Array(raw);let binary='';
+  for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  const p='p228proof-'+(++serial)+'-',uri='data:image/jpeg;base64,'+w.btoa(binary);
   // Uniform transforms preserve original letter shapes and verse medallions.
   // The title and verse field have different transforms; no native hit mapping yet.
-  const layers='<g transform="translate(-70 -69) scale(1.17)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'title)"/></g>'+
-    '<g transform="translate(-164.4 -182.9) scale(1.39)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'verses)"/></g>'+
+  const layers='<g transform="translate(-70 -69) scale(1.17)"><image x="0" y="0" width="843" height="1140" href="'+uri+'" clip-path="url(#'+p+'title)"/></g>'+
+    '<g transform="translate(-164.4 -182.9) scale(1.39)"><image x="0" y="0" width="843" height="1140" href="'+uri+'" clip-path="url(#'+p+'verses)"/></g>'+
     '<text x="421.5" y="1075" font-size="32" text-anchor="middle" fill="#372a1b">'+(page===1?'١':'٢')+'</text>';
   return frame(p,...colors[palette],layers);
  }
