@@ -1,0 +1,63 @@
+{
+  "status": "source-raster-direct-bounds-reviewed-two-exceptions",
+  "page": 2,
+  "sourceSha256": "022657b306adfb5d3e04ae8bd6b9eb440f898fe437ca8ea1888f1668ac7b30e3",
+  "sourceDimensions": [
+    843,
+    1140
+  ],
+  "coordinateSpace": "source-pixel-half-open",
+  "method": "Visually isolated each word in exact original JPEG; threshold dark pixels <110 inside manually selected disjoint windows; no dark pixel on window edge. The prior SVG ink disagreement remains recorded, not downgraded.",
+  "words": [
+    {
+      "key": "2:1:1",
+      "word": "الٓمٓ",
+      "window": [
+        545,
+        440,
+        578,
+        485
+      ],
+      "inkBox": [
+        546,
+        446,
+        575,
+        480
+      ],
+      "inkPixels": 121,
+      "previousBox": [
+        543,
+        445,
+        574,
+        481
+      ],
+      "priorPrecision": 1,
+      "priorRecall": 0.8976
+    },
+    {
+      "key": "2:4:1",
+      "word": "وَٱلَّذِينَ",
+      "window": [
+        355,
+        544,
+        408,
+        595
+      ],
+      "inkBox": [
+        356,
+        547,
+        406,
+        591
+      ],
+      "inkPixels": 266,
+      "previousBox": [
+        357,
+        547,
+        410,
+        592
+      ],
+      "priorPrecision": 0.8521,
+      "priorRecall": 0.8654
+    }
+  ]
+}
