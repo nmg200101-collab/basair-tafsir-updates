@@ -55,7 +55,12 @@
    const now=context();
    if(generation!==serial||!eligible(img,now)||signature(img,now)!==sig)return;
    if(!blob)throw Error('missing approved asset');
-   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob});
+   const wordCatalog=w.__BASAIR_P228_SOURCE_WORD_CATALOG__;
+   // Production candidate requires source geometry when the catalog is present.
+   // Old QA callers with no catalog keep the previous explicitly tested route.
+   const wordGeometry=wordCatalog?.pages?.[e.page-1];
+   if(wordCatalog&&(wordCatalog.schema!=='p228-source-word-catalog-v1'||wordGeometry?.page!==e.page||wordGeometry.sourceSha256!==e.sourceHash))throw Error('source word catalog identity mismatch');
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry});
    if(!ok)throw Error('surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
