@@ -3,7 +3,7 @@
  * must pass before altering the stage. Does not modify scroll/audio ownership. */
 (function(w,d){
  'use strict';
- const pins=Object.freeze({1:{width:843,height:1140,size:1028310,sha:'a89f535bf60b2291a255cea47c9ad9255020aae8'},2:{width:843,height:1140,size:1065495,sha:'1066a64c96bec5987d88c14fb9533fb3b7c22f53'}});
+ const pins=Object.freeze({"1":{"green":{"width":843,"height":1140,"size":1028310,"sha":"a89f535bf60b2291a255cea47c9ad9255020aae8"},"blue":{"width":843,"height":1140,"size":1007210,"sha":"83e6fac5b54677443cc3bd31c5a672da1d9b0c9e"},"brown":{"width":843,"height":1140,"size":1005863,"sha":"437d7a68ff4cf203889c59d55bdef4b0cab64c18"}},"2":{"green":{"width":843,"height":1140,"size":1065495,"sha":"1066a64c96bec5987d88c14fb9533fb3b7c22f53"},"blue":{"width":843,"height":1140,"size":1043188,"sha":"a5691215d26e22d39583485ebf2a5fbd7068ec26"},"brown":{"width":843,"height":1140,"size":1041772,"sha":"6f05aac7885f0cbd392e8d5b9760f365c106f541"}}});
  const mounted=new WeakMap();
  function geometry(stage,img){
   if(!stage||!img||img.offsetParent!==stage||w.getComputedStyle(stage).position==='static')return null;
@@ -12,8 +12,8 @@
  }
  function position(n,g,z){for(const [k,v] of Object.entries({position:'absolute',left:g.x+'px',top:g.y+'px',width:g.width+'px',height:g.height+'px',margin:'0',padding:'0',transform:'none',zIndex:String(z),pointerEvents:'none'}))n.style[k]=v}
  function ready(page,stage,img){return !!([1,2].includes(page)&&stage?.isConnected&&img&&stage.contains(img)&&Number(img.getAttribute('data-mushaf-page'))===page&&stage.matches('.localPageStage,.continuousImagePage')&&!stage.closest('#b345NormalStack'))}
- async function attach(page,stage,proofBlob){
-  if(![1,2].includes(page)||!stage?.querySelector||mounted.has(stage))return null;
+ async function attach(page,stage,proofBlob,palette='green'){
+  if(![1,2].includes(page)||!Object.prototype.hasOwnProperty.call(pins[page],palette)||!stage?.querySelector||mounted.has(stage))return null;
   const img=stage.querySelector(':scope > img[data-mushaf-page]');
   if(!ready(page,stage,img)||!(proofBlob instanceof Blob)||proofBlob.type!=='image/png')return null;
   const source=w.__BASAIR_P226_OPENING__,am=w.__BASAIR_P228_HIT_MAP__,wm=w.__BASAIR_P228_WORD_MAP__;
@@ -26,7 +26,7 @@
   let committed=false,restorers=[],wrapper=null,ayah=null,restored=false;
   const restore=()=>{if(restored)return;restored=true;for(const f of restorers.reverse())try{f()}catch(_){}restorers=[];art.remove();ayah?.remove();wrapper?.remove();URL.revokeObjectURL(url);mounted.delete(stage)};
   try{
-   await art.decode();if(!await source.verifyPinned(pins[page],art))return null;
+   await art.decode();if(!await source.verifyPinned(pins[page][palette],art))return null;
    if(!ready(page,stage,img)||(img.currentSrc||img.src)!==selectedSource||!stage.contains(nativeAyah)||!stage.contains(nativeWord)||mounted.has(stage))return null;
    const g=geometry(stage,img),words=wm.match(page,'reference',nativeWord);
    ayah=am.prepare(page,'reference',nativeAyah);
@@ -49,7 +49,7 @@
    for(const n of ayah.querySelectorAll('.ayahHit'))n.style.pointerEvents='auto';
    const resize=()=>{const q=geometry(stage,img);if(!q||!ready(page,stage,img)||(img.currentSrc||img.src)!==selectedSource){restore();return false}position(art,q,2);position(ayah,q,3);position(nativeWord,q,4);return true};
    const ro=new ResizeObserver(resize);ro.observe(img);restorers.push(()=>ro.disconnect());
-   mounted.set(stage,{restore,resize,page});committed=true;return mounted.get(stage);
+   mounted.set(stage,{restore,resize,page,palette});committed=true;return mounted.get(stage);
   }finally{if(!committed)restore()}
  }
  function detach(stage){const a=mounted.get(stage);if(!a)return false;a.restore();return true}
