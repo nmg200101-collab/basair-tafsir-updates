@@ -40,6 +40,13 @@
     const lo=Math.min(before[i],before[i+1],before[i+2]),hi=Math.max(before[i],before[i+1],before[i+2]),paper=lo>=248&&hi-lo<=5&&before[i+3]===255;
     for(let k=0;k<4;k++)if(after[i+k]!==((paper&&k<3)?255:before[i+k]))throw Error('protected pixel mismatch')
    }
+   // Verify each retained band independently against the actual original raster.
+   const verifyCanvas=d.createElement('canvas');verifyCanvas.width=807;verifyCanvas.height=1205;
+   const vc=verifyCanvas.getContext('2d',{willReadFrequently:true});if(!vc)return null;vc.drawImage(im,0,0);
+   for(const [spans,from,to] of [[g.l,0,g.x-65],[g.r,742,g.x+677]])for(const [lo,hi] of spans){
+    const a=vc.getImageData(from,67+lo,65,hi-lo).data,b=ctx.getImageData(to,Y+lo,65,hi-lo).data;
+    if(a.length!==b.length||a.some((v,i)=>v!==b[i]))throw Error('protected margin mismatch');
+   }
    ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.fillStyle='#171b16';ctx.font='bold 28px serif';ctx.fillText(m.title,g.width/2,51,315);
    ctx.fillStyle='#fff';ctx.font='bold 14px serif';ctx.fillText(m.multi?'السور':'الآيات',140*g.width/W,38,58);ctx.fillText(m.range,140*g.width/W,55,58);ctx.fillText('الجزء',585*g.width/W,38,58);ctx.fillText(m.juz.replace(/^الجزء\s+/,''),585*g.width/W,55,64);
