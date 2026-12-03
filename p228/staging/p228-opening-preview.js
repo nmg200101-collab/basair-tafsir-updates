@@ -25,14 +25,14 @@ ${inside}</svg>`;
  async function compose(page,img,palette='green'){
   if(![1,2].includes(page)||!Object.prototype.hasOwnProperty.call(colors,palette))return null;
   const original=w.__BASAIR_P226_OPENING__;
-  if(!original||typeof original.verify!=='function'||!await original.verify(page,img))return null;
-  const src=img.currentSrc||img.src;
+  const src=img?.currentSrc||img?.src;
   if(typeof src!=='string'||!src.startsWith('blob:'))return null;
+  if(!original||typeof original.verify!=='function'||!await original.verify(page,img)||(img.currentSrc||img.src)!==src)return null;
   const p='p228proof-'+(++serial)+'-',uri=escape(src);
   // Uniform transforms preserve original letter shapes and verse medallions.
   // The title and verse field have different transforms; no native hit mapping yet.
-  const layers='<g transform="translate(-126 -87) scale(1.3)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'title)"/></g>'+
-    '<g transform="translate(-190 -232) scale(1.45)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'verses)"/></g>'+
+  const layers='<g transform="translate(-70 -69) scale(1.17)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'title)"/></g>'+
+    '<g transform="translate(-164.4 -182.9) scale(1.39)"><image x="0" y="0" width="843" height="1140" xlink:href="'+uri+'" clip-path="url(#'+p+'verses)"/></g>'+
     '<text x="421.5" y="1075" font-size="32" text-anchor="middle" fill="#372a1b">'+(page===1?'١':'٢')+'</text>';
   return frame(p,...colors[palette],layers);
  }
