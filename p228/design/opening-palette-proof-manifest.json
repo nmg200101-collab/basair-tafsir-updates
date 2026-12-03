@@ -1,0 +1,47 @@
+{
+  "status": "proof-only",
+  "width": 843,
+  "height": 1140,
+  "pages": {
+    "1": {
+      "green": {
+        "file": "opening-1-green.png",
+        "size": 1028310,
+        "sha256": "e471c5a7676ae9cf167c0d93f2fde8b57ad4e7c82af2dc1b343316233853ffd5",
+        "gitBlob": "a89f535bf60b2291a255cea47c9ad9255020aae8"
+      },
+      "blue": {
+        "file": "opening-1-blue.png",
+        "size": 1007210,
+        "sha256": "ab5e23a207280687fa78e36965826ff7f4d16d9494fea96c93cb30b7b3dd12be",
+        "gitBlob": "83e6fac5b54677443cc3bd31c5a672da1d9b0c9e"
+      },
+      "brown": {
+        "file": "opening-1-brown.png",
+        "size": 1005863,
+        "sha256": "f9402d88187d48b64efdceeeb470aefd92fc362b3b7e4633c2a92114f69e35b4",
+        "gitBlob": "437d7a68ff4cf203889c59d55bdef4b0cab64c18"
+      }
+    },
+    "2": {
+      "green": {
+        "file": "opening-2-green.png",
+        "size": 1065495,
+        "sha256": "8f951cb8c585316b621ff4b4b47bb475f5273c31876b5264a9ad67269d556dc1",
+        "gitBlob": "1066a64c96bec5987d88c14fb9533fb3b7c22f53"
+      },
+      "blue": {
+        "file": "opening-2-blue.png",
+        "size": 1043188,
+        "sha256": "3459b275f2a3eadfbc74355a99e43b9184419079658b4ff380c59a6637c8eb96",
+        "gitBlob": "a5691215d26e22d39583485ebf2a5fbd7068ec26"
+      },
+      "brown": {
+        "file": "opening-2-brown.png",
+        "size": 1041772,
+        "sha256": "76f26a7ef246fd5fc225d2dfe1047b50ba855fef9d24f8f824904de4284bb9b6",
+        "gitBlob": "6f05aac7885f0cbd392e8d5b9760f365c106f541"
+      }
+    }
+  }
+}
