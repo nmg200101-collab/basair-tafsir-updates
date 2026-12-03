@@ -1,0 +1,39 @@
+name: P228 verify uploaded V4 design assets
+on:
+  push:
+    branches: [feature/p228-native-print-parity-20261203]
+    paths: ['p228/design/P228-V4-ASSETS-TRANSFER.zip']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify pinned assets without signing or deployment
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          root=Path('p228/design')
+          pin=json.loads((root/'v4-asset-transfer-pin.json').read_text())
+          p=root/pin['zip'];raw=p.read_bytes()
+          assert len(raw)==pin['size'] and hashlib.sha256(raw).hexdigest()==pin['sha256']
+          prefix='p228/design/assets/'
+          with zipfile.ZipFile(p) as z:
+              manifest=z.read(prefix+'manifest.json')
+              assert hashlib.sha256(manifest).hexdigest()==pin['manifestSha256']
+              m=json.loads(manifest);assert len(m['files'])==pin['files']
+              assert len(z.namelist())==len(set(z.namelist()))==pin['files']+1
+              assert set(z.namelist())=={prefix+f['name'] for f in m['files']}|{prefix+'manifest.json'}
+              for f in m['files']:
+                  assert Path(f['name']).name==f['name']
+                  b=z.read(prefix+f['name'])
+                  assert len(b)==f['size'] and hashlib.sha256(b).hexdigest()==f['sha256'],f['name']
+              for color,sha in pin['templates'].items():
+                  assert hashlib.sha256(z.read(prefix+'ordinary-blank-'+color+'.png')).hexdigest()==sha
+              print('P228_V4_ASSETS_VERIFIED',len(m['files']))
+          PY
