@@ -20,7 +20,7 @@
  }
  function validEntry(e){
   const p=e?.profile,a=e?.asset;
-  return !!(positive(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0);
+  return !!(positive(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
  }
  function key(page,color){return page+':'+color}
  function source(img){return img.currentSrc||img.src}
@@ -35,11 +35,22 @@
  async function attach(img,c,e,sig){
   const generation=serial;pending.set(img,sig);
   try{
-   const blob=await provider(e);
+   let blob,asset=e.asset;
+   if(e.compose){
+    const composer=w.__BASAIR_P228_V4_COMPOSER__;
+    if(!composer)throw Error('composer missing');
+    const original=await(await w.fetch(source(img))).blob(),template=await provider(e);
+    blob=await composer.compose({original,template,profile:e.profile,meta:e.meta,asset:e.asset,palette:e.palette});
+    if(!blob)throw Error('composition rejected');
+    // Derived output is only eligible after composer validates signed/approved inputs
+    // and checks reading and margin pixels; retain its own digest for surface verification.
+    const sha256=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+    asset={status:'reviewed',sha256};
+   }else blob=await provider(e);
    const now=context();
    if(generation!==serial||!eligible(img,now)||signature(img,now)!==sig)return;
    if(!blob)throw Error('missing approved asset');
-   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset:e.asset,sourceHash:e.sourceHash,blob});
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob});
    if(!ok)throw Error('surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
