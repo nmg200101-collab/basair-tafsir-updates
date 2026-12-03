@@ -25,7 +25,7 @@
  function nativePageIdentityCompatible(page){return positive(page)&&!incompatiblePages.has(page)}
  function validEntry(e){
   const p=e?.profile,a=e?.asset;
-  return !!(nativePageIdentityCompatible(e?.page)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
+  return !!(positive(e?.page)&&(nativePageIdentityCompatible(e.page)||w.__BASAIR_P228_SOURCE_ROUTE__?.status().installed===true)&&paletteNames.includes(e.palette)&&p?.status==='reviewed'&&p.marginalMarksPreserved===true&&hashOK(e.sourceHash)&&a?.status==='reviewed'&&hashOK(a.sha256)&&typeof e.path==='string'&&e.path.length>0&&(!e.compose||(p.sourceSha256===e.sourceHash&&a.palette===e.palette&&a.width===725&&a.height===1234&&e.meta?.page===e.page)));
  }
  function key(page,color){return page+':'+color}
  function source(img){return img.currentSrc||img.src}
@@ -40,6 +40,7 @@
  async function attach(img,c,e,sig){
   const generation=serial;pending.set(img,sig);
   try{
+   if(!nativePageIdentityCompatible(e.page)&&!w.__BASAIR_P228_SOURCE_ROUTE__?.active())throw Error('source-specific route not active');
    let blob,asset=e.asset;
    if(e.compose){
     const composer=w.__BASAIR_P228_V4_COMPOSER__;
@@ -60,7 +61,7 @@
    // Old QA callers with no catalog keep the previous explicitly tested route.
    const wordGeometry=wordCatalog?.pages?.[e.page-1];
    if(wordCatalog&&(wordCatalog.schema!=='p228-source-word-catalog-v1'||wordGeometry?.page!==e.page||wordGeometry.sourceSha256!==e.sourceHash))throw Error('source word catalog identity mismatch');
-   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry});
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,sourceRouteRequired:!nativePageIdentityCompatible(e.page)});
    if(!ok)throw Error('surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
