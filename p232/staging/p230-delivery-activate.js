@@ -111,9 +111,7 @@
    for(const attr of [...icon.attributes])if(attr.name!=='class')icon.removeAttribute(attr.name);
    icon.setAttribute('aria-hidden','true');icon.textContent='◈';b.append(icon);
   }
-  const tag=original?.lastElementChild&&original.lastElementChild!==nativeIcon?original.lastElementChild.tagName:'span';
-  const title=d.createElement(['SPAN','B','STRONG','SMALL','DIV'].includes(tag)?tag.toLowerCase():'span');
-  title.textContent='الأصلية الجديدة';b.append(title);
+  b.append(d.createTextNode('الأصلية الجديدة'));
   b.setAttribute('aria-label','الطبعة الأصلية الجديدة');
   b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose()});
   const c=d.createElement('div');c.id=cid;c.dataset.p231Palette='1';c.setAttribute('role','group');c.setAttribute('aria-label','ألوان الطبعة الأصلية الجديدة');c.dir='rtl';
