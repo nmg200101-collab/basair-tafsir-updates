@@ -25,9 +25,9 @@
  function active(){return inReader()&&!d.body.classList.contains('stableDigital')}
  function setAttr(n,k,v){if(n&&n.getAttribute(k)!==v)n.setAttribute(k,v)}
  function reflect(){
-  const r=E('mushafReader'),b=E(ID),c=E(CID),on=selected&&active()&&nativeOriginal();
+  const r=E('mushafReader'),b=E(ID),c=E(CID),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
   if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin')}
-  if(b)setAttr(b,'aria-pressed',String(on));
+  if(b){setAttr(b,'aria-pressed',String(on));setAttr(b,'aria-busy',String(state.phase!=='active'&&state.phase!=='network-error'&&state.phase!=='native-fallback'));setAttr(b,'title',state.phase==='active'?'عرض الطبعة الأصلية الجديدة':'تجهيز بيانات الطبعة الأصلية الجديدة');}
   if(c){if(c.hidden===on)c.hidden=!on;for(const b of c.querySelectorAll('[data-p228-color]'))setAttr(b,'aria-pressed',String(b.dataset.p228Color===palette));}
   return on;
  }
@@ -44,6 +44,7 @@
  }
  async function choose(){
   if(busy||!inReader())return false;
+  if(state.phase!=='active'){if(!loading&&state.phase!=='pending')prepare();schedulePanel();lastError='resources-not-ready';return false;}
   const api=w.__BASAIR_P189_NATIVE_TOOLS__;
   if(!api||typeof api.select!=='function'){lastError='native-print-api-unavailable';return false}
   const token=++epoch;busy=true;lastError='';
@@ -65,7 +66,7 @@
   b=d.createElement('button');b.type='button';b.id=ID;
   b.className=Array.from(target.original?.classList||[]).filter(x=>!['on','active','selected','p188PrintSelected'].includes(x)).join(' ');
   b.textContent='الأصلية الجديدة';b.setAttribute('aria-label','الطبعة الأصلية الجديدة');
-  b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(!await choose())w.alert('تعذر فتح الطبعة الأصلية الجديدة عبر محرك القراءة الأصلي. تحقق من توقف المتابعة وتنزيل الصفحة.')});
+  b.addEventListener('click',async e=>{e.preventDefault();e.stopPropagation();if(!await choose()&&state.phase==='active')w.alert('تعذر فتح الطبعة الأصلية الجديدة عبر محرك القراءة الأصلي. تحقق من توقف المتابعة وتنزيل الصفحة.')});
   c=d.createElement('div');c.id=CID;c.setAttribute('role','group');c.setAttribute('aria-label','ألوان الطبعة الأصلية الجديدة');c.dir='rtl';
   const heading=d.createElement('div');heading.className='p228PaletteTitle';heading.textContent='ألوان الطبعة الجديدة';c.appendChild(heading);
   for(const [value,label] of [['green','زمردي'],['blue','أزرق ملكي'],['brown','بني ذهبي']]){const o=d.createElement('button');o.type='button';o.dataset.p228Color=value;o.setAttribute('aria-pressed',String(value===palette));const swatch=d.createElement('span');swatch.className='p228Swatch';swatch.setAttribute('aria-hidden','true');const name=d.createElement('span');name.textContent=label;o.append(swatch,name);o.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();color(value)});c.appendChild(o)}
@@ -88,9 +89,9 @@
   state.attempts++;
   try{
    if(w.__BASAIR_B345_SEQUENCE__?.state.installed&&w.__BASAIR_P189_NATIVE_TOOLS__&&api?.start(bundle,load)){
-    enableEdition();state.phase='active';schedulePanel();return;
+    state.phase='active';w.__BASAIR_P228_NATIVE__?.mount();schedulePanel();return;
    }
-  }catch(e){api?.stop();state.error=String(e?.message||e);state.phase='native-fallback';return;}
+  }catch(e){api?.stop();state.error=String(e?.message||e);state.phase='native-fallback';w.__BASAIR_P228_NATIVE__?.mount();schedulePanel();return;}
   if(state.attempts<80){state.phase='pending';w.setTimeout(attempt,250);}
   else {state.phase='native-fallback';schedulePanel();}
  }
@@ -107,7 +108,7 @@
   panel.querySelector('button').hidden=!(state.phase==='network-error'||s.phase==='network-error'||state.phase==='native-fallback');
  }
  let panelQueued=false;
- function schedulePanel(){if(panelQueued)return;panelQueued=true;requestAnimationFrame(()=>{panelQueued=false;statusPanel()})}
+ function schedulePanel(){if(panelQueued)return;panelQueued=true;requestAnimationFrame(()=>{panelQueued=false;w.__BASAIR_P228_NATIVE__?.mount();statusPanel()})}
  async function prepare(){
   if(loading||state.phase==='active')return;loading=true;state.phase='preparing';state.error='';schedulePanel();
   try{bundle=await resources.prepare();state.attempts=0;attempt()}catch(e){state.error=String(e?.message||e);state.phase='network-error'}finally{loading=false;schedulePanel()}
@@ -115,5 +116,6 @@
  w.addEventListener('basair-p230-resources',schedulePanel);
  w.addEventListener('online',()=>{if(state.phase==='network-error')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
  d.addEventListener('click',schedulePanel,true);
+ enableEdition();
  prepare();
 })(window,document);
