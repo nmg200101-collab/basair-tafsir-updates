@@ -86,7 +86,7 @@
    trim.style.setProperty('visibility','var(--p233-frame-visibility,hidden)','important');
    // The only tinted pixels are outside the verified reading rectangle.
    // No surah words, verse markers or reading-area pixels are covered.
-   const x=ordinary?18/profile.width*100:3.5,top=ordinary?94/profile.height*100:3.5,bottom=ordinary?5:3.5;
+   const x=ordinary?18/profile.width*100:3.5,top=ordinary?98/profile.height*100:3.5,bottom=ordinary?5:3.5;
    const X=100-x,B=100-bottom;
    trim.style.clipPath='polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,'+
      x+'% '+top+'%,'+x+'% '+B+'%,'+X+'% '+B+'%,'+X+'% '+top+'%,'+x+'% '+top+'%)';
