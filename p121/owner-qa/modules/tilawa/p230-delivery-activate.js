@@ -175,11 +175,34 @@
  if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
 })(window,document);
 }
+ // The native P94.2 guide uses a primitive-number check to decide whether it
+ // owns page anchoring. Here it may draw the guide but may not rewrite the
+ // new edition's audio clock; B345 still owns numeric scrolling, manual
+ // placement and exact-ayah retargeting. Keep other routes byte-equivalent.
+ const anchorOwners=new WeakSet();
+ function isolatePrintedGuide(){
+  const s=w.__BASAIR_B345_SEQUENCE__?.state;
+  if(!s||anchorOwners.has(s))return;
+  const prop='printAnchorVisual',desc=Object.getOwnPropertyDescriptor(s,prop);
+  if(!desc?.configurable||!desc.writable||typeof desc.value!=='number')return;
+  let value=desc.value,boxed=Object.freeze(new Number(value));
+  Object.defineProperty(s,prop,{configurable:desc.configurable,enumerable:desc.enumerable,
+   get(){
+    const r=d.getElementById('mushafReader');
+    if(s.running&&s.mode==='audio'&&s.scaleMode==='normal'&&s.printEditionAtStart==='original'&&
+       !s.exactAyahAudio&&!s.rasterTimedFollow&&!s.specialReciter&&r?.hasAttribute('data-p228-skin')&&
+       d.body?.classList.contains('reader-active')&&!d.body.classList.contains('stableDigital'))return boxed;
+    return value;
+   },
+   set(next){if(typeof next!=='number'||!Number.isFinite(next))return;if(next!==value){value=next;boxed=Object.freeze(new Number(value));}}
+  });
+  anchorOwners.add(s);
+ }
  function attempt(){
   state.attempts++;
   try{
    if(w.__BASAIR_B345_SEQUENCE__?.state.installed&&w.__BASAIR_P189_NATIVE_TOOLS__&&api?.start(bundle,load)){
-    state.phase='active';w.__BASAIR_P228_NATIVE__?.mount();schedulePanel();return;
+    state.phase='active';isolatePrintedGuide();w.__BASAIR_P228_NATIVE__?.mount();schedulePanel();return;
    }
   }catch(e){api?.stop();state.error=String(e?.message||e);state.phase='native-fallback';w.__BASAIR_P228_NATIVE__?.mount();schedulePanel();return;}
   if(state.attempts<80){state.phase='pending';w.setTimeout(attempt,250);}
