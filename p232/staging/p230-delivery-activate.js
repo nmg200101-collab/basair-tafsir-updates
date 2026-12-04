@@ -133,11 +133,13 @@
   reflect();if(!inReader())return false;
   if(!panelError&&state.phase!=='network-error')warm();
   const target=group();if(!target){E(ID)?.remove();E(CID)?.remove();return false;}
-  const [b,c]=[E(ID),E(CID)];
-  if(b?.parentElement===target.g&&c===target.g.nextElementSibling)return true;
-  b?.remove();c?.remove();
-  const fresh=controls(ID,CID,target.original);
-  target.g.append(fresh[0]);target.g.after(fresh[1]);reflect();return true
+  let b=E(ID),c=E(CID);
+  const box=target.g.parentElement;
+  if(b?.parentElement===target.g&&c?.parentElement===box)return true;
+  if(!b||!c){b?.remove();c?.remove();[b,c]=controls(ID,CID,target.original);}
+  if(b.parentElement!==target.g)target.g.append(b);
+  if(c.parentElement!==box)box.append(c);
+  reflect();return true
  }
  function queue(){if(disposed||scheduled)return;scheduled=true;const run=()=>{scheduled=false;mount()};if(w.requestAnimationFrame)w.requestAnimationFrame(run);else w.setTimeout(run,0)}
  function oldCard(t){return t?.closest?.(sel('original')+','+sel('tajwid')+','+sel('blue'))}
