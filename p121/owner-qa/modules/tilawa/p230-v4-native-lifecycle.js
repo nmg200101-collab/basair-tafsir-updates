@@ -101,7 +101,7 @@
   for(const img of c.r.querySelectorAll(sel)){
    if(!eligible(img,c)||live.has(img)||pending.has(img))continue;
    const row=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
-   const e=row?.compose?{...row,profile:{...row.profile,wideFrame:true,calmFrame:true,width:row.profile.width+80,x:row.profile.x+40}}:row;
+   const e=row?.compose&&row.page===3?{...row,profile:{...row.profile,approvedReference:true}}:row;
    if(!e||failed.get(img)===sig)continue;
    const retry=retries.get(img);if(retry?.sig===sig&&Date.now()<retry.until)continue;
    attach(img,c,e,sig);
