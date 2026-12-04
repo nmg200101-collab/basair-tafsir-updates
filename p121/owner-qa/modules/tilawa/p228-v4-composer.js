@@ -72,10 +72,23 @@
    const canvas=d.createElement('canvas');canvas.width=g.width;canvas.height=H;
    const ctx=canvas.getContext('2d',{willReadFrequently:true});if(!ctx)return null;
    ctx.fillStyle='#fff';ctx.fillRect(0,0,g.width,H);
+   if(profile.calmFrame){
+    // Draw only the outer frame. The signed template and source are still verified.
+    const ink='#07583c', trim='#af9153';
+    ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.strokeRect(2,2,g.width-4,H-4);
+    ctx.strokeStyle=trim;ctx.lineWidth=1;ctx.strokeRect(8.5,8.5,g.width-17,H-17);
+    ctx.fillStyle='#f4f0e3';ctx.fillRect(10,10,g.width-20,71);ctx.fillRect(10,1183,g.width-20,41);
+    ctx.strokeStyle=trim;ctx.beginPath();ctx.moveTo(10,81.5);ctx.lineTo(g.width-10,81.5);ctx.moveTo(10,1182.5);ctx.lineTo(g.width-10,1182.5);ctx.stroke();
+    ctx.fillStyle=ink;
+    for(const cx of [140*g.width/W,585*g.width/W]){
+     if(ctx.roundRect){ctx.beginPath();ctx.roundRect(cx-38,23,76,45,8);ctx.fill()}else ctx.fillRect(cx-38,23,76,45);
+    }
+   }else{
    ctx.drawImage(bg,0,0,W,98,0,0,g.width,98);
    ctx.drawImage(bg,0,1170,W,64,0,1170,g.width,64);
    ctx.drawImage(bg,0,98,18,1072,0,98,18,1072);
    ctx.drawImage(bg,707,98,18,1072,g.width-18,98,18,1072);
+   }
    ctx.drawImage(im,65,67,677,1072,g.x,Y,677,1072);
    for(const [spans,from,to] of [[g.l,0,g.x-65],[g.r,742,g.x+677]])for(const [lo,hi] of spans)ctx.drawImage(im,from,Y-31+lo,65,hi-lo,to,Y+lo,65,hi-lo);
    const q=ctx.getImageData(g.x,Y,677,1072),before=new Uint8ClampedArray(q.data);cleanPaper(q.data);ctx.putImageData(q,g.x,Y);
