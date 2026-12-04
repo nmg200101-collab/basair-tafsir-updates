@@ -25,7 +25,7 @@
   rejections.delete(img);
   const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false}=options||{},host=img.parentElement;
   if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
-  if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return false;
+  if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return reject(img,'layout: image host not ready');
   const originalSrc=img.currentSrc||img.src;
   if(await hash(await (await w.fetch(originalSrc)).blob())!==sourceHash||await hash(blob)!==asset.sha256)return false;
   let rebuilt=null;
@@ -52,7 +52,8 @@
   function sync(){
    if((sourceRouteRequired&&!w.__BASAIR_P228_SOURCE_ROUTE__?.active())||!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
    const st=w.getComputedStyle(img),mode=st.objectFit;
-   if(!['fill','contain','scale-down'].includes(mode)||!['50% 50%','center center'].includes(st.objectPosition)||!img.offsetWidth||!img.offsetHeight)return false;
+   if(!['fill','contain','scale-down'].includes(mode)||!['50% 50%','center center'].includes(st.objectPosition))return reject(img,'unsupported image fit');
+   if(!img.offsetWidth||!img.offsetHeight)return reject(img,'layout: image box not ready');
    const bw=img.offsetWidth,bh=img.offsetHeight,src=fit(profile.sourceWidth,profile.sourceHeight,bw,bh,mode==='fill'?'fill':'contain'),dst=fit(profile.width,profile.height,bw,bh,'contain');
    if(!src||!dst)return false;
    src.x+=img.offsetLeft;src.y+=img.offsetTop;dst.x+=img.offsetLeft;dst.y+=img.offsetTop;
@@ -62,18 +63,18 @@
    // R33 printed follow owns its ayah highlights and has no static word layer.
    // Only allow the explicit native original follow shell; static contract stays strict.
    const follow=host.matches('.r33PrintShell[data-print-edition="original"]')&&img.matches('img.r33PrintImage');
-   if(!layers.some(n=>n.matches('.ayahHitLayer'))||(!follow&&!layers.some(n=>n.matches('.stableWordLayer'))))return false;
+   if(!layers.some(n=>n.matches('.ayahHitLayer'))||(!follow&&!layers.some(n=>n.matches('.stableWordLayer'))))return reject(img,'layout: native layers not ready');
    // Native replacement or removal invalidates previous hit-node binding.
-   if([...q.layers.keys()].some(n=>!layers.includes(n)))return false;
+   if([...q.layers.keys()].some(n=>!layers.includes(n)))return reject(img,'layout: native layers replaced');
    for(const n of layers){
-    if(n.offsetParent!==host)return false;
+    if(n.offsetParent!==host)return reject(img,'layout: '+n.className+' offset parent not ready');
     if(wordGeometry&&n.matches('.ayahHitLayer')){
      if(!q.exactAyahs){
       const api=w.__BASAIR_P228_EXACT_AYAHS__,rows=api?.prepare(wordGeometry,profile,sourceHash);
       const a=api?.install(n,rows,follow);if(!a)return reject(img,'exact ayah geometry rejected');
       q.exactAyahs=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
      }
-     if(!q.exactAyahs.sync(dst))return false;
+     if(!q.exactAyahs.sync(dst))return reject(img,'layout: ayah layer replaced');
      continue;
     }
     if(wordGeometry&&n.matches('.stableWordLayer')){
@@ -82,7 +83,7 @@
       const a=api?.install(n,rows);if(!a)return reject(img,'exact word geometry rejected');
       q.exactWords=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
      }
-     if(!q.exactWords.sync(dst))return false;
+     if(!q.exactWords.sync(dst))return reject(img,'layout: word layer replaced');
      continue;
     }
     if(!q.layers.has(n)){

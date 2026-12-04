@@ -9,8 +9,9 @@
  const positive=n=>Number.isInteger(n)&&n>=1&&n<=604;
  const hashOK=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h);
  let catalog=new Map(),provider=null,observer=null,queued=false,running=false,serial=0;
- const live=new Map(),pending=new Map(),failed=new WeakMap();
- const stats={mounted:0,restored:0,failures:0,skipped:0};
+ const live=new Map(),pending=new Map(),failed=new WeakMap(),retries=new WeakMap(),retryTimers=new Set();
+ const retryLimit=5;
+ const stats={mounted:0,restored:0,failures:0,skipped:0,layoutRetries:0};
  const recentFailures=[];
  function pageOf(img){return Number(img.getAttribute('data-mushaf-page')||img.parentElement?.getAttribute('data-r33-print-page'))}
  function context(){
@@ -66,8 +67,21 @@
    if(!ok)throw Error(w.__BASAIR_P228_V4_SURFACE__.failure?.(img)||'surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
-   live.set(img,sig);stats.mounted++;
-  }catch(err){failed.set(img,sig);stats.failures++;recentFailures.push({page:pageOf(img),palette:c.color,reason:String(err?.message||err),connected:img.isConnected,routeActive:!!w.__BASAIR_P228_SOURCE_ROUTE__?.active()});if(recentFailures.length>12)recentFailures.shift()}
+   retries.delete(img);live.set(img,sig);stats.mounted++;
+  }catch(err){
+   const reason=String(err?.message||err),now=context();
+   if(generation!==serial||!eligible(img,now)||signature(img,now)!==sig)return;
+   // A native renderer may finish layout after the first image load event.
+   // Retry only known layout failures, never a hash, source, or identity rejection.
+   const prev=retries.get(img),attempt=prev?.sig===sig?prev.attempt+1:1;
+   if(reason.startsWith('layout: ')&&attempt<=retryLimit){
+    const delay=100*Math.pow(2,attempt-1);
+    retries.set(img,{sig,attempt,until:Date.now()+delay});stats.layoutRetries++;
+    const timer=w.setTimeout(()=>{retryTimers.delete(timer);if(generation===serial)queue()},delay);
+    retryTimers.add(timer);return;
+   }
+   failed.set(img,sig);stats.failures++;recentFailures.push({page:pageOf(img),palette:c.color,reason,connected:img.isConnected,routeActive:!!w.__BASAIR_P228_SOURCE_ROUTE__?.active(),attempt});if(recentFailures.length>12)recentFailures.shift()
+  }
   finally{pending.delete(img);queue()}
  }
  function scan(){
@@ -80,12 +94,14 @@
    if(!eligible(img,c)||live.has(img)||pending.has(img))continue;
    const e=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
    if(!e||failed.get(img)===sig)continue;
+   const retry=retries.get(img);if(retry?.sig===sig&&Date.now()<retry.until)continue;
    attach(img,c,e,sig);
   }
  }
  function queue(){if(!running||queued)return;queued=true;w.requestAnimationFrame(()=>{queued=false;if(running)scan()})}
  function stop(){
   running=false;serial++;observer?.disconnect();observer=null;
+  for(const timer of retryTimers)w.clearTimeout(timer);retryTimers.clear();
   d.removeEventListener('load',queue,true);w.removeEventListener('resize',queue);
   for(const img of [...live.keys()])restore(img);catalog.clear();provider=null;
  }
