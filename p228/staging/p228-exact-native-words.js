@@ -79,7 +79,10 @@
     undo.push(()=>{n.style.cssText=css;if(anchor.parentNode)anchor.replaceWith(n)});
     wrapper.appendChild(n);
     n.style.setProperty('z-index',String(plan.levels[i]),'important');
-    if(plan.clips[i])n.style.setProperty('clip-path','polygon('+plan.clips[i].map(([x,y])=>(x*100).toFixed(8)+'% '+(y*100).toFixed(8)+'%').join(',')+')','important');
+    // Native word styling may expose a painted/interactive descendant or pseudo
+    // element beyond its registered rectangle. Clip every hit node to its
+    // actual border box, retaining the polygon for mutual centre coverage.
+    n.style.setProperty('clip-path',plan.clips[i]?'polygon('+plan.clips[i].map(([x,y])=>(x*100).toFixed(8)+'% '+(y*100).toFixed(8)+'%').join(',')+')':'inset(0)','important');
     for(const [k,v] of Object.entries({position:'absolute',display:'block',transform:'none',margin:'0',padding:'0',color:'transparent',pointerEvents:'auto',boxSizing:'border-box',minWidth:'0',minHeight:'0',maxWidth:'none',maxHeight:'none',left:rect[0]*100+'%',top:rect[1]*100+'%',width:rect[2]*100+'%',height:rect[3]*100+'%'}))n.style.setProperty(k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase()),v,'important');
    }
    layer.appendChild(wrapper);
