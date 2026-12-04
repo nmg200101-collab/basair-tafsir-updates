@@ -98,13 +98,28 @@
 
  let loading=false;
  function statusPanel(){
-  const root=d.getElementById('v181FontPrimary');if(!root)return;
+  const root=d.getElementById('v181FontPrimary'),reader=d.getElementById('mushafReader');
   let panel=d.getElementById('p230ResourceStatus');
   const s=resources.status(),needs=state.phase!=='active'||s.pending>0||s.phase==='network-error'||s.phase==='retrying';
-  if(!needs){panel?.remove();return}
-  if(!panel){panel=d.createElement('div');panel.id='p230ResourceStatus';panel.style.cssText='padding:9px;flex-basis:100%;grid-column:1/-1;font:inherit;border:1px solid currentColor;border-radius:8px';const msg=d.createElement('div');msg.dataset.p230Message='1';panel.appendChild(msg);const btn=d.createElement('button');btn.type='button';btn.textContent='إعادة محاولة تجهيز الطبعة';btn.addEventListener('click',()=>{if(state.phase!=='active')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});panel.appendChild(btn);root.appendChild(panel)}
+  const toolsOpen=root&&(root.getAttribute('data-rc20-open')??'1')==='1'&&
+    !root.closest('[hidden],[aria-hidden="true"]')&&root.getClientRects().length>0;
+  const reading=d.body?.classList.contains('reader-active')&&reader?.classList.contains('active');
+  if(!needs||!toolsOpen||!reading){panel?.remove();return}
+  if(!panel){
+   panel=d.createElement('div');panel.id='p230ResourceStatus';panel.dir='rtl';
+   // This reader's settings scroller can clip children beyond its viewport.
+   // Mount the actionable alert directly in the viewport, not in that scroller.
+   panel.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2147482000;box-sizing:border-box;max-width:480px;margin-inline:auto;padding:10px 12px;border:1px solid #c8bb94;border-radius:10px;background:#fff9e8;color:#29251b;box-shadow:0 3px 14px #0003;font:inherit;line-height:1.5;overflow-wrap:anywhere';
+   const msg=d.createElement('div');msg.dataset.p230Message='1';msg.setAttribute('role','status');panel.appendChild(msg);
+   const btn=d.createElement('button');btn.type='button';btn.textContent='إعادة محاولة تجهيز الطبعة';
+   btn.style.cssText='box-sizing:border-box;width:100%;min-height:44px;margin-top:6px;padding:4px 8px;border-radius:7px;border:1px solid #665a37;background:#f0e5c4;color:#29251b;font:inherit;white-space:normal';
+   btn.addEventListener('click',()=>{if(state.phase!=='active')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
+   panel.appendChild(btn);d.body.appendChild(panel);
+  }
   const pct=s.total?Math.min(100,Math.round(s.received/s.total*100)):0;
-  panel.querySelector('[data-p230-message]').textContent=state.phase==='network-error'||s.phase==='network-error'?'تعذر تجهيز بعض بيانات الطبعة. المحفوظ يبقى متاحًا؛ أعد المحاولة.':s.pending?'جارٍ تجهيز بيانات الطبعة الجديدة: '+pct+'٪ (القراءة العادية متاحة)':'تهيئة الطبعة الأصلية الجديدة…';
+  const msg=panel.querySelector('[data-p230-message]');
+  const message=state.phase==='network-error'||s.phase==='network-error'?'تعذر تجهيز بعض بيانات الطبعة. المحفوظ يبقى متاحًا؛ أعد المحاولة.':s.pending?'جارٍ تجهيز بيانات الطبعة الجديدة: '+pct+'٪ (القراءة العادية متاحة)':'تهيئة الطبعة الأصلية الجديدة…';
+  if(msg.textContent!==message)msg.textContent=message;
   panel.querySelector('button').hidden=!(state.phase==='network-error'||s.phase==='network-error'||state.phase==='native-fallback');
  }
  let panelQueued=false;
@@ -116,6 +131,7 @@
  w.addEventListener('basair-p230-resources',schedulePanel);
  w.addEventListener('online',()=>{if(state.phase==='network-error')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
  d.addEventListener('click',schedulePanel,true);
+ new w.MutationObserver(schedulePanel).observe(d.body,{subtree:true,attributes:true,attributeFilter:['data-rc20-open','aria-hidden']});
  enableEdition();
  prepare();
 })(window,document);
