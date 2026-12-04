@@ -45,8 +45,8 @@
   if(target?.original){
    const b=target.original;
    if(on){
-    b.dataset.p232Suppressed='1';setAttr(b,'aria-pressed','false');
-    b.classList.remove('on','p188PrintSelected');
+    if(!b.dataset.p232Suppressed)b.dataset.p232Suppressed='1';setAttr(b,'aria-pressed','false');
+    if(b.classList.contains('on')||b.classList.contains('p188PrintSelected'))b.classList.remove('on','p188PrintSelected');
    }else if(b.dataset.p232Suppressed){
     delete b.dataset.p232Suppressed;
     const picked=nativeOriginal();setAttr(b,'aria-pressed',String(picked));
