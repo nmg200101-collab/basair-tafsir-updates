@@ -26,7 +26,7 @@
 /* The new edition must never be represented by a frame from the previous edition. */
 #mushafReader[data-p233-edition] .localPageStage>img[data-mushaf-page],
 #mushafReader[data-p233-edition] .continuousImagePage>img[data-mushaf-page],
-#mushafReader[data-p233-edition] .r33PrintShell[data-print-edition="original"]>.r33PrintImage{opacity:0!important;outline:0!important}
+#mushafReader[data-p233-edition] .r33PrintShell[data-print-edition="original"]>.r33PrintImage{visibility:hidden!important;outline:0!important}
 #mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage)>.stableFrame{visibility:hidden!important}
 #mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage):not(:has(>.p228V4NativeSurface))>:is(.ayahHitLayer,.stableWordLayer){visibility:hidden!important;pointer-events:none!important}
 #mushafReader[data-p228-skin="green"] .p233EditionTrim{visibility:hidden!important}

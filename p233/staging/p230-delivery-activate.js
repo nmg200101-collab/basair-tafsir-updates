@@ -35,7 +35,7 @@
  function reflect(){
   const r=E('mushafReader'),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
   if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin');
-   if((selected||busy)&&active()&&nativeOriginal())setAttr(r,'data-p233-edition','1');else if(r.hasAttribute('data-p233-edition'))r.removeAttribute('data-p233-edition');
+   if(inReader()&&(busy||selected&&active()&&nativeOriginal()))setAttr(r,'data-p233-edition','1');else if(r.hasAttribute('data-p233-edition'))r.removeAttribute('data-p233-edition');
   }
   const surface=readerImage()?.parentElement?.querySelector('.p228V4NativeSurface');
   const main=E(ID),target=main&&group();
