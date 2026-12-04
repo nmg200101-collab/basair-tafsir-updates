@@ -44,7 +44,7 @@
  }
  async function choose(){
   if(busy||!inReader())return false;
-  if(state.phase!=='active'){if(!loading&&state.phase!=='pending')prepare();schedulePanel();lastError='resources-not-ready';return false;}
+  if(state.phase!=='active'){panelDismissed=false;panelRequested=true;if(!loading&&state.phase!=='pending')prepare();schedulePanel();lastError='resources-not-ready';return false;}
   const api=w.__BASAIR_P189_NATIVE_TOOLS__;
   if(!api||typeof api.select!=='function'){lastError='native-print-api-unavailable';return false}
   const token=++epoch;busy=true;lastError='';
@@ -96,15 +96,15 @@
   else {state.phase='native-fallback';schedulePanel();}
  }
 
- let loading=false;
+ let loading=false,panelDismissed=false,panelRequested=false;
  function statusPanel(){
   const root=d.getElementById('v181FontPrimary'),reader=d.getElementById('mushafReader');
   let panel=d.getElementById('p230ResourceStatus');
   const s=resources.status(),needs=state.phase!=='active'||s.pending>0||s.phase==='network-error'||s.phase==='retrying';
-  const toolsOpen=root&&(root.getAttribute('data-rc20-open')??'1')==='1'&&
-    !root.closest('[hidden],[aria-hidden="true"]')&&root.getClientRects().length>0;
   const reading=d.body?.classList.contains('reader-active')&&reader?.classList.contains('active');
-  if(!needs||!toolsOpen||!reading){panel?.remove();return}
+  const failed=state.phase==='network-error'||s.phase==='network-error'||state.phase==='native-fallback';
+  if(!needs){panel?.remove();panelRequested=false;return}
+  if(!root||!reading||panelDismissed||(!failed&&!panelRequested&&!s.pending)){panel?.remove();return}
   if(!panel){
    panel=d.createElement('div');panel.id='p230ResourceStatus';panel.dir='rtl';
    // This reader's settings scroller can clip children beyond its viewport.
@@ -113,8 +113,11 @@
    const msg=d.createElement('div');msg.dataset.p230Message='1';msg.setAttribute('role','status');panel.appendChild(msg);
    const btn=d.createElement('button');btn.type='button';btn.textContent='إعادة محاولة تجهيز الطبعة';
    btn.style.cssText='box-sizing:border-box;width:100%;min-height:44px;margin-top:6px;padding:4px 8px;border-radius:7px;border:1px solid #665a37;background:#f0e5c4;color:#29251b;font:inherit;white-space:normal';
-   btn.addEventListener('click',()=>{if(state.phase!=='active')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
-   panel.appendChild(btn);d.body.appendChild(panel);
+   btn.addEventListener('click',()=>{panelRequested=true;if(state.phase!=='active')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
+   const hide=d.createElement('button');hide.type='button';hide.textContent='إغلاق التنبيه';
+   hide.style.cssText='min-height:40px;margin-top:4px;border:0;background:none;color:inherit;font:inherit;text-decoration:underline';
+   hide.addEventListener('click',()=>{panelDismissed=true;panelRequested=false;panel.remove()});
+   panel.appendChild(btn);panel.appendChild(hide);d.body.appendChild(panel);
   }
   const pct=s.total?Math.min(100,Math.round(s.received/s.total*100)):0;
   const msg=panel.querySelector('[data-p230-message]');
@@ -131,7 +134,7 @@
  w.addEventListener('basair-p230-resources',schedulePanel);
  w.addEventListener('online',()=>{if(state.phase==='network-error')prepare();else w.__BASAIR_P228_V4_LIFECYCLE__?.retryNetwork()});
  d.addEventListener('click',schedulePanel,true);
- new w.MutationObserver(schedulePanel).observe(d.body,{subtree:true,attributes:true,attributeFilter:['data-rc20-open','aria-hidden']});
+ new w.MutationObserver(schedulePanel).observe(d.body,{subtree:true,attributes:true,attributeFilter:['class','data-rc20-open','aria-hidden']});
  enableEdition();
  prepare();
 })(window,document);
