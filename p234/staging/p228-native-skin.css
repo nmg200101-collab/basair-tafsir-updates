@@ -47,3 +47,12 @@
 #mushafReader[data-p233-edition] .p234VerifiedTrim{
  z-index:3!important;visibility:var(--p233-frame-visibility,hidden)!important;filter:var(--p233-frame-filter,none)!important;
 }
+
+/* V695's old cyan wrapper is outside the page stage. Keep one frame only. */
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage{
+ border-color:transparent!important;outline:none!important;box-shadow:none!important;background-color:#f8f5ec!important;
+}
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage::before,
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage::after{
+ content:none!important;animation:none!important;transition:none!important;
+}
