@@ -18,7 +18,7 @@
   const r=d.getElementById('mushafReader'),b=d.body,color=r?.getAttribute('data-p228-skin');
   if(!running||!r||!b?.classList.contains('reader-active')||b.classList.contains('stableDigital')||!paletteNames.includes(color)||['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))return null;
   try{if(w.localStorage.getItem('stableFont')!=='original'||!['original','muallam'].includes(w.localStorage.getItem('v129PrintMode')))return null}catch(_){return null}
-  return {r,color};
+  return {r,color:'green'};
  }
  // Actual hafs-wasat raster ranges differ from V695 native hit identities on
  // 36 pages identified by the source companion CSV. See p228-source-page-boundaries-580-604.json.
@@ -58,7 +58,7 @@
      if(!blob)throw Error('composition rejected');
      const sha256=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
      asset={status:'reviewed',sha256};
-     composed.set(cacheKey,{blob,asset});if(composed.size>8)composed.delete(composed.keys().next().value);
+     composed.set(cacheKey,{blob,asset});if(composed.size>12)composed.delete(composed.keys().next().value);
     }
    }else blob=await provider(e);
    const now=context();
@@ -69,7 +69,7 @@
    // Old QA callers with no catalog keep the previous explicitly tested route.
    const wordGeometry=wordCatalog?.pages?.[e.page-1];
    if(wordCatalog&&(wordCatalog.schema!=='p228-source-word-catalog-v1'||wordGeometry?.page!==e.page||wordGeometry.sourceSha256!==e.sourceHash))throw Error('source word catalog identity mismatch');
-   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,sourceRouteRequired:!nativePageIdentityCompatible(e.page)});
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,trimDecoration:true,ordinary:e.compose,sourceRouteRequired:!nativePageIdentityCompatible(e.page)});
    if(!ok)throw Error(w.__BASAIR_P228_V4_SURFACE__.failure?.(img)||'surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
@@ -100,7 +100,8 @@
   if(!c)return;
   for(const img of c.r.querySelectorAll(sel)){
    if(!eligible(img,c)||live.has(img)||pending.has(img))continue;
-   const e=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
+   const row=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
+   const e=row?.compose?{...row,profile:{...row.profile,wideFrame:true,width:row.profile.width+80,x:row.profile.x+40}}:row;
    if(!e||failed.get(img)===sig)continue;
    const retry=retries.get(img);if(retry?.sig===sig&&Date.now()<retry.until)continue;
    attach(img,c,e,sig);

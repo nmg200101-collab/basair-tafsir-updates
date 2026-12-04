@@ -22,3 +22,12 @@
 /* Fail closed if an external renderer moves the control outside native settings. */
 #p228Palette:not(#v14PrintQuick *){display:none!important}
 #p228Palette[hidden]{display:none!important}
+
+/* The new edition must never be represented by a frame from the previous edition. */
+#mushafReader[data-p233-edition] img[data-mushaf-page],
+#mushafReader[data-p233-edition] .r33PrintShell[data-print-edition="original"] .r33PrintImage{visibility:hidden!important;outline:0!important}
+#mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage)>.stableFrame{visibility:hidden!important}
+#mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage):not(:has(>.p228V4NativeSurface))>:is(.ayahHitLayer,.stableWordLayer){visibility:hidden!important;pointer-events:none!important}
+#mushafReader[data-p228-skin="green"] .p233EditionTrim{visibility:hidden!important}
+#mushafReader[data-p228-skin="blue"] .p233EditionTrim{filter:hue-rotate(55deg) saturate(.9)}
+#mushafReader[data-p228-skin="brown"] .p233EditionTrim{filter:hue-rotate(-125deg) saturate(.78)}
