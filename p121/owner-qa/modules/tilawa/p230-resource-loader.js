@@ -52,13 +52,13 @@
   return JSON.parse(s.slice(prefix.length,-suffix.length))
  }
  async function prepare(){
-  const catalog=parseJSON(await bytes('p228-delivery-catalog.js'),'__BASAIR_P228_SOURCE_WORD_CATALOG__');
-  const bundle=parseJSON(await bytes('p228-delivery-bundle.js'),'__BASAIR_P228_DELIVERY_BUNDLE__');
+  const [rawCatalog,rawBundle]=await Promise.all([bytes('p228-delivery-catalog.js'),bytes('p228-delivery-bundle.js')]);
+  const catalog=parseJSON(rawCatalog,'__BASAIR_P228_SOURCE_WORD_CATALOG__');
+  const bundle=parseJSON(rawBundle,'__BASAIR_P228_DELIVERY_BUNDLE__');
   if(catalog?.schema!=='p228-source-word-catalog-v1'||catalog.pages?.length!==604||bundle?.schema!=='p228-complete-edition-v1'||bundle.status!=='reviewed'||bundle.pages?.length!==604)throw Error('signed catalog schema mismatch');
   w.__BASAIR_P228_SOURCE_WORD_CATALOG__=catalog;w.__BASAIR_P228_DELIVERY_BUNDLE__=bundle;return bundle
  }
- async function image(entry){
-  const name=entry.path;
+ async function decodeImage(name){
   if(!/^(opening-[12]|ordinary-blank)-(green|blue|brown)\.png$/.test(name))throw Error('invalid image name');
   const raw=decoder.decode(await bytes('p228-data-'+name+'.js'));
   const prefix='(function(w){"use strict";const store=w.__BASAIR_P228_IMAGE_DATA__||(w.__BASAIR_P228_IMAGE_DATA__=Object.create(null));store['+JSON.stringify(name)+']=';const suffix=';})(window);\n';
@@ -67,5 +67,15 @@
   const binary=atob(s),out=new Uint8Array(binary.length);for(let i=0;i<out.length;i++)out[i]=binary.charCodeAt(i);
   return new Blob([out],{type:'image/png'})
  }
- w.__BASAIR_P230_RESOURCES__=Object.freeze({prepare,image,status:()=>({...state,pending:pending.size,verified:memory.size})});
+ const images=new Map();
+ function image(entry){
+  const name=entry.path;
+  if(images.has(name))return images.get(name);
+  const job=decodeImage(name).catch(err=>{if(images.get(name)===job)images.delete(name);throw err});
+  images.set(name,job);
+  if(images.size>4)images.delete(images.keys().next().value);
+  return job;
+ }
+ const pageAsset=(page,palette)=>image({path:(page<=2?'opening-'+page:'ordinary-blank')+'-'+palette+'.png'});
+ w.__BASAIR_P230_RESOURCES__=Object.freeze({prepare,image,pageAsset,status:()=>({...state,pending:pending.size,verified:memory.size})});
 })(window,document);
