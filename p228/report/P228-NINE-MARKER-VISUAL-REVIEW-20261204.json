@@ -1,0 +1,135 @@
+{
+  "status": "visual-resolution-of-nine-count-discrepancies-not-full-release-certification",
+  "sourceArtifact": 15813226878,
+  "auditRun": 47273700354,
+  "fallbackRun": 47275923813,
+  "decision": "Retain original candidate plaque bands; reject full-side fallback as production visual because it duplicates the original border within V4.",
+  "pages": [
+    {
+      "page": 272,
+      "side": "left",
+      "bands": [
+        [
+          671,
+          843
+        ]
+      ],
+      "contents": [
+        "sajda and hizb 28 combined"
+      ]
+    },
+    {
+      "page": 293,
+      "side": "right",
+      "bands": [
+        [
+          333,
+          481
+        ],
+        [
+          753,
+          901
+        ]
+      ],
+      "contents": [
+        "sajda",
+        "sakt on alif iwaja"
+      ]
+    },
+    {
+      "page": 309,
+      "side": "right",
+      "bands": [
+        [
+          456,
+          628
+        ]
+      ],
+      "contents": [
+        "sajda and three quarters hizb 31 combined"
+      ]
+    },
+    {
+      "page": 334,
+      "side": "left",
+      "bands": [
+        [
+          456,
+          627
+        ]
+      ],
+      "contents": [
+        "sajda and quarter hizb 34 combined"
+      ]
+    },
+    {
+      "page": 379,
+      "side": "right",
+      "bands": [
+        [
+          306,
+          478
+        ]
+      ],
+      "contents": [
+        "sajda and three quarters hizb 38 combined"
+      ]
+    },
+    {
+      "page": 443,
+      "side": "right",
+      "bands": [
+        [
+          754,
+          903
+        ]
+      ],
+      "contents": [
+        "sakt on alif"
+      ]
+    },
+    {
+      "page": 567,
+      "side": "right",
+      "bands": [
+        [
+          745,
+          894
+        ]
+      ],
+      "contents": [
+        "sakt on ha maliyah"
+      ]
+    },
+    {
+      "page": 578,
+      "side": "left",
+      "bands": [
+        [
+          114,
+          262
+        ]
+      ],
+      "contents": [
+        "sakt on nun"
+      ]
+    },
+    {
+      "page": 588,
+      "side": "left",
+      "bands": [
+        [
+          257,
+          406
+        ]
+      ],
+      "contents": [
+        "sakt on lam"
+      ]
+    }
+  ],
+  "limits": [
+    "Visual inspection of original side strips resolves the nine count anomalies; not a pixel-level proof of all 602 plaque profiles.",
+    "Opening assets, full integration and signing still require evidence."
+  ]
+}
