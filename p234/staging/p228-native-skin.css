@@ -1,0 +1,49 @@
+/* P228 conservative native visual skin. Outline does not affect geometry.
+ * No generated Quran text, no changes to images, scroll owners, hit maps or controls. */
+#mushafReader[data-p228-skin="green"]{--p228-ink:#07583c;--p228-gold:#c4a05c}
+#mushafReader[data-p228-skin="blue"]{--p228-ink:#164770;--p228-gold:#d5bc84}
+#mushafReader[data-p228-skin="brown"]{--p228-ink:#62452e;--p228-gold:#c8a36a}
+#mushafReader[data-p228-skin] .localPageStage>img[data-mushaf-page],
+#mushafReader[data-p228-skin] .continuousImagePage>img[data-mushaf-page],
+#mushafReader[data-p228-skin] .r33PrintShell[data-print-edition="original"]>.r33PrintImage{
+ outline:2px solid var(--p228-ink);outline-offset:-2px;
+}
+#p228NativeEdition{min-width:0;white-space:normal;line-height:1.35}
+#p228NativeEdition[aria-pressed="true"]{background:#e7f2eb;color:#07583c;box-shadow:inset 0 0 0 2px #43876a}
+#v14PrintQuick #p228NativeEdition{border:1px solid #78998a;border-radius:10px;padding:8px 12px;font:inherit}
+#v14PrintQuick #p228Palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:100%;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;padding:8px 0;font:inherit}
+#p228Palette .p228PaletteTitle{grid-column:1/-1;font-size:.92em;font-weight:600;color:inherit}
+#p228Palette button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:7px 3px;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;font:inherit;font-size:.83em;line-height:1.4}
+#p228Palette button[aria-pressed=true]{outline:2px solid #bda16a;outline-offset:-2px;font-weight:700}
+#p228Palette .p228Swatch{display:block;width:100%;height:26px;max-width:76px;border:1px solid #bda16a;border-radius:5px;box-shadow:inset 0 0 0 3px #fff8e8,inset 0 0 0 5px #bda16a}
+#p228Palette [data-p228-color=green] .p228Swatch{background:#07583c}
+#p228Palette [data-p228-color=blue] .p228Swatch{background:#164770}
+#p228Palette [data-p228-color=brown] .p228Swatch{background:#62452e}
+/* Fail closed if an external renderer moves the control outside native settings. */
+#p228Palette:not(#v14PrintQuick *){display:none!important}
+#p228Palette[hidden]{display:none!important}
+
+/* The new edition must never be represented by a frame from the previous edition. */
+#mushafReader[data-p233-edition] img[data-mushaf-page],
+#mushafReader[data-p233-edition] .r33PrintShell[data-print-edition="original"] .r33PrintImage{visibility:hidden!important;outline:0!important}
+#mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage)>.stableFrame{visibility:hidden!important}
+#mushafReader[data-p233-edition] :is(.localPageStage,.continuousImagePage):not(:has(>.p228V4NativeSurface))>:is(.ayahHitLayer,.stableWordLayer){visibility:hidden!important;pointer-events:none!important}
+#mushafReader[data-p228-skin="green"] .p233EditionTrim{visibility:hidden!important}
+#mushafReader[data-p228-skin="blue"] .p233EditionTrim{filter:hue-rotate(55deg) saturate(.9)}
+#mushafReader[data-p228-skin="brown"] .p233EditionTrim{filter:hue-rotate(-125deg) saturate(.78)}
+
+/* Stable paper behind the current verified page. Never paint another page's text. */
+#mushafReader[data-p233-edition]{background-color:#f8f5ec!important}
+#mushafReader[data-p233-edition] .localPageStage{
+ background:#f8f5ec!important;outline:none!important;border-color:transparent!important;box-shadow:none!important;
+}
+#mushafReader[data-p233-edition] .localPageStage::before,
+#mushafReader[data-p233-edition] .localPageStage::after{border-color:transparent!important;box-shadow:none!important;animation:none!important;transition:none!important}
+#mushafReader[data-p233-edition] .p234VerifiedPage{
+ position:absolute!important;inset:0;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;object-fit:contain!important;object-position:center!important;
+ z-index:2!important;pointer-events:none!important;background:transparent!important;visibility:visible!important;
+}
+#mushafReader[data-p233-edition] .p234VerifiedTrim{
+ z-index:3!important;visibility:var(--p233-frame-visibility,hidden)!important;filter:var(--p233-frame-filter,none)!important;
+}
