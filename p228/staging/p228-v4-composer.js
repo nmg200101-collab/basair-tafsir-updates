@@ -18,9 +18,52 @@
   return {title:'سورة '+s.name.replace(/^سورة\s+/,'')+(multi?' + '+ar(m.surahs.length-1):''),leftLabel:multi?'السور':'آياتها',leftValue:ar(multi?m.surahs.length:surahCounts[s.number-1]),rightLabel:multi?'أولها':'ترتيبها',rightValue:ar(s.number),juz:m.juz,page:ar(m.page),multi};
  }
  function cleanPaper(p){let n=0;for(let i=0;i<p.length;i+=4){const lo=Math.min(p[i],p[i+1],p[i+2]),hi=Math.max(p[i],p[i+1],p[i+2]);if(lo>=248&&hi-lo<=5&&p[i+3]===255){p[i]=p[i+1]=p[i+2]=255;n++}}return n}
+ const inks={green:[7,88,60],blue:[22,71,112],brown:[98,69,46]};
+ function cleanFrameOK(p,m){
+  const v=p.cleanFrame;if(!v)return true;
+  const c=w.__BASAIR_P228_SOURCE_WORD_CATALOG__?.pages?.[p.page-1];
+  if(!c||c.sourceSha256!==p.sourceSha256||v.sourceSha256!==p.sourceSha256||v.page!==p.page||v.sideGutters!==false||p.width!==725||p.x!==24||p.leftBands?.length||p.rightBands?.length||!Array.isArray(v.headings)||!Array.isArray(v.markers))return false;
+  const starts=m.surahs.filter(x=>x.first===1);
+  if(starts.length!==v.headings.length)return false;
+  for(const [i,h] of v.headings.entries()){
+   if(!Number.isInteger(h.y0)||!Number.isInteger(h.y1)||h.y0<0||h.y1>1072||h.y1<=h.y0||h.surah!==starts[i].number||h.name!==starts[i].name||typeof h.top!=='boolean'||(i>0&&v.headings[i-1].y1>h.y0))return false;
+   if(c.words.some(([,l,t,r,b])=>Math.floor(t-67)<h.y1&&Math.ceil(b-67)>h.y0))return false;
+   if(h.top!==!c.words.some(([,l,t,r,b])=>Math.floor(t-67)<h.y0))return false;
+  }
+  return v.markers.every(e=>e.type==='sakt'?typeof e.label==='string'&&e.label.length<=40:['quarter','sajda'].includes(e.type)&&Number.isInteger(e.index)&&m.surahs.some(s=>s.number===e.sura&&e.ayah>=s.first&&e.ayah<=s.last));
+ }
+ function reviseHeadings(ctx,g,p,m,palette){
+  const style=p.cleanFrame;if(!style)return;
+  const rgb=inks[palette],color='rgb('+rgb.join(',')+')';
+  for(const h of style.headings){
+   const y=Y+h.y0,height=h.y1-h.y0;
+   if(h.top){
+    ctx.fillStyle='#fff';ctx.fillRect(g.x,y,677,height);
+    // No second title frame. Retain a plain source-verified title only when
+    // it is not already the first surah displayed by the page header.
+    if(h.surah!==m.surahs[0].number){ctx.fillStyle=color;ctx.font='bold 30px serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.fillText('سورة '+h.name,g.x+338.5,y+height/2,650)}
+   }else{
+    const q=ctx.getImageData(g.x,y,677,height),a=q.data;
+    for(let i=0;i<a.length;i+=4){const lo=Math.min(a[i],a[i+1],a[i+2]),hi=Math.max(a[i],a[i+1],a[i+2]);if(hi-lo<=18||lo>=245)continue;const lum=a[i]*.299+a[i+1]*.587+a[i+2]*.114,k=Math.max(0,Math.min(1,(255-lum)/170));for(let j=0;j<3;j++)a[i+j]=Math.round(255-(255-rgb[j])*k)}
+    ctx.putImageData(q,g.x,y);
+   }
+  }
+ }
+ function footerMarks(ctx,g,p,palette){
+  const v=p.cleanFrame;if(!v)return;
+  // Hizb/quarter data stays in the verified catalog, not on the side frame.
+  const labels=v.markers.filter(e=>e.type!=='quarter').map(e=>e.type==='sajda'?'سجدة '+ar(e.ayah):e.label);
+  if(!labels.length)return;
+  const color='rgb('+inks[palette].join(',')+')';
+  ctx.fillStyle='#fff';ctx.fillRect(30,1183,205,42);
+  ctx.strokeStyle=color;ctx.lineWidth=1;ctx.strokeRect(30,1183,205,42);
+  ctx.fillStyle=color;ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='rtl';ctx.font='bold 17px serif';
+  const size=Math.min(2,labels.length);for(let i=0;i<size;i++)ctx.fillText(labels[i],132.5,size===1?1204:1194+i*19,195);
+  if(labels.length>2)throw Error('too many footer markers');
+ }
  async function digest(b){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await b.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('')}
  async function compose({original,template,profile,meta,asset,palette='green'}){
-  if(!profileOK(profile,meta,asset,palette)||!original||!template||!w.Blob||!(original instanceof w.Blob)||!(template instanceof w.Blob)||!w.crypto?.subtle)return null;
+  if(!profileOK(profile,meta,asset,palette)||!cleanFrameOK(profile,meta)||!original||!template||!w.Blob||!(original instanceof w.Blob)||!(template instanceof w.Blob)||!w.crypto?.subtle)return null;
   const m=labels(meta),g=geometry(profile);if(!m||!g||await digest(original)!==profile.sourceSha256||await digest(template)!==asset.sha256)return null;
   let im,bg;
   try{
@@ -48,12 +91,19 @@
     const a=vc.getImageData(from,67+lo,65,hi-lo).data,b=ctx.getImageData(to,Y+lo,65,hi-lo).data;
     if(a.length!==b.length||a.some((v,i)=>v!==b[i]))throw Error('protected margin mismatch');
    }
+   reviseHeadings(ctx,g,profile,meta,palette);
+   if(profile.cleanFrame){
+    const final=ctx.getImageData(g.x,Y,677,1072).data,allowed=new Uint8Array(1072);
+    for(const h of profile.cleanFrame.headings)allowed.fill(1,h.y0,h.y1);
+    for(let i=0;i<final.length;i++)if(!allowed[Math.floor(i/(677*4))]&&final[i]!==after[i])throw Error('non-heading pixel changed');
+   }
    ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.fillStyle='#171b16';ctx.font='bold 28px serif';ctx.fillText(m.title,g.width/2,51,315);
    ctx.fillStyle='#fff';ctx.font='bold 14px serif';ctx.fillText(m.leftLabel,140*g.width/W,38,58);ctx.fillText(m.leftValue,140*g.width/W,55,58);ctx.fillText(m.rightLabel,585*g.width/W,38,58);ctx.fillText(m.rightValue,585*g.width/W,55,64);
    ctx.fillStyle='#171b16';ctx.font='bold 24px serif';ctx.fillText(m.page,g.width/2,1208,48);
+   footerMarks(ctx,g,profile,palette);
    return await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
   }finally{im?.close();bg?.close()}
  }
- w.__BASAIR_P228_V4_COMPOSER__=Object.freeze({profileOK,geometry,labels,cleanPaper,compose});
+ w.__BASAIR_P228_V4_COMPOSER__=Object.freeze({profileOK,geometry,labels,cleanPaper,cleanFrameOK,compose});
 })(window,document);
