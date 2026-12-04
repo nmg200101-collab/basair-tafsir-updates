@@ -10,8 +10,8 @@
  const hashOK=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h);
  let catalog=new Map(),provider=null,observer=null,queued=false,running=false,serial=0;
  const live=new Map(),pending=new Map(),failed=new WeakMap(),retries=new WeakMap(),retryTimers=new Set(),networkFailed=new Map();
- const retryLimit=5;
- const stats={mounted:0,restored:0,failures:0,skipped:0,layoutRetries:0};
+ const retryLimit=5,composed=new Map();
+ const stats={mounted:0,restored:0,failures:0,skipped:0,layoutRetries:0,renderCacheHits:0};
  const recentFailures=[];
  function pageOf(img){return Number(img.getAttribute('data-mushaf-page')||img.parentElement?.getAttribute('data-r33-print-page'))}
  function context(){
@@ -47,13 +47,19 @@
    if(e.compose){
     const composer=w.__BASAIR_P228_V4_COMPOSER__;
     if(!composer)throw Error('composer missing');
-    const original=await(await w.fetch(source(img))).blob(),template=await provider(e);
-    blob=await composer.compose({original,template,profile:e.profile,meta:e.meta,asset:e.asset,palette:e.palette});
-    if(!blob)throw Error('composition rejected');
-    // Derived output is only eligible after composer validates signed/approved inputs
-    // and checks reading and margin pixels; retain its own digest for surface verification.
-    const sha256=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
-    asset={status:'reviewed',sha256};
+    // The approved source hash identifies the exact page even when native navigation renews its blob URL.
+    // The surface adapter still checks the current raster and the derived image before every attach.
+    const cacheKey=key(e.page,e.palette)+'|'+e.sourceHash+'|'+e.asset.sha256;
+    const cached=composed.get(cacheKey);
+    if(cached){composed.delete(cacheKey);composed.set(cacheKey,cached);blob=cached.blob;asset=cached.asset;stats.renderCacheHits++;}
+    else{
+     const [original,template]=await Promise.all([w.fetch(source(img)).then(r=>r.blob()),provider(e)]);
+     blob=await composer.compose({original,template,profile:e.profile,meta:e.meta,asset:e.asset,palette:e.palette});
+     if(!blob)throw Error('composition rejected');
+     const sha256=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+     asset={status:'reviewed',sha256};
+     composed.set(cacheKey,{blob,asset});if(composed.size>8)composed.delete(composed.keys().next().value);
+    }
    }else blob=await provider(e);
    const now=context();
    if(generation!==serial||!eligible(img,now)||signature(img,now)!==sig)return;
@@ -105,7 +111,7 @@
   running=false;serial++;observer?.disconnect();observer=null;
   for(const timer of retryTimers)w.clearTimeout(timer);retryTimers.clear();networkFailed.clear();
   d.removeEventListener('load',queue,true);w.removeEventListener('resize',queue);
-  for(const img of [...live.keys()])restore(img);catalog.clear();provider=null;
+  for(const img of [...live.keys()])restore(img);catalog.clear();composed.clear();provider=null;
  }
  function start(entries,load){
   if(running||!w.__BASAIR_P228_V4_SURFACE__||!Array.isArray(entries)||!entries.length||typeof load!=='function'||!d.body)return false;
