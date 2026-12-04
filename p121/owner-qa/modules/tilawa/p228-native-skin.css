@@ -10,8 +10,8 @@
 }
 #p228NativeEdition{min-width:0;white-space:normal;line-height:1.35}
 #p228NativeEdition[aria-pressed="true"]{background:#e7f2eb;color:#07583c;box-shadow:inset 0 0 0 2px #43876a}
-#v181FontPrimary #p228NativeEdition{border:1px solid #78998a;border-radius:10px;padding:8px 12px;font:inherit}
-#v181FontPrimary #p228Palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:100%;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;padding:8px 0;font:inherit}
+#v14PrintQuick #p228NativeEdition{border:1px solid #78998a;border-radius:10px;padding:8px 12px;font:inherit}
+#v14PrintQuick #p228Palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:100%;width:100%;box-sizing:border-box;flex-basis:100%;grid-column:1/-1;padding:8px 0;font:inherit}
 #p228Palette .p228PaletteTitle{grid-column:1/-1;font-size:.92em;font-weight:600;color:inherit}
 #p228Palette button{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:7px 3px;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;font:inherit;font-size:.83em;line-height:1.4}
 #p228Palette button[aria-pressed=true]{outline:2px solid #bda16a;outline-offset:-2px;font-weight:700}
@@ -20,5 +20,5 @@
 #p228Palette [data-p228-color=blue] .p228Swatch{background:#164770}
 #p228Palette [data-p228-color=brown] .p228Swatch{background:#62452e}
 /* Fail closed if an external renderer moves the control outside native settings. */
-#p228Palette:not(#v181FontPrimary *){display:none!important}
+#p228Palette:not(#v14PrintQuick *){display:none!important}
 #p228Palette[hidden]{display:none!important}
