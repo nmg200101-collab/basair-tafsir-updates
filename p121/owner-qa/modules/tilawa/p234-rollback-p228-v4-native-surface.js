@@ -1,0 +1,139 @@
+/* P228 V4 native surface adapter. Only independently certified assets may be mounted.
+ * Original image, native hit nodes, native selection listeners and scroll host survive.
+ * Never swaps the source resolver or owns playback. Explicit invocation only. */
+(function(w,d){
+ 'use strict';
+ const registry=new Map(),rejections=new WeakMap();
+ function reject(img,reason){if(img)rejections.set(img,reason);return false}
+ const valid=(n)=>Number.isFinite(n)&&n>0;
+ // Source-space affine transform; not a claim of native word-box accuracy.
+ function fit(w0,h0,bw,bh,mode){
+  if(![w0,h0,bw,bh].every(valid))return null;
+  const k=mode==='fill'?null:Math.min(bw/w0,bh/h0),width=k===null?bw:w0*k,height=k===null?bh:h0*k;
+  return {x:(bw-width)/2,y:(bh-height)/2,width,height};
+ }
+ function mapping(source,dest,profile){
+  if(!source||!dest||!profile||![profile.sourceWidth,profile.sourceHeight,profile.width,profile.height,profile.scale].every(valid))return null;
+  const sx=dest.width/profile.width*profile.scale*profile.sourceWidth/source.width,sy=dest.height/profile.height*profile.scale*profile.sourceHeight/source.height;
+  return {sx,sy,tx:dest.x+(profile.x-profile.crop[0]*profile.scale)*dest.width/profile.width-source.x*sx,ty:dest.y+(profile.y-profile.crop[1]*profile.scale)*dest.height/profile.height-source.y*sy};
+ }
+ function saveStyle(n,k,v){const prior=n.style.getPropertyValue(k),priority=n.style.getPropertyPriority(k);n.style.setProperty(k,v,'important');return ()=>prior?n.style.setProperty(k,prior,priority):n.style.removeProperty(k)}
+ function restore(img){const q=registry.get(img);if(!q)return false;registry.delete(img);q.ro?.disconnect();q.mo?.disconnect();for(const f of q.undo.reverse())f();q.overlay.remove();q.trim?.remove();return true}
+ async function hash(blob){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')}
+ async function mount(img,options){
+  if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return reject(img,'image not ready');
+  rejections.delete(img);
+  const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false,trimDecoration=false,ordinary=false}=options||{},host=img.parentElement;
+  if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
+  if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return reject(img,'layout: image host not ready');
+  const originalSrc=img.currentSrc||img.src;
+  if(await hash(await (await w.fetch(originalSrc)).blob())!==sourceHash||await hash(blob)!==asset.sha256)return false;
+  let rebuilt=null;
+  const staticLayer=host.querySelector(':scope>.stableWordLayer');
+  if(sourceRouteRequired){
+   const route=w.__BASAIR_P228_SOURCE_ROUTE__,api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__;
+   if(!route?.active()||!wordGeometry||route.pageFor(wordGeometry.ayahRange[0])!==wordGeometry.page)return reject(img,'source route identity mismatch');
+   if(staticLayer&&!api?.prepare(staticLayer,wordGeometry,profile,sourceHash)){
+    // V695 stableBindWords is private and attaches delegated handlers to the original root.
+    // Preserve that root rather than trying to call a nonexistent global or replacing listeners.
+    const nodes=await route.buildNativeWords(wordGeometry.page,wordGeometry);
+    if(!nodes||!img.isConnected||!staticLayer.isConnected||staticLayer.parentElement!==host||!route.active())return reject(img,'native word reconstruction or attachment failed');
+    const holder=d.createElement('div');holder.className='p228SourceRebuiltWords';holder.append(...nodes);
+    if(!api.prepare(holder,wordGeometry,profile,sourceHash))return reject(img,'reconstructed word geometry rejected');
+    rebuilt={layer:staticLayer,holder};
+   }
+  }
+  const url=w.URL.createObjectURL(blob),overlay=d.createElement('img');overlay.alt='';overlay.setAttribute('aria-hidden','true');overlay.className='p228V4NativeSurface';
+  overlay.src=url;
+  try{await overlay.decode()}catch(e){w.URL.revokeObjectURL(url);return false}
+  if(overlay.naturalWidth!==profile.width||overlay.naturalHeight!==profile.height||!img.isConnected||originalSrc!==(img.currentSrc||img.src)){w.URL.revokeObjectURL(url);return false}
+  overlay.style.cssText='position:absolute!important;display:block!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:2!important;background:transparent!important;';
+  const trim=trimDecoration?d.createElement('img'):null;
+  if(trim){
+   trim.className='p233EditionTrim';trim.alt='';trim.setAttribute('aria-hidden','true');trim.src=url;
+   trim.style.cssText=overlay.style.cssText;
+   trim.style.setProperty('z-index','3','important');
+   trim.style.setProperty('filter','var(--p233-frame-filter,none)','important');
+   trim.style.setProperty('visibility','var(--p233-frame-visibility,hidden)','important');
+   // The only tinted pixels are outside the verified reading rectangle.
+   // No surah words, verse markers or reading-area pixels are covered.
+   const x=ordinary?18/profile.width*100:3.5,top=ordinary?94/profile.height*100:3.5,bottom=ordinary?5:3.5;
+   const X=100-x,B=100-bottom;
+   trim.style.clipPath='polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,'+
+     x+'% '+top+'%,'+x+'% '+B+'%,'+X+'% '+B+'%,'+X+'% '+top+'%,'+x+'% '+top+'%)';
+  }
+  const q={overlay,trim,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null};
+  function sync(){
+   if((sourceRouteRequired&&!w.__BASAIR_P228_SOURCE_ROUTE__?.active())||!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
+   const st=w.getComputedStyle(img),mode=st.objectFit;
+   if(!['fill','contain','scale-down'].includes(mode)||!['50% 50%','center center'].includes(st.objectPosition))return reject(img,'unsupported image fit');
+   if(!img.offsetWidth||!img.offsetHeight)return reject(img,'layout: image box not ready');
+   const bw=img.offsetWidth,bh=img.offsetHeight,src=fit(profile.sourceWidth,profile.sourceHeight,bw,bh,mode==='fill'?'fill':'contain'),dst=fit(profile.width,profile.height,bw,bh,'contain');
+   if(!src||!dst)return false;
+   src.x+=img.offsetLeft;src.y+=img.offsetTop;dst.x+=img.offsetLeft;dst.y+=img.offsetTop;
+   const m=mapping(src,dst,profile);if(!m)return false;
+   for(const [k,v] of Object.entries({left:img.offsetLeft,top:img.offsetTop,width:bw,height:bh}))overlay.style.setProperty(k,v+'px','important');
+   if(trim){
+    // Fit the decorative clip to the actual painted raster, not the letterboxed image box.
+    for(const [k,v] of Object.entries({left:dst.x,top:dst.y,width:dst.width,height:dst.height}))trim.style.setProperty(k,v+'px','important');
+   }
+   const layers=Array.from(host.children).filter(n=>n.matches('.ayahHitLayer,.stableWordLayer'));
+   // R33 printed follow owns its ayah highlights and has no static word layer.
+   // Only allow the explicit native original follow shell; static contract stays strict.
+   const follow=host.matches('.r33PrintShell[data-print-edition="original"]')&&img.matches('img.r33PrintImage');
+   if(!layers.some(n=>n.matches('.ayahHitLayer'))||(!follow&&!layers.some(n=>n.matches('.stableWordLayer'))))return reject(img,'layout: native layers not ready');
+   // Native replacement or removal invalidates previous hit-node binding.
+   if([...q.layers.keys()].some(n=>!layers.includes(n)))return reject(img,'layout: native layers replaced');
+   for(const n of layers){
+    if(n.offsetParent!==host)return reject(img,'layout: '+n.className+' offset parent not ready');
+    if(wordGeometry&&n.matches('.ayahHitLayer')){
+     if(!q.exactAyahs){
+      const api=w.__BASAIR_P228_EXACT_AYAHS__,rows=api?.prepare(wordGeometry,profile,sourceHash);
+      const a=api?.install(n,rows,follow);if(!a)return reject(img,'exact ayah geometry rejected');
+      q.exactAyahs=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
+     }
+     if(!q.exactAyahs.sync(dst))return reject(img,'layout: ayah layer replaced');
+     continue;
+    }
+    if(wordGeometry&&n.matches('.stableWordLayer')){
+     if(!q.exactWords){
+      const api=w.__BASAIR_P228_EXACT_NATIVE_WORDS__,rows=api?.prepare(n,wordGeometry,profile,sourceHash);
+      const a=api?.install(n,rows);if(!a)return reject(img,'exact word geometry rejected');
+      q.exactWords=a;q.layers.set(n,true);q.undo.push(()=>a.dispose());
+     }
+     if(!q.exactWords.sync(dst))return reject(img,'layout: word layer replaced');
+     continue;
+    }
+    if(!q.layers.has(n)){
+     const c=w.getComputedStyle(n);
+     // The native word layer is inset (observed 17,43,316,546 on a 350x627 image).
+     // Both layers share the parent coordinate space, not identical dimensions.
+     if(c.transform!=='none'||!valid(n.offsetWidth)||!valid(n.offsetHeight)||
+        n.offsetLeft<src.x-2||n.offsetTop<src.y-2||
+        n.offsetLeft+n.offsetWidth>src.x+src.width+2||
+        n.offsetTop+n.offsetHeight>src.y+src.height+2)return false;
+     const undoOrigin=saveStyle(n,'transform-origin','0 0'),undoTransform=saveStyle(n,'transform','none'),undoZ=saveStyle(n,'z-index',n.matches('.stableWordLayer')?'4':(follow?'6':'3'));
+     q.undo.push(undoOrigin,undoTransform,undoZ);q.layers.set(n,true);
+    }
+    const x=m.tx+(m.sx-1)*n.offsetLeft,y=m.ty+(m.sy-1)*n.offsetTop;
+    n.style.setProperty('transform','matrix('+[m.sx,0,0,m.sy,x,y].join(',')+')','important');
+   }
+   return true;
+  }
+  registry.set(img,q);
+  if(rebuilt){
+   const {layer,holder}=rebuilt,originals=Array.from(layer.childNodes);
+   q.undo.push(()=>layer.replaceChildren(...originals));
+   try{layer.replaceChildren(holder)}catch(e){restore(img);return reject(img,'native word reconstruction failed: '+String(e?.message||e))}
+  }
+  img.insertAdjacentElement('afterend',overlay);
+  if(trim)overlay.insertAdjacentElement('afterend',trim);
+  if(!sync()){restore(img);return reject(img,rejections.get(img)||'initial native layer synchronization failed')}
+  q.undo.push(saveStyle(img,'opacity','0'));
+  for(const n of Array.from(host.children).filter(n=>n.matches('.stableFrame')))q.undo.push(saveStyle(n,'visibility','hidden'));
+  q.ro=new ResizeObserver(()=>{if(!sync())restore(img)});q.ro.observe(img);q.ro.observe(host);
+  q.mo=new MutationObserver(()=>{if(!sync())restore(img)});q.mo.observe(host,{childList:true});
+  return true;
+ }
+ w.__BASAIR_P228_V4_SURFACE__=Object.freeze({fit,mapping,mount,restore,failure:img=>rejections.get(img)||'',status:()=>({mounted:registry.size})});
+})(window,document);

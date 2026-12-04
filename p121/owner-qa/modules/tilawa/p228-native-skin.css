@@ -31,3 +31,28 @@
 #mushafReader[data-p228-skin="green"] .p233EditionTrim{visibility:hidden!important}
 #mushafReader[data-p228-skin="blue"] .p233EditionTrim{filter:hue-rotate(55deg) saturate(.9)}
 #mushafReader[data-p228-skin="brown"] .p233EditionTrim{filter:hue-rotate(-125deg) saturate(.78)}
+
+/* Stable paper behind the current verified page. Never paint another page's text. */
+#mushafReader[data-p233-edition]{background-color:#f8f5ec!important}
+#mushafReader[data-p233-edition] .localPageStage{
+ background:#f8f5ec!important;outline:none!important;border-color:transparent!important;box-shadow:none!important;
+}
+#mushafReader[data-p233-edition] .localPageStage::before,
+#mushafReader[data-p233-edition] .localPageStage::after{border-color:transparent!important;box-shadow:none!important;animation:none!important;transition:none!important}
+#mushafReader[data-p233-edition] .p234VerifiedPage{
+ position:absolute!important;inset:0;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;object-fit:contain!important;object-position:center!important;
+ z-index:2!important;pointer-events:none!important;background:transparent!important;visibility:visible!important;
+}
+#mushafReader[data-p233-edition] .p234VerifiedTrim{
+ z-index:3!important;visibility:var(--p233-frame-visibility,hidden)!important;filter:var(--p233-frame-filter,none)!important;
+}
+
+/* V695's old cyan wrapper is outside the page stage. Keep one frame only. */
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage{
+ border-color:transparent!important;outline:none!important;box-shadow:none!important;background-color:#f8f5ec!important;
+}
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage::before,
+html body.reader-active #mushafReader[data-p233-edition] #mushafPage.mushafPage::after{
+ content:none!important;animation:none!important;transition:none!important;
+}

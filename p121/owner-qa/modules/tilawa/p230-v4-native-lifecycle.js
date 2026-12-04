@@ -69,7 +69,7 @@
    // Old QA callers with no catalog keep the previous explicitly tested route.
    const wordGeometry=wordCatalog?.pages?.[e.page-1];
    if(wordCatalog&&(wordCatalog.schema!=='p228-source-word-catalog-v1'||wordGeometry?.page!==e.page||wordGeometry.sourceSha256!==e.sourceHash))throw Error('source word catalog identity mismatch');
-   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,trimDecoration:true,ordinary:e.compose,sourceRouteRequired:!nativePageIdentityCompatible(e.page)});
+   const ok=await w.__BASAIR_P228_V4_SURFACE__.mount(img,{profile:e.profile,asset,sourceHash:e.sourceHash,blob,wordGeometry,trimDecoration:true,ordinary:e.compose,sourceRouteRequired:!nativePageIdentityCompatible(e.page),page:e.page,stillCurrent:()=>{const c=context();return generation===serial&&eligible(img,c)&&signature(img,c)===sig}});
    if(!ok)throw Error(w.__BASAIR_P228_V4_SURFACE__.failure?.(img)||'surface refused');
    const after=context();
    if(generation!==serial||!eligible(img,after)||signature(img,after)!==sig){w.__BASAIR_P228_V4_SURFACE__.restore(img);return}
@@ -101,15 +101,23 @@
   for(const img of c.r.querySelectorAll(sel)){
    if(!eligible(img,c)||live.has(img)||pending.has(img))continue;
    const row=catalog.get(key(pageOf(img),c.color)),sig=signature(img,c);
-   const e=row?.compose?{...row,profile:{...row.profile,wideFrame:true,width:row.profile.width+80,x:row.profile.x+40}}:row;
+   const e=row?.compose?{...row,profile:{...row.profile,wideFrame:true,calmFrame:true,width:row.profile.width+80,x:row.profile.x+40}}:row;
    if(!e||failed.get(img)===sig)continue;
    const retry=retries.get(img);if(retry?.sig===sig&&Date.now()<retry.until)continue;
    attach(img,c,e,sig);
   }
  }
- function queue(){if(!running||queued)return;queued=true;w.requestAnimationFrame(()=>{queued=false;if(running)scan()})}
+ function paintCached(){
+  const c=context(),surface=w.__BASAIR_P228_V4_SURFACE__;
+  if(!surface)return;
+  const im=c?.r.querySelector('.localPageStage img[data-mushaf-page]');
+  const p=pageOfSafe(im);
+  surface.preview(im&&positive(p)&&(nativePageIdentityCompatible(p)||w.__BASAIR_P228_SOURCE_ROUTE__?.active())?im:null,p);
+ }
+ function pageOfSafe(im){return im?pageOf(im):0}
+ function queue(){if(!running||queued)return;queued=true;w.requestAnimationFrame(()=>{queued=false;if(running){paintCached();scan()}})}
  function stop(){
-  running=false;serial++;observer?.disconnect();observer=null;
+  running=false;serial++;w.__BASAIR_P228_V4_SURFACE__?.clearPreviews();observer?.disconnect();observer=null;
   for(const timer of retryTimers)w.clearTimeout(timer);retryTimers.clear();networkFailed.clear();
   d.removeEventListener('load',queue,true);w.removeEventListener('resize',queue);
   for(const img of [...live.keys()])restore(img);catalog.clear();composed.clear();provider=null;
@@ -119,7 +127,7 @@
   const next=new Map();
   for(const e of entries){if(!validEntry(e)||next.has(key(e.page,e.palette)))return false;next.set(key(e.page,e.palette),e)}
   catalog=next;provider=load;running=true;serial++;
-  observer=new w.MutationObserver(queue);observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class','data-p228-skin','data-mushaf-page','data-r33-print-page','data-image-ready','data-b345-ready']});
+  observer=new w.MutationObserver(()=>{paintCached();queue()});observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','class','data-p228-skin','data-mushaf-page','data-r33-print-page','data-image-ready','data-b345-ready']});
   d.addEventListener('load',queue,true);w.addEventListener('resize',queue);queue();return true;
  }
  w.__BASAIR_P228_V4_LIFECYCLE__=Object.freeze({start,stop,scan,retryNetwork:()=>{for(const [img,sig] of networkFailed){if(failed.get(img)===sig)failed.delete(img)}networkFailed.clear();queue()},nativePageIdentityCompatible,status:()=>({...stats,running,live:live.size,pending:pending.size,approved:catalog.size,recentFailures:recentFailures.slice()})});
