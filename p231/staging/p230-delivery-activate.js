@@ -33,10 +33,17 @@
  function active(){return inReader()&&!d.body.classList.contains('stableDigital')}
  function setAttr(n,k,v){if(n&&n.getAttribute(k)!==v)n.setAttribute(k,v)}
  function reflect(){
-  const r=E('mushafReader'),b=E(ID),c=E(CID),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
+  const r=E('mushafReader'),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
   if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin')}
-  if(b){setAttr(b,'aria-pressed',String(on));setAttr(b,'aria-busy',String(state.phase!=='active'&&state.phase!=='network-error'&&state.phase!=='native-fallback'));setAttr(b,'title',state.phase==='active'?'عرض الطبعة الأصلية الجديدة':'تجهيز بيانات الطبعة الأصلية الجديدة');}
-  if(c){if(c.hidden===on)c.hidden=!on;for(const b of c.querySelectorAll('[data-p228-color]'))setAttr(b,'aria-pressed',String(b.dataset.p228Color===palette));}
+  const surface=readerImage()?.parentElement?.querySelector('.p228V4NativeSurface');
+  for(const b of d.querySelectorAll('[data-p231-edition]')){
+   setAttr(b,'aria-pressed',String(!!(on&&surface?.complete&&surface.naturalWidth)));
+   setAttr(b,'aria-busy',String(busy));setAttr(b,'title','عرض الطبعة الأصلية الجديدة');
+  }
+  for(const c of d.querySelectorAll('[data-p231-palette]')){
+   if(c.hidden===on)c.hidden=!on;
+   for(const b of c.querySelectorAll('[data-p228-color]'))setAttr(b,'aria-pressed',String(b.dataset.p228Color===palette));
+  }
   return on;
  }
  function leave(){epoch++;selected=false;panelRequested=false;write(KEY,'off');reflect()}
@@ -61,7 +68,7 @@
    if(!ready)throw Error(state.error||'resource-network: metadata unavailable');
    if(token!==epoch||!inReader()||palette!==wanted)return false;
    const current=readerImage();
-   if(!nativeOriginal()||!active()||!current?.complete||!current.naturalWidth){
+   if(!nativeOriginal()||read('v129PrintMode','original')!=='original'||!active()||!current?.complete||!current.naturalWidth){
     if(await tools.select('original')!==true)throw Error('native-original-selection-failed');
    }
    const currentPage=readerPage();
@@ -82,24 +89,54 @@
  }
  let warmed='';
  function color(c){if(!validColor(c))return false;palette=c;write(COLOR,c);reflect();return true}
+ function controls(id,cid,original){
+  const b=d.createElement('button');b.type='button';b.id=id;b.dataset.p231Edition='1';
+  b.className=Array.from(original?.classList||[]).filter(x=>!['on','active','selected','p188PrintSelected'].includes(x)).join(' ');
+  b.textContent='الأصلية الجديدة';b.setAttribute('aria-label','الطبعة الأصلية الجديدة');
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose()});
+  const c=d.createElement('div');c.id=cid;c.dataset.p231Palette='1';c.setAttribute('role','group');c.setAttribute('aria-label','ألوان الطبعة الأصلية الجديدة');c.dir='rtl';
+  const heading=d.createElement('div');heading.className='p228PaletteTitle';heading.textContent='ألوان الطبعة الجديدة';c.appendChild(heading);
+  for(const [value,label] of [['green','زمردي'],['blue','أزرق ملكي'],['brown','بني ذهبي']]){
+   const o=d.createElement('button');o.type='button';o.dataset.p228Color=value;o.setAttribute('aria-pressed',String(value===palette));
+   const swatch=d.createElement('span');swatch.className='p228Swatch';swatch.setAttribute('aria-hidden','true');
+   const name=d.createElement('span');name.textContent=label;o.append(swatch,name);
+   o.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();color(value)});c.appendChild(o);
+  }
+  c.hidden=true;return [b,c];
+ }
+ const above=[['v115MoreSheet','p231MoreEditions'],['v110SettingsSheet','p231TopEditions']];
+ function mountAbove(){
+  for(const [sid,id] of above){
+   const sheet=E(sid);if(!sheet)continue;
+   let section=E(id);if(!inReader()){section?.remove();continue}
+   if(section&&sheet.contains(section))continue;
+   const closer=Array.from(sheet.querySelectorAll('button')).find(el=>/^×$|^إغلاق$/.test(el.textContent.trim())||el.getAttribute('aria-label')==='إغلاق');
+   let header=closer?.parentElement;
+   if(!header||header===sheet)continue;
+   if(header.children.length===1&&header.parentElement!==sheet)header=header.parentElement;
+   const rows=Array.from(sheet.querySelectorAll('button,strong,h2,h3,h4')).find(el=>/^(الطبعات|طبعات المصحف)$/.test(el.textContent.trim()));
+   const anchor=rows?.tagName==='BUTTON'?rows:header;
+   section=d.createElement('section');section.id=id;section.dir='rtl';
+   section.setAttribute('aria-label','طبعات المصحف');
+   section.style.cssText='box-sizing:border-box;min-width:0;grid-column:1/-1;margin:8px 12px;padding:10px 12px;border:1px solid currentColor;border-radius:12px;text-align:start';
+   const title=d.createElement('strong');title.textContent='طبعات المصحف';title.style.cssText='display:block;margin-block-end:6px';
+   const [b,c]=controls(id+'Choice',id+'Palette',null);
+   const style='box-sizing:border-box;min-height:42px;margin:3px;padding:5px 10px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font:inherit;white-space:normal';
+   b.style.cssText=style;for(const o of c.querySelectorAll('button'))o.style.cssText=style;
+   section.append(title,b,c);anchor.after(section);
+  }
+ }
  function mount(){
   if(disposed)return false;
   if(selected&&!busy&&!nativeOriginal())leave();
-  reflect();if(!inReader())return false;
+  mountAbove();reflect();if(!inReader())return false;
   if(!panelError&&state.phase!=='network-error')warm();
   const target=group();if(!target){E(ID)?.remove();E(CID)?.remove();return false;}
   let b=E(ID),c=E(CID);
-  if(b&&b.parentElement===target.g&&c&&c.parentElement===target.g)return true;
+  if(b?.parentElement===target.g&&c?.parentElement===target.g)return true;
   b?.remove();c?.remove();
-  b=d.createElement('button');b.type='button';b.id=ID;
-  b.className=Array.from(target.original?.classList||[]).filter(x=>!['on','active','selected','p188PrintSelected'].includes(x)).join(' ');
-  b.textContent='الأصلية الجديدة';b.setAttribute('aria-label','الطبعة الأصلية الجديدة');
-  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose()});
-  c=d.createElement('div');c.id=CID;c.setAttribute('role','group');c.setAttribute('aria-label','ألوان الطبعة الأصلية الجديدة');c.dir='rtl';
-  const heading=d.createElement('div');heading.className='p228PaletteTitle';heading.textContent='ألوان الطبعة الجديدة';c.appendChild(heading);
-  for(const [value,label] of [['green','زمردي'],['blue','أزرق ملكي'],['brown','بني ذهبي']]){const o=d.createElement('button');o.type='button';o.dataset.p228Color=value;o.setAttribute('aria-pressed',String(value===palette));const swatch=d.createElement('span');swatch.className='p228Swatch';swatch.setAttribute('aria-hidden','true');const name=d.createElement('span');name.textContent=label;o.append(swatch,name);o.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();color(value)});c.appendChild(o)}
-  c.hidden=true;
-  target.g.appendChild(b);target.g.appendChild(c);reflect();return true
+  const fresh=controls(ID,CID,target.original);
+  target.g.append(...fresh);reflect();return true
  }
  function queue(){if(disposed||scheduled)return;scheduled=true;const run=()=>{scheduled=false;mount()};if(w.requestAnimationFrame)w.requestAnimationFrame(run);else w.setTimeout(run,0)}
  function oldCard(t){return t?.closest?.(sel('original')+','+sel('tajwid')+','+sel('blue'))}
@@ -108,7 +145,7 @@
  function cancel(){pointer=null}
  function key(e){if((e.key==='Enter'||e.key===' ')&&oldCard(e.target))leave()}
  function start(){if(disposed||!d.body)return false;if(!observer){observer=new w.MutationObserver(queue);observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});d.addEventListener('pointerdown',down,true);d.addEventListener('pointerup',up,true);d.addEventListener('pointercancel',cancel,true);d.addEventListener('keydown',key,true);d.addEventListener('click',queue,true)}queue();return true}
- function dispose(){disposed=true;observer?.disconnect();for(const [type,fn] of [['pointerdown',down],['pointerup',up],['pointercancel',cancel],['keydown',key],['click',queue]])d.removeEventListener(type,fn,true);E(ID)?.remove();E(CID)?.remove();E('mushafReader')?.removeAttribute('data-p228-skin')}
+ function dispose(){disposed=true;observer?.disconnect();for(const [type,fn] of [['pointerdown',down],['pointerup',up],['pointercancel',cancel],['keydown',key],['click',queue]])d.removeEventListener(type,fn,true);E(ID)?.remove();E(CID)?.remove();for(const [,id] of above)E(id)?.remove();E('mushafReader')?.removeAttribute('data-p228-skin')}
  w.__BASAIR_P228_NATIVE__=Object.freeze({start,mount,choose,leave,color,dispose,status:()=>({selected,palette,busy,lastError,nativeOriginal:nativeOriginal(),active:active()})});
  if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
 })(window,document);
