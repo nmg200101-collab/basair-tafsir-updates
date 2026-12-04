@@ -61,19 +61,9 @@
  }
  function leave(){epoch++;selected=false;panelRequested=false;write(KEY,'off');reflect()}
  function group(){
-  const font=E('v181FontPrimary');
-  for(const original of d.querySelectorAll(sel('original'))){
-   if(original.closest('.localPageStage,.continuousImagePage,.r33PrintShell,#v181FontPrimary'))continue;
-   for(let row=original.parentElement,i=0;row&&i<3;i++,row=row.parentElement){
-    const colored=row.querySelector(sel('tajwid'));
-    if(!colored||colored===original||row.contains(font))continue;
-    const area=row.parentElement;
-    if(!area)continue;
-    const heading=Array.from(area.children).some(n=>n!==row&&n.textContent.trim()==='الطبعات الأساسية');
-    if(heading)return {g:row,original};
-   }
-  }
-  return null;
+  const rail=E('v14PrintQuick'),g=rail?.querySelector('.v14PrintQuickGrid');
+  const original=g?.querySelector('[data-v14-print="original"]');
+  return original&&g.querySelector('[data-v14-print="tajwid"]')?{g,original}:null;
  }
  async function choose(){
   if(busy||!inReader())return false;
@@ -102,10 +92,15 @@
   if(!inReader()||!active()||!nativeOriginal()||w.navigator.connection?.saveData&&!selected)return;
   const page=readerPage();if(!page)return;
   const key=(page>2?'normal':page)+':'+palette;
-  if(warmed===key)return;
-  warmed=key;resources.pageAsset(page,palette).catch(()=>{});
+  if(warmed!==key){warmed=key;resources.pageAsset(page,palette).catch(()=>{});}
+  const neighbor=page===1?2:page===2?3:0;
+  if(!neighbor||!selected||w.navigator.onLine===false||w.navigator.connection?.saveData||!readerImage()?.parentElement?.querySelector('.p228V4NativeSurface')?.complete)return;
+  const color=palette,nextKey=(neighbor>2?'normal':neighbor)+':'+color;
+  if(prefetched.has(nextKey))return;
+  prefetched.add(nextKey);
+  resources.pageAsset(neighbor,color).catch(()=>prefetched.delete(nextKey));
  }
- let warmed='';
+ let warmed='';const prefetched=new Set();
  function color(c){if(!validColor(c))return false;palette=c;write(COLOR,c);reflect();return true}
  function controls(id,cid,original){
   const b=d.createElement('button');b.type='button';b.id=id;b.dataset.p231Edition='1';
@@ -171,7 +166,9 @@
  function statusPanel(){
   const root=d.getElementById('p228NativeEdition'),reader=d.getElementById('mushafReader');
   let panel=d.getElementById('p230ResourceStatus');
-  const s=resources.status(),edition=w.__BASAIR_P228_NATIVE__?.status(),needs=!!panelError||!!edition?.busy||(edition?.selected&&(state.phase!=='active'||s.pending>0||s.phase==='network-error'));
+  const s=resources.status(),edition=w.__BASAIR_P228_NATIVE__?.status();
+  const rendered=!!reader?.querySelector('.localPageStage .p228V4NativeSurface');
+  const needs=!!panelError||!!edition?.busy||(edition?.selected&&!rendered&&(state.phase!=='active'||s.pending>0||s.phase==='network-error'));
   const reading=d.body?.classList.contains('reader-active')&&reader?.classList.contains('active');
   const failed=!!panelError||state.phase==='network-error'||s.phase==='network-error'||state.phase==='native-fallback';
   if(!needs){panel?.remove();panelRequested=false;return}
@@ -192,7 +189,7 @@
   }
 
   const msg=panel.querySelector('[data-p230-message]');
-  const message=failed?'لم تجهز الطبعة الجديدة. يمكنك متابعة القراءة أو إعادة المحاولة.':'تجهيز الطبعة الأصلية الجديدة لأول مرة…';
+  const message=failed?'لم تجهز الطبعة الجديدة. يمكنك متابعة القراءة أو إعادة المحاولة.':'جارٍ تجهيز صفحة الطبعة الجديدة…';
   if(msg.textContent!==message)msg.textContent=message;
   panel.querySelector('button').hidden=!failed||!!edition?.busy;
  }
