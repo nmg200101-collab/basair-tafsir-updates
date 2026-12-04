@@ -53,6 +53,12 @@
    if(inReader()&&(busy||selected&&active()&&nativeOriginal()))setAttr(r,'data-p233-edition','1');else if(r.hasAttribute('data-p233-edition'))r.removeAttribute('data-p233-edition');
   }
   coverPrior(r,!!r?.hasAttribute('data-p233-edition'));
+  if(r){
+   const filter=palette==='blue'?'hue-rotate(55deg) saturate(.9)':palette==='brown'?'hue-rotate(-125deg) saturate(.78)':'none';
+   const visibility=palette==='green'?'hidden':'visible';
+   if(r.style.getPropertyValue('--p233-frame-filter')!==filter)r.style.setProperty('--p233-frame-filter',filter);
+   if(r.style.getPropertyValue('--p233-frame-visibility')!==visibility)r.style.setProperty('--p233-frame-visibility',visibility);
+  }
   const surface=readerImage()?.parentElement?.querySelector('.p228V4NativeSurface');
   const main=E(ID),target=main&&group();
   if(main){

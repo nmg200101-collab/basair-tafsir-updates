@@ -53,6 +53,8 @@
    trim.className='p233EditionTrim';trim.alt='';trim.setAttribute('aria-hidden','true');trim.src=url;
    trim.style.cssText=overlay.style.cssText;
    trim.style.setProperty('z-index','3','important');
+   trim.style.setProperty('filter','var(--p233-frame-filter,none)','important');
+   trim.style.setProperty('visibility','var(--p233-frame-visibility,hidden)','important');
    // The only tinted pixels are outside the verified reading rectangle.
    // No surah words, verse markers or reading-area pixels are covered.
    const x=ordinary?18/profile.width*100:3.5,top=ordinary?94/profile.height*100:3.5,bottom=ordinary?5:3.5;
