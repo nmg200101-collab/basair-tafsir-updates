@@ -7,7 +7,7 @@
  const surahCounts=Object.freeze([7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6]);
  const ar=n=>String(n).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[+c]);
  function validBands(v){return Array.isArray(v)&&v.every((b,i)=>Array.isArray(b)&&b.length===2&&b.every(Number.isInteger)&&b[0]>=0&&b[1]<=1072&&b[0]<b[1]&&(i===0||v[i-1][1]<=b[0]))}
- function geometry(p){const l=p?.leftBands??[],r=p?.rightBands??[];if(!validBands(l)||!validBands(r))return null;const width=W+(l.length?65:0)+(r.length?65:0),x=X+(l.length?65:0);return p.width===width&&p.height===H&&p.x===x&&p.y===Y&&p.scale===1?{width,x,l,r}:null}
+ function geometry(p){const l=p?.leftBands??[],r=p?.rightBands??[];if(!validBands(l)||!validBands(r))return null;const extra=p.wideFrame===true?80:0,width=W+extra+(l.length?65:0)+(r.length?65:0),x=X+extra/2+(l.length?65:0);return p.width===width&&p.height===H&&p.x===x&&p.y===Y&&p.scale===1?{width,x,l,r}:null}
  function profileOK(p,m,a,c){
   return !!(p&&p.status==='reviewed'&&p.page===m?.page&&Number.isInteger(p.page)&&p.page>=3&&p.page<=604&&p.sourceWidth===807&&p.sourceHeight===1205&&p.crop?.length===4&&p.crop.every((v,i)=>v===CROP[i])&&p.marginalMarksPreserved===true&&!!geometry(p)&&hashOK(p.sourceSha256)&&a?.status==='reviewed'&&a.palette===c&&['green','blue','brown'].includes(c)&&a.width===W&&a.height===H&&hashOK(a.sha256));
  }
@@ -22,7 +22,7 @@
  function cleanFrameOK(p,m){
   const v=p.cleanFrame;if(!v)return true;
   const c=w.__BASAIR_P228_SOURCE_WORD_CATALOG__?.pages?.[p.page-1];
-  if(!c||c.sourceSha256!==p.sourceSha256||v.sourceSha256!==p.sourceSha256||v.page!==p.page||v.sideGutters!==false||p.width!==725||p.x!==24||p.leftBands?.length||p.rightBands?.length||!Array.isArray(v.headings)||!Array.isArray(v.markers))return false;
+  if(!c||c.sourceSha256!==p.sourceSha256||v.sourceSha256!==p.sourceSha256||v.page!==p.page||v.sideGutters!==false||p.width!==(p.wideFrame===true?805:725)||p.x!==(p.wideFrame===true?64:24)||p.leftBands?.length||p.rightBands?.length||!Array.isArray(v.headings)||!Array.isArray(v.markers))return false;
   const starts=m.surahs.filter(x=>x.first===1);
   if(starts.length!==v.headings.length)return false;
   for(const [i,h] of v.headings.entries()){

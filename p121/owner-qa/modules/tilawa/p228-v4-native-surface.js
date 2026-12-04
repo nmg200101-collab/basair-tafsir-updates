@@ -18,12 +18,12 @@
   return {sx,sy,tx:dest.x+(profile.x-profile.crop[0]*profile.scale)*dest.width/profile.width-source.x*sx,ty:dest.y+(profile.y-profile.crop[1]*profile.scale)*dest.height/profile.height-source.y*sy};
  }
  function saveStyle(n,k,v){const prior=n.style.getPropertyValue(k),priority=n.style.getPropertyPriority(k);n.style.setProperty(k,v,'important');return ()=>prior?n.style.setProperty(k,prior,priority):n.style.removeProperty(k)}
- function restore(img){const q=registry.get(img);if(!q)return false;registry.delete(img);q.ro?.disconnect();q.mo?.disconnect();for(const f of q.undo.reverse())f();q.overlay.remove();return true}
+ function restore(img){const q=registry.get(img);if(!q)return false;registry.delete(img);q.ro?.disconnect();q.mo?.disconnect();for(const f of q.undo.reverse())f();q.overlay.remove();q.trim?.remove();return true}
  async function hash(blob){return Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),x=>x.toString(16).padStart(2,'0')).join('')}
  async function mount(img,options){
   if(!img||registry.has(img)||!img.isConnected||!img.complete||!w.crypto?.subtle)return reject(img,'image not ready');
   rejections.delete(img);
-  const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false}=options||{},host=img.parentElement;
+  const {profile,blob,asset,sourceHash,wordGeometry,sourceRouteRequired=false,trimDecoration=false,ordinary=false}=options||{},host=img.parentElement;
   if(!profile||profile.status!=='reviewed'||profile.marginalMarksPreserved!==true||!Array.isArray(profile.crop)||profile.crop.length!==4||!blob||!asset||asset.status!=='reviewed'||!/^[0-9a-f]{64}$/.test(sourceHash)||!/^[0-9a-f]{64}$/.test(asset.sha256)||img.naturalWidth!==profile.sourceWidth||img.naturalHeight!==profile.sourceHeight)return false;
   if(!host||img.offsetParent!==host||!['relative','absolute','fixed','sticky'].includes(w.getComputedStyle(host).position))return reject(img,'layout: image host not ready');
   const originalSrc=img.currentSrc||img.src;
@@ -48,7 +48,21 @@
   try{await overlay.decode()}catch(e){w.URL.revokeObjectURL(url);return false}
   if(overlay.naturalWidth!==profile.width||overlay.naturalHeight!==profile.height||!img.isConnected||originalSrc!==(img.currentSrc||img.src)){w.URL.revokeObjectURL(url);return false}
   overlay.style.cssText='position:absolute!important;display:block!important;object-fit:contain!important;object-position:center!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important;z-index:2!important;background:transparent!important;';
-  const q={overlay,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null};
+  const trim=trimDecoration?d.createElement('img'):null;
+  if(trim){
+   trim.className='p233EditionTrim';trim.alt='';trim.setAttribute('aria-hidden','true');trim.src=url;
+   trim.style.cssText=overlay.style.cssText;
+   trim.style.setProperty('z-index','3','important');
+   trim.style.setProperty('filter','var(--p233-frame-filter,none)','important');
+   trim.style.setProperty('visibility','var(--p233-frame-visibility,hidden)','important');
+   // The only tinted pixels are outside the verified reading rectangle.
+   // No surah words, verse markers or reading-area pixels are covered.
+   const x=ordinary?18/profile.width*100:3.5,top=ordinary?94/profile.height*100:3.5,bottom=ordinary?5:3.5;
+   const X=100-x,B=100-bottom;
+   trim.style.clipPath='polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,'+
+     x+'% '+top+'%,'+x+'% '+B+'%,'+X+'% '+B+'%,'+X+'% '+top+'%,'+x+'% '+top+'%)';
+  }
+  const q={overlay,trim,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null};
   function sync(){
    if((sourceRouteRequired&&!w.__BASAIR_P228_SOURCE_ROUTE__?.active())||!img.isConnected||!host.isConnected||originalSrc!==(img.currentSrc||img.src)){restore(img);return false}
    const st=w.getComputedStyle(img),mode=st.objectFit;
@@ -59,6 +73,10 @@
    src.x+=img.offsetLeft;src.y+=img.offsetTop;dst.x+=img.offsetLeft;dst.y+=img.offsetTop;
    const m=mapping(src,dst,profile);if(!m)return false;
    for(const [k,v] of Object.entries({left:img.offsetLeft,top:img.offsetTop,width:bw,height:bh}))overlay.style.setProperty(k,v+'px','important');
+   if(trim){
+    // Fit the decorative clip to the actual painted raster, not the letterboxed image box.
+    for(const [k,v] of Object.entries({left:dst.x,top:dst.y,width:dst.width,height:dst.height}))trim.style.setProperty(k,v+'px','important');
+   }
    const layers=Array.from(host.children).filter(n=>n.matches('.ayahHitLayer,.stableWordLayer'));
    // R33 printed follow owns its ayah highlights and has no static word layer.
    // Only allow the explicit native original follow shell; static contract stays strict.
@@ -109,6 +127,7 @@
    try{layer.replaceChildren(holder)}catch(e){restore(img);return reject(img,'native word reconstruction failed: '+String(e?.message||e))}
   }
   img.insertAdjacentElement('afterend',overlay);
+  if(trim)overlay.insertAdjacentElement('afterend',trim);
   if(!sync()){restore(img);return reject(img,rejections.get(img)||'initial native layer synchronization failed')}
   q.undo.push(saveStyle(img,'opacity','0'));
   for(const n of Array.from(host.children).filter(n=>n.matches('.stableFrame')))q.undo.push(saveStyle(n,'visibility','hidden'));

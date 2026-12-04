@@ -32,9 +32,33 @@
  function inReader(){const b=d.body,r=E('mushafReader');return !!(b&&r&&b.classList.contains('reader-active')&&r.classList.contains('active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))}
  function active(){return inReader()&&!d.body.classList.contains('stableDigital')}
  function setAttr(n,k,v){if(n&&n.getAttribute(k)!==v)n.setAttribute(k,v)}
+ const covered=new Map();
+ function coverPrior(reader,enabled){
+  const targets=enabled&&reader?new Set(reader.querySelectorAll('img[data-mushaf-page],.r33PrintShell[data-print-edition="original"] img.r33PrintImage')):new Set();
+  for(const [img,[value,priority]] of covered){
+   if(targets.has(img))continue;
+   covered.delete(img);
+   if(img.style.getPropertyValue('visibility')==='hidden'&&img.style.getPropertyPriority('visibility')==='important'){
+    if(value)img.style.setProperty('visibility',value,priority);else img.style.removeProperty('visibility');
+   }
+  }
+  for(const img of targets){
+   if(!covered.has(img))covered.set(img,[img.style.getPropertyValue('visibility'),img.style.getPropertyPriority('visibility')]);
+   if(img.style.getPropertyValue('visibility')!=='hidden'||img.style.getPropertyPriority('visibility')!=='important')img.style.setProperty('visibility','hidden','important');
+  }
+ }
  function reflect(){
   const r=E('mushafReader'),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
-  if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin')}
+  if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin');
+   if(inReader()&&(busy||selected&&active()&&nativeOriginal()))setAttr(r,'data-p233-edition','1');else if(r.hasAttribute('data-p233-edition'))r.removeAttribute('data-p233-edition');
+  }
+  coverPrior(r,!!r?.hasAttribute('data-p233-edition'));
+  if(r){
+   const filter=palette==='blue'?'hue-rotate(55deg) saturate(.9)':palette==='brown'?'hue-rotate(-125deg) saturate(.78)':'none';
+   const visibility=palette==='green'?'hidden':'visible';
+   if(r.style.getPropertyValue('--p233-frame-filter')!==filter)r.style.setProperty('--p233-frame-filter',filter);
+   if(r.style.getPropertyValue('--p233-frame-visibility')!==visibility)r.style.setProperty('--p233-frame-visibility',visibility);
+  }
   const surface=readerImage()?.parentElement?.querySelector('.p228V4NativeSurface');
   const main=E(ID),target=main&&group();
   if(main){
@@ -69,10 +93,10 @@
   if(busy||!inReader())return false;
   const tools=w.__BASAIR_P189_NATIVE_TOOLS__;
   if(!tools||typeof tools.select!=='function'){lastError='native-print-api-unavailable';return false}
-  const token=++epoch;busy=true;lastError='';panelError='';panelDismissed=false;panelRequested=true;schedulePanel();
+  const token=++epoch;busy=true;lastError='';panelError='';panelDismissed=false;panelRequested=true;reflect();schedulePanel();
   try{
    const page=readerPage(),wanted=palette;
-   const [ready]=await Promise.all([prepare(),page?resources.pageAsset(page,wanted):null]);
+   const [ready]=await Promise.all([prepare(),page?resources.pageAsset(page,'green'):null]);
    if(!ready)throw Error(state.error||'resource-network: metadata unavailable');
    if(token!==epoch||!inReader()||palette!==wanted)return false;
    const current=readerImage();
@@ -80,7 +104,7 @@
     if(await tools.select('original')!==true)throw Error('native-original-selection-failed');
    }
    const currentPage=readerPage();
-   if(currentPage&&currentPage!==page)await resources.pageAsset(currentPage,wanted);
+   if(currentPage&&currentPage!==page)await resources.pageAsset(currentPage,'green');
    if(token!==epoch||!active()||!nativeOriginal()||palette!==wanted)return false;
    selected=true;write(KEY,'on');reflect();return true;
   }catch(e){
@@ -91,11 +115,11 @@
  function warm(){
   if(!inReader()||!active()||!nativeOriginal()||w.navigator.connection?.saveData&&!selected)return;
   const page=readerPage();if(!page)return;
-  const key=(page>2?'normal':page)+':'+palette;
-  if(warmed!==key){warmed=key;resources.pageAsset(page,palette).catch(()=>{});}
+  const key=(page>2?'normal':page)+':green';
+  if(warmed!==key){warmed=key;resources.pageAsset(page,'green').catch(()=>{});}
   const neighbor=page===1?2:page===2?3:0;
   if(!neighbor||!selected||w.navigator.onLine===false||w.navigator.connection?.saveData||!readerImage()?.parentElement?.querySelector('.p228V4NativeSurface')?.complete)return;
-  const color=palette,nextKey=(neighbor>2?'normal':neighbor)+':'+color;
+  const color='green',nextKey=(neighbor>2?'normal':neighbor)+':'+color;
   if(prefetched.has(nextKey))return;
   prefetched.add(nextKey);
   resources.pageAsset(neighbor,color).catch(()=>prefetched.delete(nextKey));
@@ -146,7 +170,7 @@
  function cancel(){pointer=null}
  function key(e){if((e.key==='Enter'||e.key===' ')&&oldCard(e.target))leave()}
  function start(){if(disposed||!d.body)return false;if(!observer){observer=new w.MutationObserver(queue);observer.observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','hidden','aria-hidden']});d.addEventListener('pointerdown',down,true);d.addEventListener('pointerup',up,true);d.addEventListener('pointercancel',cancel,true);d.addEventListener('keydown',key,true);d.addEventListener('click',queue,true)}queue();return true}
- function dispose(){disposed=true;observer?.disconnect();for(const [type,fn] of [['pointerdown',down],['pointerup',up],['pointercancel',cancel],['keydown',key],['click',queue]])d.removeEventListener(type,fn,true);E(ID)?.remove();E(CID)?.remove();E('mushafReader')?.removeAttribute('data-p228-skin')}
+ function dispose(){coverPrior(null,false);disposed=true;observer?.disconnect();for(const [type,fn] of [['pointerdown',down],['pointerup',up],['pointercancel',cancel],['keydown',key],['click',queue]])d.removeEventListener(type,fn,true);E(ID)?.remove();E(CID)?.remove();E('mushafReader')?.removeAttribute('data-p228-skin');E('mushafReader')?.removeAttribute('data-p233-edition')}
  w.__BASAIR_P228_NATIVE__=Object.freeze({start,mount,choose,leave,color,dispose,status:()=>({selected,palette,busy,lastError,nativeOriginal:nativeOriginal(),active:active()})});
  if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
 })(window,document);
