@@ -36,7 +36,7 @@
   if(pending.has(name))return pending.get(name);
   const job=(async()=>{
    const cached=await cacheGet(a.sha256);
-   if(await valid(cached,a)){state.cacheHits++;memory.set(name,cached);emit();return cached}
+   if(await valid(cached,a)){state.cacheHits++;memory.set(name,cached);state.phase='ready';state.error='';emit();return cached}
    let last;
    for(let attempt=1;attempt<=3;attempt++){
     state.attempt=attempt;state.phase='downloading';state.error='';emit();
@@ -44,7 +44,7 @@
     catch(e){last=e;state.error=String(e?.message||e);state.phase='retrying';emit();if(attempt<3)await sleep(attempt*1000)}
    }
    state.phase='network-error';emit();throw Error('resource-network: '+String(last?.message||last));
-  })();pending.set(name,job);try{return await job}finally{pending.delete(name)}
+  })();pending.set(name,job);try{return await job}finally{pending.delete(name);emit()}
  }
  function parseJSON(raw,key){
   const s=decoder.decode(raw),prefix='(function(w){"use strict";w.'+key+'=',suffix=';})(window);\n';
