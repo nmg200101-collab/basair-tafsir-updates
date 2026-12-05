@@ -1,0 +1,1 @@
+The user approved the P241 authentic frame as the design reference and requested coordinated verse marks. The three overlays affect only the verified P241 exact page 3 raster; source SHA and content bounds are enforced. No new glyphs, no recoloured digit ink, no global image filters. Verify marker regions and palettes on additional pages before app integration. No publication.

@@ -1,0 +1,117 @@
+{
+  "approval_reference": "P241",
+  "digits_and_frame_exact": true,
+  "scope": "Only page 3 proof",
+  "medallions": [
+    {
+      "verse": 6,
+      "ornament_box": [
+        533,
+        185,
+        569,
+        250
+      ],
+      "changed_pixels": 247
+    },
+    {
+      "verse": 7,
+      "ornament_box": [
+        198,
+        256,
+        234,
+        321
+      ],
+      "changed_pixels": 232
+    },
+    {
+      "verse": 8,
+      "ornament_box": [
+        41,
+        327,
+        77,
+        391
+      ],
+      "changed_pixels": 239
+    },
+    {
+      "verse": 9,
+      "ornament_box": [
+        498,
+        468,
+        534,
+        532
+      ],
+      "changed_pixels": 238
+    },
+    {
+      "verse": 10,
+      "ornament_box": [
+        180,
+        538,
+        216,
+        602
+      ],
+      "changed_pixels": 234
+    },
+    {
+      "verse": 11,
+      "ornament_box": [
+        143,
+        608,
+        178,
+        673
+      ],
+      "changed_pixels": 222
+    },
+    {
+      "verse": 12,
+      "ornament_box": [
+        204,
+        679,
+        239,
+        743
+      ],
+      "changed_pixels": 217
+    },
+    {
+      "verse": 13,
+      "ornament_box": [
+        138,
+        821,
+        173,
+        885
+      ],
+      "changed_pixels": 216
+    },
+    {
+      "verse": 14,
+      "ornament_box": [
+        334,
+        959,
+        369,
+        1024
+      ],
+      "changed_pixels": 228
+    },
+    {
+      "verse": 15,
+      "ornament_box": [
+        405,
+        1031,
+        441,
+        1095
+      ],
+      "changed_pixels": 243
+    },
+    {
+      "verse": 16,
+      "ornament_box": [
+        41,
+        1098,
+        77,
+        1164
+      ],
+      "changed_pixels": 245
+    }
+  ]
+}
