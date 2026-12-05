@@ -4,7 +4,7 @@
  'use strict';
  if(w.__BASAIR_P244_OFFLINE__)return;
  const NAME='basair:p244:offline-edition:v1',RENDER='render',STATUS='status',KEY='p243-generic-green-v1';
- let dbPromise=null,enabled=true,busy=false,aborted=false,controller=null,queued=0,button,notice,stop;
+ let dbPromise=null,sourceDbPromise=null,enabled=true,busy=false,aborted=false,controller=null,queued=0,button,notice,stop;
  let detail='',message='',storage='unknown',count=0,reads=0,writes=0,failed=0;
  const E=id=>d.getElementById(id);
  const sha=async b=>Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await b.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
@@ -21,8 +21,20 @@
   }).catch(e=>{dbPromise=null;throw e});
   return dbPromise
  }
+ function sourceDb(){
+  // V695's renderer uses this exact native store. Its helper functions are private.
+  if(sourceDbPromise)return sourceDbPromise;
+  sourceDbPromise=new Promise((resolve,reject)=>{
+   const q=w.indexedDB.open('basair-mushaf-pack-v2-original',1);
+   q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('pages'))q.result.createObjectStore('pages')};
+   q.onsuccess=()=>{const x=q.result;x.onversionchange=()=>{x.close();sourceDbPromise=null};resolve(x)};
+   q.onerror=()=>reject(q.error||Error('source-storage-unavailable'));
+   q.onblocked=()=>reject(Error('source-storage-busy'));
+  }).catch(e=>{sourceDbPromise=null;throw e});
+  return sourceDbPromise
+ }
  async function transaction(table,mode,operation){
-  const x=await db();
+  const x=await (table==='pages'?sourceDb():db());
   return new Promise((resolve,reject)=>{
    const t=x.transaction(table,mode),q=operation(t.objectStore(table));let value;
    q.onsuccess=()=>{value=q.result};
@@ -50,7 +62,9 @@
  async function validBlob(b,h){return b instanceof Blob&&b.size>=10000&&b.size<4000000&&hex(h)&&await sha(b)===h}
  function abort(){aborted=true;controller?.abort()}
  async function downloadSource(page,hash){
-  const urls=w.remotePageUrls(page);let failure=Error('page-unavailable');
+  const leaf='/kfgqpc/hafs-wasat/'+page+'.jpg';
+  const urls=['https://raw.githubusercontent.com/QuranHub/quran-pages-images/main'+leaf,'https://cdn.jsdelivr.net/gh/QuranHub/quran-pages-images@main'+leaf];
+  let failure=Error('page-unavailable');
   for(const url of urls){
    if(aborted)throw Error('stopped');
    controller=new w.AbortController();const timer=w.setTimeout(()=>controller?.abort(),25000);
@@ -72,7 +86,6 @@
    try{storage=await Promise.race([w.navigator.storage?.persist?.(),new Promise(r=>w.setTimeout(()=>r(false),1500))])===true?'persistent':'local'}catch(_){storage='local'}
    const api=w.__BASAIR_P230_RESOURCES__;
    if(typeof api?.pin!=='function')throw Error('missing-deferred-pin');
-   for(const n of ['dbPageGet','dbPagePut','remotePageUrls'])if(typeof w[n]!=='function')throw Error('missing-native-'+n);
    const b=await api.pin();
    if(b?.pages?.length!==604)throw Error('bad-index');
    const words=w.__BASAIR_P228_SOURCE_WORD_CATALOG__;
@@ -81,12 +94,12 @@
     if(aborted)throw Error('stopped');
     const page=row.page,hash=row.sourceSha256;
     if(page!==count+1||!hex(hash))throw Error('bad-index');
-    let local=await w.dbPageGet(page);
+    let local=await transaction('pages','readonly',s=>s.get(page));
     if(!await validBlob(local,hash)){
      const verified=await downloadSource(page,hash);
      if(aborted)throw Error('stopped');
-     await w.dbPagePut(page,verified);
-     local=await w.dbPageGet(page);
+     await transaction('pages','readwrite',s=>s.put(verified,page));
+     local=await transaction('pages','readonly',s=>s.get(page));
      if(!await validBlob(local,hash))throw Error('storage-unavailable')
     }
     count++;message='تم التحقق من '+count+' من ٦٠٤ صفحات';paint()
