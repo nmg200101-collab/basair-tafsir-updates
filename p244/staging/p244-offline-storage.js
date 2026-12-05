@@ -5,7 +5,7 @@
  if(w.__BASAIR_P244_OFFLINE__)return;
  const NAME='basair:p244:offline-edition:v1',RENDER='render',STATUS='status',KEY='p243-generic-green-v1';
  let dbPromise=null,enabled=true,busy=false,aborted=false,controller=null,queued=0,button,notice,stop;
- let message='',storage='unknown',count=0,reads=0,writes=0,failed=0;
+ let detail='',message='',storage='unknown',count=0,reads=0,writes=0,failed=0;
  const E=id=>d.getElementById(id);
  const sha=async b=>Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await b.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
  const hex=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h);
@@ -67,11 +67,12 @@
  }
  async function pin(){
   if(busy)return false;
-  busy=true;aborted=false;count=0;message='جارٍ فحص ملفات الطبعة…';paint();
+  busy=true;aborted=false;count=0;detail='';message='جارٍ فحص ملفات الطبعة…';paint();
   try{
-   try{storage=await w.navigator.storage?.persist?.()===true?'persistent':'local'}catch(_){storage='local'}
+   try{storage=await Promise.race([w.navigator.storage?.persist?.(),new Promise(r=>w.setTimeout(()=>r(false),1500))])===true?'persistent':'local'}catch(_){storage='local'}
    const api=w.__BASAIR_P230_RESOURCES__;
-   if(typeof api?.pin!=='function'||typeof w.dbPageGet!=='function'||typeof w.dbPagePut!=='function'||typeof w.remotePageUrls!=='function')throw Error('storage-unavailable');
+   if(typeof api?.pin!=='function')throw Error('missing-deferred-pin');
+   for(const n of ['dbPageGet','dbPagePut','remotePageUrls'])if(typeof w[n]!=='function')throw Error('missing-native-'+n);
    const b=await api.pin();
    if(b?.pages?.length!==604)throw Error('bad-index');
    const words=w.__BASAIR_P228_SOURCE_WORD_CATALOG__;
@@ -95,6 +96,7 @@
    await transaction(STATUS,'readwrite',s=>s.put({count,at:Date.now()},'verified'));
    message='تم حفظ ٦٠٤ صفحات والتحقق منها للاستخدام دون إنترنت';return true;
   }catch(e){
+   detail=String(e?.message||e).slice(0,150);
    if(aborted)message='توقف الحفظ؛ الصفحات التي حُفظت تبقى على الجهاز';
    else if(String(e?.message).includes('integrity'))message='توقّف التثبيت: تعذّر توثيق الصفحة '+(count+1)+'؛ لن تُحفظ نسخة غير مطابقة';
    else message='لم يكتمل التثبيت عند الصفحة '+(count+1)+'؛ تحقق من الاتصال والمساحة المتاحة';
@@ -126,6 +128,6 @@
   if(!w.indexedDB||!w.crypto?.subtle)enabled=false;
   observer.observe(d.body,{childList:true,subtree:true});queue()
  }
- w.__BASAIR_P244_OFFLINE__=Object.freeze({get,put,pin,abort,status:()=>({storage,count,busy,reads,writes,failed,message})});
+ w.__BASAIR_P244_OFFLINE__=Object.freeze({get,put,pin,abort,status:()=>({storage,count,busy,reads,writes,failed,message,detail})});
  if(d.body)init();else d.addEventListener('DOMContentLoaded',init,{once:true})
 })(window,document);
