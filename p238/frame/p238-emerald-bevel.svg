@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="725" height="1234" viewBox="0 0 725 1234">
+  <title>Basair — emerald-and-gold bevel for ordinary pages</title>
+  <desc>Transparent ornamental layer. It contains no text and leaves the reading field and labels unchanged.</desc>
+  <defs>
+    <linearGradient id="goldLeft" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#57350e"/>
+      <stop offset=".22" stop-color="#a86219"/>
+      <stop offset=".47" stop-color="#ffeb91"/>
+      <stop offset=".58" stop-color="#fff7c4"/>
+      <stop offset=".78" stop-color="#d49b3d"/>
+      <stop offset="1" stop-color="#875312"/>
+    </linearGradient>
+    <linearGradient id="goldTop" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#84501a"/>
+      <stop offset=".33" stop-color="#ffe993"/>
+      <stop offset=".52" stop-color="#fff9d8"/>
+      <stop offset=".72" stop-color="#d5a341"/>
+      <stop offset="1" stop-color="#6f430f"/>
+    </linearGradient>
+    <linearGradient id="goldBottom" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#84501a"/>
+      <stop offset=".24" stop-color="#e3b252"/>
+      <stop offset=".49" stop-color="#fff2b4"/>
+      <stop offset=".72" stop-color="#c89135"/>
+      <stop offset="1" stop-color="#624017"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#06382c"/>
+      <stop offset=".52" stop-color="#10624a"/>
+      <stop offset="1" stop-color="#052e24"/>
+    </linearGradient>
+    <linearGradient id="emeraldTop" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#06382c"/>
+      <stop offset=".52" stop-color="#167254"/>
+      <stop offset="1" stop-color="#052e24"/>
+    </linearGradient>
+    <linearGradient id="paperEdge" x1="0" x2="1" y1="0" y2="0" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#7b510f" stop-opacity=".45"/>
+      <stop offset=".67" stop-color="#b18c48" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#b18c48" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Knockout follows the approved top crest, so the bezel meets it
+         behind the relief instead of painting over its point. -->
+    <mask id="crest-clear" maskUnits="userSpaceOnUse" x="0" y="0" width="725" height="22">
+      <rect width="725" height="22" fill="white"/>
+      <path d="M362.5 .8Q368 5 374 7Q382 8 387 13L399 20H326L339 13Q346 8 352 7Q358 5 362.5 .8Z" fill="black"/>
+    </mask>
+    <g id="left-rail">
+      <path fill="url(#goldLeft)" d="M0 0L5 5V1229L0 1234Z"/>
+      <path fill="url(#emerald)" d="M5 5L9 9V1225L5 1229Z"/>
+      <path fill="#e8c674" d="M9 9L10 10V1224L9 1225Z"/>
+      <path fill="#f8e9b2" d="M10 10L11 11V1223L10 1224Z"/>
+      <path fill="#094334" d="M11 11L13 13V1221L11 1223Z"/>
+      <path fill="url(#goldLeft)" d="M13 13L16 16V1218L13 1221Z"/>
+      <path fill="url(#paperEdge)" d="M16 95H18V1169H16Z"/>
+    </g>
+    <g id="corner-inlay">
+      <path d="M17 30v-11h11" fill="none" stroke="#042f23" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M17 28v-9h10" fill="none" stroke="#fce3a0" stroke-width="1"/>
+      <path d="M20 23l3-3l3 3l-3 3Z" fill="#e3b952" stroke="#74501c" stroke-width=".35"/>
+      <path d="M21.8 23l1.2-1.2l1.2 1.2l-1.2 1.2Z" fill="#fff2ae"/>
+    </g>
+  </defs>
+  <g mask="url(#crest-clear)">
+  <path fill="url(#goldTop)" d="M0 0H725L720 5H5Z"/>
+  <path fill="url(#emeraldTop)" d="M5 5H720L716 9H9Z"/>
+  <path fill="#e8c674" d="M9 9H716L715 10H10Z"/>
+  <path fill="#f8e9b2" d="M10 10H715L714 11H11Z"/>
+  <path fill="#094334" d="M11 11H714L712 13H13Z"/>
+  <path fill="url(#goldTop)" d="M13 13H712L709 16H16Z"/>
+  </g>
+  <path fill="url(#goldBottom)" d="M0 1234H725L720 1229H5Z"/>
+  <path fill="url(#emeraldTop)" d="M5 1229H720L716 1225H9Z"/>
+  <path fill="#e8c674" d="M9 1225H716L715 1224H10Z"/>
+  <path fill="#f8e9b2" d="M10 1224H715L714 1223H11Z"/>
+  <path fill="#094334" d="M11 1223H714L712 1221H13Z"/>
+  <path fill="url(#goldBottom)" d="M13 1221H712L709 1218H16Z"/>
+  <use href="#left-rail" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#left-rail"/>
+  <use href="#left-rail" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#left-rail" transform="translate(725 0) scale(-1 1)"/>
+  <!-- These inlays are limited to the decorative bands. -->
+  <use href="#corner-inlay" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#corner-inlay"/>
+  <use href="#corner-inlay" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#corner-inlay" transform="translate(725 0) scale(-1 1)"/>
+  <use href="#corner-inlay" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#corner-inlay" transform="translate(0 1234) scale(1 -1)"/>
+  <use href="#corner-inlay" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#corner-inlay" transform="translate(725 1234) scale(-1 -1)"/>
+  <!-- A restrained shadow under the established title and number contours. -->
+  <path d="M181 56Q188 66 204 72Q218 79 230 79H322Q344 79 362.5 91Q381 79 403 79H495Q507 79 521 72Q537 66 544 56" fill="none" stroke="#764912" stroke-opacity=".45" stroke-width=".85"/>
+  <path d="M298 1207Q314 1215 329 1219H396Q411 1215 427 1207" fill="none" stroke="#784f1b" stroke-opacity=".62" stroke-width=".9"/>
+  <!-- Paper rim: trace the established corners, without changing the interior surface. -->
+  <path d="M18 93Q26 90 36 83Q42 79 50 79H208M707 93Q699 90 689 83Q683 79 675 79H517" fill="none" stroke="#5b3a17" stroke-opacity=".72" stroke-width="1.25"/>
+  <path d="M18 91Q26 88 36 81Q42 77 50 77H198M707 91Q699 88 689 81Q683 77 675 77H527" fill="none" stroke="#fff2ba" stroke-opacity=".9" stroke-width=".8"/>
+  <path d="M18 1174Q27 1179 36 1183Q46 1189 55 1189H284M707 1174Q698 1179 689 1183Q679 1189 670 1189H441" fill="none" stroke="#5b3a17" stroke-opacity=".67" stroke-width="1.15"/>
+  <path d="M18 1172Q27 1177 36 1181Q46 1187 55 1187H280M707 1172Q698 1177 689 1181Q679 1187 670 1187H445" fill="none" stroke="#fff0ad" stroke-opacity=".88" stroke-width=".85"/>
+</svg>

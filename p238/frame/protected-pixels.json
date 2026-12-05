@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "interior including verse markers",
+    "box": [
+      18,
+      98,
+      707,
+      1170
+    ],
+    "sha256_rgb": "8cef48e3429d0d4f03b625258861814a11fa548c1ca8599743d06c4269c7c51d"
+  },
+  {
+    "kind": "verse range label",
+    "box": [
+      125,
+      30,
+      166,
+      60
+    ],
+    "sha256_rgb": "1a174e3bfac2183d2f8b7a10dceb790b3ef8e7f72f4c7bf40e8295f052e7b8bd"
+  },
+  {
+    "kind": "surah label",
+    "box": [
+      295,
+      36,
+      431,
+      67
+    ],
+    "sha256_rgb": "2510fa0f4fc4559e5ad39a4f85141c3d84193a9c6e34d7a17177d984ba39a671"
+  },
+  {
+    "kind": "juz label",
+    "box": [
+      568,
+      31,
+      598,
+      59
+    ],
+    "sha256_rgb": "b5f8f0c45d4f388e3ff3eab2614c8959ad79eccbf93230c9b309cd8b5f239b29"
+  },
+  {
+    "kind": "page number",
+    "box": [
+      358,
+      1199,
+      370,
+      1215
+    ],
+    "sha256_rgb": "1b95a3850ff736db1fba5a973391ade8f8a2da1f3124ec964c14b14dfb1a636f"
+  }
+]
