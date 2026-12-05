@@ -239,8 +239,8 @@
  const excluded=['stableDigital','h25-hifz','h90-review','h100-teacher'];
  const events=['timeupdate','playing','loadedmetadata','seeked','seeking','pause','ended','emptied'];
  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ']);
- const own=new WeakMap();
- const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,exact:0,approximate:0};
+ const own=new WeakMap(),cleanup=new WeakMap();
+ const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,sharedPulses:0,exact:0,approximate:0};
  let lease=null,raf=0,retry=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
  const el=k=>d.getElementById(k);
  const state=()=>w.__BASAIR_B345_SEQUENCE__?.state;
@@ -304,6 +304,14 @@
  function disarm(){
   if(!lease)return;
   const r=lease.r;lease=null;stats.released++;clear(r);
+  // If a legacy pulse currently wraps ours, its saved descriptor can
+  // be restored after this stop. Clean up only ours after the pulse,
+  // never while a new active lease uses the same reader.
+  if(own.has(r)&&Object.hasOwn(r,'scrollTop')&&!cleanup.has(r)){
+   cleanup.set(r,w.setTimeout(()=>{
+    cleanup.delete(r);if(lease?.r!==r)clear(r);
+   },95));
+  }
  }
  function same(q,r,s,a){
   return q?.r===r&&q.s===s&&q.audio===a&&s.generation===q.generation&&s.page===q.page&&
@@ -320,13 +328,18 @@
   }
   return null;
  }
- function arm(r){
+ function arm(r,retain){
   const previous=Object.getOwnPropertyDescriptor(r,'scrollTop');
   let rec=own.get(r);
   if(previous){
    // Never stack over another module's temporary or native write owner.
    if(rec&&previous.get===rec.get&&previous.set===rec.set)return true;
-   stats.foreign++;return false;
+   stats.foreign++;
+   // P970 snapshots the older getter/setter, wraps it for a short pulse,
+   // then restores it. Keep the valid active lease underneath rather
+   // than dropping its cap for the duration of each audio pulse.
+   if(rec&&retain){stats.sharedPulses++;return true}
+   return false;
   }
   const base=accessor(r);if(!base)return false;
   if(!rec){
@@ -384,7 +397,7 @@
   if(gap>(old?.card===card?release:engage)||gap<-recoverWindow||band.top>view.bottom){disarm();clear(r);return}
   stats.samples++;
   if(old&&old.r!==r)disarm();
-  if(!arm(r)){
+  if(!arm(r,same(old,r,s,a)&&old.card===card)){
    disarm();
    // A pre-existing P970 pulse lasts 64 ms. Try once after that pulse
    // without stacking on top of or disabling its own native guard.
