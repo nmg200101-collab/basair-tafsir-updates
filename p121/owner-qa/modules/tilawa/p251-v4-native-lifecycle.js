@@ -223,7 +223,7 @@
  w.__BASAIR_P228_V4_LIFECYCLE__=Object.freeze({start,stop,scan,retryNetwork:()=>{for(const [img,sig] of networkFailed){if(failed.get(img)===sig)failed.delete(img)}networkFailed.clear();queue()},nativePageIdentityCompatible,status:()=>({...stats,running,live:live.size,pending:pending.size,approved:catalog.size,recentFailures:recentFailures.slice()})});
 })(window,document);
 
-/* P251, coordinated viewport-only protection and audio-follow pacing.
+/* P252, route-aware coordinated viewport-only protection and audio-follow pacing.
  * B345 remains the only clock/navigation/scroll target owner. Observe the
  * actual current-page hit/guide; never derive an ayah from page audio.
  * The native accessor is leased only near the top edge, on one reader
@@ -255,9 +255,9 @@
  }
 
  const liveMark={
-  'native-hit':'b441FollowHit','retained-hit':'bq972-shade-hold','modern-guide':'bq963-fallback','legacy-guide':'bq942-guide'
+  'native-hit':'b441FollowHit','retained-hit':'bq972-shade-hold','modern-guide':'bq963-fallback','legacy-guide':'bq942-guide','digital-hit':'b441FollowAyah','digital-word':'b441FollowWord'
  };
- const excluded=['stableDigital','h25-hifz','h90-review','h100-teacher'];
+ const excluded=['h25-hifz','h90-review','h100-teacher'];
  const events=['timeupdate','playing','loadedmetadata','seeked','seeking','pause','ended','emptied'];
  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ']);
  const own=new WeakMap(),cleanup=new WeakMap();
@@ -266,12 +266,38 @@
  const el=k=>d.getElementById(k);
  const state=()=>w.__BASAIR_B345_SEQUENCE__?.state;
  const now=()=>w.performance?.now?.()??Date.now();
- function route(r,s){
+ function owner(r,s){
   const b=d.body;
-  return !!(r?.isConnected&&r.classList.contains('active')&&r.hasAttribute('data-p228-skin')&&r.hasAttribute('data-p233-edition')&&
-   b?.classList.contains('reader-active')&&b.getAttribute('data-b345-sequence-surface')==='normal'&&!excluded.some(k=>b.classList.contains(k))&&
-   s?.running&&s.mode==='audio'&&s.scaleMode==='normal'&&s.printEditionAtStart==='original'&&!s.surfaceBusy&&!s.paused&&
+  if(!r?.isConnected||!b?.classList.contains('reader-active')||excluded.some(k=>b.classList.contains(k)))return '';
+  if(b.classList.contains('stableDigital')){
+   let font=b.getAttribute('data-rc19-font')||'';try{if(!font)font=w.localStorage.getItem('stableFont')||''}catch(_){}
+   if(!font||font==='original')return '';
+   if(s?.scaleMode==='zoom')return r.id==='b274LargeTextHost'&&r.getAttribute('data-b345-scroll-owner')==='host'?'digital:zoom:'+font:'';
+   return r.id==='mushafReader'&&r.classList.contains('active')?'digital:normal:'+font:'';
+  }
+  if(s?.scaleMode!=='normal'||r.id!=='mushafReader'||!r.classList.contains('active')||
+     b.getAttribute('data-b345-sequence-surface')!=='normal')return '';
+  const ed=s.printEditionAtStart;
+  if(!['original','blue','tajwid'].includes(ed))return '';
+  if(ed==='original'&&r.hasAttribute('data-p228-skin')&&r.hasAttribute('data-p233-edition'))return 'print:new-original';
+  return 'print:'+ed;
+ }
+ function route(r,s){
+  return !!(owner(r,s)&&s?.running&&s.mode==='audio'&&!s.surfaceBusy&&!s.paused&&
    !s.userScrolling&&(s.manualHoldPage!==s.page||now()>=s.manualHoldUntil)&&now()>=manualUntil&&!d.hidden);
+ }
+ function reader(s){
+  return s?.scaleMode==='zoom'&&d.body.classList.contains('stableDigital')?el('b274LargeTextHost'):el('mushafReader');
+ }
+ function committedCard(r,s,p){
+  const kind=owner(r,s),host=s.scaleMode==='zoom'?r:el('b345NormalStack');
+  if(!kind||!host)return null;
+  const card=kind.startsWith('digital:')?host.querySelector('.b345ExactPage[data-b345-page="'+p+'"][data-b345-ready="1"],.b345ZoomPage[data-b345-page="'+p+'"]'):
+   host.querySelector('.r33PrintShell[data-print-edition="'+(kind==='print:new-original'?'original':kind.slice(6))+'"][data-r33-print-page="'+p+'"][data-b345-ready="1"]');
+  if(!card||!r.contains(card))return null;
+  if(kind.startsWith('digital:'))return card.querySelector('.quranWord[data-selectayah],.v160Ayah[data-selectayah]')?card:null;
+  const image=card.querySelector(kind==='print:new-original'?':scope > .p228V4NativeSurface':':scope > .r33PrintImage');
+  return image?.complete&&image.naturalWidth?card:null;
  }
  function valid(r,s,a){return route(r,s)&&!s.audioEnding&&a&&!a.paused&&!a.ended&&!a.seeking}
  // The native event sequence briefly reports no duration between two exact
@@ -286,7 +312,7 @@
   const h=exactHold,q=h?.q;
   if(!q)return '';
   if(!route(r,s)||!shadeFlags()||q.r!==r||q.audio!==a||q.s!==s||a.seeking||
-     q.generation!==s.generation||q.page!==s.page||!q.card.isConnected||now()>h.until){
+     q.generation!==s.generation||q.page!==s.page||q.owner!==owner(r,s)||!q.card.isConnected||now()>h.until){
    exactHold=null;return ''
   }
   const target=stamp(s),count=Number(s.exactAyahAdvances)||0;
@@ -320,8 +346,14 @@
   return {top:Math.min(...group.map(x=>x.box.top)),bottom:Math.max(...group.map(x=>x.box.bottom)),
    kind:exact?'exact':'approximate',node:group[0].node};
  }
- function readingRect(card,s){
+ function readingRect(card,s,r){
   const exact=stamp(s);
+  if(owner(r,s).startsWith('digital:')){
+   const digital=paintedHit(card,'.b441FollowAyah[data-s][data-selectayah]',exact);
+   if(digital)return {...digital,marker:'digital-hit'};
+   const word=paintedHit(card,'.b441FollowWord[data-s][data-selectayah]',exact);
+   return word?{...word,marker:'digital-word'}:null;
+  }
   const native=paintedHit(card,'.ayahHit.b441FollowHit[data-s][data-selectayah]',exact);
   if(native)return {...native,marker:'native-hit'};
   const held=paintedHit(card,'.ayahHit.bq972-shade-hold[data-s][data-selectayah]',exact);
@@ -356,7 +388,7 @@
   }
  }
  function same(q,r,s,a){
-  return q?.r===r&&q.s===s&&q.audio===a&&s.generation===q.generation&&s.page===q.page&&
+  return q?.r===r&&q.owner===owner(r,s)&&q.s===s&&q.audio===a&&s.generation===q.generation&&s.page===q.page&&
     stamp(s)===q.ayah&&q.card.isConnected&&q.source===(a.currentSrc||a.src);
  }
  function painting(q){
@@ -433,16 +465,15 @@
  function sample(fromRetry=false,fromBridge=false){
   if(!fromBridge)raf=0;if(!installed)return;
   lastSampleAt=now();
-  const r=el('mushafReader'),a=el('tilawaAudio'),s=state(),old=lease;
+  const s=state(),r=reader(s),a=el('tilawaAudio'),old=lease;
   const bridge=exactBridge(r,s,a);
   if(bridge==='terminal'||(bridge==='incoming'&&!valid(r,s,a)))return;
   if(!valid(r,s,a)||!shadeOn()){disarm();if(r)clear(r);return}
   const p=Number(s.page);
   if(!Number.isInteger(p)||p<1||p>604){disarm();return}
-  const card=el('b345NormalStack')?.querySelector('.r33PrintShell[data-print-edition="original"][data-r33-print-page="'+p+'"][data-b345-ready="1"]');
-  const image=card?.querySelector(':scope > .p228V4NativeSurface');
-  if(!image?.complete||!image.naturalWidth||!r.contains(card)){disarm();return}
-  const band=readingRect(card,s),view=r.getBoundingClientRect();
+  const card=committedCard(r,s,p);
+  if(!card){disarm();return}
+  const band=readingRect(card,s,r),view=r.getBoundingClientRect();
   if(bridge==='incoming'&&band?.kind!=='exact')return;
   if(!band){
    if(same(old,r,s,a)&&old.card===card&&painting(old))return;
@@ -474,7 +505,7 @@
    exactHold=null;resetGlide();glide.active=true;
    glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;stats.exactHandoffs++;
   }
-  lease={r,s,audio:a,card,page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind,node:band.node,marker:band.marker};
+  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind,node:band.node,marker:band.marker};
   stats[band.kind]++;
  }
  function queue(){
@@ -484,14 +515,14 @@
   if(e.target?.id!=='tilawaAudio')return;
   if(['timeupdate','pause','ended'].includes(e.type))observeExactEnd(lease,state(),e.target);
   if(!['timeupdate','loadedmetadata','playing','seeked'].includes(e.type)&&
-     (e.type==='seeking'||!exactBridge(el('mushafReader'),state(),e.target)))disarm();
+     (e.type==='seeking'||!exactBridge(reader(state()),state(),e.target)))disarm();
   if(['timeupdate','loadedmetadata','playing','seeked'].includes(e.type))queue();
  }
  function scroll(e){
   // Absolute ceiling is invariant under scroll; timeupdate refreshes the
   // moving guide. Between audio events only probe approach to the edge,
   // at no more than 10 Hz (avoid undoing P249's low-latency scan work).
-  if(e.target?.id==='mushafReader'&&!lease&&now()-lastSampleAt>=100)queue()
+  if(e.target===reader(state())&&!lease&&now()-lastSampleAt>=100)queue()
  }
  function gesture(e){
   if(!e.target?.closest?.('#mushafReader'))return;
@@ -517,7 +548,7 @@
   d.removeEventListener('visibilitychange',visibility);
   w.removeEventListener('resize',queue);
   w.removeEventListener('pagehide',disarm);
-  disarm();const r=el('mushafReader');if(r)clear(r);
+  disarm();for(const id of ['mushafReader','b274LargeTextHost']){const r=el(id);if(r)clear(r);}
  }
  w[API]=Object.freeze({status:()=>({...stats,active:!!lease,page:lease?.page??null,kind:lease?.kind??null,marker:lease?.marker??null,inset}),stop});
 })(window,document);
