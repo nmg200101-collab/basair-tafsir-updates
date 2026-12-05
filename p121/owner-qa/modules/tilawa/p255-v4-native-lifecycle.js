@@ -731,12 +731,13 @@
  function scopedPrint(s,r){
   return eligible(s)&&s.scaleMode==='normal'&&!s.paused&&!s.surfaceBusy&&
    !d.body.classList.contains('stableDigital')&&r?.hasAttribute('data-p228-skin')&&
-   r.hasAttribute('data-p233-edition')&&r.querySelector('#b345NormalStack .p228V4NativeSurface');
+   r.hasAttribute('data-p233-edition')&&r.querySelector('#b345NormalStack .r33PrintShell[data-b345-ready="1"]');
  }
  function tappedGeometry(r,s,target,position){
   const card=r.querySelector('#b345NormalStack .r33PrintShell[data-r33-print-page="'+s.page+'"]');
-  const surface=card?.querySelector('.p228V4NativeSurface');
-  if(!card||!surface?.complete)return null;
+  // The verified skin can arrive a frame after B345's exact hit shell.
+  // Keep the anchor tied to that shell, not to a replaceable bitmap node.
+  if(!card?.isConnected||card.getAttribute('data-b345-ready')!=='1')return null;
   const su=Number(target.s),ay=Number(target.a);
   if(!Number.isInteger(su)||su<1||su>114||!Number.isInteger(ay)||ay<1||ay>286)return null;
   const selector='.ayahHit[data-s="'+su+'"][data-selectayah="'+ay+'"]';
@@ -748,7 +749,7 @@
   const top=view.top+34,bottom=Math.min(view.bottom-30,dock?.height>0&&dock.top>view.top+100?dock.top-10:view.bottom-30);
   if(bottom<=top)return null;
   const delta=picked.top<top?picked.top-top:picked.bottom>bottom?picked.bottom-bottom:0;
-  return {su,ay,surface,anchor:Math.max(0,Math.min(r.scrollHeight-r.clientHeight,position+delta))};
+  return {su,ay,card,anchor:Math.max(0,Math.min(r.scrollHeight-r.clientHeight,position+delta))};
  }
  function wrapPrint(c){
   const original=c.retargetPrintAyah;if(typeof original!=='function')return;
@@ -768,7 +769,7 @@
    q.set=function(raw){
     const now=time(),current=Number(native.get.call(this)),nativeTarget=Number(raw);
     if(manualLease!==q||!eligible(s)||s.paused||s.scaleMode!=='normal'||s.page!==q.page||
-      s.generation!==q.gen||!line.surface.isConnected||!r.hasAttribute('data-p228-skin')){
+      s.generation!==q.gen||!r.contains(line.card)||!r.hasAttribute('data-p228-skin')){
      restoreManual(q);return native.set.call(this,raw);
     }
     const exact=s.exactAyahSurah===line.su&&s.exactAyah===line.ay&&s.exactAyahPage===q.page;
