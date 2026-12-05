@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="725" height="1234" viewBox="0 0 725 1234">
+<title>Basair: joined emerald-and-gold frame for review</title>
+<desc>Text-free frame. Decorative horizontal panels, rails, and labels' seats. The approved page supplies all text separately.</desc>
+<defs>
+ <linearGradient id="goldH" x2="0" y2="1" gradientUnits="objectBoundingBox">
+  <stop stop-color="#432407"/><stop offset=".18" stop-color="#996022"/><stop offset=".41" stop-color="#fce199"/><stop offset=".53" stop-color="#fff5c7"/><stop offset=".68" stop-color="#d5a54d"/><stop offset=".9" stop-color="#815018"/><stop offset="1" stop-color="#54300e"/>
+ </linearGradient>
+ <linearGradient id="goldV" x2="1" y2="0" gradientUnits="objectBoundingBox">
+  <stop stop-color="#432407"/><stop offset=".18" stop-color="#996022"/><stop offset=".41" stop-color="#fce199"/><stop offset=".53" stop-color="#fff5c7"/><stop offset=".68" stop-color="#d5a54d"/><stop offset=".9" stop-color="#815018"/><stop offset="1" stop-color="#54300e"/>
+ </linearGradient>
+ <linearGradient id="inset" x2="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#052a20"/><stop offset=".33" stop-color="#0d533c"/><stop offset=".64" stop-color="#0e6045"/><stop offset="1" stop-color="#062f25"/>
+ </linearGradient>
+ <linearGradient id="rim" x2="0" y2="1" gradientUnits="objectBoundingBox">
+   <stop stop-color="#784c19"/><stop offset=".3" stop-color="#ffedb5"/><stop offset=".62" stop-color="#c79946"/><stop offset="1" stop-color="#664119"/>
+ </linearGradient>
+ <radialGradient id="cream">
+  <stop stop-color="#fffdf4"/><stop offset=".76" stop-color="#fffdf4"/><stop offset="1" stop-color="#ead7a2"/>
+ </radialGradient>
+ <g id="topRail">
+  <path d="M0 0H725L723.6 1.4H1.4Z" fill="#442708"/>
+  <path d="M1.4 1.4H723.6L717 8H8Z" fill="url(#goldH)"/>
+  <path d="M8 8H717L713 12H12Z" fill="#173f33"/>
+  <path d="M12 12H713L711 14H14Z" fill="#e0b96a"/>
+  <path d="M14 14H711L709 16H16Z" fill="#67411c"/>
+ </g>
+ <g id="sideRail">
+  <path d="M0 0L1.4 1.4V1232.6L0 1234Z" fill="#442708"/>
+  <path d="M1.4 1.4L8 8V1226L1.4 1232.6Z" fill="url(#goldV)"/>
+  <path d="M8 8L12 12V1222L8 1226Z" fill="#173f33"/>
+  <path d="M12 12L14 14V1220L12 1222Z" fill="#e0b96a"/>
+  <path d="M14 14L16 16V1218L14 1220Z" fill="#67411c"/>
+  <path d="M16 16H18V1218H16Z" fill="#fff0b6"/>
+ </g>
+ <g id="rosette">
+  <path d="M0-19 6-12 14-14 12-6 19 0 12 6 14 14 6 12 0 19-6 12-14 14-12 6-19 0-12-6-14-14-6-12Z" fill="#c7913d" stroke="#503109" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M0-15 5-9 11-11 9-5 15 0 9 5 11 11 5 9 0 15-5 9-11 11-9 5-15 0-9-5-11-11-5-9Z" fill="#12563e" stroke="#ffea9e" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M0-8 3-3 8 0 3 3 0 8-3 3-8 0-3-3Z" fill="#f7d983"/>
+  <circle r="2.2" fill="#fff2b7"/>
+ </g>
+ <g id="vine">
+  <path d="M0 0 C18-13 31-13 46-2S74 14 91 0S117-12 133 0S159 12 178 0" fill="none" stroke="#422d11" stroke-width="2.5"/>
+  <path d="M0 -1 C18-14 31-14 46-3S74 13 91-1S117-13 133-1S159 11 178-1" fill="none" stroke="#e8be65" stroke-width="1.55"/>
+  <path d="M19-10Q13-23 6-17Q10-9 19-10ZM59 4Q72 15 66 22Q57 17 59 4ZM109-10Q104-22 96-16Q99-8 109-10ZM149 5Q165 14 158 20Q151 17 149 5Z" fill="url(#rim)" stroke="#f5d790" stroke-width=".65"/>
+  <circle cx="0" cy="-1" r="2.7" fill="#f0d17d"/><circle cx="178" cy="-1" r="2.7" fill="#f0d17d"/>
+ </g>
+ <path id="titlePlate" d="M264 23H461Q474 23 482 33L494 44Q498 48 494 52L482 63Q474 73 461 73H264Q251 73 243 63L231 52Q227 48 231 44L243 33Q251 23 264 23Z"/>
+ <path id="badge" d="M111 31Q120 23 132 23H162Q175 23 183 31L195 47 183 63Q175 71 162 71H132Q120 71 111 63L99 47Z"/>
+ <path id="numberPlate" d="M326 1179H399Q407 1179 413 1186L423 1197 413 1208Q407 1215 399 1215H326Q318 1215 312 1208L302 1197 312 1186Q318 1179 326 1179Z"/>
+</defs>
+<!-- Louvers terminate in the same mitres as the upright rails. The paper area is open. -->
+<path d="M16 16H709V94H16Z" fill="url(#inset)"/>
+<path d="M16 1173H709V1219H16Z" fill="url(#inset)"/>
+<path d="M18 20H707M18 88H707M18 1177H707M18 1217H707" fill="none" stroke="#d4ad63" stroke-width=".85" opacity=".82"/>
+<path d="M18 91H707V96H18Z M18 1170H707V1175H18Z" fill="url(#rim)"/>
+<path d="M18 96H707V98H18Z M18 1170H707V1171H18Z" fill="#fff3bf"/>
+<path d="M20 21H705M20 1176H705" fill="none" stroke="#501f08" stroke-opacity=".47"/>
+<use xlink:href="#topRail"/>
+<use xlink:href="#topRail" transform="translate(0 1234) scale(1 -1)"/>
+<use xlink:href="#sideRail"/>
+<use xlink:href="#sideRail" transform="translate(725 0) scale(-1 1)"/>
+<use xlink:href="#rosette" transform="translate(52 54) scale(1.29)"/>
+<use xlink:href="#rosette" transform="translate(673 54) scale(1.29)"/>
+<path d="M75 59Q90 73 106 75H220Q234 75 243 67M650 59Q635 73 619 75H505Q491 75 482 67" fill="none" stroke="#dcb360" stroke-width="1.6"/>
+<path d="M81 40l4-5l4 5l-4 5zM212 37l5-5l5 5l-5 5zM644 40l-4-5l-4 5l4 5zM513 37l-5-5l-5 5l5 5z" fill="#edd492"/>
+<use xlink:href="#badge" transform="translate(0 2)" fill="#031c14" stroke="#031c14" stroke-width="4"/>
+<use xlink:href="#badge" fill="#07613b" stroke="url(#rim)" stroke-width="3.3" stroke-linejoin="round"/>
+<use xlink:href="#badge" transform="translate(431 2)" fill="#031c14" stroke="#031c14" stroke-width="4"/>
+<use xlink:href="#badge" transform="translate(431 0)" fill="#07613b" stroke="url(#rim)" stroke-width="3.3" stroke-linejoin="round"/>
+<use xlink:href="#titlePlate" transform="translate(0 3)" fill="#031c14" stroke="#031c14" stroke-width="5"/>
+<use xlink:href="#titlePlate" fill="url(#cream)" stroke="#6f4918" stroke-width="6"/>
+<use xlink:href="#titlePlate" fill="none" stroke="url(#rim)" stroke-width="3.8"/>
+<path d="M325 22L348 20 362.5 14 377 20 400 22 377 24 362.5 31 348 24Z" fill="#f1d283" stroke="#754819" stroke-width="1.2"/>
+<path d="M350 22L362.5 17 375 22 362.5 27Z" fill="#105139" stroke="#fff0b5" stroke-width=".85"/>
+<path d="M354 81L362.5 76 371 81 362.5 86Z" fill="#e2b85e" stroke="#fff0b6" stroke-width="1.1"/>
+<use xlink:href="#rosette" transform="translate(53 1197) scale(.8)"/>
+<use xlink:href="#rosette" transform="translate(672 1197) scale(.8)"/>
+<use xlink:href="#vine" transform="translate(84 1197) scale(1.12 .76)"/>
+<use xlink:href="#vine" transform="translate(641 1197) scale(-1.12 .76)"/>
+<use xlink:href="#numberPlate" transform="translate(0 1.5)" fill="#03261b" stroke="#03261b" stroke-width="4"/>
+<use xlink:href="#numberPlate" fill="url(#cream)" stroke="#6e4716" stroke-width="4.7" stroke-linejoin="round"/>
+<use xlink:href="#numberPlate" fill="none" stroke="url(#rim)" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M291 1197l4-4l4 4l-4 4zM426 1197l4-4l4 4l-4 4z" fill="#f5d98d"/>
+</svg>

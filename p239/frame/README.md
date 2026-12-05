@@ -1,0 +1,4 @@
+# Page 3 joined gold/emerald frame • candidate 2
+- One mitered gold bevel continues from the straight upper and lower rails into the upright rails. Header plates sit recessed inside the green panel. The quieter footer gives the page counter an independent centered seat; only the page-number glyph was moved upward, not the recitation text.
+- The SVG is a text-free vector source; render.py makes the decorated preview from the existing verified 725×1234 page and keeps the Quran reading rectangle byte-identical. The delivered JPEG is for viewing only; the lossless PNG is the validation target. The title and badges came from the source art, not transcribed scripture.
+- Page 3 proof only. Do not apply to the opening pages. Before integration, use approved text/marker maps for other page profiles and verify peripheral marks, tint boundaries and all native hit geometry. No release was published.
