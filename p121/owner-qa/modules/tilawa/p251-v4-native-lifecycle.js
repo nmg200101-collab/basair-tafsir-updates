@@ -269,12 +269,7 @@
  function owner(r,s){
   const b=d.body;
   if(!r?.isConnected||!b?.classList.contains('reader-active')||excluded.some(k=>b.classList.contains(k)))return '';
-  if(b.classList.contains('stableDigital')){
-   let font=b.getAttribute('data-rc19-font')||'';try{if(!font)font=w.localStorage.getItem('stableFont')||''}catch(_){}
-   if(!font||font==='original')return '';
-   if(s?.scaleMode==='zoom')return r.id==='b274LargeTextHost'&&r.getAttribute('data-b345-scroll-owner')==='host'?'digital:zoom:'+font:'';
-   return r.id==='mushafReader'&&r.classList.contains('active')?'digital:normal:'+font:'';
-  }
+  if(b.classList.contains('stableDigital'))return '';
   if(s?.scaleMode!=='normal'||r.id!=='mushafReader'||!r.classList.contains('active')||
      b.getAttribute('data-b345-sequence-surface')!=='normal')return '';
   const ed=s.printEditionAtStart;
@@ -312,7 +307,7 @@
   const h=exactHold,q=h?.q;
   if(!q)return '';
   if(!route(r,s)||!shadeFlags()||q.r!==r||q.audio!==a||q.s!==s||a.seeking||
-     q.generation!==s.generation||q.page!==s.page||q.owner!==owner(r,s)||!q.card.isConnected||now()>h.until){
+     q.generation!==s.generation||q.page!==s.page||q.owner!==owner(r,s)||q.retarget!==(Number(s.printRetargets)||0)||!q.card.isConnected||now()>h.until){
    exactHold=null;return ''
   }
   const target=stamp(s),count=Number(s.exactAyahAdvances)||0;
@@ -348,12 +343,6 @@
  }
  function readingRect(card,s,r){
   const exact=stamp(s);
-  if(owner(r,s).startsWith('digital:')){
-   const digital=paintedHit(card,'.b441FollowAyah[data-s][data-selectayah]',exact);
-   if(digital)return {...digital,marker:'digital-hit'};
-   const word=paintedHit(card,'.b441FollowWord[data-s][data-selectayah]',exact);
-   return word?{...word,marker:'digital-word'}:null;
-  }
   const native=paintedHit(card,'.ayahHit.b441FollowHit[data-s][data-selectayah]',exact);
   if(native)return {...native,marker:'native-hit'};
   const held=paintedHit(card,'.ayahHit.bq972-shade-hold[data-s][data-selectayah]',exact);
@@ -389,7 +378,7 @@
  }
  function same(q,r,s,a){
   return q?.r===r&&q.owner===owner(r,s)&&q.s===s&&q.audio===a&&s.generation===q.generation&&s.page===q.page&&
-    stamp(s)===q.ayah&&q.card.isConnected&&q.source===(a.currentSrc||a.src);
+    stamp(s)===q.ayah&&q.card.isConnected&&q.source===(a.currentSrc||a.src)&&q.retarget===(Number(s.printRetargets)||0);
  }
  function painting(q){
   if(q.missingAt==null){q.missingAt=now();stats.paintGaps++}
@@ -434,11 +423,11 @@
      if(!valid(this,s,q.audio)||!shadeFlags()||!same(q,this,s,q.audio)){
       disarm();return base.set.call(this,request);
      }
-     if(!q.node.isConnected||q.node.hidden||!q.node.classList.contains(liveMark[q.marker])){
+     if(q.node&&(!q.node.isConnected||q.node.hidden||!q.node.classList.contains(liveMark[q.marker]))){
       // Native R95 removes the old mark before acknowledging the next one.
       // Keep the known ceiling across a short same-page paint gap rather
       // than accepting an unbounded full-page clock write mid-handoff.
-      if(!painting(q)){disarm();return base.set.call(this,request)}
+      if(!painting(q)){if(q.ayah){disarm();return base.set.call(this,request)}q.ceiling=Infinity;}
       queue();
      }
      const wanted=Number(request),current=Number(base.get.call(this));
@@ -448,6 +437,9 @@
       const dest=Math.min(wanted,ceiling);
       if(ceiling<current-.5){resetGlide();return base.set.call(this,dest)}
       if(glide.active&&dest<current-12)resetGlide();
+      if(!glide.active&&dest-current>14&&!q.ayah){
+       glide.active=true;glide.r=this;glide.pos=current;glide.at=now()-16;
+      }
       if(glide.active){
        const next=paced(this,current,dest);
        if(Math.abs(next-current)>.2)base.set.call(this,next);
@@ -476,13 +468,14 @@
   const band=readingRect(card,s,r),view=r.getBoundingClientRect();
   if(bridge==='incoming'&&band?.kind!=='exact')return;
   if(!band){
-   if(same(old,r,s,a)&&old.card===card&&painting(old))return;
-   disarm();return
+   if(same(old,r,s,a)&&old.card===card&&old.node&&painting(old))return;
+   if(stamp(s)){disarm();return}
   }
-  if(!Number.isFinite(view.top)||view.height<80||band.bottom-band.top>view.height-inset*2){disarm();return}
+  if(!Number.isFinite(view.top)||view.height<80){disarm();return}
   const padTop=view.top+(r.clientTop||0)+inset;
-  const gap=band.top-padTop;
-  if(gap>(old?.card===card?release:engage)||gap<-recoverWindow||band.top>view.bottom){disarm();clear(r);return}
+  const gap=band?band.top-padTop:Infinity;
+  const fit=!!(band&&band.bottom-band.top<=view.height-inset*2&&
+    gap<=((old?.card===card)?release:engage)&&gap>=-recoverWindow&&band.top<=view.bottom);
   stats.samples++;
   if(old&&old.r!==r)disarm();
   if(!arm(r,(bridge==='incoming'||same(old,r,s,a))&&old?.card===card)){
@@ -492,11 +485,10 @@
    if(!retry&&!fromRetry)retry=w.setTimeout(()=>{retry=0;sample(true)},80);
    return
   }
-  const ceiling=Math.max(0,Math.floor(Number(r.scrollTop)+gap));
-  if(!Number.isFinite(ceiling)){disarm();return}
+  const ceiling=fit?Math.max(0,Math.floor(Number(r.scrollTop)+gap)):Infinity;
   // A genuine painted band moved down and removed a ceiling that held
   // the reader. Pace only that release, leaving P250's other writes alone.
-  if(same(old,r,s,a)&&old.card===card&&ceiling-old.ceiling>catchUp&&Number(r.scrollTop)<=old.ceiling+2&&
+  if(same(old,r,s,a)&&old.card===card&&ceiling-old.ceiling>catchUp&&Number.isFinite(old.ceiling)&&Number(r.scrollTop)<=old.ceiling+2&&
      Number(s.lastFollowScrollTop)>Number(r.scrollTop)+catchUp){
    glide.active=true;
    if(glide.r!==r){glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;}
@@ -505,8 +497,8 @@
    exactHold=null;resetGlide();glide.active=true;
    glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;stats.exactHandoffs++;
   }
-  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind,node:band.node,marker:band.marker};
-  stats[band.kind]++;
+  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band?.kind||'unmarked',node:band?.node,marker:band?.marker,retarget:Number(s.printRetargets)||0};
+  if(band)stats[band.kind]++;
  }
  function queue(){
   if(installed&&!raf)raf=w.requestAnimationFrame(()=>sample());
