@@ -261,18 +261,39 @@
  const events=['timeupdate','playing','loadedmetadata','seeked','seeking','pause','ended','emptied'];
  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ']);
  const own=new WeakMap(),cleanup=new WeakMap();
- const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,sharedPulses:0,exact:0,approximate:0,glideFrames:0,backwardFiltered:0};
- let lease=null,raf=0,retry=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
+ const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,sharedPulses:0,exact:0,approximate:0,glideFrames:0,backwardFiltered:0,exactHeldWrites:0,exactHandoffs:0};
+ let exactHold=null,lease=null,raf=0,retry=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
  const el=k=>d.getElementById(k);
  const state=()=>w.__BASAIR_B345_SEQUENCE__?.state;
  const now=()=>w.performance?.now?.()??Date.now();
- function valid(r,s,a){
+ function route(r,s){
   const b=d.body;
   return !!(r?.isConnected&&r.classList.contains('active')&&r.hasAttribute('data-p228-skin')&&r.hasAttribute('data-p233-edition')&&
    b?.classList.contains('reader-active')&&b.getAttribute('data-b345-sequence-surface')==='normal'&&!excluded.some(k=>b.classList.contains(k))&&
-   s?.running&&s.mode==='audio'&&s.scaleMode==='normal'&&s.printEditionAtStart==='original'&&!s.surfaceBusy&&!s.paused&&!s.audioEnding&&
-   !s.userScrolling&&(s.manualHoldPage!==s.page||now()>=s.manualHoldUntil)&&now()>=manualUntil&&
-   a&&!a.paused&&!a.ended&&!a.seeking&&!d.hidden);
+   s?.running&&s.mode==='audio'&&s.scaleMode==='normal'&&s.printEditionAtStart==='original'&&!s.surfaceBusy&&!s.paused&&
+   !s.userScrolling&&(s.manualHoldPage!==s.page||now()>=s.manualHoldUntil)&&now()>=manualUntil&&!d.hidden);
+ }
+ function valid(r,s,a){return route(r,s)&&!s.audioEnding&&a&&!a.paused&&!a.ended&&!a.seeking}
+ // The native event sequence briefly reports no duration between two exact
+ // verse files. Keep just the same-page viewport steady, never pause or
+ // retime audio. A real seek/gesture/page change is always native.
+ function terminal(a){return a&&Number.isFinite(a.duration)&&a.duration>0&&a.currentTime>=a.duration-.16}
+ function observeExactEnd(q,s,a){
+  if(exactHold||!q?.ayah||!route(q.r,s)||!same(q,q.r,s,a)||!terminal(a)||a.seeking)return;
+  exactHold={q,until:now()+620,advances:Number(s.exactAyahAdvances)||0};
+ }
+ function exactBridge(r,s,a){
+  const h=exactHold,q=h?.q;
+  if(!q)return '';
+  if(!route(r,s)||!shadeFlags()||q.r!==r||q.audio!==a||q.s!==s||a.seeking||
+     q.generation!==s.generation||q.page!==s.page||!q.card.isConnected||now()>h.until){
+   exactHold=null;return ''
+  }
+  const target=stamp(s),count=Number(s.exactAyahAdvances)||0;
+  if(target===q.ayah&&count===h.advances&&q.source===(a.currentSrc||a.src))return 'terminal';
+  if(target&&target!==q.ayah&&count===h.advances+1)return 'incoming';
+  exactHold=null;return '';
+
  }
  function stamp(s){return s.exactAyahAudio&&s.exactAyahPage===s.page?s.exactAyahSurah+':'+s.exactAyah:''}
  function shadeFlags(){
@@ -323,7 +344,7 @@
   if(dsc?.get===rec.get&&dsc.set===rec.set)delete n.scrollTop;
  }
  function disarm(){
-  if(!lease)return;
+  exactHold=null;if(!lease)return;
   const r=lease.r;lease=null;resetGlide();stats.released++;clear(r);
   // If a legacy pulse currently wraps ours, its saved descriptor can
   // be restored after this stop. Clean up only ours after the pulse,
@@ -367,8 +388,16 @@
    rec={
     get(){return base.get.call(this)},
     set(request){
-     const q=lease,s=state();
+     let q=lease;const s=state();
      if(q?.r!==this)return base.set.call(this,request);
+     observeExactEnd(q,s,q.audio);
+     const bridge=exactBridge(this,s,q.audio);
+     if(bridge){
+      if(bridge==='incoming'&&valid(this,s,q.audio))sample(false,true);
+      q=lease;
+      if(exactHold){stats.exactHeldWrites++;return}
+      if(q?.r!==this)return base.set.call(this,request);
+     }
      // Every hold is tied to the exact old page/card and audio session.
      if(!valid(this,s,q.audio)||!shadeFlags()||!same(q,this,s,q.audio)){
       disarm();return base.set.call(this,request);
@@ -401,10 +430,12 @@
   }
   try{Object.defineProperty(r,'scrollTop',{...rec,configurable:true});stats.leases++;return true}catch(_){return false}
  }
- function sample(fromRetry=false){
-  raf=0;if(!installed)return;
+ function sample(fromRetry=false,fromBridge=false){
+  if(!fromBridge)raf=0;if(!installed)return;
   lastSampleAt=now();
   const r=el('mushafReader'),a=el('tilawaAudio'),s=state(),old=lease;
+  const bridge=exactBridge(r,s,a);
+  if(bridge==='terminal'||(bridge==='incoming'&&!valid(r,s,a)))return;
   if(!valid(r,s,a)||!shadeOn()){disarm();if(r)clear(r);return}
   const p=Number(s.page);
   if(!Number.isInteger(p)||p<1||p>604){disarm();return}
@@ -412,6 +443,7 @@
   const image=card?.querySelector(':scope > .p228V4NativeSurface');
   if(!image?.complete||!image.naturalWidth||!r.contains(card)){disarm();return}
   const band=readingRect(card,s),view=r.getBoundingClientRect();
+  if(bridge==='incoming'&&band?.kind!=='exact')return;
   if(!band){
    if(same(old,r,s,a)&&old.card===card&&painting(old))return;
    disarm();return
@@ -422,7 +454,7 @@
   if(gap>(old?.card===card?release:engage)||gap<-recoverWindow||band.top>view.bottom){disarm();clear(r);return}
   stats.samples++;
   if(old&&old.r!==r)disarm();
-  if(!arm(r,same(old,r,s,a)&&old.card===card)){
+  if(!arm(r,(bridge==='incoming'||same(old,r,s,a))&&old?.card===card)){
    disarm();
    // A pre-existing P970 pulse lasts 64 ms. Try once after that pulse
    // without stacking on top of or disabling its own native guard.
@@ -438,6 +470,10 @@
    glide.active=true;
    if(glide.r!==r){glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;}
   }
+  if(bridge==='incoming'){
+   exactHold=null;resetGlide();glide.active=true;
+   glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;stats.exactHandoffs++;
+  }
   lease={r,s,audio:a,card,page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind,node:band.node,marker:band.marker};
   stats[band.kind]++;
  }
@@ -446,7 +482,9 @@
  }
  function media(e){
   if(e.target?.id!=='tilawaAudio')return;
-  if(!['timeupdate','loadedmetadata','playing','seeked'].includes(e.type))disarm();
+  if(['timeupdate','pause','ended'].includes(e.type))observeExactEnd(lease,state(),e.target);
+  if(!['timeupdate','loadedmetadata','playing','seeked'].includes(e.type)&&
+     (e.type==='seeking'||!exactBridge(el('mushafReader'),state(),e.target)))disarm();
   if(['timeupdate','loadedmetadata','playing','seeked'].includes(e.type))queue();
  }
  function scroll(e){
