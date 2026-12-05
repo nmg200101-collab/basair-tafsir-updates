@@ -7,7 +7,7 @@
  const scope=rootScope+'[data-p237-static-fit]';
  const styles=d.createElement('style');styles.id='p237StaticFitStyle';
  styles.textContent=`
- ${scope}{align-items:flex-start!important;}
+ ${scope}{box-sizing:border-box!important;align-items:flex-start!important;padding:0!important;height:var(--p237-available)!important;min-height:0!important;max-height:none!important;}
  ${scope}>.mushafWrap{
    box-sizing:border-box!important;display:flex!important;margin:0!important;height:var(--p237-available)!important;min-height:0!important;
    max-height:100%!important;padding:0!important;align-items:center!important;justify-content:center!important;
@@ -54,7 +54,8 @@
   const vv=w.visualViewport, end=vv&&vv.height?Math.min(w.innerHeight,vv.offsetTop+vv.height):w.innerHeight;
   const dr=size(dock),ds=dr&&w.getComputedStyle(dock);
   const visible=ds&&ds.display!=='none'&&ds.visibility==='visible'&&Number(ds.opacity)>0&&dr.right>0&&dr.left<w.innerWidth&&dr.bottom>rr.top&&dr.top>rr.top;
-  const available=Math.min(rr.bottom,end,visible?dr.top:Infinity)-rr.top;
+  // The reading box can shrink to its prior child height; never use its previous bottom as a limit.
+  const available=Math.min(end,visible?dr.top:Infinity)-rr.top;
   if(!(available>0)){reset();return}
   if(applied!==reading){reset();applied=reading}
   const width=Math.min(rr.width,available*725/1234);
