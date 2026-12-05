@@ -27,7 +27,17 @@
   const middle=Math.max(0,Math.min(w.innerHeight,(r.getBoundingClientRect().top+r.getBoundingClientRect().bottom)/2));
   return Array.from(r.querySelectorAll('img[data-mushaf-page]')).find(n=>{const b=n.getBoundingClientRect();return b.width>0&&b.top<=middle&&b.bottom>=middle})||null;
  }
- function readerPage(){const page=Number(readerImage()?.dataset.mushafPage);return Number.isInteger(page)&&page>=1&&page<=604?page:0}
+ function pageNumber(value){const page=Number(value);return Number.isInteger(page)&&page>=1&&page<=604?page:0}
+ function readerPage(){return pageNumber(readerImage()?.dataset.mushafPage)}
+ function readingPage(){
+  // At 120% B330 can navigate its visible digital host without rebuilding
+  // the hidden printed stage. Use the native page input, not that old image.
+  if(d.body?.classList.contains('stableDigital')){
+   const page=pageNumber(E('readerPageInput')?.value);
+   if(page)return page;
+  }
+  return readerPage();
+ }
  function nativeOriginal(){return read('stableFont','original')==='original'&&['original','muallam'].includes(read('v129PrintMode','original'))}
  function inReader(){const b=d.body,r=E('mushafReader');return !!(b&&r&&b.classList.contains('reader-active')&&r.classList.contains('active')&&!['h25-hifz','h90-review','h100-teacher'].some(c=>b.classList.contains(c)))}
  function active(){return inReader()&&!d.body.classList.contains('stableDigital')}
@@ -94,13 +104,20 @@
  // presentation owner. P189 then waits on that owner and falsely reports
  // a missing printed page, including when the locally saved raster is ready.
  // Yield through the stock V21 font owner and B330's viewport reconciliation
- // on this explicit print intent only; neither scale nor page is rewritten.
- function selectNativeOriginal(tools){
+ // on this explicit print intent only; never change the chosen page or scale.
+ function selectNativeOriginal(tools,page){
   const wasDigital=d.body.classList.contains('stableDigital');
   const selection=tools.select('original');
   if(wasDigital&&inReader()&&nativeOriginal()&&tools.status?.().busy){
    (w.__BASAIR_B328_STABILITY__||w.__BASAIR_B327_EXACT__)?.suspend?.();
    w.__BASAIR_HIFZ_V21__?.applyFont?.('original');
+   reflect();
+   // A digital turn can leave an old hidden raster behind. Rebuild *only*
+   // when its page differs. This existing renderer reads the native local
+   // store for a saved page and starts before the next browser paint.
+   if(page&&readerPage()!==page&&!w.__BASAIR_B345_SEQUENCE__?.state?.running&&typeof w.openPage==='function'){
+    w.openPage(page);
+   }
    // At >100% the digital large-text host hides the same native stage.
    // Let the existing layout event hand off to the printed viewport.
    w.dispatchEvent(new w.Event('resize'));
@@ -109,19 +126,18 @@
   return selection;
  }
  async function choose(){
-
   if(busy||!inReader())return false;
   const tools=w.__BASAIR_P189_NATIVE_TOOLS__;
   if(!tools||typeof tools.select!=='function'){lastError='native-print-api-unavailable';return false}
   const token=++epoch;busy=true;lastError='';panelError='';panelDismissed=false;panelRequested=true;reflect();schedulePanel();
   try{
-   const page=readerPage(),wanted=palette;
+   const page=readingPage(),wanted=palette;
    const [ready]=await Promise.all([prepare(),page?resources.pageAsset(page,'green'):null]);
    if(!ready)throw Error(state.error||'resource-network: metadata unavailable');
    if(token!==epoch||!inReader()||palette!==wanted)return false;
    const current=readerImage();
    if(!nativeOriginal()||read('v129PrintMode','original')!=='original'||!active()||!current?.complete||!current.naturalWidth){
-    if(await selectNativeOriginal(tools)!==true)throw Error('native-original-selection-failed');
+    if(await selectNativeOriginal(tools,readingPage())!==true)throw Error('native-original-selection-failed');
    }
    const currentPage=readerPage();
    if(currentPage&&currentPage!==page)await resources.pageAsset(currentPage,'green');

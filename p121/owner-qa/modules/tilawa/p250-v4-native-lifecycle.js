@@ -232,13 +232,16 @@
  'use strict';
  const API='__BASAIR_P250_READING_LINE__';
  if(w[API])return;
- const inset=28,engage=84,release=110;
+ const inset=28,engage=84,release=110,paintGapMs=120,recoverWindow=160,recoverStep=20;
+ const liveMark={
+  'native-hit':'b441FollowHit','retained-hit':'bq972-shade-hold','modern-guide':'bq963-fallback','legacy-guide':'bq942-guide'
+ };
  const excluded=['stableDigital','h25-hifz','h90-review','h100-teacher'];
  const events=['timeupdate','playing','loadedmetadata','seeked','seeking','pause','ended','emptied'];
  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ']);
  const own=new WeakMap();
- const stats={samples:0,leases:0,capped:0,released:0,foreign:0,exact:0,approximate:0};
- let lease=null,raf=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
+ const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,exact:0,approximate:0};
+ let lease=null,raf=0,retry=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
  const el=k=>d.getElementById(k);
  const state=()=>w.__BASAIR_B345_SEQUENCE__?.state;
  const now=()=>w.performance?.now?.()??Date.now();
@@ -251,10 +254,11 @@
    a&&!a.paused&&!a.ended&&!a.seeking&&!d.hidden);
  }
  function stamp(s){return s.exactAyahAudio&&s.exactAyahPage===s.page?s.exactAyahSurah+':'+s.exactAyah:''}
- function shadeOn(){
+ function shadeFlags(){
   return !d.body.classList.contains('bq942-guide-off')&&d.documentElement.getAttribute('data-bq916-shade')!=='off'&&
-   d.documentElement.getAttribute('data-bq945-shade')!=='off'&&w.__BASAIR_P942_FOLLOW_FINAL__?.settings?.().enabled!==false;
+   d.documentElement.getAttribute('data-bq945-shade')!=='off';
  }
+ function shadeOn(){return shadeFlags()&&w.__BASAIR_P942_FOLLOW_FINAL__?.settings?.().enabled!==false}
  function rect(node){
   if(!node?.isConnected||node.hidden)return null;
   const css=w.getComputedStyle(node);
@@ -262,18 +266,35 @@
   const b=node.getBoundingClientRect();
   return b.width>0&&b.height>0&&Number.isFinite(b.top)&&Number.isFinite(b.bottom)?b:null;
  }
+ function paintedHit(card,selector,exact){
+  const matches=Array.from(card.querySelectorAll(selector));
+  const id=n=>{
+   const surah=Number(n.getAttribute('data-s')),ayah=Number(n.getAttribute('data-selectayah'));
+   return Number.isInteger(surah)&&surah>=1&&surah<=114&&Number.isInteger(ayah)&&ayah>=1&&ayah<=286?surah+':'+ayah:''
+  };
+  const group=matches.map(n=>({key:id(n),node:n,box:rect(n)})).filter(m=>m.key&&m.box&&(!exact||m.key===exact));
+  // R95 paints one ayah group. An ambiguous set is not a safe anchor.
+  if(!group.length||group.some(m=>m.key!==group[0].key))return null;
+  return {top:Math.min(...group.map(x=>x.box.top)),bottom:Math.max(...group.map(x=>x.box.bottom)),
+   kind:exact?'exact':'approximate',node:group[0].node};
+ }
  function readingRect(card,s){
   const exact=stamp(s);
-  if(exact){
-   const [surah,ayah]=exact.split(':').map(Number);
-   if(Number.isInteger(surah)&&surah>=1&&surah<=114&&Number.isInteger(ayah)&&ayah>=1&&ayah<=286){
-    const hits=Array.from(card.querySelectorAll('.ayahHit.b441FollowHit[data-s="'+surah+'"][data-selectayah="'+ayah+'"]')).map(rect).filter(Boolean);
-    if(hits.length)return {top:Math.min(...hits.map(x=>x.top)),bottom:Math.max(...hits.map(x=>x.bottom)),kind:'exact'};
-   }
+  const native=paintedHit(card,'.ayahHit.b441FollowHit[data-s][data-selectayah]',exact);
+  if(native)return {...native,marker:'native-hit'};
+  const held=paintedHit(card,'.ayahHit.bq972-shade-hold[data-s][data-selectayah]',exact);
+  if(held)return {...held,marker:'retained-hit'};
+  // QA050 hides the legacy P942 band where the modern shade is active.
+  // Use only actually painted guides, and never read an audio position as
+  // ayah timing. A regular R95 rendered hit is still only approximate.
+  for(const [sel,marker] of [
+   [':scope > .bq916-reading-line.bq963-fallback[data-bq963-accuracy="approximate"]','modern-guide'],
+   [':scope > .bq942-guide','legacy-guide']
+  ]){
+   const node=card.querySelector(sel),q=rect(node);
+   if(q)return {top:q.top,bottom:q.bottom,kind:'approximate',marker,node};
   }
-  // A P942 guide is approximate even if page audio has exact segments elsewhere.
-  const q=rect(card.querySelector(':scope > .bq942-guide'));
-  return q?{top:q.top,bottom:q.bottom,kind:'approximate'}:null;
+  return null;
  }
  function clear(n){
   const rec=own.get(n);if(!rec)return;
@@ -283,6 +304,14 @@
  function disarm(){
   if(!lease)return;
   const r=lease.r;lease=null;stats.released++;clear(r);
+ }
+ function same(q,r,s,a){
+  return q?.r===r&&q.s===s&&q.audio===a&&s.generation===q.generation&&s.page===q.page&&
+    stamp(s)===q.ayah&&q.card.isConnected&&q.source===(a.currentSrc||a.src);
+ }
+ function painting(q){
+  if(q.missingAt==null){q.missingAt=now();stats.paintGaps++}
+  return now()-q.missingAt<=paintGapMs;
  }
  function accessor(r){
   for(let p=Object.getPrototypeOf(r);p;p=Object.getPrototypeOf(p)){
@@ -307,13 +336,25 @@
      const q=lease,s=state();
      if(q?.r!==this)return base.set.call(this,request);
      // Every hold is tied to the exact old page/card and audio session.
-     if(!valid(this,s,q.audio)||s!==q.s||s.generation!==q.generation||s.page!==q.page||stamp(s)!==q.ayah||
-        !q.card.isConnected||q.source!==(q.audio.currentSrc||q.audio.src)){
+     if(!valid(this,s,q.audio)||!shadeFlags()||!same(q,this,s,q.audio)){
       disarm();return base.set.call(this,request);
      }
-     const wanted=Number(request),current=Number(base.get.call(this)),ceiling=Math.max(current,q.ceiling);
-     if(Number.isFinite(wanted)&&wanted>ceiling+.2){
-      stats.capped++;return base.set.call(this,ceiling);
+     if(!q.node.isConnected||q.node.hidden||!q.node.classList.contains(liveMark[q.marker])){
+      // Native R95 removes the old mark before acknowledging the next one.
+      // Keep the known ceiling across a short same-page paint gap rather
+      // than accepting an unbounded full-page clock write mid-handoff.
+      if(!painting(q)){disarm();return base.set.call(this,request)}
+      queue();
+     }
+     const wanted=Number(request),current=Number(base.get.call(this));
+     if(Number.isFinite(wanted)&&Number.isFinite(current)&&current-q.ceiling<=recoverWindow){
+      // For an already clipped line, allow this native write to bring it
+      // back gradually, instead of permanently pinning the overshot point.
+      const ceiling=Math.max(q.ceiling,current-recoverStep);
+      if(wanted>ceiling+.2){
+       if(ceiling<current)stats.recovered++;
+       stats.capped++;return base.set.call(this,ceiling);
+      }
      }
      return base.set.call(this,request);
     }
@@ -322,7 +363,7 @@
   }
   try{Object.defineProperty(r,'scrollTop',{...rec,configurable:true});stats.leases++;return true}catch(_){return false}
  }
- function sample(){
+ function sample(fromRetry=false){
   raf=0;if(!installed)return;
   lastSampleAt=now();
   const r=el('mushafReader'),a=el('tilawaAudio'),s=state(),old=lease;
@@ -333,20 +374,30 @@
   const image=card?.querySelector(':scope > .p228V4NativeSurface');
   if(!image?.complete||!image.naturalWidth||!r.contains(card)){disarm();return}
   const band=readingRect(card,s),view=r.getBoundingClientRect();
-  if(!band||!Number.isFinite(view.top)||view.height<80||band.bottom-band.top>view.height-inset*2){disarm();return}
+  if(!band){
+   if(same(old,r,s,a)&&old.card===card&&painting(old))return;
+   disarm();return
+  }
+  if(!Number.isFinite(view.top)||view.height<80||band.bottom-band.top>view.height-inset*2){disarm();return}
   const padTop=view.top+(r.clientTop||0)+inset;
   const gap=band.top-padTop;
-  if(gap>(old?.card===card?release:engage)||band.top>view.bottom){disarm();clear(r);return}
+  if(gap>(old?.card===card?release:engage)||gap<-recoverWindow||band.top>view.bottom){disarm();clear(r);return}
   stats.samples++;
   if(old&&old.r!==r)disarm();
-  if(!arm(r)){disarm();return}
+  if(!arm(r)){
+   disarm();
+   // A pre-existing P970 pulse lasts 64 ms. Try once after that pulse
+   // without stacking on top of or disabling its own native guard.
+   if(!retry&&!fromRetry)retry=w.setTimeout(()=>{retry=0;sample(true)},80);
+   return
+  }
   const ceiling=Math.max(0,Math.floor(Number(r.scrollTop)+gap));
   if(!Number.isFinite(ceiling)){disarm();return}
-  lease={r,s,audio:a,card,page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind};
+  lease={r,s,audio:a,card,page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band.kind,node:band.node,marker:band.marker};
   stats[band.kind]++;
  }
  function queue(){
-  if(installed&&!raf)raf=w.requestAnimationFrame(sample);
+  if(installed&&!raf)raf=w.requestAnimationFrame(()=>sample());
  }
  function media(e){
   if(e.target?.id!=='tilawaAudio')return;
@@ -376,7 +427,7 @@
  w.addEventListener('pagehide',disarm);
  function stop(){
   installed=false;
-  if(raf)w.cancelAnimationFrame(raf);raf=0;
+  if(raf)w.cancelAnimationFrame(raf);if(retry)w.clearTimeout(retry);raf=retry=0;
   for(const k of events)d.removeEventListener(k,media,true);
   for(const k of gestures)d.removeEventListener(k,gesture,true);
   d.removeEventListener('scroll',scroll,true);
@@ -385,5 +436,5 @@
   w.removeEventListener('pagehide',disarm);
   disarm();const r=el('mushafReader');if(r)clear(r);
  }
- w[API]=Object.freeze({status:()=>({...stats,active:!!lease,page:lease?.page??null,kind:lease?.kind??null,inset}),stop});
+ w[API]=Object.freeze({status:()=>({...stats,active:!!lease,page:lease?.page??null,kind:lease?.kind??null,marker:lease?.marker??null,inset}),stop});
 })(window,document);
