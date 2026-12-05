@@ -53,9 +53,8 @@
  const mask=svg('feColorMatrix',{in:'SourceGraphic',type:'matrix',result:'emeraldMask',values:'0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5 5 0 0 -0.14'});
  const tint=svg('feColorMatrix',{in:'SourceGraphic',type:'matrix',result:'tintLight'});
  const clip=svg('feComposite',{in:'tintLight',in2:'emeraldMask',operator:'in',result:'onlyTint'});
- const merge=svg('feMerge');
- merge.append(svg('feMergeNode',{in:'SourceGraphic'}),svg('feMergeNode',{in:'onlyTint'}));
- filter.append(mask,tint,clip,merge);defs.append(filter);box.append(defs);
+ // The underlying verified page supplies all untouched pixels, so the trim outputs tinted ink only.
+ filter.append(mask,tint,clip);defs.append(filter);box.append(defs);
  function matrix(hexColor){
   const rgb=(hexColor.match(/[a-f0-9]{2}/gi)||[]).map(x=>parseInt(x,16)/255);
   return rgb.map(c=>{
@@ -71,7 +70,8 @@
   if(!panel)return;
   const named=choices.find(x=>x[0]===current);
   const title=named?.[1]||current.toUpperCase();
-  label.textContent='اللون المختار: '+title;
+  const description='اللون المختار: '+title;
+  if(label.textContent!==description)label.textContent=description;
   button.querySelector('.p243Chip').style.backgroundColor=hexNow();
   for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.p243Choice===current));
   if(picker.value!==hexNow())picker.value=hexNow();
