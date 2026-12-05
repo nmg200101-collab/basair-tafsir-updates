@@ -1,0 +1,17 @@
+{
+  "source_sha256": "6fab09f802109063b719253dbe93e9f799299a530ba6b276bcd94ad2e4e94bb3",
+  "dimensions": [
+    725,
+    1234
+  ],
+  "header_byte_exact": true,
+  "interior_byte_exact": true,
+  "ink_pixel_values_exact": true,
+  "footer_patch_xyxy": [
+    350,
+    1198,
+    378,
+    1221
+  ],
+  "pixels_changed": 580
+}
