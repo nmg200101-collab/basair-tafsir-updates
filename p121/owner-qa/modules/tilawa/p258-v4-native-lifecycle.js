@@ -811,6 +811,13 @@
   // verified hit bounds at the fraction of its actual recording.
   return {key,start:hi,end:Math.max(hi,lo),lo:hi,hi:Math.max(hi,lo)};
  }
+ function reownExact(q,native){
+  if(manualLease!==q||Object.getOwnPropertyDescriptor(q.r,'scrollTop')?.set===q.set)return;
+  // The legacy short visibility pulse can restore a previous descriptor
+  // after the tap. Recover this same scoped owner once the pulse is gone.
+  if(w.__BASAIR_P970_NATURAL_FOLLOW__?.status?.().temporaryBridge)return;
+  try{Object.defineProperty(q.r,'scrollTop',{configurable:true,enumerable:native.enumerable,get:native.get,set:q.set})}catch(_){}
+ }
  function visualFrame(q,s,a,native,t){
   q.raf=0;
   if(manualLease!==q)return;
@@ -819,6 +826,7 @@
      !s.exactAyahAudio||s.exactAyahPage!==s.page||a.seeking||s.userScrolling){
    restoreManual(q);return;
   }
+  reownExact(q,native);
   q.raf=w.requestAnimationFrame(next=>visualFrame(q,s,a,native,next));
   const dt=q.tick?bounded(t-q.tick,4,22):16;q.tick=t;
   if(s.paused||s.audioEnding||a.paused||a.ended||a.readyState<2||!Number.isFinite(a.duration)||a.duration<=0){
@@ -890,7 +898,7 @@
    w.__BASAIR_P258_FOLLOW__?.beforeRetarget();
    restoreManual();
    if(!target||Number(target.page||s.page)!==s.page||!scopedPrint(s,r)||!a||s.specialReciter||
-    Object.hasOwn(r,'scrollTop')||w.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
+    Object.getOwnPropertyDescriptor(r,'scrollTop')?.configurable===false||w.matchMedia?.('(prefers-reduced-motion: reduce)').matches){
     return original.apply(this,arguments);
    }
    let proto=Object.getPrototypeOf(r),native=null;
@@ -946,6 +954,7 @@
      if(!eligible(s)||s.page!==q.page||s.generation!==q.gen||s.scaleMode!=='normal'||time()-q.begin>12000){restoreManual(q);return}
      if(!q.readyAt&&s.exactAyahSurah===line.su&&s.exactAyah===line.ay&&s.exactAyahPage===q.page&&
        s.exactPlaybackToken!==q.token&&!s.audioEnding&&!a.paused&&a.readyState>=2&&!a.seeking)q.readyAt=time();
+     reownExact(q,native);
      if(!armVisual(q,s,a,native))q.timer=w.setTimeout(confirm,40);
     }
     q.timer=w.setTimeout(confirm,40);
@@ -1303,7 +1312,7 @@ function shadeUpdate(r,s,a,card,t){
  const previous=shine;
  // While a recording is being replaced keep the last acknowledged native
  // shade. The entering page may not borrow the previous recording's clock.
- if(s.audioEnding||a.seeking||a.readyState<2){
+ if(s.audioEnding||a.seeking||a.ended||a.readyState<2){
   if(previous?.r===r&&previous.card?.isConnected){stats.shadeHolds++;return}
   clearShade();return;
  }
@@ -1427,7 +1436,7 @@ function prepareFreeze(print,orig,r,c,p,edition,args){
   if(s?.running||!print.frozenActive()||!shot.el.isConnected||!localized(r))return;
   const y=native.get.call(r)+shot.el.getBoundingClientRect().top-r.getBoundingClientRect().top-shot.top;
   if(Math.abs(y-native.get.call(r))>.7){native.set.call(r,y);stats.restores++}
-  w.currentPage=shot.p;
+  w.currentPage=shot.p;w.readerMode='page';w.pageBusy=false;
   try{w.localStorage.setItem('basair:lastPage',String(shot.p));const n=d.getElementById('readerPageInput');if(n)n.value=shot.p}catch(_){}
  };
  try{if(shot.p!==Number(p))w.setPageChrome?.(shot.p,[])}catch(_){}
@@ -1440,7 +1449,24 @@ function install(){
  if(on)return;
  const print=w.__BASAIR_PRINT_FOLLOW_100__;
  if(!print||typeof print.appendNormalPage!=='function'||typeof print.freezeAfterStop!=='function')return;
- const orig=print.freezeAfterStop,append=print.appendNormalPage;
+ const orig=print.freezeAfterStop,append=print.appendNormalPage,thaw=print.thawStatic;
+ if(typeof thaw==='function')print.thawStatic=function(){
+  const r=r0(),s=ctl()?.state,ev=w.event;
+  const arrow=ev?.target?.closest?.('#prevPage,#nextPage');
+  const leaving=!!arrow&&localized(r)&&!s?.running&&print.frozenActive();
+  const p=Number(freeze?.p||s?.page||w.currentPage),direction=arrow?.id==='prevPage'?1:-1;
+  const out=thaw.apply(this,arguments);freeze=null;
+  if(leaving&&p>=1&&p<=604&&p+direction>=1&&p+direction<=604){
+   // On a frozen print the legacy capture handler can consume the arrow
+   // while thawing. Let its normal click run first, then route the same
+   // explicit arrow only if the page still has not changed.
+   w.setTimeout(()=>{
+    const input=d.getElementById('readerPageInput');
+    if((!s||!s.running)&&localized(r)&&Number(w.currentPage)===p&&Number(input?.value)===p&&!print.frozenActive())w.openPage?.(p+direction);
+   },ev.type==='click'?0:350);
+  }
+  return out;
+ };
  print.freezeAfterStop=function(p,k){
   const r=r0();
   if(!localized(r)||k!=='original')return orig.apply(this,arguments);
