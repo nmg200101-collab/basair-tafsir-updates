@@ -86,10 +86,10 @@
   // 604 pages and made a typed page look as if it had jumped to the beginning.
   // Normalize before native filtering, without changing the user's visible input.
   function rerenderPageQuery(){
-    if(!activePage()||typeof w.renderNavList!=='function')return false;
+    if(!activePage()||typeof search.oninput!=='function')return false;
     var q=normalizePageQuery(search.value);
     if(q===String(search.value||''))return false;
-    w.renderNavList('page',q);
+    search.oninput.call({value:q});
     return true;
   }
   function onOpen(){
