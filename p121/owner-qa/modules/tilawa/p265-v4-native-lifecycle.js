@@ -12,7 +12,7 @@
  const live=new Map(),pending=new Map(),failed=new WeakMap(),retries=new WeakMap(),retryTimers=new Set(),networkFailed=new Map();
  const retryLimit=5,composed=new Map(),renderJobs=new Map();
  let warmTimer=0,warming=false,warmGeneration=0,lastWarm=0,firstTask=null;
- const stats={mounted:0,restored:0,failures:0,skipped:0,layoutRetries:0,renderCacheHits:0,preparedNearby:0,preparedFirst:0,foregroundCompose:0,scans:0,mutationBatches:0,relevantBatches:0,skippedBatches:0};
+ const stats={mounted:0,restored:0,failures:0,skipped:0,layoutRetries:0,renderCacheHits:0,preparedNearby:0,preparedFirst:0,preparedRestart:0,foregroundCompose:0,scans:0,mutationBatches:0,relevantBatches:0,skippedBatches:0};
  const recentFailures=[],readingDisk=new Map(),previewChecked=new WeakMap();
  function cacheKey(e,composer=w.__BASAIR_P228_V4_COMPOSER__){
   const recipe=typeof composer?.REVISION==='string'?composer.REVISION:(composer?.revision||'p243-generic-green');
@@ -75,15 +75,29 @@
   }else if(page>2||a.path!=='opening-'+page+'-green.png'||a.width!==p.profile.width||a.height!==p.profile.height)return null;
   return {page,sourceHash:p.sourceHash,profile:page===3?{...p.profile,approvedReference:true}:p.profile,palette:'green',compose:p.compose===true,meta:p.meta,asset:a,path:a.path};
  }
- function warmFirst(page){
+ function warmFirst(page,resume=false){
   const store=w.__BASAIR_P244_OFFLINE__,surface=w.__BASAIR_P228_V4_SURFACE__;
   if(!positive(page)||!store?.readSaved||!surface?.prime||!staticMode())return Promise.resolve(false);
   if(firstTask?.page===page)return firstTask.job;
   const valid=()=>staticMode()&&firstTask?.page===page;
   const job=(async()=>{
-   const [e,raw]=await Promise.all([Promise.resolve(entry(page,'green')||initialEntry(page)),store.readSaved(page)]);
+   const rawJob=store.readSaved(page),resources=w.__BASAIR_P230_RESOURCES__;
+   const mark=early=>{firstTask.ready=true;stats.preparedFirst++;if(early)stats.preparedRestart++;w.__BASAIR_P228_NATIVE__?.mount();queue()};
+   const green=(w.localStorage.getItem('basair.p228.palette')||'green')==='green';
+   const resumeProof=resume&&green&&resources?.restartProof?.(page);
+   if(resumeProof&&surface.primeBase){
+    const {sourceHash,assetHash}=resumeProof;
+    const k=cacheKey({page,palette:'green',sourceHash,asset:{sha256:assetHash}});
+    const candidate=page>2?getComposed(k).then(x=>x?.blob):resources.localPageAsset(page);
+    const [blob,raw]=await Promise.all([candidate,rawJob]);
+    if(blob&&raw instanceof w.Blob&&valid()&&await exactSha(raw)===sourceHash&&
+       (page>2||await exactSha(blob)===assetHash)&&valid()&&await surface.primeBase(page,blob,resumeProof)&&valid()){
+     mark(true);return true;
+    }
+   }
+   const [e,raw]=await Promise.all([Promise.resolve(entry(page,'green')||initialEntry(page)),rawJob]);
    if(!e||!(raw instanceof w.Blob)||!valid())return false;
-   const assets=w.__BASAIR_P230_RESOURCES__;
+   const assets=resources;
    let blob;
    if(e.compose){
     const k=cacheKey(e);
@@ -98,7 +112,7 @@
    }
    if(!valid()||!blob)return false;
    const ok=await surface.prime(page,blob,e.profile,!!e.compose);
-   if(ok&&valid()){firstTask.ready=true;stats.preparedFirst++;w.__BASAIR_P228_NATIVE__?.mount();queue()}
+   if(ok&&valid())mark(false);
    return ok;
   })().catch(()=>false);
   firstTask={page,job,ready:false};

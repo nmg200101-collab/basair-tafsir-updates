@@ -252,9 +252,9 @@
  function lastSaved(){
   try{const n=Number(JSON.parse(w.localStorage.getItem('basair:lastPage')||'0'));return Number.isInteger(n)&&n>=1&&n<=604?n:0}catch(_){return 0}
  }
- async function warmEarly(page){
+ async function warmEarly(page,resume=false){
   if(!page||d.hidden)return false;
-  return w.__BASAIR_P228_V4_LIFECYCLE__?.warmFirst?.(page)??false;
+  return w.__BASAIR_P228_V4_LIFECYCLE__?.warmFirst?.(page,resume)??false;
  }
  function attempt(){
   state.attempts++;
@@ -328,6 +328,6 @@
  new w.MutationObserver(schedulePanel).observe(d.body,{subtree:true,attributes:true,attributeFilter:['class','data-rc20-open','aria-hidden']});
  enableEdition();
  const resume=w.__BASAIR_P228_NATIVE__?.status();
- if(resume?.selected&&resume.nativeOriginal)void warmEarly(lastSaved());
+ if(resume?.selected&&resume.nativeOriginal)void warmEarly(lastSaved(),true);
  prepare();
 })(window,document);
