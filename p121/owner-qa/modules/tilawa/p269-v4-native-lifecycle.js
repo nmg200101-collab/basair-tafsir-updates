@@ -209,16 +209,18 @@
  function warmNeighbors(img,page){
   const store=w.__BASAIR_P244_OFFLINE__,surface=w.__BASAIR_P228_V4_SURFACE__;
   if(!store?.readSaved||!surface?.prime||!img.parentElement?.matches('.localPageStage')||!staticMode())return;
-  if(warmAnchor===img)return;
+  const current=()=>context()?.r.querySelector('.localPageStage>img[data-mushaf-page]');
+  // The verified pixel preview can precede edition activation. Do not
+  // consume the one warm slot before this image owns the active reader.
+  if(warmAnchor===img||current()!==img)return;
   warmAnchor=img;
   const direction=lastWarm&&page<lastWarm?-1:1;lastWarm=page;
   const token=++warmGeneration;if(warmTimer)w.clearTimeout(warmTimer);
-  const current=()=>context()?.r.querySelector('.localPageStage>img[data-mushaf-page]');
   const valid=()=>token===warmGeneration&&staticMode()&&img.isConnected&&current()===img;
   const candidates=[page+direction,page-direction];
   const schedule=delay=>warmTimer=w.setTimeout(run,delay);
   async function run(){
-   warmTimer=0;if(!valid())return;
+   warmTimer=0;if(!valid()){if(warmAnchor===img)warmAnchor=null;return;}
    if(warming){schedule(220);return}
    const at=candidates.shift();if(at==null)return;
    const row=entry(at,'green');
@@ -382,7 +384,7 @@
   surface.handoff?.(staticReader?c.r:null,current,p);
   if(staticReader&&current)w.__BASAIR_P257_CONTINUITY__?.remember(c.r,current);
   if(surface.preview(current,p)){clearPixels();if(currentStatic(p)===current)warmNeighbors(current,p);return;}
-  drawPixels();
+  if(drawPixels()&&current&&currentStatic(p)===current)warmNeighbors(current,p);
   if(!current)return;
   const e=catalog.get(key(p,c.color));
   if(!e?.compose||current.parentElement?.querySelector('.p228V4NativeSurface'))return;
