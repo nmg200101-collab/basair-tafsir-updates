@@ -1,147 +1,99 @@
-/* BASAIR P262 — V695 Tilawa page-index list (QA050 OWNER-LOCK).
- * Additive, non-invasive enhancement of the existing #navSheet navigator.
- * No changes to the native openPage(), ayah selection, player, storage or follow.
- */
-(function (w, d) {
+/* P314: Lightweight dock index; keeps the native selected-row navigation. */
+(function(w,d){
   'use strict';
-  if (w.__BASAIR_P180_PAGE_INDEX__) return;
-
-  // Exact SURAH_START and JUZ_START arrays from the bundled V694/V695 Mushaf
-  // index; page numbers are the Madinah 604-page layout used by the app.
+  if(w.__BASAIR_P180_PAGE_INDEX__)return;
   var SURAH_START = [1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
   var JUZ_START = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
-  var sheet, list, search, heading, currentLabel, lastOpen = false;
-  var watching = false, scheduled = false, needsScroll = false, currentOnOpen = 1;
-  var sheetWatcher, listWatcher;
-  var metrics = { openings:0, decorated:0, jumped:0 };
+  var sheet,list,search,heading,label,key='',marked=null,raf=0,ready=false,wasOpen=false;
+  var metrics={renders:0,reuses:0,allocated:0};
+  var nodes=new Map();
   function el(id){return d.getElementById(id);}
-  function num(x){return String(x).replace(/\d/g, function(c){return '٠١٢٣٤٥٦٧٨٩'[+c];});}
-  function clamp(n){n=Number(n);return Number.isInteger(n)&&n>=1&&n<=604?n:0;}
-  function savedPage(){try{return clamp(JSON.parse(w.localStorage.getItem('basair:lastPage')));}catch(_){return 0;}}
-  function readingPage(){
-    // #readerPageInput is updated by native openPage and continuous readers.
-    var input=el('readerPageInput'),value=clamp(input&&input.value);
-    return value||savedPage()||1;
+  function readingPage(){var n=Number(el('readerPageInput')?.value);return Number.isInteger(n)&&n>=1&&n<=604?n:1;}
+  function num(x){return String(x).replace(/\d/g,c=>'٠١٢٣٤٥٦٧٨٩'[Number(c)]);}
+  function fmt(q){return String(q||'').trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));}
+  function group(n,arr){for(var i=arr.length-1;i>=0;i--)if(n>=arr[i])return i+1;return 1;}
+  function make(tag,cls,name){var x=d.createElement(tag);if(cls)x.className=cls;if(name!==undefined)x.textContent=name;return x;}
+  function row(n){
+    if(nodes.has(n))return nodes.get(n);
+    var surah=group(n,SURAH_START),juz=group(n,JUZ_START),name=w.LOCAL_QURAN?.[surah-1]?.name||('السورة '+num(surah));
+    var b=make('button','p180PageRow p314PageRow');b.type='button';b.dataset.navpage=n;
+    b.setAttribute('aria-label','الصفحة '+num(n)+'، سورة '+name+'، الجزء '+num(juz));
+    b.append(make('span','p180Juz','الجزء '+num(juz)),make('span','p180Surah','سورة '+name),make('strong','p180Page',num(n)));
+    nodes.set(n,b);metrics.allocated++;return b;
   }
-  function surahNumber(p){for(var i=SURAH_START.length-1;i>=0;i--)if(p>=SURAH_START[i])return i+1;return 1;}
-  function juzNumber(p){for(var i=JUZ_START.length-1;i>=0;i--)if(p>=JUZ_START[i])return i+1;return 1;}
-  function surahName(s){
-    var q=w.LOCAL_QURAN, names=w.SURAH_NAMES;
-    var name=q&&q[s-1]&&q[s-1].name||names&&names[s-1]||'';
-    return String(name||('السورة '+num(s)));
+  function center(){
+    if(!sheet.classList.contains('open')||!list.classList.contains('pages')||!marked?.isConnected)return false;
+    list.scrollTop=Math.max(0,marked.offsetTop-(list.clientHeight-marked.offsetHeight)/2);return true;
   }
-  function make(tag,cls,value){var x=d.createElement(tag);if(cls)x.className=cls;if(value!==undefined)x.textContent=value;return x;}
-  function activePage(){return !!(sheet&&sheet.classList.contains('open')&&list&&list.classList.contains('pages'));}
-  function selectedRow(){return list&&list.querySelector('button[data-navpage="'+currentOnOpen+'"]');}
-  function scrollToCurrent(){
-    if(!activePage())return false;
-    var target=selectedRow();if(!target)return false;
-    var top=target.offsetTop-(list.clientHeight-target.offsetHeight)/2;
-    list.scrollTop=Math.max(0,top);metrics.jumped++;
-    return true;
-  }
-  function refreshCurrent(){
-    if(!activePage())return;
-    var p=currentOnOpen;
-    if(currentLabel)currentLabel.textContent='أنت الآن في الصفحة '+num(p)+' من ٦٠٤';
-    var previous=list.querySelectorAll('[aria-current="page"]');
-    previous.forEach(function(x){x.removeAttribute('aria-current');x.classList.remove('p180Current');});
-    var row=selectedRow();if(row){row.classList.add('p180Current');row.setAttribute('aria-current','page');}
-  }
-  function decorate(){
-    if(!list||!sheet)return;
-    var isPage=list.classList.contains('pages');
-    sheet.classList.toggle('p180-page-active',isPage&&sheet.classList.contains('open'));
-    if(heading)heading.hidden=!isPage;
-    if(search)search.placeholder=isPage?'ابحث برقم الصفحة — من ١ إلى ٦٠٤':'بحث أو انتقال سريع';
-    if(!isPage)return;
-    // Keep the native data-navpage, whose delegated handler performs openPage.
-    var buttons=list.querySelectorAll('button[data-navpage]');
-    buttons.forEach(function(button){
-      if(button.dataset.p180Ready==='1')return;
-      var p=clamp(button.getAttribute('data-navpage'));if(!p)return;
-      var title=make('span','p180Surah','سورة '+surahName(surahNumber(p)));
-      var juz=make('span','p180Juz','الجزء '+num(juzNumber(p)));
-      var ornament=make('span','p180Ornament','🕋');ornament.setAttribute('aria-hidden','true');
-      var number=make('strong','p180Page',num(p));
-      button.replaceChildren(juz,title,ornament,number);
-      button.classList.add('p180PageRow');button.dataset.p180Ready='1';
-      button.setAttribute('aria-label','الصفحة '+num(p)+'، '+title.textContent+'، '+juz.textContent);
-      metrics.decorated++;
-    });
-    refreshCurrent();
-    if(needsScroll&&buttons.length&&list.querySelector('button[data-navpage="'+currentOnOpen+'"]')){
-      needsScroll=false;
-      w.requestAnimationFrame(function(){w.requestAnimationFrame(scrollToCurrent);});
+  function sync(scroll){
+    var pages=list.classList.contains('pages');
+    sheet.classList.toggle('p180-page-active',pages&&sheet.classList.contains('open'));
+    heading.hidden=!pages;
+    search.placeholder=pages?'ابحث برقم الصفحة — من ١ إلى ٦٠٤':'بحث أو انتقال سريع';
+    if(!pages)return;
+    var n=readingPage(),next=nodes.get(n);
+    if(marked!==next){
+      marked?.removeAttribute('aria-current');marked?.classList.remove('p180Current');
+      if(next){next.classList.add('p180Current');next.setAttribute('aria-current','page');}
+      marked=next;
+    }
+    label.textContent='أنت الآن في الصفحة '+num(n)+' من ٦٠٤';
+    if(scroll){
+      cancelAnimationFrame(raf);raf=requestAnimationFrame(function(){raf=0;center();});
     }
   }
-  function schedule(){if(scheduled)return;scheduled=true;w.requestAnimationFrame(function(){scheduled=false;decorate();});}
-  function pageTab(){return sheet&&sheet.querySelector('[data-navtab="page"]');}
-  function normalizePageQuery(q){
-    return String(q||'').trim().replace(/[٠-٩۰-۹]/g,function(c){
-      var cp=c.charCodeAt(0);return String(cp-(cp>=1776?1776:1632));
-    });
-  }
-  // The stock page search strips Arabic digits. That silently returned all
-  // 604 pages and made a typed page look as if it had jumped to the beginning.
-  // Normalize before native filtering, without changing the user's visible input.
-  function rerenderPageQuery(){
-    if(!activePage()||typeof search.oninput!=='function')return false;
-    var q=normalizePageQuery(search.value);
-    if(q===String(search.value||''))return false;
-    search.oninput.call({value:q});
-    return true;
-  }
-  function onOpen(){
-    currentOnOpen=readingPage();needsScroll=true;metrics.openings++;
-    // An explicit 'الأجزاء' launcher stays on its own tab; the generic index
-    // defaults to the page table. The user may still freely choose any tab.
-    var current=sheet.querySelector('.navTabs button.on');
-    if(current&&current.getAttribute('data-navtab')==='surah'){
-      var tab=pageTab();if(tab)tab.click();
+  function render(q){
+    var raw=fmt(q),digits=raw.replace(/[^0-9]/g,''),which='p:'+(raw&&!digits?'invalid':digits);
+    if(key===which&&list.classList.contains('pages')){metrics.reuses++;sync(false);return;}
+    key=which;list.className='navList pages';
+    var frag=d.createDocumentFragment();
+    if(digits||!raw){
+      // Exact matches are shown first without hiding legitimate partial matches.
+      if(digits&&/^[1-9]\d{0,2}$/.test(digits)&&Number(digits)<=604)frag.append(row(Number(digits)));
+      for(var n=1;n<=604;n++)if((!digits||String(n).includes(digits))&&(!digits||String(n)!==digits))frag.append(row(n));
     }
-    schedule();
-  }
-  function observeSheet(){
-    if(!sheet||sheetWatcher)return;
-    sheetWatcher=new MutationObserver(function(){
-      var isOpen=sheet.classList.contains('open');
-      if(isOpen&&!lastOpen)onOpen();
-      if(!isOpen&&lastOpen){needsScroll=false;sheet.classList.remove('p180-page-active');}
-      lastOpen=isOpen;
-    });
-    sheetWatcher.observe(sheet,{attributes:true,attributeFilter:['class']});
-    lastOpen=sheet.classList.contains('open');if(lastOpen)onOpen();
+    if(!frag.childNodes.length)frag.append(make('div','empty','لا توجد نتيجة.'));
+    list.replaceChildren(frag);list.scrollTop=0;metrics.renders++;sync(!raw);
   }
   function init(){
+    if(ready)return true;
     sheet=el('navSheet');list=el('navList');search=el('navSearch');
-    if(!sheet||!list||!search)return false;
-    if(!heading){
-      var panel=sheet.querySelector('.navPanel'),tabs=sheet.querySelector('.navTabs');
-      if(!panel||!tabs)return false;
-      heading=make('div','p180IndexHeading');heading.id='p180IndexHeading';heading.hidden=true;
-      var copy=make('div','p180IndexCopy');copy.appendChild(make('b','','صفحات المصحف الشريف'));
-      currentLabel=make('small','', '');copy.appendChild(currentLabel);
-      var back=make('button','p180FindCurrent','موضعي الحالي');back.type='button';
-      back.addEventListener('click',function(){currentOnOpen=readingPage();refreshCurrent();scrollToCurrent();});
-      heading.append(copy,back);tabs.insertAdjacentElement('afterend',heading);
-      var surahTab=sheet.querySelector('[data-navtab="surah"]');
-      if(surahTab&&surahTab.textContent.trim()==='الفهرس')surahTab.textContent='السور';
-      // Native tab buttons render the pane *after* click; defer enhancement.
-      sheet.querySelectorAll('[data-navtab]').forEach(function(tab){tab.addEventListener('click',function(){
-        if(tab.getAttribute('data-navtab')==='page'){currentOnOpen=readingPage();needsScroll=!String(search.value||'').trim();rerenderPageQuery();}
-        schedule();
-      });});
-      if(!watching){
-        watching=true;
-        listWatcher=new MutationObserver(schedule);
-        listWatcher.observe(list,{childList:true,subtree:true});
-        search.addEventListener('input',function(ev){if(search.value.trim())needsScroll=false;else if(activePage())needsScroll=true;if(rerenderPageQuery())ev.stopImmediatePropagation();schedule();},true);
-      }
+    var tabs=sheet?.querySelector('.navTabs');
+    if(!tabs||!list||!search)return false;
+    heading=make('div','p180IndexHeading');heading.id='p180IndexHeading';heading.hidden=true;
+    var copy=make('div','p180IndexCopy');label=make('small');copy.append(make('b','','صفحات المصحف الشريف'),label);
+    var current=make('button','p180FindCurrent','موضعي الحالي');current.type='button';
+    current.onclick=function(){if(marked?.isConnected)center();else{search.value='';render('');}};
+    heading.append(copy,current);tabs.after(heading);
+    var tab=tabs.querySelector('[data-navtab="surah"]');if(tab?.textContent.trim()==='الفهرس')tab.textContent='السور';
+    function ownPageTab(){
+      tabs.querySelectorAll('[data-navtab]').forEach(b=>b.classList.toggle('on',b.dataset.navtab==='page'));
+      render(search.value);
     }
-    sheet.classList.add('p180-index-ready');observeSheet();schedule();return true;
+    function consume(e){e.preventDefault();e.stopImmediatePropagation();}
+    // The exact stock reader keeps navTab/renderNavList private. Own rendering
+    // of this one tab; the original delegated click still opens the page.
+    w.addEventListener('click',function(e){
+      if(e.target?.closest?.('#mushafReader.active #dockIndex')){
+        consume(e);search.value='';sheet.classList.add('open');ownPageTab();return;
+      }
+      var tab=e.target?.closest?.('#navSheet.open [data-navtab]');
+      if(!tab)return;
+      if(tab.dataset.navtab==='page'){consume(e);ownPageTab();}
+      else{key='';queueMicrotask(()=>sync(false));}
+    },true);
+    search.addEventListener('input',function(e){
+      if(sheet.classList.contains('open')&&list.classList.contains('pages')){
+        e.stopImmediatePropagation();render(search.value);
+      }
+    },true);
+    sheet.classList.add('p180-index-ready');
+    new MutationObserver(function(){
+      var open=sheet.classList.contains('open');
+      if(open!==wasOpen){wasOpen=open;if(!open){cancelAnimationFrame(raf);raf=0;}sync(open&&!search.value.trim());}
+    }).observe(sheet,{attributes:true,attributeFilter:['class']});
+    ready=true;return true;
   }
-  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,{once:true});else init();
-  w.__BASAIR_P180_PAGE_INDEX__={version:262,refresh:init,goToCurrent:scrollToCurrent,
-    _test:{read:readingPage,surah:surahNumber,juz:juzNumber,decorate:decorate,metrics:metrics}};
+  init();
+  w.__BASAIR_P180_PAGE_INDEX__={version:314,refresh:init,goToCurrent:center,_test:{read:readingPage,surah:n=>group(n,SURAH_START),juz:n=>group(n,JUZ_START),metrics:metrics}};
 })(window,document);
