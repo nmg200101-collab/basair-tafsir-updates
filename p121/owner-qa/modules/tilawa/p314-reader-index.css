@@ -1,0 +1,15 @@
+/* Native, single touch scrolling surface for all three dock index tabs. */
+#navSheet.open .navPanel{overscroll-behavior:contain}
+#navSheet.open #navList{touch-action:pan-y;overscroll-behavior-y:contain;scroll-behavior:auto!important;overflow-anchor:none}
+#navSheet.p180-page-active #navList.pages .p314PageRow{
+ flex:0 0 62px;min-height:62px!important;
+ grid-template-columns:52px minmax(0,1fr) 55px!important;
+ content-visibility:auto;contain-intrinsic-size:auto 62px;
+}
+#navSheet.p180-page-active #navList.pages .p314PageRow .p180Page{
+ justify-self:end;padding:4px 7px;border:1px solid #b3a37b70;border-radius:8px;min-width:2.3em;
+}
+#navSheet.p180-page-active #navList.pages .p314PageRow .p180Juz{color:#a8cbbd;}
+#navSheet.p180-page-active #navList.pages .p314PageRow.p180Current{box-shadow:none!important;}
+#navSheet.p180-page-active #navList.pages .p314PageRow.p180Current::after{display:none;}
+@media(min-width:391px){#navSheet.p180-page-active #navList.pages .p314PageRow{flex-basis:66px;min-height:66px!important;contain-intrinsic-size:auto 66px;}}

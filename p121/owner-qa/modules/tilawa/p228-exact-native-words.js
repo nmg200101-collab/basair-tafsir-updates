@@ -10,9 +10,24 @@
   if(!layer||!entry||entry.sourceSha256!==sourceHash||entry.sourceSize?.[0]!==profile.sourceWidth||entry.sourceSize?.[1]!==profile.sourceHeight||!Array.isArray(entry.words))return null;
   const nodes=Array.from(layer.querySelectorAll(selector)),byKey=new Map();
   for(const n of nodes){const k=key(n);if(byKey.has(k)||!n.dataset.word)return null;byKey.set(k,n)}
-  if(nodes.length!==entry.words.length||!nodes.length)return null;
+  let geometry=entry.words;
+  // The original signed reader stores this printed two-part compound as one
+  // native word on exactly the confirmed source page. Keep that native node
+  // and its event handlers; map its touch rectangle to both printed parts.
+  if(entry.page===451&&sourceHash==='9d930cb24d5f58b4132ae5d27ab694f9dc62841a6cb9efd24e0397a89d4c77de'&&
+     entry.ayahRange?.[0]===3915&&entry.ayahRange?.[1]===3941&&nodes.length===115&&geometry.length===116){
+   const keys=['37:130:3','37:130:4'],t=byKey.get(keys[0]);
+   const a=geometry.find(x=>x[0]===keys[0]),b=geometry.find(x=>x[0]===keys[1]);
+   if(t?.dataset.word==='إِلْ يَاسِينَ'&&!byKey.has(keys[1])&&a&&b&&
+      a.slice(1).join(',')==='251.07,155.01,284.78,213.77'&&
+      b.slice(1).join(',')==='162.81,162.87,248.21,207.45'){
+    geometry=geometry.filter(row=>row[0]!==keys[1]).map(row=>row[0]===keys[0]?
+     [keys[0],b[1],Math.min(a[2],b[2]),a[3],Math.max(a[4],b[4])]:row);
+   }
+  }
+  if(nodes.length!==geometry.length||!nodes.length)return null;
   const out=[],seen=new Set(),[x0,y0,x1,y1]=profile.crop;
-  for(const [k,l,t,r,b] of entry.words){
+  for(const [k,l,t,r,b] of geometry){
    const n=byKey.get(k);if(!n||seen.has(k)||![l,t,r,b].every(Number.isFinite)||l<x0||t<y0||r>x1||b>y1||r<=l||b<=t)return null;seen.add(k);
    out.push({n,k,rect:[(profile.x+(l-x0)*profile.scale)/profile.width,(profile.y+(t-y0)*profile.scale)/profile.height,(r-l)*profile.scale/profile.width,(b-t)*profile.scale/profile.height]});
   }
