@@ -95,7 +95,14 @@
   for(const [value,name,shown] of choices){
    const b=d.createElement('button');b.type='button';b.className='p243Swatch';b.dataset.p243Choice=value;
    const c=d.createElement('span');c.className='p243Sample';c.style.backgroundColor=shown||value;c.setAttribute('aria-hidden','true');
-   b.append(c,d.createTextNode(name));b.addEventListener('click',()=>select(value));swatches.append(b)
+   b.append(c,d.createTextNode(name));
+   let pressed=-Infinity;
+   b.addEventListener(w.PointerEvent?'pointerdown':'touchstart',()=>{pressed=performance.now()},{passive:true});
+   b.addEventListener('click',e=>{
+    if(panel.hidden||!open||!E('ayahSideRail')?.classList.contains('open'))return;
+    if(e.detail>0&&performance.now()-pressed>900)return;
+    pressed=-Infinity;select(value)
+   });swatches.append(b)
   }
   panel.append(swatches);
   const custom=d.createElement('div');custom.className='p243Custom';
@@ -126,7 +133,7 @@
   if(edition.nextElementSibling!==button)edition.after(button);
   if(grid.nextElementSibling!==panel)grid.after(panel);
   button.disabled=!reader?.hasAttribute('data-p228-skin');
-  if(button.disabled)open=false;
+  if(button.disabled||!E('ayahSideRail')?.classList.contains('open'))open=false;
   reflectOpen();paint()
  }
  function queue(){if(!queued)queued=w.requestAnimationFrame(mount)}
@@ -135,6 +142,7 @@
    // Updating our own status label must not start a render loop.
    if(records.some(r=>!(panel?.contains(r.target)||button?.contains(r.target)||box.contains(r.target))))queue();
   }).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-p228-skin']});
+  const side=E('ayahSideRail');if(side)new w.MutationObserver(()=>{if(!side.classList.contains('open')&&open){open=false;reflectOpen()}}).observe(side,{attributes:true,attributeFilter:['class']});
   queue()
  }
  w.__BASAIR_P243_FRAME_PALETTE__=Object.freeze({status:()=>({current,enabled:!!button&&!button.disabled})});
