@@ -1152,6 +1152,7 @@
  function wrapPrint(c){
   const original=c.retargetPrintAyah;if(typeof original!=='function')return;
   c.retargetPrintAyah=function(target){
+   if(w.__BASAIR_P321_SHEETS__?.blocksRetarget(c.state))return false;
    const s=c.state,r=d.getElementById('mushafReader'),a=node();
    w.__BASAIR_P258_FOLLOW__?.beforeRetarget();
    restoreManual();

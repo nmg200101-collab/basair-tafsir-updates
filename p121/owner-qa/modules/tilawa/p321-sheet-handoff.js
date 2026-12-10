@@ -5,7 +5,7 @@
  const ids=['quranSearchSheet','navSheet','sequenceSheetV10','readerMoreSheet','ayahSideRail'];
  const entry='#dockSearch,#dockIndex,#dockSequence,#dockTools,#ayahSideHandle,#dockBack,#dockTafsirStable';
  const excluded=['h25-hifz','h90-review','h100-teacher'];
- const E=id=>d.getElementById(id);let closes=0,queued=false;
+ const E=id=>d.getElementById(id);let closes=0,queued=false,gesture=null,blocked=0;
  function reader(){return d.body?.classList.contains('reader-active')&&!excluded.some(x=>d.body.classList.contains(x))}
  function opened(){return ids.some(id=>{const n=E(id);return n?.classList.contains('open')||n?.getAttribute('aria-hidden')==='false'})}
  function close(){
@@ -24,6 +24,31 @@
  }
  function queue(){if(!queued){queued=true;queueMicrotask(sync)}}
  function handle(e){if(reader()&&e.target?.closest?.(entry))close();queue()}
+ // R33 maps coordinates against the print under a global pointer listener.
+ // A tool covering those coordinates is not an ayah tap.
+ const isPrint=e=>!!e.target?.closest?.('#b345NormalStack .r33PrintShell')&&!opened();
+ const fingerprint=e=>e.pointerId??e.changedTouches?.[0]?.identifier??e.touches?.[0]?.identifier??0;
+ function beginGesture(e){
+  const s=w.__BASAIR_B345_SEQUENCE__?.state;
+  gesture=reader()&&s?.running&&s.scaleMode==='normal'&&!d.body.classList.contains('stableDigital')?
+   {id:fingerprint(e),bh:!isPrint(e),gen:s.generation,end:false}:null;
+ }
+ function endGesture(e){
+  const q=gesture;
+  if(!q||q.id!==fingerprint(e))return;
+  q.bh=q.bh||!isPrint(e);q.end=true;
+  w.setTimeout(()=>{if(gesture===q)gesture=null},0)
+ }
+ function blocksRetarget(s){
+  const q=gesture;
+  if(q?.end&&q.bh&&s?.generation===q.gen&&s.scaleMode==='normal'){
+   blocked++;return true
+  }
+  return false
+ }
+ w.addEventListener(w.PointerEvent?'pointerdown':'touchstart',beginGesture,{capture:true,passive:true});
+ w.addEventListener(w.PointerEvent?'pointerup':'touchend',endGesture,{capture:true,passive:true});
+ w.addEventListener(w.PointerEvent?'pointercancel':'touchcancel',()=>{gesture=null},{capture:true,passive:true});
  for(const ev of ['pointerdown','click'])d.addEventListener(ev,handle,true);
  const mo=new MutationObserver(queue);
  for(const id of ids.concat('b300WordMeaningOverlay')) {
@@ -39,5 +64,5 @@
  body[data-p321-search-owner] #quranSearchSheet.open{z-index:25090!important}
  `;
  d.head.append(style);sync();
- w.__BASAIR_P321_SHEETS__=Object.freeze({status:()=>({closes,active:!!d.body?.hasAttribute('data-p321-modal-owner')})});
+ w.__BASAIR_P321_SHEETS__=Object.freeze({blocksRetarget,status:()=>({closes,blocked,active:!!d.body?.hasAttribute('data-p321-modal-owner')})});
 })(window,document);
