@@ -262,7 +262,7 @@
     const r=d.getElementById('mushafReader');
     if(s.running&&s.mode==='audio'&&s.scaleMode==='normal'&&['original','blue','tajwid'].includes(s.printEditionAtStart)&&
        !s.exactAyahAudio&&!s.rasterTimedFollow&&!s.specialReciter&&r?.classList.contains('active')&&
-       inReader()&&!d.body.classList.contains('stableDigital')&&w.__BASAIR_PRINT_FOLLOW_100__?.active()===true)return boxed;
+       d.body?.classList.contains('reader-active')&&!['stableDigital','h25-hifz','h90-review','h100-teacher'].some(c=>d.body.classList.contains(c))&&w.__BASAIR_PRINT_FOLLOW_100__?.active()===true)return boxed;
     return value;
    },
    set(next){if(typeof next!=='number'||!Number.isFinite(next))return;if(next!==value){value=next;boxed=Object.freeze(new Number(value));}}

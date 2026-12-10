@@ -710,7 +710,8 @@
      if(Number.isFinite(wanted)&&Number.isFinite(current)&&current-q.ceiling<=recoverWindow){
       const ceiling=Math.max(q.ceiling,current-recoverStep);
       if(wanted>ceiling+.2){if(ceiling<current)stats.recovered++;stats.capped++;}
-      const dest=Math.min(wanted,ceiling);
+      const target=Math.min(wanted,ceiling);
+      const dest=w.__BASAIR_P316_SHADE__?.cap(this,target)??target;
       // A guessed band may hold forward motion briefly, but must not send
       // a reader backwards when the target itself is not reversing.
       if(!q.ayah&&q.kind==='approximate'&&dest<current-.5&&wanted>=current)return;
@@ -973,6 +974,10 @@
  async function prewarm(){
   const c=engine(),s=c?.state;
   if(!eligible(s)||!newMaher(s)||s.scaleMode!=='normal'||nextPageClip&&(nextPageClip.gen!==s.generation||![nextPageClip.from,nextPageClip.to].includes(s.page)))discardPageClip();
+  const repeat=c?._test?.b107RepeatState?.();
+  if(s?.exactAyahAudio&&repeat?.generation===s.generation&&repeat?.mode==='ayah'){
+   discardPageClip();forget();clearAhead();return;
+  }
   warmPageClip(s,node());
   if(!eligible(s)||s.paused||!s.exactAyahAudio||s.exactAyahPage!==s.page||!w.fetch||!w.AbortController){forget();clearAhead();return}
   const n=positionAfter(s);
@@ -998,6 +1003,7 @@
   for(;p&&!src;p=Object.getPrototypeOf(p))src=Object.getOwnPropertyDescriptor(p,'src');
   if(!src?.get||!src.set)return null;
   const set=function(value){
+   if(w.__BASAIR_P319_AYAH_REPLAY__?.reuse(this,c,value))return;
    const s=c.state,enhanced=newMaher(s),q=enhanced?ahead.get(value):prepared;
    const n=nextPageClip;
    if(n&&s.page===n.to&&s.audioPage===n.to){
@@ -1658,6 +1664,7 @@ function animate(t){
  // enough of the current page visible up to the separately paced page edge.
  q.phase=Math.max(q.phase,phase);
  let wanted=projected(r,s,a,card,q.native,q.phase);
+ wanted=w.__BASAIR_P316_SHADE__?.cap(r,wanted)??wanted;
  if(shine?.card===card&&shine.nodes.length){
   const key=id(shine.nodes[0]);
   if(q.shadeKey!==key){q.shadeKey=key;q.shadeHeldAt=0;}
@@ -1835,7 +1842,7 @@ function source(a,s,group,p){
   ['everyayah.com','www.everyayah.com'].includes(u.hostname)&&u.pathname==='/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page'+String(p).padStart(3,'0')+'.mp3'}catch(_){return false}
 }
 function target(s,a){
- if(!s?.running||s.scaleMode!=='normal'||s.mode!=='audio'||s.specialReciter||s.exactAyahAudio||s.audioEnding||
+ if(!s?.running||!['normal','zoom'].includes(s.scaleMode)||s.mode!=='audio'||s.specialReciter||s.exactAyahAudio||s.audioEnding||
     !a||a.seeking||a.readyState<2||!Number.isFinite(a.duration)||s.audioPage!==s.page)return null;
  const p=Number(s.page),src=a.currentSrc||a.src;
  if(cached?.p!==p||cached.src!==src||cached.duration!==a.duration||cached.g!==s.generation){
