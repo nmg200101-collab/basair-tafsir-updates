@@ -17,6 +17,7 @@
  }
  function sync(){
   queued=false;
+  installGuard();
   const active=reader()&&opened();
   d.body?.toggleAttribute('data-p321-modal-owner',active);
   d.body?.toggleAttribute('data-p321-search-owner',!!(active&&E('quranSearchSheet')?.classList.contains('open')));
@@ -30,23 +31,30 @@
  const fingerprint=e=>e.pointerId??e.changedTouches?.[0]?.identifier??e.touches?.[0]?.identifier??0;
  function beginGesture(e){
   const s=w.__BASAIR_B345_SEQUENCE__?.state;
-  gesture=reader()&&s?.running&&s.scaleMode==='normal'&&!d.body.classList.contains('stableDigital')?
-   {id:fingerprint(e),bh:!isPrint(e),gen:s.generation,end:false}:null;
+  gesture=reader()&&s?.running&&!d.body.classList.contains('stableDigital')?
+   {id:fingerprint(e),bh:!isPrint(e),gen:s.generation,at:performance.now()}:null;
  }
  function endGesture(e){
   const q=gesture;
   if(!q||q.id!==fingerprint(e))return;
-  q.bh=q.bh||!isPrint(e);q.end=true;
-  w.setTimeout(()=>{if(gesture===q)gesture=null},0)
+  q.bh=q.bh||!isPrint(e);q.at=performance.now();
+  w.setTimeout(()=>{if(gesture===q)gesture=null},650)
  }
  function blocksRetarget(s){
   const q=gesture;
-  if(q?.end&&q.bh&&s?.generation===q.gen&&s.scaleMode==='normal'){
+  if(s?.running&&!d.body.classList.contains('stableDigital')&&
+     (opened()||q?.bh&&s.generation===q.gen&&performance.now()-q.at<650)){
    blocked++;return true
   }
   return false
  }
- w.addEventListener(w.PointerEvent?'pointerdown':'touchstart',beginGesture,{capture:true,passive:true});
+ function installGuard(){
+  const c=w.__BASAIR_B345_SEQUENCE__,orig=c?.retargetPrintAyah;
+  if(typeof orig!=='function'||orig.__p321GestureGuard)return;
+  const patched=function(){if(blocksRetarget(c.state))return false;return orig.apply(this,arguments)};
+  patched.__p321GestureGuard=true;c.retargetPrintAyah=patched
+ }
+ w.addEventListener(w.PointerEvent?'pointerdown':'touchstart',e=>{installGuard();beginGesture(e)},{capture:true,passive:true});
  w.addEventListener(w.PointerEvent?'pointerup':'touchend',endGesture,{capture:true,passive:true});
  w.addEventListener(w.PointerEvent?'pointercancel':'touchcancel',()=>{gesture=null},{capture:true,passive:true});
  for(const ev of ['pointerdown','click'])d.addEventListener(ev,handle,true);
