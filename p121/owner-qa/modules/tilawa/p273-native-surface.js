@@ -74,11 +74,11 @@
      !host.querySelector(':scope>.p228V4NativeSurface')?warm.get(page):null;
   if(!row?.ready||!host.isConnected||row.early&&!earlyGreen()){clearShown();return false}
   if(held?.row===row)releaseHold();
-  if(img.offsetWidth&&img.offsetHeight){
-   const r=fit(row.base.naturalWidth,row.base.naturalHeight,img.offsetWidth,img.offsetHeight,'contain');
-   Object.assign(row.base.style,{left:img.offsetLeft+'px',top:img.offsetTop+'px',width:img.offsetWidth+'px',height:img.offsetHeight+'px'});
-   if(row.trim&&r)Object.assign(row.trim.style,{left:img.offsetLeft+r.x+'px',top:img.offsetTop+r.y+'px',width:r.width+'px',height:r.height+'px'});
-  }
+  const r=fit(row.base.naturalWidth,row.base.naturalHeight,img.offsetWidth,img.offsetHeight,'contain');
+  if(!r||!Number.isFinite(r.width)||r.width<=0||r.height<=0)return false;
+  const exact={left:img.offsetLeft+r.x,top:img.offsetTop+r.y,width:r.width,height:r.height};
+  place(row.base,exact);
+  if(row.trim)place(row.trim,exact);
   if(shown===row&&row.base.parentElement===host)return true;
   clearShown();host.append(row.base);if(row.trim)host.append(row.trim);
   shown=row;previewHits++;if(held){releaseHold();handoffs++}return true
@@ -102,32 +102,69 @@
   warm.set(page,row);if(warm.size>maxWarm){const key=warm.keys().next().value;discard(warm.get(key));warm.delete(key)}
   // Decode while the exact source checksum runs, but never make the
   // preview eligible until that check and the pixel dimensions succeed.
-  row.job=Promise.all([base.decode(),tint?.decode(),proof]).then(([, ,checked])=>{
+  row.job=Promise.all([base.decode(),tint?.decode(),proof,trim?.p322MaskReady]).then(([, ,checked])=>{
    if(warm.get(page)!==row)return false;
    if(!checked||profile&&(base.naturalWidth!==profile.width||base.naturalHeight!==profile.height)){warm.delete(page);discard(row);return false}
    row.ready=true;return true
   },()=>{if(warm.get(page)===row){warm.delete(page);discard(row)}return false});
   return row.job;
  }
+ const maskDecodes=new Map();
+ function prepareMask(url){
+  if(!maskDecodes.has(url)){
+   const im=new w.Image();im.src=url;
+   maskDecodes.set(url,im.decode().catch(()=>false));
+   if(maskDecodes.size>24)maskDecodes.delete(maskDecodes.keys().next().value);
+  }
+  return maskDecodes.get(url);
+ }
+ function headingSides(p){
+  const sheet=p?.cleanFrame,c=w.__BASAIR_P228_SOURCE_WORD_CATALOG__?.pages?.[p?.page-1];
+  if(!sheet||sheet.page!==p.page||sheet.sourceSha256!==p.sourceSha256||
+     c?.sourceSha256!==p.sourceSha256||c.page!==p.page||!Array.isArray(c.words)||
+     ![p.width,p.height,p.x,p.y].every(Number.isInteger)||p.x<18||p.width<p.x+677)return [];
+  const rows=sheet.headings?.filter(h=>h.top===false&&Number.isInteger(h.y0)&&Number.isInteger(h.y1)&&
+   h.y0>=0&&h.y1<=1072&&h.y1>h.y0&&!c.words.some(([,l,t,r,b])=>Math.floor(t-67)<h.y1&&Math.ceil(b-67)>h.y0))||[];
+  // Only ornaments to either side of the title cartouche. Leave the central
+  // title and its immediate surround byte-for-byte unchanged.
+  return rows.flatMap(h=>[0,471].map(x=>[p.x+x,p.y+h.y0,206,h.y1-h.y0]));
+ }
  function decorate(trim,profile,ordinary){
    const safeMask=ordinary?w.__BASAIR_P228_V4_COMPOSER__?.tintMask?.(profile):'';
-   if(safeMask){
-    // Exact approved border + marker alpha. No tint can touch a numeral or adjacent ink.
-    for(const prefix of ['', '-webkit-']){
-     trim.style.setProperty(prefix+'mask-image',safeMask,'important');
-     trim.style.setProperty(prefix+'mask-size','100% 100%','important');
-     trim.style.setProperty(prefix+'mask-repeat','no-repeat','important');
-     trim.style.setProperty(prefix+'mask-position','center','important');
+   const headings=ordinary?headingSides(profile):[];
+   if(safeMask||headings.length){
+    let masks=safeMask?[safeMask]:[],wait=[];
+    const match=safeMask&&/^url\("([^"]+)"\)$/.exec(safeMask);
+    if(match)wait.push(prepareMask(match[1]));
+    if(headings.length){
+     const c=d.createElement('canvas');c.width=profile.width;c.height=profile.height;
+     const x=c.getContext('2d');
+     if(x){
+      x.fillStyle='#fff';
+      if(!safeMask){
+       x.fillRect(0,0,c.width,98);x.fillRect(0,c.height-64,c.width,64);
+       x.fillRect(0,98,18,c.height-162);x.fillRect(c.width-18,98,18,c.height-162);
+      }
+      for(const r of headings)x.fillRect(...r);
+      const url=c.toDataURL('image/png');masks.push('url("'+url+'")');wait.push(prepareMask(url));
+     }
     }
-   }else{
-   // The only tinted pixels are outside the verified reading rectangle.
-   // No surah words, verse markers or reading-area pixels are covered.
+    if(masks.length){
+     for(const prefix of ['', '-webkit-']){
+      trim.style.setProperty(prefix+'mask-image',masks.join(','),'important');
+      trim.style.setProperty(prefix+'mask-size','100% 100%','important');
+      trim.style.setProperty(prefix+'mask-repeat','no-repeat','important');
+      trim.style.setProperty(prefix+'mask-position','center','important');
+     }
+     trim.p322MaskReady=Promise.all(wait);return;
+    }
+   }
    const x=ordinary?18/profile.width*100:3.5,top=ordinary?98/profile.height*100:3.5,bottom=ordinary?64/profile.height*100:3.5;
    const X=100-x,B=100-bottom;
    trim.style.clipPath='polygon(evenodd,0% 0%,100% 0%,100% 100%,0% 100%,0% 0%,'+
      x+'% '+top+'%,'+x+'% '+B+'%,'+X+'% '+B+'%,'+X+'% '+top+'%,'+x+'% '+top+'%)';
-   }
  }
+
  function primeBase(page,blob,dims,proof=true){
   if(!(blob instanceof w.Blob)||!Number.isInteger(dims?.width)||!Number.isInteger(dims?.height))return Promise.resolve(false);
   return remember(page,blob,null,dims,true,false,proof);
@@ -191,6 +228,12 @@
    trim.style.setProperty('filter','var(--p233-frame-filter,none)','important');
    trim.style.setProperty('visibility','var(--p233-frame-visibility,hidden)','important');
    decorate(trim,profile,ordinary);
+   // Never expose a green base for one frame while its matching tinted
+   // image or CSS matte first decodes during a custom-color page turn.
+   if(!earlyGreen()){
+    if(!await Promise.all([trim.decode(),trim.p322MaskReady]).then(()=>true,()=>false)||!stillCurrent()||
+       !img.isConnected||img.parentElement!==host||originalSrc!==(img.currentSrc||img.src))return abort();
+   }
   }
   const q={overlay,trim,undo:[()=>w.URL.revokeObjectURL(url)],layers:new Map(),exactWords:null,follow:false,raf:0};
   q.undo.push(()=>{if(q.raf)w.cancelAnimationFrame(q.raf)});
@@ -210,11 +253,9 @@
    q.projection=wordGeometry&&overlay.isConnected&&Object.freeze({page,sha:sourceHash,width:profile.width,height:profile.height,x:profile.x,y:profile.y,scale:profile.scale,crop:Object.freeze([...profile.crop])});
    src.x+=img.offsetLeft;src.y+=img.offsetTop;dst.x+=img.offsetLeft;dst.y+=img.offsetTop;
    const m=mapping(src,dst,profile);if(!m)return false;
-   for(const [k,v] of Object.entries({left:img.offsetLeft,top:img.offsetTop,width:bw,height:bh}))overlay.style.setProperty(k,v+'px','important');
-   if(trim){
-    // Fit the decorative clip to the actual painted raster, not the letterboxed image box.
-    for(const [k,v] of Object.entries({left:dst.x,top:dst.y,width:dst.width,height:dst.height}))trim.style.setProperty(k,v+'px','important');
-   }
+   const exact={left:dst.x,top:dst.y,width:dst.width,height:dst.height};
+   place(overlay,exact);
+   if(trim)place(trim,exact);
    const layers=Array.from(host.children).filter(n=>n.matches('.ayahHitLayer,.stableWordLayer'));
    // R33 printed follow owns its ayah highlights and has no static word layer.
    // Only allow the explicit native original follow shell; static contract stays strict.
@@ -272,7 +313,12 @@
   if(trim)overlay.insertAdjacentElement('afterend',trim);
   if(!sync()){restore(img);return reject(img,rejections.get(img)||'initial native layer synchronization failed')}
   q.undo.push(saveStyle(img,'opacity','0'));
-  if(host.matches('.localPageStage')){remember(page,blob,trim,profile,false,true);clearShown()}
+  if(host.matches('.localPageStage')){
+   remember(page,blob,trim,profile,false,true);clearShown();
+   // Commit replacement and release the outgoing tint in the same task.
+   // Different-width pages must never present both sets of rails in one paint.
+   if(held){releaseHold();handoffs++}
+  }
   for(const n of Array.from(host.children).filter(n=>n.matches('.stableFrame')))q.undo.push(saveStyle(n,'visibility','hidden'));
   function refresh(){
    if(!q.follow){if(!sync())restore(img);return}

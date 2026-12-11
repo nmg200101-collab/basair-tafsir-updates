@@ -19,7 +19,7 @@
  const style=d.createElement('style');
  style.textContent=`
  #v14PrintQuick #p228Palette{display:none!important}
- #mushafReader[data-p228-skin][data-p243-custom] :is(.localPageStage,.continuousImagePage,.r33PrintShell){
+ #mushafReader[data-p228-skin][data-p243-custom] :is(.localPageStage,.continuousImagePage,.r33PrintShell,.p248PageHandoff){
   --p233-frame-filter:url(#${FILTER});--p233-frame-visibility:visible
  }
  #${ID}{display:flex!important;align-items:center;justify-content:center;gap:.4em;min-height:44px;min-width:0;flex-wrap:wrap}
