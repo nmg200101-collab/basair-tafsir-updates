@@ -1,5 +1,6 @@
 /* Fit only the verified new edition's ordinary, full-page static reader.
- * Use the real viewport and dock, not the older edition's shell aspect ratio. */
+ * Use the real viewport and dock, not the older edition's shell aspect ratio.
+ * Stock zoom keeps an inactive viewport wrapper on return to 100%. */
 (function(w,d){
  'use strict';
  if(d.getElementById('p237StaticFitStyle'))return;
@@ -48,7 +49,7 @@
   if(nodes.length!==tracked.length||nodes.some((n,i)=>n!==tracked[i])){ro.disconnect();for(const n of nodes)ro.observe(n);tracked=nodes}
   const scale=b?.getAttribute('data-b274-mushaf-scale')||b?.getAttribute('data-b273-mushaf-scale')||'100';
   if(scale!=='100'||!reading||!reading.matches(rootScope)||
-     !reading.querySelector(':scope>.mushafWrap>#mushafPage>#mushafText.localRasterPage>.localPageStage>img[data-mushaf-page]')||
+     !reading.querySelector(':scope>.mushafWrap>#mushafPage>#mushafText.localRasterPage>.localPageStage>img[data-mushaf-page],:scope>.mushafWrap>#printEditionViewport[data-b313-active="0"]>#mushafPage>#mushafText.localRasterPage>.localPageStage>img[data-mushaf-page]')||
      w.__BASAIR_B345_SEQUENCE__?.state?.running){reset();return}
   const rr=size(reading);if(!rr){reset();return}
   const vv=w.visualViewport, end=vv&&vv.height?Math.min(w.innerHeight,vv.offsetTop+vv.height):w.innerHeight;
@@ -66,7 +67,7 @@
   if(!reading.hasAttribute('data-p237-static-fit'))reading.setAttribute('data-p237-static-fit','');
  }
  new w.MutationObserver(queue).observe(d.body,{subtree:true,childList:true,attributes:true,attributeFilter:[
-  'class','hidden','data-p228-skin','data-b274-mushaf-scale','data-b273-mushaf-scale','data-b345-sequence-surface','data-b313-print-viewport'
+  'class','hidden','data-p228-skin','data-b274-mushaf-scale','data-b273-mushaf-scale','data-b345-sequence-surface','data-b313-print-viewport','data-b313-active'
  ]});
  w.addEventListener('resize',queue,{passive:true});
  w.visualViewport?.addEventListener('resize',queue,{passive:true});
