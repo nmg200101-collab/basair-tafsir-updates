@@ -1,0 +1,76 @@
+/* Tilawa landscape: overlay tools keep the entire reading surface and audio state intact. */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 600px) {
+  body.v132TilawaSession:has(#mushafReader.view.active) {
+    --tilawa-wide-top: max(46px, calc(40px + env(safe-area-inset-top, 0px)));
+    --tilawa-wide-bottom: max(6px, env(safe-area-inset-bottom, 0px));
+    --tilawa-wide-left: max(8px, env(safe-area-inset-left, 0px));
+    --tilawa-wide-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top :is(#v115TopMore,#v115TopNotices,#v215TopEasy,#theme) {
+    position:absolute!important;top:50%!important;bottom:auto!important;
+    margin:0!important;min-height:0!important;
+    width:36px!important;min-width:0!important;max-width:36px!important;
+    transform:translateY(-50%)!important;
+  }
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top .v191Brand {
+    position:absolute!important;top:50%!important;bottom:auto!important;margin:0!important;min-height:0!important;
+    inset-inline-end:auto!important;left:50%!important;right:auto!important;
+    transform:translate(-50%,-50%)!important;display:flex;gap:6px;
+    width:auto!important;max-width:42vw!important;height:34px!important;padding:2px 8px!important;
+    align-items:center!important;
+  }
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top .v191Brand img {
+    width:28px!important;height:28px!important;object-fit:contain;
+  }
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top #v115TopMore {right:var(--tilawa-wide-right)!important;left:auto!important}
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top #theme {left:var(--tilawa-wide-left)!important;right:auto!important}
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top #v215TopEasy {left:calc(var(--tilawa-wide-left) + 44px)!important;right:auto!important}
+  body.v132TilawaSession:not(.basair-easy-ui):has(#mushafReader.view.active) > .app > header.top.v191Top #v115TopNotices {left:calc(var(--tilawa-wide-left) + 88px)!important;right:auto!important}
+  body.v132TilawaSession #mushafDock button small {font-size:.64rem!important;line-height:1.05!important}
+  body.v132TilawaSession #mushafDock button {min-width:0!important}
+  body.v132TilawaSession #navSheet.open .navPanel {
+    display:grid!important;
+    grid-template-columns:minmax(184px, 32%) minmax(0, 1fr)!important;
+    grid-template-rows:auto auto minmax(0, 1fr)!important;
+    gap:8px 12px!important;
+    align-content:stretch!important;
+    position:absolute!important;
+    inset:var(--tilawa-wide-top) var(--tilawa-wide-right) var(--tilawa-wide-bottom) var(--tilawa-wide-left)!important;
+    width:auto!important;height:auto!important;max-height:none!important;
+    max-width:880px!important;margin-inline:auto!important;padding:10px!important;
+    box-sizing:border-box!important;border-radius:18px!important;
+  }
+  body.v132TilawaSession #navSheet.open .navGrab {display:none!important}
+  body.v132TilawaSession #navSheet.open .navTabs {
+    grid-column:1;grid-row:1;min-width:0;margin:0!important;padding:3px!important;
+  }
+  body.v132TilawaSession #navSheet.open .navTabs button {
+    min-width:0;padding:4px 2px!important;font-size:clamp(11px,2.3vw,14px)!important;min-height:44px!important;
+  }
+  body.v132TilawaSession #navSheet.open #navSearch {
+    grid-column:1;grid-row:2;min-width:0;width:100%;box-sizing:border-box;margin:0!important;min-height:44px;
+  }
+  body.v132TilawaSession #navSheet.open #p180IndexHeading:not([hidden]) {
+    grid-column:1;grid-row:3;align-self:start;flex-wrap:wrap;min-width:0;
+    gap:5px!important;padding:5px!important;margin:0!important;
+  }
+  body.v132TilawaSession #navSheet.open #p180IndexHeading .p180FindCurrent {min-height:44px}
+  body.v132TilawaSession #navSheet.open #navList {
+    grid-column:2;grid-row:1/-1;min-height:0!important;min-width:0!important;
+    height:auto!important;max-height:none!important;margin:0!important;
+    overflow-y:auto!important;overscroll-behavior:contain;
+  }
+  body.v132TilawaSession #quranSearchSheet.open .qSearchPanel {
+    inset:var(--tilawa-wide-top) var(--tilawa-wide-right) var(--tilawa-wide-bottom) var(--tilawa-wide-left)!important;
+    max-width:820px;margin-inline:auto;border-radius:16px;
+  }
+  body.v132TilawaSession #sequenceSheetV10:not([aria-hidden="true"]) .sequencePanelV10 {
+    top:var(--tilawa-wide-top)!important;bottom:var(--tilawa-wide-bottom)!important;
+    max-height:none!important;overscroll-behavior:contain;
+  }
+  body.v132TilawaSession #ayahSideRail.rc20ToolsRail.open {
+    width:min(390px, 51vw)!important;
+    padding-block-end:calc(12px + var(--tilawa-wide-bottom))!important;
+    overscroll-behavior-y:contain;
+  }
+}
