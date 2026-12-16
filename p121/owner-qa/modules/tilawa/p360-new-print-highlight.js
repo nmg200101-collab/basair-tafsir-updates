@@ -6,12 +6,12 @@
  const E=id=>d.getElementById(id),safe=(n,a,b)=>Number.isSafeInteger(+n)&&+n>=a&&+n<=b;
  const stat={painted:0,cleared:0};let owner=null,key='',timer=0,reason='idle',targetKey='';
  const css=d.createElement('style');css.textContent=`
- #mushafReader [data-p360-ayah-owner]>.p316Shade,
- #mushafReader [data-p360-ayah-owner]>.p359Shade,
- #mushafReader [data-p360-ayah-owner] .p258SteadyShade{display:none!important}
- #mushafReader [data-p360-ayah-owner] .ayahHit.b441FollowHit,
- #mushafReader [data-p360-ayah-owner] .ayahHit.bq972-shade-hold{background:transparent!important;box-shadow:none!important;outline:none!important}
- #mushafReader .p360AyahPaint{position:absolute!important;inset:0!important;display:block!important;z-index:44!important;overflow:hidden!important;pointer-events:none!important;border:0!important;margin:0!important;padding:0!important;opacity:1!important;visibility:visible!important;isolation:isolate}
+ /* The native hit layer remains interactive and measurable while this
+    controller is the only paint owner. Opacity never changes hit geometry. */
+ #mushafReader#mushafReader:is([data-p362-print-shade],:has(>#p359StartFace)) .ayahHitLayer{opacity:0!important;transition:none!important}
+ #mushafReader#mushafReader:is([data-p362-print-shade],:has(>#p359StartFace)) :is(.p316Shade,.p359Shade,.p258SteadyShade,.p346FirstCue,.bq916-reading-line,.bq942-guide){visibility:hidden!important;opacity:0!important}
+ #mushafReader#mushafReader:is([data-p362-print-shade],:has(>#p359StartFace)) .ayahHit:is(.b441FollowHit,.bq972-shade-hold,.bq968-selected-ayah,.p257OutgoingShade){background:transparent!important;background-color:transparent!important;border-color:transparent!important;box-shadow:none!important;outline:none!important;text-shadow:none!important;transition:none!important}
+  #mushafReader .p360AyahPaint{position:absolute!important;inset:0!important;display:block!important;z-index:44!important;overflow:hidden!important;pointer-events:none!important;border:0!important;margin:0!important;padding:0!important;opacity:1!important;visibility:visible!important;isolation:isolate}
  #mushafReader .p360AyahPaint>i{position:absolute!important;display:block!important;border-radius:5px!important;box-sizing:border-box!important;background-color:rgba(17,148,118,.32)!important;border:1px solid rgba(9,104,81,.58)!important;pointer-events:none!important;opacity:1!important;visibility:visible!important}
  body:is(.night,.dark) #mushafReader .p360AyahPaint>i{background-color:rgba(92,225,178,.38)!important;border-color:rgba(150,248,210,.7)!important}`;
  d.head.append(css);
@@ -38,40 +38,24 @@
   }
   return boxes;
  }
- function readTarget(s,a,p,card,viewport){
+ function readTarget(s,a,p,card){
   if(s.mode==='audio'){
-   if(!a||Number(s.audioPage)!==p||a.ended)return null;
-   if(s.exactAyahAudio&&Number(s.exactAyahPage)===p)return {s:s.exactAyahSurah,a:s.exactAyah};
-   if(a.seeking||a.readyState<2||!a.currentSrc||a.paused&&!s.paused)return null;
+   if(!a||Number(s.audioPage)!==p||a.ended||a.seeking||a.readyState<2||!a.currentSrc||
+      s.audioEnding||a.paused&&!s.paused)return null;
    const q=w.__BASAIR_P320_SPECIAL_FOLLOW__?.sample({s,a,p})||w.__BASAIR_P259_CLOCK__?.target(s,a);
    if(q?.gap)return null;
    if(q&&(q.page==null||Number(q.page)===p))return q;
-   // Match the existing ayah guide only when a verified recording clock
-   // is unavailable; never infer a word or an ayah from elapsed time here.
+   if(s.exactAyahAudio&&Number(s.exactAyahPage)===p)return {s:s.exactAyahSurah,a:s.exactAyah};
+   // A viewport position or stale DOM mark is not audio timing.
+   return null;
   }
   if(s.surfaceBusy)return null;
-  // The legacy guide can be attached to the previous HTML hit style;
-  // its identity is still useful, but the paint uses only reviewed exact hits.
-  const selector=':is(.b441FollowHit,.bq972-shade-hold,.p258SteadyShade)[data-s][data-selectayah]';
-  for(const n of card.querySelectorAll(selector)){
-    const su=+n.dataset.s,ay=+n.dataset.selectayah;
-    if(safe(su,1,114)&&safe(ay,1,286)&&card.querySelector('.p228ExactAyahHit[data-s="'+su+'"][data-selectayah="'+ay+'"]'))return {s:su,a:ay};
+  const marks=new Map();
+  for(const n of card.querySelectorAll('.ayahHit.b441FollowHit[data-s][data-selectayah]')){
+   const su=+n.dataset.s,ay=+n.dataset.selectayah;
+   if(safe(su,1,114)&&safe(ay,1,286))marks.set(su+':'+ay,{s:su,a:ay});
   }
-  // On un-timed whole-page recordings the legacy guide may not exist
-  // until the first scroll tick. Use a reading-position guide, not an
-  // estimated match to the recording. At the page head use its exact first ayah.
-  const focus=viewport?.getBoundingClientRect(),hits=[...card.querySelectorAll('.p228ExactAyahHit[data-s][data-selectayah][data-g]')];
-  if(!focus||!hits.length||s.mode==='audio'&&(!a||a.paused||s.audioEnding))return null;
-  const first=Number(w.BASAIR_PAGE_RANGES?.[p-1]?.[0]);
-  let hit;
-  if(Number(s.progress)<=.025&&Number.isInteger(first))hit=hits.find(n=>Number(n.dataset.g)===first);
-  if(!hit){
-   const anchor=focus.top+Math.min(120,focus.height*.21);
-   const seen=hits.map(n=>({n,b:n.getBoundingClientRect()})).filter(o=>o.b.width>2&&o.b.height>2&&o.b.bottom>focus.top&&o.b.top<focus.bottom);
-   seen.sort((a,b)=>Math.abs((a.b.top+a.b.bottom)/2-anchor)-Math.abs((b.b.top+b.b.bottom)/2-anchor));
-   hit=seen[0]?.n;
-  }
-  return hit?{s:+hit.dataset.s,a:+hit.dataset.selectayah,kind:'viewport-guide'}:null;
+  return marks.size===1?marks.values().next().value:null;
  }
  function paint(card,p,t,boxes){
   const stamp=p+':'+t.s+':'+t.a, k=stamp+'@'+JSON.stringify(boxes);
@@ -87,6 +71,8 @@
  }
  function check(){
   const r=E('mushafReader'),b=d.body,s=w.__BASAIR_B345_SEQUENCE__?.state,p=+s?.page;
+  const owns=r?.matches('.active[data-p228-skin][data-p233-edition]')&&s?.running&&b?.matches('.reader-active:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher)');
+  r?.toggleAttribute('data-p362-print-shade',!!owns);
   if(!r?.matches('#mushafReader.active[data-p228-skin][data-p233-edition]')||!s?.running||!safe(p,1,604)||
      !b?.matches('.reader-active:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher)')||d.hidden||isOff(b))return clear('inactive');
   if(E('p359StartFace'))return clear('start-face');
@@ -95,16 +81,16 @@
   else if(s.scaleMode==='normal')card=r.querySelector('#b345NormalStack .r33PrintShell[data-b345-ready="1"][data-print-edition="original"][data-r33-print-page="'+p+'"]');
   const img=card?.querySelector(':scope>.p228V4NativeSurface');
   if(!visible(card)||!visible(img)||!img.complete||img.naturalWidth<100)return clear('awaiting-art');
-  const t=readTarget(s,E('tilawaAudio'),p,card,s.scaleMode==='zoom'?E('printEditionViewport'):r);
+  const t=readTarget(s,E('tilawaAudio'),p,card);
   if(!t||!safe(t.s,1,114)||!safe(t.a,1,286))return clear('awaiting-ayah');
   const rects=rows(card,t,img);if(!rects.length)return clear('no-exact-geometry');
   paint(card,p,t,rects);
  }
  function once(){try{check()}catch(_){clear('failed-safe')}}
  function run(){once();timer=w.setTimeout(run,w.__BASAIR_B345_SEQUENCE__?.state?.running?85:450)}
- for(const e of ['playing','loadeddata','seeked','pause','ended','emptied'])d.addEventListener(e,x=>{if(x.target===E('tilawaAudio'))queueMicrotask(once)},true);
+ for(const e of ['playing','loadeddata','seeking','seeked','pause','ended','emptied'])d.addEventListener(e,x=>{if(x.target===E('tilawaAudio'))queueMicrotask(once)},true);
  d.addEventListener('visibilitychange',once);
- w.addEventListener('pagehide',()=>{w.clearTimeout(timer);clear('idle')});
+ w.addEventListener('pagehide',()=>{w.clearTimeout(timer);E('mushafReader')?.removeAttribute('data-p362-print-shade');clear('idle')});
  w.addEventListener('pageshow',e=>{if(e.persisted){w.clearTimeout(timer);run()}});
  w.__BASAIR_P360_NEW_PRINT_SHADE__=Object.freeze({status:()=>({...stat,reason,ayah:targetKey})});
  run();
