@@ -1081,20 +1081,20 @@
   if(manualLease!==q)return;
   if(!eligible(s)||s.surfaceBusy||s.scaleMode!=='normal'||s.page!==q.page||s.generation!==q.gen||
      !q.card.isConnected||!q.r.contains(q.card)||!q.r.hasAttribute('data-p228-skin')||!q.r.hasAttribute('data-p233-edition')||
-     !s.exactAyahAudio||s.exactAyahPage!==s.page||a.seeking||s.userScrolling){
+     !s.exactAyahAudio||s.exactAyahPage!==s.page||s.userScrolling){
    restoreManual(q);return;
   }
   reownExact(q,native);
   q.raf=w.requestAnimationFrame(next=>visualFrame(q,s,a,native,next));
   const dt=q.tick?bounded(t-q.tick,4,22):16;q.tick=t;
-  if(s.paused||s.audioEnding||a.paused||a.ended||a.readyState<2||!Number.isFinite(a.duration)||a.duration<=0){
+  if(s.paused||s.audioEnding||a.seeking||a.paused||a.ended||a.readyState<2||!Number.isFinite(a.duration)||a.duration<=0){
    motion.holds++;q.velocity=0;return;
   }
   const here=Number(native.get.call(q.r)),g=followGeometry(q,s,here);
   if(!g){motion.unknown++;if(!q.missingSince)q.missingSince=t;if(t-q.missingSince>900)restoreManual(q);return}
   q.missingSince=0;
   if(q.verse!==g.key){
-   if(q.verse)motion.changes++;
+   if(q.verse){motion.changes++;q.forwardOnly=true;}
    q.verse=g.key;q.floor=here;q.fraction=0;
   }
   const f=bounded(a.currentTime/a.duration,0,1);
@@ -1104,7 +1104,7 @@
   const planned=g.start+(g.end-g.start)*q.fraction;
   const target=bounded(Math.max(q.floor,planned),g.lo,g.hi);
   const wanted=bounded(target,0,Math.max(0,q.r.scrollHeight-q.r.clientHeight));
-  const delta=wanted-here;
+  const delta=q.forwardOnly?Math.max(0,wanted-here):wanted-here;
   if(Math.abs(delta)<1){q.velocity=0;q.carry=0;return}
   const rate=Math.min(.25,Math.max(.055,Math.abs(delta)*.003));
   q.velocity=Math.min(rate,(q.velocity||0)+.002*dt);
@@ -1681,14 +1681,9 @@ function animate(t){
     if(!q.shadeHeldAt)q.shadeHeldAt=t;
     if(t-q.shadeHeldAt<520||timed)wanted=rail;
    }
-   // A measured timed group can already be above the viewport when a
-    // recording first becomes ready or a shade layer is repainted.
-    // Repair a small automatic overshoot without dragging a manual seek
-    // or creating another scroller. Never chase a distant group.
-   if(timed&&fits&&here-rail>=1&&here-rail<=144){
-    q.y=here-Math.min(here-rail,Math.max(1,dt*.4));q.v=0;
-    q.native.set.call(r,q.y);return;
-   }
+   // During automatic playback the reading rail is a forward cap, never an
+   // instruction to reverse the viewport. Manual seeks remain controller-owned.
+   wanted=Math.max(here,wanted);
   }
  }
  let diff=wanted-q.y;

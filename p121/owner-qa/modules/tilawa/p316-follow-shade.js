@@ -245,6 +245,9 @@
    mount();
    const q=context();
    if(!q){clear();status='idle';return}
+   // The new edition has one paint controller over its verified exact hits.
+   // Keep this controller in charge of the other editions and digital words.
+   if(!q.digital&&q.reader.hasAttribute('data-p362-print-shade')){clear();status='new-print-owned';return}
    if(q.s.mode==='audio'&&(q.s.audioEnding||q.a?.seeking||q.a?.readyState<2)){
     rail=null;release();if(display?.card!==q.card)clear();return
    }

@@ -11,14 +11,30 @@ const v=n=>n?.getBoundingClientRect();
 function active(r){
  return r?.matches('#mushafReader.active[data-p228-skin]')&&d.body.matches('.reader-active:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher)')&&!d.hidden;
 }
+function selection(){
+ try{return [w.localStorage.getItem('stableFont'),w.localStorage.getItem('v129PrintMode'),w.localStorage.getItem('basair.p228.skin'),w.localStorage.getItem('basair.p228.palette'),w.localStorage.getItem('basair:p243:frame-color:v1')].join(':')}
+ catch(_){return ''}
+}
+function selectedNew(){
+ try{const x=w.localStorage;return x.getItem('basair.p228.skin')==='on'&&(x.getItem('stableFont')||'original')==='original'&&['original','muallam'].includes(x.getItem('v129PrintMode')||'original')}catch(_){return false}
+}
+function readerStillOpen(r){
+ return r?.classList.contains('active')&&d.body.matches('.reader-active:not(.h25-hifz,.h90-review,.h100-teacher)')&&!d.hidden;
+}
 function visible(n){
  if(!n?.isConnected||!n.complete||n.naturalWidth<100)return false;
  const b=v(n),s=w.getComputedStyle(n);return b.width>40&&b.height>40&&s.display!=='none'&&s.visibility==='visible'&&+s.opacity>=.95;
 }
 function printStage(r,p){
- const prior=r.querySelector('#pageReading .localPageStage>img[data-mushaf-page="'+p+'"]');
- if(prior)return prior.parentElement;
- return r.querySelector('#b345NormalStack[data-r39-static-print] .r33PrintShell[data-r33-print-page="'+p+'"]');
+ const q='img[data-mushaf-page="'+p+'"]';
+ const nodes=[
+  ...r.querySelectorAll('#printEditionViewport .localPageStage>'+q),
+  ...r.querySelectorAll('#pageReading .localPageStage>'+q),
+ ];
+ const candidates=nodes.map(n=>n.parentElement);
+ const card=r.querySelector('#b345NormalStack[data-r39-static-print] .r33PrintShell[data-r33-print-page="'+p+'"]');
+ if(card)candidates.push(card);
+ return candidates.find(n=>face(n))||candidates[0];
 }
 function face(stage){
  const n=stage?.querySelector(':scope>.p228V4NativeSurface,:scope>.p234VerifiedPage:not(.p234VerifiedTrim)');
@@ -34,7 +50,7 @@ function capture(){
  if(screen.bottom-screen.top<120)return;
  const el=d.createElement('div');
  el.id='p359StartFace';el.dataset.page=String(p);el.setAttribute('aria-hidden','true');
- el.style.cssText='position:fixed!important;z-index:48!important;overflow:hidden!important;pointer-events:none!important;contain:paint!important;box-sizing:border-box!important;border:0!important;margin:0!important;padding:0!important;';
+ el.style.cssText='position:fixed!important;z-index:1600!important;overflow:hidden!important;pointer-events:none!important;contain:paint!important;box-sizing:border-box!important;border:0!important;margin:0!important;padding:0!important;';
  Object.assign(el.style,{left:screen.left+'px',top:screen.top+'px',width:screen.right-screen.left+'px',height:screen.bottom-screen.top+'px',background:w.getComputedStyle(r).backgroundColor});
  const layers=[im,stage.querySelector(':scope>.p233EditionTrim,:scope>.p234VerifiedTrim')].filter(visible);
  for(const l of layers){
@@ -61,7 +77,7 @@ function capture(){
  }
  const ink=d.createElement('div');ink.style.cssText='position:absolute!important;inset:0!important;pointer-events:none!important;display:block!important';
  el.append(ink);
- stats.captures++;ticket={r,s,p,el,ink,hitBoxes,mark:'',starts:s.starts,until:performance.now()+45000,ready:0,stopAt:0};
+ stats.captures++;ticket={r,s,p,el,ink,hitBoxes,selection:selection(),mark:'',starts:s.starts,until:performance.now()+45000,ready:0,stopAt:0};
 }
 function clear(reason){
  if(cover){
@@ -90,16 +106,11 @@ function shadeCover(t){
  if(s.mode==='audio'&&!d.body.classList.contains('bq942-guide-off')&&
     html.getAttribute('data-bq916-shade')!=='off'&&html.getAttribute('data-bq945-shade')!=='off'&&
     w.__BASAIR_P942_FOLLOW_FINAL__?.settings?.().enabled!==false){
-  if(s.exactAyahAudio&&Number(s.exactAyahPage)===t.p)verse={s:s.exactAyahSurah,a:s.exactAyah};
-  else if(a&&s.audioPage===t.p&&!a.seeking&&!a.ended&&a.readyState>=2){
+  if(a&&Number(s.audioPage)===t.p&&!s.audioEnding&&!a.seeking&&!a.ended&&a.readyState>=2&&a.currentSrc&&(!a.paused||s.paused)){
    const q=w.__BASAIR_P320_SPECIAL_FOLLOW__?.sample({s,a,p:t.p})||w.__BASAIR_P259_CLOCK__?.target(s,a);
    if(q&&!q.gap&&(q.page==null||+q.page===t.p))verse=q;
-   else if(!q&&!a.paused&&!s.surfaceBusy){
-    // Readers without a verified verse clock already use the native page guide.
-    // Mirror that guide only, on the same verified static verse coordinates.
-    const n=target(t)?.querySelector('.b441FollowHit[data-s][data-selectayah]');
-    if(n)verse={s:+n.dataset.s,a:+n.dataset.selectayah};
-   }
+   else if(!q&&s.exactAyahAudio&&Number(s.exactAyahPage)===t.p)verse={s:s.exactAyahSurah,a:s.exactAyah};
+
   }
  }
  const key=verse?verse.s+':'+verse.a:'';
@@ -112,10 +123,12 @@ function shadeCover(t){
 function tick(now){
  frame=0;
  const t=cover||ticket;if(!t)return;
- if(!active(t.r)||ctl()?.state!==t.s){clear('inactive');return}
+ if(!readerStillOpen(t.r)||ctl()?.state!==t.s||t.selection!==selection()){
+  clear('inactive');return;
+ }
  if(!cover){
   if(t.s.running&&t.s.starts!==t.starts&&+t.s.page===t.p){
-   t.gen=t.s.generation;t.since=now;t.r.append(t.el);stats.shown++;cover=t;
+   t.gen=t.s.generation;t.since=now;t.startTop=Number(t.r.scrollTop)||0;t.r.setAttribute('data-p362-print-shade','');t.r.append(t.el);stats.shown++;cover=t;
   }else if(now>t.until||t.s.running){clear('stale');return}
  } else {
   if(t.s.generation!==t.gen||+t.s.page!==t.p){clear('changed');return}
@@ -123,6 +136,13 @@ function tick(now){
   if(t.stopAt){
    if(face(printStage(t.r,t.p))||now>t.stopAt+2200){clear('timeout');return}
   }else{
+   // Move the held artwork and its highlight with the reader so accumulated
+   // follow-scroll does not jump at the moment the verified artwork replaces it.
+   const shift=(Number(t.r.scrollTop)||0)-t.startTop;
+   if(shift!==t.shift){
+    t.shift=shift;
+    for(const part of t.el.children)part.style.transform='translateY('+(-shift)+'px)';
+   }
    shadeCover(t);t.ready=real(t)?t.ready+1:0;
    if(t.ready>=3){clear('ready');return}
    if(now-t.since>8500){
@@ -137,12 +157,36 @@ function tick(now){
  frame=w.requestAnimationFrame(tick);
 }
 function queue(){if(ticket&&!frame)frame=w.requestAnimationFrame(tick)}
+const starts=[...match.split(',')];
+const disabled=new WeakSet();
+function syncStartControls(){
+ const r=E('mushafReader'),p=Number(E('readerPageInput')?.value),s=ctl()?.state;
+ const blocked=readerStillOpen(r)&&selectedNew()&&!s?.running&&!face(printStage(r,p));
+ for(const sel of starts){
+  const b=d.querySelector(sel);
+  if(!b)continue;
+  if(blocked&&!b.disabled){b.disabled=true;disabled.add(b);b.setAttribute('data-p368-wait','');}
+  else if(!blocked&&(disabled.has(b)||b.hasAttribute('data-p368-wait'))){b.disabled=false;disabled.delete(b);b.removeAttribute('data-p368-wait');}
+ }
+}
+const guardStyle=d.createElement('style');
+guardStyle.textContent='[data-p368-wait],[data-p368-wait] *{pointer-events:none!important}';
+d.head.append(guardStyle);
+const stageObserver=new MutationObserver(()=>{
+ if(ticket&&!cover&&ticket.s.running){
+  if(frame){w.cancelAnimationFrame(frame);frame=0}
+  tick(performance.now());
+ }
+ syncStartControls();
+});
 function observeSheet(){
  const sheet=E('sequenceSheetV10');
  const shown=sheet&&(sheet.classList.contains('open')||sheet.getAttribute('aria-hidden')==='false');
  if(shown){
+  syncStartControls();
   if(!ticket)capture();
   if(!sheetTimer)sheetTimer=w.setInterval(()=>{
+   syncStartControls();
    if(!ticket&&!ctl()?.state?.running)capture();
    if(ctl()?.state?.running)queue();
   },130);
@@ -156,6 +200,9 @@ const sheetObserver=new MutationObserver(observeSheet);
 function installObserver(){
  const n=E('sequenceSheetV10');if(!n)return false;
  sheetObserver.observe(n,{attributes:true,attributeFilter:['aria-hidden','class']});
+ const r=E('mushafReader');
+ if(r)stageObserver.observe(r,{childList:true,subtree:true,attributes:true,attributeFilter:['data-p228-skin','data-b345-ready']});
+ n.addEventListener('load',syncStartControls,true);
  observeSheet();return true;
 }
 if(!installObserver()){
@@ -166,7 +213,25 @@ w.addEventListener('pointerdown',e=>{if(e.target?.closest?.(match))capture()},{c
 w.addEventListener('touchstart',e=>{if(!ticket&&e.target?.closest?.(match))capture()},{capture:true,passive:true});
 w.addEventListener('click',e=>{
  if(!e.target?.closest?.(match))return;
+ const r=E('mushafReader'),s=ctl()?.state;
+ if(!s?.running&&readerStillOpen(r)&&(active(r)||selectedNew())){
+  // Recheck at the press, not just when the sheet appeared. Never start by
+  // flashing default artwork when the selected face has not decoded yet.
+  ticket=null;
+  capture();
+  if(!ticket){
+   e.preventDefault();e.stopImmediatePropagation();
+   if(typeof w.toast==='function')w.toast('انتظر ظهور صفحة الطبعة الجديدة، ثم شغّل المتابعة.');
+   return;
+  }
+ }
  if(!ticket||performance.now()>ticket.until)capture();
+ if(ticket){
+  // The clicked handler starts playback synchronously; paint the captured
+  // face in this same event turn before a fallback renderer can be drawn.
+  const t=ticket;
+  w.queueMicrotask(()=>{if(ticket===t&&!cover&&t.s.running){if(frame){w.cancelAnimationFrame(frame);frame=0}tick(performance.now())}});
+ }
  queue();
 },{capture:true,passive:true});
 for(const k of ['resize','pagehide'])w.addEventListener(k,()=>clear(k),{passive:true});
