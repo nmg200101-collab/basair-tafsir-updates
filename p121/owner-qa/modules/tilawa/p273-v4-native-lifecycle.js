@@ -525,7 +525,9 @@
  let stale=null;
  function assessFallback(q,s,ceiling,node,marker,approx) {
   const a=q?.audio,t=now(),clock=Number(a?.currentTime),position=Number(q?.r.scrollTop);
-  if(!q||!approx||q.ayah||!node||!Number.isFinite(ceiling)||!Number.isFinite(clock)){
+  // Only a generic guide (no identified verse) may expire while the clock moves.
+  // An actual painted verse hit can remain still for many seconds by design.
+  if(!q||!approx||!['modern-guide','legacy-guide'].includes(marker)||q.ayah||!node||!Number.isFinite(ceiling)||!Number.isFinite(clock)){
    stale=null;return false;
   }
   const comparable=same(q,q.r,s,a)&&stale?.card===q.card&&stale.node===node&&stale.marker===marker&&
@@ -615,8 +617,9 @@
   const group=matches.map(n=>({key:id(n),node:n,box:rect(n)})).filter(m=>m.key&&m.box&&(!exact||m.key===exact));
   // R95 paints one ayah group. An ambiguous set is not a safe anchor.
   if(!group.length||group.some(m=>m.key!==group[0].key))return null;
+  const heights=group.map(x=>x.box.height).sort((a,b)=>a-b);
   return {top:Math.min(...group.map(x=>x.box.top)),bottom:Math.max(...group.map(x=>x.box.bottom)),
-   kind:exact?'exact':'approximate',node:group[0].node};
+   line:heights[heights.length>>1],kind:exact?'exact':'approximate',node:group[0].node,label:group[0].key};
  }
  function readingRect(card,s,r,opening=false){
   const exact=stamp(s);
@@ -771,6 +774,11 @@
       const ceiling=Math.max(q.ceiling,current-step);
       if(wanted>ceiling+.2){if(ceiling<current)stats.recovered++;stats.capped++;}
       const target=Math.min(wanted,ceiling);
+      const verseMark=timedMark||['native-hit','retained-hit'].includes(q.marker);
+      // If the line is already readable, a preferred reserve is a forward
+      // ceiling, not permission to reverse. Reserve recovery is only for a
+      // genuinely clipped line and explicit taps/gestures remain native.
+      if(verseMark&&target<current-.5&&Number.isFinite(q.visibleThrough)&&current<=q.visibleThrough+.5)return;
       const candidate=w.__BASAIR_P316_SHADE__?.cap(this,target)??target;
       // The legacy shade guard may also request recovery in this frame.
       // Share the same paced lower bound rather than adding two steps.
@@ -853,7 +861,7 @@
    exactHold=null;resetGlide();glide.active=true;
    glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;stats.exactHandoffs++;
   }
-  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band?.kind||'unmarked',node:band?.node,marker:band?.marker,label:band?.label,visibleThrough:['p316','p374-incoming'].includes(band?.marker)?Number(r.scrollTop)+band.top-view.top-(r.clientTop||0)-1:NaN,retarget:Number(s.printRetargets)||0};
+  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band?.kind||'unmarked',node:band?.node,marker:band?.marker,label:band?.label,visibleThrough:['p316','p360','p374-incoming','native-hit','retained-hit'].includes(band?.marker)?Number(r.scrollTop)+band.top-view.top-(r.clientTop||0)+1:NaN,retarget:Number(s.printRetargets)||0};
   if(band)stats[band.kind]++;
  }
  function queue(){
@@ -1138,10 +1146,12 @@
   const top=origin+cache.top,bottom=origin+cache.bottom;
   const lo=Math.max(0,bottom-usable+28),hi=Math.max(0,top-32),fits=lo<=hi;
   if(fits){
-   if(!Number.isFinite(q.reference))q.reference=bounded(top-here,48,Math.max(48,usable*.48));
-   const start=bounded(top-q.reference,lo,hi);
-   const end=bounded(bottom-q.reference+Math.min(12,usable*.025),start,hi);
-   return {key,start,end,lo,hi};
+   // The tapped verse can be fully on screen even near the bottom.
+   // Lock the actual reading position instead of moving it to an arbitrary
+   // center line, then keep it until the current recording has finished.
+   if(top>=here&&bottom<=here+usable&&here>hi)return {key,start:here,end:here,lo:here,hi:here};
+   const start=bounded(here,lo,hi);
+   return {key,start,end:start,lo,hi};
   }
   // A long verse can span more than one viewport. Move through its
   // verified hit bounds at the fraction of its actual recording.
@@ -1182,6 +1192,8 @@
   const planned=g.start+(g.end-g.start)*q.fraction;
   const target=bounded(Math.max(q.floor,planned),g.lo,g.hi);
   const wanted=bounded(target,0,Math.max(0,q.r.scrollHeight-q.r.clientHeight));
+  // Do not reverse to improve padding on a visible verse. A deliberately
+  // selected earlier verse which is actually offscreen still moves upward.
   const delta=q.forwardOnly?Math.max(0,wanted-here):wanted-here;
   if(Math.abs(delta)<1){q.velocity=0;q.carry=0;return}
   const rate=Math.min(.25,Math.max(.055,Math.abs(delta)*.003));
@@ -1423,6 +1435,12 @@
    !b.classList.contains('h90-review')&&!b.classList.contains('h100-teacher')&&(!s||s.running&&s.scaleMode==='normal'&&
    s.printEditionAtStart==='original'&&!s.specialReciter)&&!d.hidden;
  }
+ function edgeRoute(r,s){
+  return route(r,s)||!!(r?.classList.contains('active')&&
+   d.body.matches('.reader-active:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher)')&&
+   !r.hasAttribute('data-p228-skin')&&!d.hidden&&s?.running&&s.scaleMode==='normal'&&
+   s.printEditionAtStart==='original'&&!s.specialReciter);
+ }
  function pct(){return w.__BASAIR_B330_ZOOM__?.scale?.()??100}
  function box(n){const r=n.getBoundingClientRect();return {top:r.top,left:r.left,width:r.width,height:r.height,bottom:r.bottom,right:r.right}}
  function remember(r,img){
@@ -1497,12 +1515,13 @@
  function pulse(q,t){
   q.raf=0;if(edge!==q)return;
   const {s,r,old,gen,native}=q;
-  if(!route(r,s)||!old.isConnected||s.generation!==gen||s.userScrolling||audio()?.seeking||s.page<q.p||s.page>q.next){releaseEdge();return}
+  if(!edgeRoute(r,s)||!old.isConnected||s.generation!==gen||s.userScrolling||audio()?.seeking||s.page<q.p||s.page>q.next){releaseEdge();return}
   if((!q.moveAt&&t-q.at>2800)||t-q.at>8500){stats.edgeTimeouts++;releaseEdge();return}
   q.raf=w.requestAnimationFrame(v=>pulse(q,v));
   if(!enabledShade()&&q.held.length){for(const n of q.held)n.classList.remove('p257OutgoingShade');q.held=[]}
   const next=card(r,q.next);
-  const incomingReady=s.audioPage===q.next&&audio()?.src!==q.source&&!s.audioEnding&&audio()?.readyState>=2;
+  const media=audio(),src=media?.currentSrc;
+  const incomingReady=s.audioPage===q.next&&!!src&&src!==q.source&&src===media.src&&!s.audioEnding&&media.readyState>=2;
   if(next!==q.incoming){q.incoming?.removeAttribute('data-p257-shade-pending');q.incoming=next;if(next&&!incomingReady)next.setAttribute('data-p257-shade-pending','1')}
   if(incomingReady&&q.incoming?.hasAttribute('data-p257-shade-pending')){
    q.incoming.removeAttribute('data-p257-shade-pending');
@@ -1511,7 +1530,7 @@
   if(s.page!==q.next||!next||s.paused)return;
   // Do not traverse an unloaded card. Fall back to the native already decoded
   // page if the verified decorative layer is still late after a bounded wait.
-  if(!visible(viewNode(next))&&!(t-q.at>950&&visible(next.querySelector(':scope>.r33PrintImage'))))return;
+  if(!visible(viewNode(next))&&!((q.stock||t-q.at>950)&&visible(next.querySelector(':scope>.r33PrintImage'))))return;
   if(!q.moveAt){q.moveAt=t;q.duration=Math.min(690,Math.max(390,Math.abs(next.getBoundingClientRect().top-r.getBoundingClientRect().top)*1.7));}
   const dt=q.last?Math.min(24,Math.max(0,t-q.last)):0;q.last=t;
   q.elapsed+=dt;
@@ -1522,7 +1541,7 @@
    // Native playback may have advanced during the visual page move.
    // Join that valid position gradually; do not append a last-frame jump.
    const here=Math.max(dest,native.get.call(r)),target=w.__BASAIR_P258_FOLLOW__?.projected(r,s,audio(),next,native)??Number(s.lastFollowScrollTop);
-   const safe=Number.isFinite(target)&&target>=dest&&target<=dest+Math.min(130,next.offsetHeight*.22)?target:dest;
+   const safe=!q.stock&&Number.isFinite(target)&&target>=dest&&target<=dest+Math.min(130,next.offsetHeight*.22)?target:dest;
    y=Math.max(here,Math.min(safe,here+Math.min(6,.255*Math.max(12,dt))));
    close=safe-y<=2;
   }
@@ -1532,10 +1551,10 @@
  }
  function armEdge(a0){
   const r=reader(),c=engine(),s=c?.state,a=audio();
-  if(edge||a0!==a||!route(r,s)||!s||s.mode!=='audio'||s.paused||s.surfaceBusy||s.userScrolling||s.page>=604||reduced()||
+  if(edge||a0!==a||!edgeRoute(r,s)||!s||s.mode!=='audio'||s.paused||s.surfaceBusy||s.userScrolling||s.page>=604||reduced()||
      s.manualHoldPage===s.page&&time()<s.manualHoldUntil)return;
-  const p=s.page,old=card(r,p);
-  if(!old||!viewNode(old)?.complete||!viewNode(old)?.naturalWidth)return;
+  const p=s.page,old=card(r,p),stock=!r.hasAttribute('data-p228-skin');
+  if(!old||!visible(stock?old.querySelector(':scope>.r33PrintImage'):viewNode(old)))return;
   const pref=c._test?.b107RepeatSetting?.(),rep=c._test?.b107RepeatState?.();
   if(!pref||pref.mode!=='page'||pref.infinite||rep?.pending||!s.exactAyahAudio&&(Number(rep?.completed||0)+1)<pref.count)return;
   if(s.exactAyahAudio){
@@ -1547,14 +1566,14 @@
   w.__BASAIR_P257_MOTION_HANDOFF__?.();
   const native=nativeAccessor(r),prior=Object.getOwnPropertyDescriptor(r,'scrollTop');
   if(!native||prior&&!prior.configurable)return;
-  const q={r,s,old,p,next:p+1,incoming:card(r,p+1),gen:s.generation,native,prior,source:a.src,at:time(),moveAt:0,last:0,elapsed:0,held:[],set:null,raf:0};
+  const q={r,s,old,p,next:p+1,incoming:card(r,p+1),gen:s.generation,native,prior,source:a.currentSrc||a.src,stock,at:time(),moveAt:0,last:0,elapsed:0,held:[],set:null,raf:0};
   q.local=native.get.call(r)-pageOffset(r,old,native);
   if(enabledShade()){
    q.held=[...old.querySelectorAll('.ayahHit.b441FollowHit,.ayahHit.bq972-shade-hold')];
    for(const n of q.held)n.classList.add('p257OutgoingShade');
   }
   q.set=function(y){
-   if(edge!==q||!route(r,s)||s.generation!==q.gen||!old.isConnected||s.page<q.p||s.page>q.next||s.userScrolling){
+   if(edge!==q||!edgeRoute(r,s)||s.generation!==q.gen||!old.isConnected||s.page<q.p||s.page>q.next||s.userScrolling){
     releaseEdge();return (prior?.set||native.set).call(this,y);
    }
    // When B345 trims preceding cards, keep the same outgoing frame in
@@ -1568,12 +1587,12 @@
  function onEnd(ev){if(ev.target===audio())armEdge(ev.target)}
  function nearEnd(ev){
   const a=audio(),s=engine()?.state;
-  if(ev.target!==a||nearRaf||edge||!route(reader(),s)||s.mode!=='audio'||s.audioEnding||s.paused||a.seeking||
+  if(ev.target!==a||nearRaf||edge||!edgeRoute(reader(),s)||s.mode!=='audio'||s.audioEnding||s.paused||a.seeking||
     !Number.isFinite(a.duration)||a.duration<=0||a.duration-a.currentTime>1.25)return;
   const p=s.page,g=s.generation,src=a.src,until=time()+2100;
   function check(t){
    nearRaf=0;
-   if(edge||s.page!==p||s.generation!==g||t>until||a.src!==src||a.paused&&!a.ended||a.seeking||!route(reader(),s))return;
+   if(edge||s.page!==p||s.generation!==g||t>until||a.src!==src||a.paused&&!a.ended||a.seeking||!edgeRoute(reader(),s))return;
    if(a.duration-a.currentTime<.24){armEdge(a);return}
    nearRaf=w.requestAnimationFrame(check);
   }
@@ -1591,7 +1610,7 @@
    if(Number(p)===s?.page&&!s.normalTransitionPending&&s.lastReason?.startsWith('start-'))startCover(reader(),s,p);
    return original.apply(this,arguments);
   };
-  sty=d.createElement('style');sty.textContent='#mushafReader #b345NormalStack .ayahHit.p257OutgoingShade:not(.b441FollowHit){background:rgba(24,150,126,.11)!important;box-shadow:inset 0 0 0 1.5px rgba(19,126,107,.42)!important;border-radius:7px!important;transition:none!important} #mushafReader #b345NormalStack .r33PrintShell[data-p257-shade-pending] :is(.b441FollowHit,.bq972-shade-hold,.bq963-fallback,.bq942-guide){visibility:hidden!important}';
+  sty=d.createElement('style');sty.textContent='#mushafReader #b345NormalStack .ayahHit.p257OutgoingShade:not(.b441FollowHit){background:rgba(24,150,126,.11)!important;box-shadow:inset 0 0 0 1.5px rgba(19,126,107,.42)!important;border-radius:7px!important;transition:none!important} #mushafReader #b345NormalStack .r33PrintShell[data-p257-shade-pending] :is(.b441FollowHit,.bq972-shade-hold,.bq963-fallback,.bq942-guide,svg.p316Shade){visibility:hidden!important}';
   (d.head||d.documentElement).append(sty);
   d.addEventListener('ended',onEnd,true);d.addEventListener('timeupdate',nearEnd,true);
   w.addEventListener('pointerdown',scopesChanged,{capture:true,passive:true});w.addEventListener('wheel',scopesChanged,{capture:true,passive:true});w.addEventListener('touchmove',scopesChanged,{capture:true,passive:true});w.addEventListener('resize',scopesChanged,{passive:true});
