@@ -4,7 +4,7 @@
  'use strict';
  if(w.__BASAIR_P360_NEW_PRINT_SHADE__)return;
  const E=id=>d.getElementById(id),safe=(n,a,b)=>Number.isSafeInteger(+n)&&+n>=a&&+n<=b;
- const stat={painted:0,cleared:0};let owner=null,key='',timer=0,reason='idle',targetKey='';
+ const stat={painted:0,cleared:0,verifiedPreview:0};let geometry=null;let owner=null,key='',timer=0,reason='idle',targetKey='';
  const css=d.createElement('style');css.textContent=`
  /* The native hit layer remains interactive and measurable while this
     controller is the only paint owner. Opacity never changes hit geometry. */
@@ -37,6 +37,45 @@
    boxes.push([(l-left)/fw*100,(y-top)/fh*100,(r-l)/fw*100,(z-y)/fh*100].map(v=>Math.round(v*1000)/1000));
   }
   return boxes;
+ }
+ // The warm raster is already source-verified by the native local-edition
+ // surface. Map the same certified word rows before interactive hits attach.
+ // No default/old image, unchecked geometry or another page is eligible.
+ function previewRows(card,img,p,t,committed){
+  if(!img?.complete||img.naturalWidth<100||!visible(img))return [];
+  const row=w.__BASAIR_P228_DELIVERY_BUNDLE__?.pages?.[p-1],f=row?.profile;
+  const cat=w.__BASAIR_P228_SOURCE_WORD_CATALOG__?.pages?.[p-1];
+  const proof=w.__BASAIR_P230_RESOURCES__?.restartProof?.(p);
+  if(row?.page!==p||cat?.page!==p||!f||f.status!=='reviewed'||f.marginalMarksPreserved!==true||
+     !/^[0-9a-f]{64}$/.test(row.sourceHash||'')||row.sourceHash!==proof?.sourceHash||
+     row.sourceHash!==f.sourceSha256||img.naturalWidth!==f.width||img.naturalHeight!==f.height)return [];
+  if(committed){
+   const raw=card.querySelector(':scope>img[data-mushaf-page="'+p+'"]');
+   const verified=w.__BASAIR_P228_V4_SURFACE__?.wordProjection?.(raw);
+   if(verified?.page!==p||verified.sha!==row.sourceHash)return [];
+  }else if(Number(img.dataset.p234Page)!==p)return [];
+  if(geometry?.p!==p||geometry.cat!==cat||geometry.f!==f){
+   const all=w.__BASAIR_P228_EXACT_AYAHS__?.prepare?.(cat,f,row.sourceHash);
+   geometry={p,cat,f,all};
+  }
+  if(!geometry.all)return [];
+  const css=w.getComputedStyle(img);
+  if(!['contain','fill'].includes(css.objectFit)||!['50% 50%','center center'].includes(css.objectPosition))return [];
+  const a=img.getBoundingClientRect(),b=card.getBoundingClientRect();
+  const fw=card.clientWidth*(b.width/card.offsetWidth),fh=card.clientHeight*(b.height/card.offsetHeight);
+  if(!(fw>40&&fh>40&&a.width>30&&a.height>30))return [];
+  const fit=w.__BASAIR_P228_V4_SURFACE__?.fit?.(f.width,f.height,a.width,a.height,css.objectFit);
+  if(!fit)return [];
+  const left=a.left+fit.x-b.left-card.clientLeft*(b.width/card.offsetWidth);
+  const top=a.top+fit.y-b.top-card.clientTop*(b.height/card.offsetHeight);
+  const out=[];
+  for(const q of geometry.all){
+   if(q.s!==Number(t.s)||q.a!==Number(t.a))continue;
+   const [x,y,l,h]=q.rect;
+   if(![x,y,l,h].every(Number.isFinite)||x<0||y<0||l<=0||h<=0||x+l>1||y+h>1)return [];
+   out.push([(left+x*fit.width)/fw*100,(top+y*fit.height)/fh*100,l*fit.width/fw*100,h*fit.height/fh*100].map(v=>Math.round(v*1000)/1000));
+  }
+  return out;
  }
  function readTarget(s,a,p,card){
   if(s.mode==='audio'){
@@ -80,15 +119,46 @@
   if(s.scaleMode==='zoom')card=r.querySelector('#printEditionViewport[data-b313-active="1"] .localPageStage:has(>img[data-mushaf-page="'+p+'"])');
   else if(s.scaleMode==='normal')card=r.querySelector('#b345NormalStack .r33PrintShell[data-b345-ready="1"][data-print-edition="original"][data-r33-print-page="'+p+'"]');
   const img=card?.querySelector(':scope>.p228V4NativeSurface');
-  if(!visible(card)||!visible(img)||!img.complete||img.naturalWidth<100)return clear('awaiting-art');
+  const ready=visible(img)&&img.complete&&img.naturalWidth>=100;
+  const warm=s.mode==='audio'&&s.scaleMode==='zoom'&&card?.querySelector(':scope>.p234VerifiedPage:not(.p234VerifiedTrim)');
+  if(!visible(card)||!ready&&!warm)return clear('awaiting-art');
   const t=readTarget(s,E('tilawaAudio'),p,card);
   if(!t||!safe(t.s,1,114)||!safe(t.a,1,286))return clear('awaiting-ayah');
-  const rects=rows(card,t,img);if(!rects.length)return clear('no-exact-geometry');
+  let rects=ready?rows(card,t,img):[];
+  if(!rects.length&&s.mode==='audio'&&s.scaleMode==='zoom'){
+   rects=previewRows(card,ready?img:warm,p,t,ready);
+   if(rects.length&&targetKey!==p+':'+t.s+':'+t.a)stat.verifiedPreview++;
+  }
+  if(!rects.length)return clear('no-exact-geometry');
   paint(card,p,t,rects);
  }
  function once(){try{check()}catch(_){clear('failed-safe')}}
  function run(){once();timer=w.setTimeout(run,w.__BASAIR_B345_SEQUENCE__?.state?.running?85:450)}
- for(const e of ['playing','loadeddata','seeking','seeked','pause','ended','emptied'])d.addEventListener(e,x=>{if(x.target===E('tilawaAudio'))queueMicrotask(once)},true);
+ // Warm-surface events only affect New Original in zoom. Keep the
+ // legacy media hooks intact for all existing modes.
+ function zoomPreviewActive(){
+  const r=E('mushafReader'),st=w.__BASAIR_B345_SEQUENCE__?.state;
+  return !!(st?.running&&st.mode==='audio'&&st.scaleMode==='zoom'&&r?.matches('.active[data-p228-skin][data-p233-edition]')&&
+      d.body?.matches('.reader-active:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher)'));
+ }
+ const media=['playing','loadeddata','seeking','seeked','pause','ended','emptied'];
+ for(const e of media)d.addEventListener(e,x=>{if(x.target===E('tilawaAudio'))queueMicrotask(once)},true);
+ d.addEventListener('timeupdate',x=>{if(x.target===E('tilawaAudio')&&zoomPreviewActive())refresh()},true);
+ const surfaceNodes='.p228V4NativeSurface,.p234VerifiedPage:not(.p234VerifiedTrim),.p228ExactAyahHit';
+ let queued=false;
+ function refresh(){
+  if(queued||!zoomPreviewActive())return;
+  queued=true;queueMicrotask(()=>{queued=false;once()});
+ }
+ function watch(){
+  const r=E('mushafReader');if(!r)return;
+  const obs=new MutationObserver(records=>{
+   if(zoomPreviewActive()&&records.some(m=>[...m.addedNodes,...m.removedNodes].some(n=>n.nodeType===1&&(n.matches(surfaceNodes)||n.matches('.localPageStage,.r33PrintShell')&&n.querySelector(surfaceNodes)))))refresh();
+  });
+  obs.observe(r,{childList:true,subtree:true});
+  r.addEventListener('load',e=>{if(e.target.matches?.(surfaceNodes))refresh()},true);
+ }
+ if(E('mushafReader'))watch();else d.addEventListener('DOMContentLoaded',watch,{once:true});
  d.addEventListener('visibilitychange',once);
  w.addEventListener('pagehide',()=>{w.clearTimeout(timer);E('mushafReader')?.removeAttribute('data-p362-print-shade');clear('idle')});
  w.addEventListener('pageshow',e=>{if(e.persisted){w.clearTimeout(timer);run()}});
