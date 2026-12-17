@@ -515,7 +515,8 @@
  const events=['timeupdate','playing','loadedmetadata','seeked','seeking','pause','ended','emptied'];
  const keys=new Set(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' ']);
  const own=new WeakMap(),cleanup=new WeakMap();
- const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,sharedPulses:0,exact:0,approximate:0,glideFrames:0,backwardFiltered:0,exactHeldWrites:0,exactHandoffs:0,staleGuideRelease:0};
+ const stats={samples:0,leases:0,capped:0,released:0,paintGaps:0,recovered:0,foreign:0,sharedPulses:0,exact:0,approximate:0,glideFrames:0,backwardFiltered:0,exactHeldWrites:0,exactHandoffs:0,staleGuideRelease:0,openingReverseSuppressed:0};
+ let originalSeen=null,originalBoundary=null;
  let exactHold=null,lease=null,raf=0,retry=0,manualUntil=0,lastSampleAt=-Infinity,installed=true;
  // A fallback guide can remain painted at a fixed page coordinate while
  // audible media and the native requested position both advance. Treat it
@@ -617,8 +618,32 @@
   return {top:Math.min(...group.map(x=>x.box.top)),bottom:Math.max(...group.map(x=>x.box.bottom)),
    kind:exact?'exact':'approximate',node:group[0].node};
  }
- function readingRect(card,s,r){
+ function readingRect(card,s,r,opening=false){
   const exact=stamp(s);
+  if(r.hasAttribute('data-p362-print-shade')){
+   const node=card.querySelector(':scope > .p360AyahPaint[data-ayah]');
+   const label=node?.dataset.ayah;
+   if(!label?.startsWith(s.page+':')||exact&&label!==s.page+':'+exact||!rect(node))return null;
+   const rows=Array.from(node.children).map(rect).filter(Boolean);
+   if(!rows.length)return null;
+   const heights=rows.map(x=>x.height).sort((a,b)=>a-b);
+   return {top:Math.min(...rows.map(x=>x.top)),bottom:Math.max(...rows.map(x=>x.bottom)),line:heights[heights.length>>1],kind:'exact',marker:'p360',node,label};
+  }
+  const clock=w.__BASAIR_P259_CLOCK__?.target(s,el('tilawaAudio'));
+  const ayah=exact||(!clock?.gap&&+clock?.page===s.page&&clock?.s&&clock?.a?clock.s+':'+clock.a:'');
+  const marked=card.querySelector(':scope > svg.p316Shade[data-recitation-verse]');
+  if(ayah&&marked?.dataset.recitationVerse===ayah&&rect(marked)){
+   const rows=[...marked.querySelectorAll(':scope>rect:not([data-word])')].map(rect).filter(Boolean);
+   const heights=rows.map(x=>x.height).sort((a,b)=>a-b);
+   if(rows.length)return {top:Math.min(...rows.map(x=>x.top)),bottom:Math.max(...rows.map(x=>x.bottom)),line:heights[heights.length>>1],kind:'exact',marker:'p316',node:marked,label:ayah};
+  }
+  if(ayah&&owner(r,s)==='print:original'&&!exact&&s.lastReason!=='manual-page-index'&&(opening||(originalSeen?.generation===s.generation&&originalSeen.page===s.page-1))){
+   const [su,ay]=ayah.split(':');
+   const global=Number(w.globalFor?.(+su,+ay));
+   const nodes=global>0?[...card.querySelectorAll(':scope > .ayahHitLayer > .ayahHit[data-s="'+su+'"][data-selectayah="'+ay+'"][data-g="'+global+'"]')]:[];
+   const boxes=nodes.map(rect).filter(Boolean),hs=boxes.map(b=>b.height).sort((a,b)=>a-b);
+   if(boxes.length)return {top:Math.min(...boxes.map(b=>b.top)),bottom:Math.max(...boxes.map(b=>b.bottom)),line:hs[hs.length>>1],kind:'exact',marker:'p374-incoming',node:nodes[0],label:ayah};
+  }
   const native=paintedHit(card,'.ayahHit.b441FollowHit[data-s][data-selectayah]',exact);
   if(native)return {...native,marker:'native-hit'};
   const held=paintedHit(card,'.ayahHit.bq972-shade-hold[data-s][data-selectayah]',exact);
@@ -667,6 +692,23 @@
   }
   return null;
  }
+ // Cooperate with the bundled P316 recovery writer even during the
+ // transient marker replacement at first audible play. Check geometry
+ // only for a reversing request, never on the forward animation path.
+ function openingVisible(r,s,a){
+  const h=originalBoundary;
+  if(!h||h.page!==s?.page||h.generation!==s.generation||s.exactAyahAudio||
+     h.source!==(a?.currentSrc||a?.src)||!valid(r,s,a)||!shadeFlags()||
+     owner(r,s)!=='print:original'||(!h.key&&(now()-h.at>1600||a.currentTime<0||a.currentTime>1.3)))return false;
+  const card=committedCard(r,s,h.page), view=r.getBoundingClientRect();
+  const b=card&&readingRect(card,s,r,true);
+  if(!b||!['p316','p374-incoming'].includes(b.marker))return false;
+  if(h.key&&h.key!==b.label){originalBoundary=null;return false;}
+  // A wall timeout only bounds acquiring the first timed verse. Once
+  // verified, allow it to finish, not a later verse, without an upward snap.
+  h.key=b.label;
+  return b.top>=view.top+(r.clientTop||0)+1&&b.bottom<=view.bottom-1;
+ }
  function arm(r,retain){
   const previous=Object.getOwnPropertyDescriptor(r,'scrollTop');
   let rec=own.get(r);
@@ -686,6 +728,8 @@
     get(){return base.get.call(this)},
     set(request){
      let q=lease;const s=state();
+     if(originalBoundary&&Number(request)<Number(base.get.call(this))-.5&&openingVisible(this,s,el('tilawaAudio'))){stats.openingReverseSuppressed++;return;}
+
      if(q?.r!==this)return base.set.call(this,request);
      observeExactEnd(q,s,q.audio);
      const bridge=exactBridge(this,s,q.audio);
@@ -699,7 +743,7 @@
      if(!valid(this,s,q.audio)||!shadeFlags()||!same(q,this,s,q.audio)){
       disarm();return base.set.call(this,request);
      }
-     if(q.node&&(!q.node.isConnected||q.node.hidden||!q.node.classList.contains(liveMark[q.marker]))){
+     if(q.node&&(!q.node.isConnected||q.node.hidden||(q.marker==='p360'?q.node.dataset.ayah!==q.label:q.marker==='p316'?q.node.dataset.recitationVerse!==q.label:q.marker==='p374-incoming'?q.node.dataset.s+':'+q.node.dataset.selectayah!==q.label:!q.node.classList.contains(liveMark[q.marker])))){
       // Native R95 removes the old mark before acknowledging the next one.
       // Keep the known ceiling across a short same-page paint gap rather
       // than accepting an unbounded full-page clock write mid-handoff.
@@ -707,11 +751,31 @@
       queue();
      }
      const wanted=Number(request),current=Number(base.get.call(this));
-     if(Number.isFinite(wanted)&&Number.isFinite(current)&&current-q.ceiling<=recoverWindow){
-      const ceiling=Math.max(q.ceiling,current-recoverStep);
+     if(Number.isFinite(wanted)&&Number.isFinite(current)&&current-q.ceiling<=(q.marker==='p316'||q.marker==='p360'?Math.max(recoverWindow,this.clientHeight*.45):recoverWindow)){
+      const timedMark=q.marker==='p316'||q.marker==='p360';
+      const incoming=originalBoundary;
+      if(q.owner==='print:original'&&['p316','p374-incoming'].includes(q.marker)&&incoming?.label===q.label&&
+         incoming.page===q.page&&incoming.generation===s.generation&&incoming.source===(q.audio.currentSrc||q.audio.src)&&
+         (q.marker==='p374-incoming'||q.node?.dataset.recitationVerse===q.label)&&current<=q.visibleThrough){
+       // The opening audible lines are already readable. Do not reverse
+       // a genuine page advance just to recover the preferred reserve.
+       if(wanted<=current||q.ceiling<current)return;
+      }
+      const above=current>q.ceiling+.2;
+      let step=recoverStep;
+      if(timedMark&&above){
+       const at=now();
+       step=at-(rec.lastVerifiedMove||0)>=15?4:0;
+       if(step)rec.lastVerifiedMove=at;
+      }
+      const ceiling=Math.max(q.ceiling,current-step);
       if(wanted>ceiling+.2){if(ceiling<current)stats.recovered++;stats.capped++;}
       const target=Math.min(wanted,ceiling);
-      const dest=w.__BASAIR_P316_SHADE__?.cap(this,target)??target;
+      const candidate=w.__BASAIR_P316_SHADE__?.cap(this,target)??target;
+      // The legacy shade guard may also request recovery in this frame.
+      // Share the same paced lower bound rather than adding two steps.
+      const dest=timedMark&&above?Math.max(current-step,candidate):candidate;
+      if(dest<current-.5&&openingVisible(this,s,q.audio)){stats.openingReverseSuppressed++;return;}
       // A guessed band may hold forward motion briefly, but must not send
       // a reader backwards when the target itself is not reversing.
       if(!q.ayah&&q.kind==='approximate'&&dest<current-.5&&wanted>=current)return;
@@ -746,16 +810,25 @@
   const card=committedCard(r,s,p);
   if(!card){disarm();return}
   const band=readingRect(card,s,r),view=r.getBoundingClientRect();
+  if(owner(r,s)==='print:original'){
+   const source=a.currentSrc||a.src;
+   if(originalBoundary&&(originalBoundary.page!==p||originalBoundary.source!==source||originalBoundary.generation!==s.generation))
+    originalBoundary=null;
+   if(originalSeen?.generation===s.generation&&originalSeen.page===p-1&&!s.exactAyahAudio&&s.lastReason!=='manual-page-index'&&a.currentTime<=1.3)
+    originalBoundary={page:p,generation:s.generation,source,label:band?.label,at:now()};
+   originalSeen={generation:s.generation,page:p};
+  }
   if(bridge==='incoming'&&band?.kind!=='exact')return;
   if(!band){
    if(same(old,r,s,a)&&old.card===card&&old.node&&painting(old))return;
    if(stamp(s)){disarm();return}
   }
   if(!Number.isFinite(view.top)||view.height<80){disarm();return}
-  const padTop=view.top+(r.clientTop||0)+inset;
+  const pad=band?.line?Math.min(view.height*.27,Math.max(inset,band.line*2)):inset;
+  const padTop=view.top+(r.clientTop||0)+pad;
   const gap=band?band.top-padTop:Infinity;
-  const fit=!!(band&&band.bottom-band.top<=view.height-inset*2&&
-    gap<=((old?.card===card)?release:engage)&&gap>=-recoverWindow&&band.top<=view.bottom);
+  const fit=!!(band&&band.bottom-band.top<=view.height-pad-inset&&
+    gap<=((old?.card===card)?release:engage)&&gap>=-(band.line?Math.max(recoverWindow,view.height*.45):recoverWindow)&&band.top<=view.bottom);
   stats.samples++;
   if(old&&old.r!==r)disarm();
   if(!arm(r,(bridge==='incoming'||same(old,r,s,a))&&old?.card===card)){
@@ -780,7 +853,7 @@
    exactHold=null;resetGlide();glide.active=true;
    glide.r=r;glide.pos=Number(r.scrollTop);glide.at=now()-16;stats.exactHandoffs++;
   }
-  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band?.kind||'unmarked',node:band?.node,marker:band?.marker,retarget:Number(s.printRetargets)||0};
+  lease={r,s,audio:a,card,owner:owner(r,s),page:s.page,ayah:stamp(s),generation:s.generation,source:a.currentSrc||a.src,ceiling,kind:band?.kind||'unmarked',node:band?.node,marker:band?.marker,label:band?.label,visibleThrough:['p316','p374-incoming'].includes(band?.marker)?Number(r.scrollTop)+band.top-view.top-(r.clientTop||0)-1:NaN,retarget:Number(s.printRetargets)||0};
   if(band)stats[band.kind]++;
  }
  function queue(){
@@ -788,9 +861,13 @@
  }
  function media(e){
   if(e.target?.id!=='tilawaAudio')return;
+  if(e.type==='seeking')originalBoundary=null;
   if(['timeupdate','pause','ended'].includes(e.type))observeExactEnd(lease,state(),e.target);
   if(!['timeupdate','loadedmetadata','playing','seeked'].includes(e.type)&&
      (e.type==='seeking'||!exactBridge(reader(state()),state(),e.target)))disarm();
+  // Queue ordinary sampling, but establish the incoming Original guard
+  // synchronously at first playing, before the shade recovery microtask.
+  if(e.type==='playing'&&originalSeen?.generation===state()?.generation&&originalSeen?.page===state()?.page-1&&owner(reader(state()),state())==='print:original'){if(raf)w.cancelAnimationFrame(raf);sample();}
   if(['timeupdate','loadedmetadata','playing','seeked'].includes(e.type))queue();
  }
  function scroll(e){
@@ -803,6 +880,7 @@
   if(!e.target?.closest?.('#mushafReader'))return;
   if(e.type==='keydown'&&!keys.has(e.key))return;
   if(e.type==='pointerdown'&&e.target?.closest?.('button,input,select,a'))return;
+  originalBoundary=null;
   manualUntil=now()+(e.type==='pointerdown'?500:1300);
   disarm();
  }
@@ -1672,10 +1750,12 @@ function animate(t){
   const rects=shine.nodes.filter(n=>n.isConnected).map(n=>n.getBoundingClientRect()).filter(x=>x.height>1&&x.width>1);
   const top=Math.min(...rects.map(x=>x.top)),bottom=Math.max(...rects.map(x=>x.bottom));
   if(Number.isFinite(top)&&Number.isFinite(bottom)){
-   const fits=bottom-top<=view.height-32;
+   const lines=rects.map(n=>n.height).sort((a,b)=>a-b);
+   const pad=clock?.s?Math.min(view.height*.27,Math.max(20,lines[lines.length>>1]*2)):20;
+   const fits=bottom-top<=view.height-pad-12;
    // Protect the first actual line, not only the last six pixels of
    // the final segment. Never infer a timing or change media playback.
-   const rail=Math.max(0,here+(fits?top-view.top-20:Math.max(0,bottom-view.top-6)));
+   const rail=Math.max(0,here+(fits?top-view.top-pad:Math.max(0,bottom-view.top-6)));
    const timed=!!clock?.s;
    if(wanted>rail){
     if(!q.shadeHeldAt)q.shadeHeldAt=t;

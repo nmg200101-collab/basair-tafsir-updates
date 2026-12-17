@@ -1,0 +1,116 @@
+/* Optional page-time target for the genuine B345 full-page audio transport.
+ * The default keeps the reader's requested voice rate; the audio clock stays
+ * the only playback clock. Never adjust special or individual-verse tracks. */
+((w,d)=>{
+ 'use strict';
+ const name='__BASAIR_P371_AUDIO_PAGE_TIME__';
+ if(w[name])return;
+ const key='basair:tilawa:audio-page-pacing:v1';
+ const MIN=.9,MAX=1.5;
+ const E=id=>d.getElementById(id);
+ let mode='voice',lease=null,busy=false,last='',timer=0;
+ try{if(w.localStorage.getItem(key)==='target')mode='target'}catch(_){}
+ const state=()=>w.__BASAIR_B345_SEQUENCE__?.state;
+ const limit=(n,min,max)=>Math.max(min,Math.min(max,n));
+ function read(n,k,fallback){
+  let v=Number(E(n)?.value);
+  if(!(v>0)){try{v=Number(w.localStorage.getItem(k))}catch(_){}}
+  return Number.isFinite(v)&&v>0?v:fallback;
+ }
+ const wantedMs=()=>60000/read('sequenceSpeedV10','v170Speed',.5);
+ const voice=()=>limit(read('sequenceAudioRateV174','v174AudioRate',1),.75,1.75);
+ function view(a=E('tilawaAudio')){
+  const s=state(),requestedMs=wantedMs();
+  if(!s?.running||s.mode!=='audio'||!a)return {requestedMs,reason:'not-playing',natural:0};
+  if(s.specialReciter)return {requestedMs,reason:'special-reciter',natural:0};
+  if(s.exactAyahAudio)return {requestedMs,reason:'verse-clip',natural:0};
+  if(s.rasterExactFollow)return {requestedMs,reason:'verse-clip',natural:0};
+  if(s.audioEnding||Number(s.audioPage)!==Number(s.page)||a.readyState<1||!a.currentSrc||a.currentSrc!==a.src)
+   return {requestedMs,reason:'loading',natural:0};
+  const natural=Number(a.duration);
+  if(!Number.isFinite(natural)||!(natural>0))return {requestedMs,reason:'loading',natural:0};
+  return {requestedMs,reason:null,natural};
+ }
+ function status(){
+  const a=E('tilawaAudio'),q=view(a),owned=lease?.el===a&&Object.getOwnPropertyDescriptor(a,'playbackRate')?.set===lease?.set;
+  const actualRate=Number(a?.playbackRate)||voice(),effectiveMs=q.natural>0?q.natural*1000/actualRate:null;
+  const active=mode==='target'&&owned&&!q.reason;
+  const needed=q.natural>0?q.natural*1000/q.requestedMs:0;
+  return {mode,active,requestedMs:q.requestedMs,effectiveMs,actualRate,
+   limited:active&&(needed<MIN-1e-3||needed>MAX+1e-3),
+   reason:q.reason||(mode==='target'&&!owned?'unsupported':null)};
+ }
+ function emit(){
+  if(busy)return;busy=true;
+  queueMicrotask(()=>{
+   busy=false;const q=status(),k=JSON.stringify(q);
+   if(last!==k){last=k;d.dispatchEvent(new CustomEvent('basair:p371-audio-page-time',{detail:q}))}
+  });
+ }
+ function drop(){
+  const q=lease;lease=null;
+  if(q&&Object.getOwnPropertyDescriptor(q.el,'playbackRate')?.set===q.set)delete q.el.playbackRate;
+ }
+ function accessor(el){
+  for(let p=Object.getPrototypeOf(el);p;p=Object.getPrototypeOf(p)){
+   const r=Object.getOwnPropertyDescriptor(p,'playbackRate');
+   if(typeof r?.get==='function'&&typeof r.set==='function')return r;
+  }
+ }
+ function attach(){
+  const el=E('tilawaAudio');
+  if(mode!=='target'||!el){drop();return}
+  if(lease?.el===el&&Object.getOwnPropertyDescriptor(el,'playbackRate')?.set===lease.set)return;
+  drop();if(Object.hasOwn(el,'playbackRate'))return;
+  const base=accessor(el);if(!base)return;
+  const q={el,base,get(){return base.get.call(this)},set(v){
+   if(this!==el||lease!==q||mode!=='target')return base.set.call(this,v);
+   const t=view(el);
+   if(t.reason)return base.set.call(el,v);
+   const desired=limit(t.natural*1000/t.requestedMs,MIN,MAX);
+   // Setting the same rate repeatedly doesn't dispatch more rate changes.
+   if(Math.abs(base.get.call(el)-desired)>.0001)base.set.call(el,desired);
+   emit();
+  }};
+  try{Object.defineProperty(el,'playbackRate',{get:q.get,set:q.set,configurable:true,enumerable:!!base.enumerable});lease=q}catch(_){}
+ }
+ function reconcile(){
+  attach();
+  const q=lease,el=q?.el;
+  if(mode==='target'&&el&&!view(el).reason){
+   try{el.playbackRate=voice()}catch(_){}
+  }
+  emit();
+ }
+ function setMode(next){
+  if(next!=='voice'&&next!=='target')return false;
+  const a=E('tilawaAudio'),was=mode==='target';mode=next;
+  try{w.localStorage.setItem(key,next)}catch(_){}
+  attach();
+  const s=state();
+  if(a&&s?.running&&s.mode==='audio'&&(was||next==='target')){
+   try{a.playbackRate=voice()}catch(_){}
+  }
+  emit();return true;
+ }
+ const pageControls=['sequenceSpeedV10','v180ReaderSpeed','pageSpeed','overlayPageSpeed'];
+ function settings(e){
+  const el=e.target;
+  if(pageControls.includes(el?.id)){
+   if(e.type==='change'&&el.tagName==='SELECT'&&Number.isFinite(Number(el.value))&&Number(el.value)>0){
+    // Let P370 and legacy control handlers first reconcile the selected value.
+    queueMicrotask(()=>{if(mode!=='target')setMode('target');else reconcile()});
+   }else queueMicrotask(reconcile);
+   return;
+  }
+  if(['sequenceAudioRateV174','v180ReaderAudioRate'].includes(el?.id))queueMicrotask(reconcile);
+ }
+ for(const n of ['change','input'])d.addEventListener(n,settings,true);
+ for(const n of ['loadedmetadata','durationchange','playing','emptied','ended','pause','ratechange'])
+  d.addEventListener(n,e=>{if(e.target===E('tilawaAudio'))reconcile()},true);
+ function pulse(){reconcile();timer=w.setTimeout(pulse,400)}
+ w.addEventListener('pagehide',()=>{w.clearTimeout(timer);drop()});
+ w.addEventListener('pageshow',e=>{if(e.persisted){w.clearTimeout(timer);pulse()}});
+ w[name]=Object.freeze({status,setMode,minRate:MIN,maxRate:MAX});
+ pulse();
+})(window,document);
