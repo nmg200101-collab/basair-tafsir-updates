@@ -633,6 +633,20 @@
    if(lines.length)return {top:Math.min(...lines.map(x=>x.top)),bottom:Math.max(...lines.map(x=>x.bottom)),
      lines,kind:'exact',node:svg,marker:'p316',label:key};
   }
+  // The audio's settled seek can arrive before the paint event. Take a
+  // ceiling only from verified geometry for the already-confirmed ayah.
+  if(key.length>2){
+   const [su,ay]=key.split(':').map(Number);
+   if(Number.isInteger(su)&&Number.isInteger(ay)&&su>=1&&su<=114&&ay>=1&&ay<=286){
+    const sel='[data-s="'+su+'"][data-selectayah="'+ay+'"]';
+    const surface=r.hasAttribute('data-p233-edition')?'.p228ExactAyahHit':'.ayahHit';
+    const lines=Array.from(card.querySelectorAll(surface+sel)).map(n=>{
+     const b=n.getBoundingClientRect();return b.height>1&&b.width>1?b:null;
+    }).filter(Boolean);
+    if(lines.length)return {top:Math.min(...lines.map(x=>x.top)),bottom:Math.max(...lines.map(x=>x.bottom)),
+      lines,kind:'exact',node:card,marker:'verified-map',label:key};
+   }
+  }
   const native=paintedHit(card,'.ayahHit.b441FollowHit[data-s][data-selectayah]',exact);
   if(native)return {...native,marker:'native-hit'};
   const held=paintedHit(card,'.ayahHit.bq972-shade-hold[data-s][data-selectayah]',exact);
@@ -713,7 +727,7 @@
      if(!valid(this,s,q.audio)||!shadeFlags()||!same(q,this,s,q.audio)){
       disarm();return base.set.call(this,request);
      }
-     if(q.node&&(!q.node.isConnected||q.node.hidden||(q.marker==='p360'?q.node.dataset.ayah!==q.label:q.marker==='p316'?q.node.dataset.recitationVerse!==q.label:!q.node.classList.contains(liveMark[q.marker])))){
+     if(q.node&&(!q.node.isConnected||q.node.hidden||(q.marker==='p360'?q.node.dataset.ayah!==q.label:q.marker==='p316'?q.node.dataset.recitationVerse!==q.label:q.marker==='verified-map'?false:!q.node.classList.contains(liveMark[q.marker])))){
       // Native R95 removes the old mark before acknowledging the next one.
       // Keep the known ceiling across a short same-page paint gap rather
       // than accepting an unbounded full-page clock write mid-handoff.
@@ -722,7 +736,7 @@
      }
      const wanted=Number(request),current=Number(base.get.call(this));
      if(Number.isFinite(wanted)&&Number.isFinite(current)&&current-q.ceiling<=recoverWindow){
-      const ceiling=Math.max(q.ceiling,q.marker==='p360'||q.marker==='p316'?current:current-recoverStep);
+      const ceiling=Math.max(q.ceiling,['p360','p316','verified-map'].includes(q.marker)?current:current-recoverStep);
       if(wanted>ceiling+.2){if(ceiling<current)stats.recovered++;stats.capped++;}
       const target=Math.min(wanted,ceiling);
       const dest=w.__BASAIR_P316_SHADE__?.cap(this,target)??target;
@@ -780,7 +794,7 @@
    return
   }
   const api=w.__BASAIR_P387_READING_LINE__, current=Number(r.scrollTop);
-  const shared=['p360','p316'].includes(band?.marker)&&api?.policy({current,wanted:current,viewport:view,
+  const shared=['p360','p316','verified-map'].includes(band?.marker)&&api?.policy({current,wanted:current,viewport:view,
    header:api.sticky(r,view,band.lines[0]),lines:band.lines,mark:band.label});
   let ceiling=shared?.ceiling??(fit?Math.max(0,Math.floor(Number(r.scrollTop)+gap)):Infinity);
   // Do not diagnose a stale guide using an outgoing card's state.
@@ -808,6 +822,7 @@
   if(['timeupdate','pause','ended'].includes(e.type))observeExactEnd(lease,state(),e.target);
   if(!['timeupdate','loadedmetadata','playing','seeked'].includes(e.type)&&
      (e.type==='seeking'||!exactBridge(reader(state()),state(),e.target)))disarm();
+  if(e.type==='seeked')sample();
   if(['timeupdate','loadedmetadata','playing','seeked'].includes(e.type))queue();
  }
  function scroll(e){
