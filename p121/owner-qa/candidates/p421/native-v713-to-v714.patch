@@ -1,0 +1,66 @@
+--- a/assets/www/index.html
++++ b/assets/www/index.html
+@@ -844,7 +844,7 @@
+ function setSequenceChoices(show){var x=el('sequenceChoices');if(x)x.className=show?'sequenceChoices':'sequenceChoices hidden'}
+ function updateSequenceUI(){var active=playing||silentActive,txt=active?'■ إيقاف التلاوة':'▶ تلاوة متتابعة',f=el('sequenceFab'),m=el('sequenceMainBtn');if(f)f.textContent=txt;if(m)m.textContent=txt;if(active)setSequenceChoices(false)}
+ function syncOverlaySpeed(){var o=el('overlayPageSpeed'),p=el('pageSpeed');if(o)o.value=String(pagePerMinute);if(p)p.value=String(pagePerMinute)}
+-function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);playbackRate=Math.max(0.5,Math.min(2,pagePerMinute/0.5));el('tilawaAudio').playbackRate=playbackRate;syncOverlaySpeed();toast('السرعة '+(pagePerMinute===1?'صفحة':pagePerMinute===0.75?'¾ صفحة':pagePerMinute===0.5?'½ صفحة':pagePerMinute<0.3?'¼ صفحة':'⅓ صفحة')+' في الدقيقة')}
++function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);playbackRate=Math.max(0.5,Math.min(2,pagePerMinute/0.5));var audio=el('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.targetFor?.(audio)>0)timing.applyRate(audio,playbackRate);else audio.playbackRate=playbackRate;syncOverlaySpeed();toast('السرعة '+(pagePerMinute===1?'صفحة':pagePerMinute===0.75?'¾ صفحة':pagePerMinute===0.5?'½ صفحة':pagePerMinute<0.3?'¼ صفحة':'⅓ صفحة')+' في الدقيقة')}
+ function currentVerseAtCenter(){var node=document.elementFromPoint(Math.round(innerWidth/2),Math.round(innerHeight*.48));var v=node&&node.closest&&node.closest('[data-selectayah]');if(v){selectedSurah=Number(v.getAttribute('data-s'))||selectedSurah;selectedTilawaAyah=Number(v.getAttribute('data-selectayah'))||selectedTilawaAyah;selectedGlobal=Number(v.getAttribute('data-g'))||selectedGlobal;updateCurrentVerse();set('last',{s:selectedSurah,a:selectedTilawaAyah})}}
+ function silentStep(ts){if(!silentActive)return;if(!silentLast)silentLast=ts;var dt=Math.min(80,ts-silentLast);silentLast=ts;var card=el('continuousText').querySelector('.continuousMushafPage'),pageH=card?card.getBoundingClientRect().height:Math.max(innerHeight,620),pxps=(pageH*pagePerMinute)/60;silentCarry+=pxps*dt/1000;if(silentCarry>=1){var mv=Math.floor(silentCarry);silentCarry-=mv;window.scrollBy(0,mv)}silentCenterTick+=dt;if(silentCenterTick>420){silentCenterTick=0;currentVerseAtCenter();ensureContinuousAhead()}if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4){if(continuousLoadedTo<604){appendContinuousBatch(2).finally(function(){if(silentActive)silentRaf=requestAnimationFrame(silentStep)});return}else{stopSequence();toast('تم الوصول إلى آخر المصحف');return}}silentRaf=requestAnimationFrame(silentStep)}
+ function startSilentSequence(){stopSequence();sequenceMode='silent';closeReaderOverlay();var sp=el('sequenceStatusPill');if(sp){sp.textContent='تمرير متتابع · بدون صوت';sp.className='sequenceStatusPill show'};document.documentElement.classList.add('autoSequenceScroll');var ready=readerMode==='continuous'?Promise.resolve():enterContinuousMode();ready.then(function(){silentActive=true;silentLast=0;silentCenterTick=0;silentCarry=0;updateSequenceUI();silentRaf=requestAnimationFrame(silentStep)})}
+@@ -2856,6 +2856,7 @@
+    ============================================================ */
+ var V174_PAUSED=false,V174_MANUAL_STOP=false,V174_LAST_Y=0,V174_TEST_T0=0;
+ function v174AudioRate(){
++ var target=window.__BASAIR_P371_AUDIO_PAGE_TIME__?.targetFor?.(el('tilawaAudio'));if(Number.isFinite(target)&&target>0)return target;
+  var x=el('sequenceAudioRateV174'),v=Number((x&&x.value)||localStorage.getItem('v174AudioRate')||1);return Math.max(.75,Math.min(1.75,isFinite(v)?v:1))
+ }
+ function v174RestoreExtraSettings(){
+@@ -4883,7 +4884,7 @@
+ function s4AudioGuard(){
+  var a=$id('tilawaAudio');if(!a||a.getAttribute('data-v194s4-guard')==='1')return;
+  a.setAttribute('data-v194s4-guard','1');
+- ['loadedmetadata','canplay','playing'].forEach(function(ev){a.addEventListener(ev,function(){try{if(typeof window.v194s3Volume==='function')a.volume=window.v194s3Volume();if(typeof window.v174AudioRate==='function')a.playbackRate=window.v174AudioRate()}catch(e){}})});
++ ['loadedmetadata','canplay','playing'].forEach(function(ev){a.addEventListener(ev,function(){try{if(typeof window.v194s3Volume==='function')a.volume=window.v194s3Volume();if(typeof window.v174AudioRate==='function'){var rate=window.v174AudioRate(),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.targetFor?.(a)>0)timing.applyRate(a,rate);else if(Math.abs(a.playbackRate-rate)>.0001)a.playbackRate=rate}}catch(e){}})});
+  a.addEventListener('pause',s4Save);a.addEventListener('ended',s4Save)
+ }
+ /* Finalize clean-reading mode without adding a second UI. */
+--- a/assets/www/tilawa-arkani-nav-header-final-lock-b255.js
++++ b/assets/www/tilawa-arkani-nav-header-final-lock-b255.js
+@@ -553,13 +553,15 @@
+   }
+   function selectedDurationMs() { return 60000 / selectedPpm(); }
+   function selectedAudioMultiplier() {
++    var target = w.__BASAIR_P371_AUDIO_PAGE_TIME__?.targetFor?.(audioEl());
++    if (Number.isFinite(target)&&target>0) return target;
+     var x = E('sequenceAudioRateV174'), v = Number(x && x.value);
+     if (!(v > 0)) {
+       try { v = Number(w.localStorage && w.localStorage.getItem('v174AudioRate')); } catch (e) {}
+     }
+     return clamp(v > 0 ? v : 1, 0.75, 1.75);
+   }
+-  function effectiveAudioTargetMs() { return selectedDurationMs() / selectedAudioMultiplier(); }
++  function effectiveAudioTargetMs() { var target=w.__BASAIR_P371_AUDIO_PAGE_TIME__?.effectiveTargetMs?.(audioEl()); return target>0?target:selectedDurationMs()/selectedAudioMultiplier(); }
+   function reciterKey() {
+     var x = E('sequenceReciterV17'), k = (x && x.value) || '';
+     if (!k) { try { k = w.localStorage && w.localStorage.getItem('v170Reciter') || ''; } catch (e) {} }
+@@ -1624,7 +1626,7 @@
+     else if (natural > 0) rate = selectedAudioMultiplier(); /* R106: natural 1x, no synthetic time stretching. Follow tracks audio.currentTime/duration. */
+     else rate = selectedAudioMultiplier();
+     rate = clamp(rate, 0.5, 8.0);
+-    try { a.playbackRate = rate; } catch (e) {}
++    try { var timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__; if(timing?.applyRate) timing.applyRate(a,rate); else if(Math.abs(a.playbackRate-rate)>.0001) a.playbackRate=rate; } catch (e) {}
+     state.audioPlaybackRate = Number(a.playbackRate || rate) || rate;
+     return state.audioPlaybackRate;
+   }
+--- a/assets/www/home-ux-v2.js
++++ b/assets/www/home-ux-v2.js
+@@ -1,6 +1,6 @@
+ (function(){'use strict';
+  if(window.__BASAIR_HOME_UX_V2__)return;
+- var VERSION='1.0.0-v713',BUILD=713,LIBRARY='1.3.6',KEY='basair:launch-ui';
++ var VERSION='1.0.0-v714',BUILD=714,LIBRARY='1.3.6',KEY='basair:launch-ui';
+  var UPDATE_URL='https://raw.githubusercontent.com/nmg200101-collab/basair-tafsir-updates/main/app-update-manifest.json';
+  var FEEDBACK_URL='https://github.com/nmg200101-collab/basair-tafsir-updates/issues/new';
+  var BOUND=false,BACK_BASE=null,BACK_TIMER=0;
