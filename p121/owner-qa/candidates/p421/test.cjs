@@ -52,6 +52,14 @@ const mode=process.env.CASE||'short';const media=(r,f)=>{
   await p.waitForFunction(()=>__full.end>0,null,{timeout:260000});
   let elapsed=await p.evaluate(()=> (__full.end-__full.start)/1000);console.log('FULL PAGE5 elapsed',elapsed);assert.ok(Math.abs(elapsed-240)<8);
   await p.waitForFunction(()=>__BASAIR_B345_SEQUENCE__.state.page===6&&document.getElementById('tilawaAudio').currentTime>.4,null,{timeout:20000});console.log('NEXT PAGE',await status());await stop();
+ }else if(mode==='next'){
+  await start();await rate(slow);
+  const pt=await p.evaluate(()=>{const hits=[...document.querySelectorAll('.r33PrintShell[data-r33-print-page="5"] .ayahHit[data-selectayah="29"]')];const hit=hits.find(x=>{let b=x.getBoundingClientRect();return b.width>0&&b.height>0&&b.top>0&&b.bottom<innerHeight});let b=hit?.getBoundingClientRect();return b?[b.left+b.width/2,b.top+b.height/2]:null});assert.ok(pt,'genuine last ayah29 hit');await p.touchscreen.tap(...pt);
+  await p.waitForFunction(()=>{let s=__BASAIR_B345_SEQUENCE__.state;return s.exactAyahAudio&&s.exactAyah===29},null,{timeout:18000});await rate(slow);
+  await p.evaluate(()=>{window.__handoff=[];window.__handTimer=setInterval(()=>{let s=__BASAIR_B345_SEQUENCE__.state,a=document.getElementById('tilawaAudio');if(s.page===6&&!a.paused&&!a.ended&&a.currentTime>0&&a.currentTime<7)window.__handoff.push({r:a.playbackRate,t:a.currentTime,src:a.currentSrc,active:__BASAIR_P371_AUDIO_PAGE_TIME__.status().active})},40)});
+  await p.waitForFunction(()=>{let s=__BASAIR_B345_SEQUENCE__.state,a=document.getElementById('tilawaAudio');return s.page===6&&a.currentSrc.includes('Page006.mp3')&&!a.paused&&a.currentTime>.35},null,{timeout:70000});
+  const expected=134.896327/240;await p.waitForFunction(expected=>{let s=__BASAIR_P371_AUDIO_PAGE_TIME__.status();return s.ready&&s.active&&Math.abs(s.targetRate-expected)<.03},expected,{timeout:20000});await rate(expected);
+  const trace=await p.evaluate(()=>{clearInterval(__handTimer);return __handoff.filter(x=>x.src.includes('Page006.mp3'))});console.log('HANDOFF',JSON.stringify({samples:trace.length,min:Math.min(...trace.map(x=>x.r)),max:Math.max(...trace.map(x=>x.r)),first:trace[0]}));assert.ok(trace.length>0&&trace.every(x=>x.r<.7),'no return to 1x on audible next page');await stop();
  }else if(mode==='clip'){
   await start();await rate(slow);
   const pt=await p.evaluate(()=>{const hits=[...document.querySelectorAll('.r33PrintShell[data-r33-print-page="5"] .ayahHit[data-selectayah="28"]')];const hit=hits.find(x=>{let b=x.getBoundingClientRect();return b.width>0&&b.height>0&&b.top>0&&b.bottom<innerHeight});let b=hit?.getBoundingClientRect();return b?[b.left+b.width/2,b.top+b.height/2]:null});assert.ok(pt);await p.touchscreen.tap(...pt);

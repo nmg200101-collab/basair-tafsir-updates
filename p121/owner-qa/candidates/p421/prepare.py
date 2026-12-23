@@ -57,6 +57,17 @@ s=replace(s,"   try{a.defaultPlaybackRate=voice();a.playbackRate=voice()}catch(_
 s=replace(s,"stopProbe();cancelPreflight();drop()","stopProbe();cancelPreflight()")
 s=replace(s,"{status,setMode,primePageDuration,minRate:MIN,maxRate:MAX}","{status,setMode,primePageDuration,targetFor,applyRate,effectiveTargetMs,minRate:MIN,maxRate:MAX}")
 assert 'Object.defineProperty' not in s and 'lease?' not in s and 'originalPlay' not in s
+
+# Preserve the last verified rate during adjacent same-reciter page handoff,
+# until the new page's true duration is known. Prepare only the immediate
+# successor once, never invent a duration or falsely mark it ready.
+s=replace(s,"rateWrites=0,lastRepair=0;","rateWrites=0,lastRepair=0,continuity=null,nextWarm='';")
+s=replace(s," function primePageDuration(){\n  if(mode!=='target')return;\n  const p=selectedPage(),k=readerKey();"," function primePageDuration(pageOverride){\n  if(mode!=='target')return;\n  const p=isPage(pageOverride)?pageOverride:selectedPage(),k=readerKey();")
+s=replace(s,"  return limit(plan.natural*1000/t.requestedMs,MIN,MAX);","  const chosen=limit(plan.natural*1000/t.requestedMs,MIN,MAX),page=Number(s?.page);\n  if(isPage(page))continuity={page,reciter:readerKey(),requestedMs:t.requestedMs,rate:chosen};\n  return chosen;")
+s=replace(s,"  return pace(a);","  const verified=pace(a);if(verified!==null)return verified;\n  const q=continuity,p=Number(s.page);return q&&q.reciter===readerKey()&&q.requestedMs===wantedMs()&&(p===q.page||p===q.page+1)?q.rate:null;")
+s=replace(s,"   if(desired!==null)try{applyRate(el,desired);observeClock(el,desired)}catch(_){}","   const chosen=targetFor(el);\n   if(chosen!==null)try{applyRate(el,chosen);if(desired!==null)observeClock(el,desired)}catch(_){}\n   const session=transport().s,next=Number(session?.page)+1;\n   if(desired!==null&&session&&!session.paused&&Number(session.progress)>=.45&&isPage(next)&&!session.specialReciter&&!wholePageDurations.has(cacheKey(next,readerKey()))&&nextWarm!==cacheKey(next,readerKey())){nextWarm=cacheKey(next,readerKey());primePageDuration(next)}")
+s=replace(s,"if(!transport().s){plan=null;clock=null;observedRate=null;mismatch=0}","if(!transport().s){plan=null;continuity=null;nextWarm='';clock=null;observedRate=null;mismatch=0}")
+s=replace(s,"if(next==='voice'){plan=null;clock=null;","if(next==='voice'){plan=null;continuity=null;clock=null;")
 candidates[basePath]=s
 # Configure original reader: direct choice, never change user manual preference. Own actual write once.
 f=src/'tilawa-arkani-nav-header-final-lock-b255.js';r=f.read_text()

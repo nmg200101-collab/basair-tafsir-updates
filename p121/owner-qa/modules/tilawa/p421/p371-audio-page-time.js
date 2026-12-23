@@ -13,7 +13,7 @@
  const hasPagePack=k=>ordinaryPacks.has(k)&&typeof w.__BASAIR_V180_TEST__?.packUrl==='function';
  const E=id=>d.getElementById(id);
  let mode='target',busy=false,last='',timer=0,pageClock=null,probe=null,attempt=null,plan=null;
- const wholePageDurations=new Map(); let clock=null,observedRate=null,mismatch=0,rateWrites=0,lastRepair=0;
+ const wholePageDurations=new Map(); let clock=null,observedRate=null,mismatch=0,rateWrites=0,lastRepair=0,continuity=null,nextWarm='';
  const cacheKey=(p,k)=>k+':'+p;
  const isPage=p=>Number.isInteger(p)&&p>=1&&p<=604;
  function selectedPage(){const p=Number(E('readerPageInput')?.value||w.currentPage);return isPage(p)?p:0}
@@ -116,9 +116,9 @@
   w.clearTimeout(q.timer);q.el.onloadedmetadata=q.el.ondurationchange=q.el.onerror=null;
   q.el.removeAttribute('src');try{q.el.load()}catch(_){}
  }
- function primePageDuration(){
+ function primePageDuration(pageOverride){
   if(mode!=='target')return;
-  const p=selectedPage(),k=readerKey();
+  const p=isPage(pageOverride)?pageOverride:selectedPage(),k=readerKey();
   if(!isPage(p))return;
   if(preflight&&(preflight.p!==p||preflight.k!==k))cancelPreflight();
   if(wholePageDurations.has(cacheKey(p,k))||preflight?.p===p&&preflight.k===k||
@@ -210,13 +210,16 @@
    plan={key:k,natural:t.natural,route:t.route,approximate:false};
   }
   if(!plan)return null;
-  return limit(plan.natural*1000/t.requestedMs,MIN,MAX);
+  const chosen=limit(plan.natural*1000/t.requestedMs,MIN,MAX),page=Number(s?.page);
+  if(isPage(page))continuity={page,reciter:readerKey(),requestedMs:t.requestedMs,rate:chosen};
+  return chosen;
  }
  // The sole rate selector shared by the original native reader and colored route.
  function targetFor(a){
   const {s,el}=transport();
   if(mode!=='target'||!s||a!==el||s.specialReciter)return null;
-  return pace(a);
+  const verified=pace(a);if(verified!==null)return verified;
+  const q=continuity,p=Number(s.page);return q&&q.reciter===readerKey()&&q.requestedMs===wantedMs()&&(p===q.page||p===q.page+1)?q.rate:null;
  }
  function applyRate(a,fallback,force=false){
   if(!a)return null;
@@ -277,10 +280,13 @@
   const el=transport().el,v=view(el);
   if(mode==='target'&&el){
    const desired=pace(el,v);
-   if(desired!==null)try{applyRate(el,desired);observeClock(el,desired)}catch(_){}
+   const chosen=targetFor(el);
+   if(chosen!==null)try{applyRate(el,chosen);if(desired!==null)observeClock(el,desired)}catch(_){}
+   const session=transport().s,next=Number(session?.page)+1;
+   if(desired!==null&&session&&!session.paused&&Number(session.progress)>=.45&&isPage(next)&&!session.specialReciter&&!wholePageDurations.has(cacheKey(next,readerKey()))&&nextWarm!==cacheKey(next,readerKey())){nextWarm=cacheKey(next,readerKey());primePageDuration(next)}
    else{clock=null;observedRate=null;mismatch=0}
   }
-  if(!transport().s){plan=null;clock=null;observedRate=null;mismatch=0}
+  if(!transport().s){plan=null;continuity=null;nextWarm='';clock=null;observedRate=null;mismatch=0}
   // If the follow sheet was opened by any legitimate UI entry (including
   // the landscape toolbar), prepare its exact recording metadata.
   if(mode==='target'&&!transport().s&&E('sequenceSheetV10')?.getAttribute('aria-hidden')==='false')primePageDuration();
@@ -290,7 +296,7 @@
   if(next!=='voice'&&next!=='target')return false;
   const cur=transport(),a=cur.el,was=mode==='target';mode=next;
   try{w.localStorage.setItem(key,next)}catch(_){}
-  if(next==='voice'){plan=null;clock=null;observedRate=null;mismatch=0;stopProbe();cancelPreflight()}
+  if(next==='voice'){plan=null;continuity=null;clock=null;observedRate=null;mismatch=0;stopProbe();cancelPreflight()}
   if(next==='target'){previewAttempt=null;primePageDuration()}
   const s=cur.s;
   if(a&&s?.running&&s.mode==='audio'&&(was||next==='target')){
