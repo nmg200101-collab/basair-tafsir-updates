@@ -1,0 +1,81 @@
+BOOT { cache: true, restore: null }
+PASS portrait audio natural 1× fixture {
+  starts: 1,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 0.295199,
+  ready: 4,
+  playing: true,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'start-audio'
+}
+PASS rotate live audio {
+  starts: 1,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 2.84712,
+  ready: 4,
+  playing: true,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'start-audio'
+}
+PAUSE {
+  starts: 1,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: true,
+  rate: 1,
+  time: 5.2067,
+  ready: 4,
+  playing: false,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'start-audio'
+}
+PASS resume audio {
+  starts: 1,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 6.5932,
+  ready: 4,
+  playing: true,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'start-audio'
+}
+PASS landscape stop audio {
+  starts: 1,
+  running: false,
+  mode: '',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 0,
+  ready: 0,
+  playing: false,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'api-stop'
+}
+PASS landscape silent {
+  starts: 2,
+  running: true,
+  mode: 'silent',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 0,
+  ready: 0,
+  playing: false,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  last: 'start-silent'
+}
+PASS silent pause resume stop
+PASS FOLLOW P428

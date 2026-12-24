@@ -1,0 +1,161 @@
+BOOT { cache: true, restore: null }
+FONT OPTIONS [
+  { font: 'original', text: 'خط الطبعةصفحة المصحف' },
+  { font: 'uthmani', text: 'عثمانيرقمي قرآني' },
+  { font: 'digital', text: 'نسخ واضحقراءة مريحة' },
+  { font: 'amiri', text: 'أميريعربي كلاسيكي' },
+  { font: 'ruqaa', text: 'رقعة حقيقيAref Ruqaa' },
+  { font: 'kufi', text: 'كوفيNoto Kufi' }
+]
+PASS FONT digital { chosen: 'digital', proof: true, words: 125 }
+PASS FONT amiri { chosen: 'amiri', proof: true, words: 125 }
+PASS FONT ruqaa { chosen: 'ruqaa', proof: true, words: 125 }
+PASS FONT kufi { chosen: 'kufi', proof: true, words: 125 }
+PRINT OPTIONS [
+  [
+    '',
+    '۝الأصلية',
+    '<button type="button" data-v14-print="original" class="on" aria-pressed="true"><span>۝</span>الأصلية</button>'
+  ],
+  [
+    'p228NativeEdition',
+    '◈الأصلية الجديدة',
+    '<button type="button" id="p228NativeEdition" data-p231-edition="1" class="" aria-label="الطبعة الأصلية الجديدة" aria-pressed="false" aria-busy="false" data-p229-version="155" title="الطبعة الأصلية الجديدة — التحديث 155"><span aria-hidden="true">◈</sp'
+  ],
+  [
+    'p243FrameColor',
+    'لون البرواز',
+    '<button id="p243FrameColor" type="button" aria-controls="p243FramePalette" title="متاح مع الطبعة الأصلية الجديدة" disabled="" aria-expanded="false"><span class="p243Chip" aria-hidden="true" style="background-color: rgb(7, 97, 59);"></span>لون البرواز'
+  ],
+  [
+    '',
+    '۞الملوّنة',
+    '<button type="button" data-v14-print="tajwid" aria-pressed="false"><span>۞</span>الملوّنة</button>'
+  ],
+  [
+    '',
+    '۝العثمانية',
+    '<button type="button" data-v14-print="blue" aria-pressed="false"><span>۝</span>العثمانية</button>'
+  ],
+  [
+    '',
+    'الأخضر الأصلي',
+    '<button type="button" class="p243Swatch" data-p243-choice="original" aria-pressed="true"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(7, 97, 59);"></span>الأخضر الأصلي</button>'
+  ],
+  [
+    '',
+    'زمردي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#167d55" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(22, 125, 85);"></span>زمردي</button>'
+  ],
+  [
+    '',
+    'فيروزي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#0d796b" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(13, 121, 107);"></span>فيروزي</button>'
+  ],
+  [
+    '',
+    'زيتوني',
+    '<button type="button" class="p243Swatch" data-p243-choice="#466c35" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(70, 108, 53);"></span>زيتوني</button>'
+  ],
+  [
+    '',
+    'أزرق ملكي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#245c9f" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(36, 92, 159);"></span>أزرق ملكي</button>'
+  ],
+  [
+    '',
+    'كحلي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#203962" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(32, 57, 98);"></span>كحلي</button>'
+  ],
+  [
+    '',
+    'أزرق سماوي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#386c80" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(56, 108, 128);"></span>أزرق سماوي</button>'
+  ],
+  [
+    '',
+    'نيلي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#514488" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(81, 68, 136);"></span>نيلي</button>'
+  ],
+  [
+    '',
+    'بنفسجي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#6c477f" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(108, 71, 127);"></span>بنفسجي</button>'
+  ],
+  [
+    '',
+    'توتي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#8d375c" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(141, 55, 92);"></span>توتي</button>'
+  ],
+  [
+    '',
+    'خمري',
+    '<button type="button" class="p243Swatch" data-p243-choice="#8b263e" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(139, 38, 62);"></span>خمري</button>'
+  ],
+  [
+    '',
+    'قرميدي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#a74336" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(167, 67, 54);"></span>قرميدي</button>'
+  ],
+  [
+    '',
+    'بني',
+    '<button type="button" class="p243Swatch" data-p243-choice="#79503a" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(121, 80, 58);"></span>بني</button>'
+  ],
+  [
+    '',
+    'نحاسي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#a26a37" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(162, 106, 55);"></span>نحاسي</button>'
+  ],
+  [
+    '',
+    'عسلي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#8c6d31" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(140, 109, 49);"></span>عسلي</button>'
+  ],
+  [
+    '',
+    'رمادي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#535e66" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(83, 94, 102);"></span>رمادي</button>'
+  ],
+  [
+    '',
+    'فحمي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#253536" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(37, 53, 54);"></span>فحمي</button>'
+  ],
+  [
+    '',
+    'أخضر داكن',
+    '<button type="button" class="p243Swatch" data-p243-choice="#326052" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(50, 96, 82);"></span>أخضر داكن</button>'
+  ],
+  [
+    '',
+    'وردي ترابي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#a36a75" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(163, 106, 117);"></span>وردي ترابي</button>'
+  ],
+  [
+    '',
+    'أزرق رمادي',
+    '<button type="button" class="p243Swatch" data-p243-choice="#536382" aria-pressed="false"><span class="p243Sample" aria-hidden="true" style="background-color: rgb(83, 99, 130);"></span>أزرق رمادي</button>'
+  ],
+  [
+    '',
+    'استعادة الأخضر',
+    '<button type="button" class="p243Reset">استعادة الأخضر</button>'
+  ],
+  [
+    '',
+    'زمردي',
+    '<button type="button" data-p228-color="green" aria-pressed="true"><span class="p228Swatch" aria-hidden="true"></span><span>زمردي</span></button>'
+  ],
+  [
+    '',
+    'أزرق ملكي',
+    '<button type="button" data-p228-color="blue" aria-pressed="false"><span class="p228Swatch" aria-hidden="true"></span><span>أزرق ملكي</span></button>'
+  ],
+  [
+    '',
+    'بني ذهبي',
+    '<button type="button" data-p228-color="brown" aria-pressed="false"><span class="p228Swatch" aria-hidden="true"></span><span>بني ذهبي</span></button>'
+  ]
+]
+PASS ALL AUTO FONTS

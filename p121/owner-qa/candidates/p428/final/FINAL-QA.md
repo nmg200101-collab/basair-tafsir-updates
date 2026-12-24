@@ -1,0 +1,7 @@
+# P428 final Tilawa audit and colored edition archive
+
+Exact base OTA287 V717 signed envelope 96ce88c5ff2f7aea37c70035d84c4a3297f114fb6e46971bbfe4ef92413bd6f8; source parent 350b790af6cb58838df22e699fa7d71915971f37. Same 95 asset slots, three existing P428 navigation replacements unchanged, fourth display replacement at a fresh immutable final path.
+
+Actual Home → Tilawa index 114 surahs, 604-page selector and page5, reader index/navigation actual UI passed. All four automatic fonts (Naskh, Amiri, Ruqaa, Kufi) had layout proof and 125 words on page5; Uthmani restored. Actual home resume centered dock, and 10-pixel clipped follow button height fixed within portrait dock. Actual follow: natural 1x silent test media fixture; rotate active, pause/resume, stop, landscape silent start/pause/resume/stop. No external recitation obtained; no physical playback assertion.
+
+Actual colored/Tajwid legacy alias migration: seeded last page5, ayah25, scale130 and reciter maher, migrated only Tilawa print option to original and retained all other record fields, optional package API retained, hifz print remained tajwid. No package/storage deletion code or changes. Three chooser buttons hidden (computed display none and no rectangles) in portrait and landscape. Original/new original still visible. No JS page errors. Physical Android visual/hardware and real reciter listening not locally verified. Existing successful navigation/edge/worker QA from cumulative candidate not repeated. No APK, signing, release or main changes by this source audit.
