@@ -1,0 +1,402 @@
+/* P425: verified font-cluster shaping, actual glyph ink safety and compact spacing.
+   Ordinary geometry is the reviewed New Original P228 composer (725x1234,
+   x24/y98/677x1072); opening dimensions are the archived 843x1140 originals.
+   Quran text and authored row/word/ayah positions are read-only. Runtime font
+   calibration uses exact, non-rendered reference rows from the verified maps;
+   no glyph stretching, per-page optical sizing, rewriting or random wrap. */
+((w,d)=>{
+'use strict';
+if(w.__BASAIR_P423_PAGE_LAYOUT__)return;
+const ratio=725/1234, marker='data-p423-layout';
+const PRINT=Object.freeze({w:725,h:1234,x:24,y:98,tw:677,th:1072});
+const OPEN=Object.freeze({w:843,h:1140});
+const pageRatio=p=>Number(p)===1||Number(p)===2?OPEN.w/OPEN.h:ratio;
+// Physical opening line boxes measured from the archived 843x1140 originals.
+// The first heading is separate, and the seven authored body rows follow.
+const OPEN_ROWS=Object.freeze([[275,145,293,78],[262,381,319,58],[228,437,387,56],[190,490,463,55],[180,543,483,55],[185,595,473,55],[228,648,387,55],[262,700,319,65]]);
+// Calibrated longest lines across locally available Naskh, Kufi, Sans,
+// DejaVu and Nastaliq families; exact token strings are copied byte-for-byte
+// from the map, not reconstructed. IDs accompany each to enable integrity QA.
+const ANCHOR_ROWS=[[130,1,["قُلْ","أَىُّ","شَىْءٍ","أَكْبَرُ","شَهَـٰدَةًۭ ۖ","قُلِ","ٱللَّهُ ۖ","شَهِيدٌۢ","بَيْنِى","وَبَيْنَكُمْ ۚ","وَأُوحِىَ","إِلَىَّ","هَـٰذَا"]],[377,14,["مِنْ","غَيْرِ","سُوٓءٍۢ ۖ","فِى","تِسْعِ","ءَايَـٰتٍ","إِلَىٰ","فِرْعَوْنَ","وَقَوْمِهِۦٓ ۚ","إِنَّهُمْ","كَانُوا۟","قَوْمًۭا","فَـٰسِقِينَ ١٢"]],[460,2,["أَوَّلَ","ٱلْمُسْلِمِينَ ١٢","قُلْ","إِنِّىٓ","أَخَافُ","إِنْ","عَصَيْتُ","رَبِّى","عَذَابَ","يَوْمٍ","عَظِيمٍۢ ١٣"]],[519,2,["مِنْ","حَبْلِ","ٱلْوَرِيدِ ١٦","إِذْ","يَتَلَقَّى","ٱلْمُتَلَقِّيَانِ","عَنِ","ٱلْيَمِينِ","وَعَنِ","ٱلشِّمَالِ","قَعِيدٌۭ ١٧"]],[552,4,["عَلَى","ٱللَّهِ","ٱلْكَذِبَ","وَهُوَ","يُدْعَىٰٓ","إِلَى","ٱلْإِسْلَـٰمِ ۚ","وَٱللَّهُ","لَا","يَهْدِى","ٱلْقَوْمَ","ٱلظَّـٰلِمِينَ ٧"]],[566,1,["خَـٰشِعَةً","أَبْصَـٰرُهُمْ","تَرْهَقُهُمْ","ذِلَّةٌۭ ۖ","وَقَدْ","كَانُوا۟","يُدْعَوْنَ","إِلَى","ٱلسُّجُودِ","وَهُمْ","سَـٰلِمُونَ ٤٣"]],[567,11,["ٱلْخَالِيَةِ ٢٤","وَأَمَّا","مَنْ","أُوتِىَ","كِتَـٰبَهُۥ","بِشِمَالِهِۦ","فَيَقُولُ","يَـٰلَيْتَنِى","لَمْ","أُوتَ","كِتَـٰبِيَهْ ٢٥"]],[569,12,["وَٱلَّذِينَ","هُم","بِشَهَـٰدَٰتِهِمْ","قَآئِمُونَ ٣٣","وَٱلَّذِينَ","هُمْ","عَلَىٰ","صَلَاتِهِمْ","يُحَافِظُونَ ٣٤"]],[570,1,["فَلَآ","أُقْسِمُ","بِرَبِّ","ٱلْمَشَـٰرِقِ","وَٱلْمَغَـٰرِبِ","إِنَّا","لَقَـٰدِرُونَ ٤٠","عَلَىٰٓ","أَن","نُّبَدِّلَ","خَيْرًۭا","مِّنْهُمْ"]],[570,3,["يُوعَدُونَ ٤٢","يَوْمَ","يَخْرُجُونَ","مِنَ","ٱلْأَجْدَاثِ","سِرَاعًۭا","كَأَنَّهُمْ","إِلَىٰ","نُصُبٍۢ","يُوفِضُونَ ٤٣"]],[576,7,["وَلَا","يَرْتَابَ","ٱلَّذِينَ","أُوتُوا۟","ٱلْكِتَـٰبَ","وَٱلْمُؤْمِنُونَ ۙ","وَلِيَقُولَ","ٱلَّذِينَ","فِى","قُلُوبِهِم","مَّرَضٌۭ"]],[576,12,["نَفْسٍۭ","بِمَا","كَسَبَتْ","رَهِينَةٌ ٣٨","إِلَّآ","أَصْحَـٰبَ","ٱلْيَمِينِ ٣٩","فِى","جَنَّـٰتٍۢ","يَتَسَآءَلُونَ ٤٠"]],[577,10,["يُرِيدُ","ٱلْإِنسَـٰنُ","لِيَفْجُرَ","أَمَامَهُۥ ٥","يَسْـَٔلُ","أَيَّانَ","يَوْمُ","ٱلْقِيَـٰمَةِ ٦","فَإِذَا","بَرِقَ","ٱلْبَصَرُ ٧"]],[578,3,["كَلَّآ","إِذَا","بَلَغَتِ","ٱلتَّرَاقِىَ ٢٦","وَقِيلَ","مَنْ ۜ","رَاقٍۢ ٢٧","وَظَنَّ","أَنَّهُ","ٱلْفِرَاقُ ٢٨","وَٱلْتَفَّتِ"]],[579,3,["وَيَتِيمًۭا","وَأَسِيرًا ٨","إِنَّمَا","نُطْعِمُكُمْ","لِوَجْهِ","ٱللَّهِ","لَا","نُرِيدُ","مِنكُمْ","جَزَآءًۭ","وَلَا","شُكُورًا ٩"]],[579,9,["وَيُسْقَوْنَ","فِيهَا","كَأْسًۭا","كَانَ","مِزَاجُهَا","زَنجَبِيلًا ١٧","عَيْنًۭا","فِيهَا","تُسَمَّىٰ","سَلْسَبِيلًۭا ١٨"]],[585,5,["عَنْهُ","تَلَهَّىٰ ١٠","كَلَّآ","إِنَّهَا","تَذْكِرَةٌۭ ١١","فَمَن","شَآءَ","ذَكَرَهُۥ ١٢","فِى","صُحُفٍۢ","مُّكَرَّمَةٍۢ ١٣"]],[591,2,["وَٱلسَّمَآءِ","وَٱلطَّارِقِ ١","وَمَآ","أَدْرَىٰكَ","مَا","ٱلطَّارِقُ ٢","ٱلنَّجْمُ","ٱلثَّاقِبُ ٣","إِن","كُلُّ"]],[597,11,["ٱلْإِنسَـٰنَ","لَيَطْغَىٰٓ ٦","أَن","رَّءَاهُ","ٱسْتَغْنَىٰٓ ٧","إِنَّ","إِلَىٰ","رَبِّكَ","ٱلرُّجْعَىٰٓ ٨","أَرَءَيْتَ"]],[597,13,["بِٱلتَّقْوَىٰٓ ١٢","أَرَءَيْتَ","إِن","كَذَّبَ","وَتَوَلَّىٰٓ ١٣","أَلَمْ","يَعْلَم","بِأَنَّ","ٱللَّهَ","يَرَىٰ ١٤","كَلَّا","لَئِن"]]];
+const densityCache=new Map();
+const verifiedFamily='BasairVerifiedNaskhP425', inkCache=new Map(), clusterCache=new Map();
+let verifiedReady=false,verifiedLoad=null,ctxInk=null;
+function installVerifiedFont(){
+ if(verifiedLoad||!w.FontFace||!d.fonts)return;
+ // Use precisely the already signed P423 WOFF2 bytes; never ask Android
+ // for a system family that happens to share the same name.
+ const rule=[...d.querySelectorAll('style[data-basair-p121]')].map(x=>x.textContent||'')
+  .find(x=>x.includes('Offline fallback: Noto Naskh Arabic Regular')&&x.includes('data:font/woff2;base64,'));
+ const source=rule?.match(/src:(url\(data:font\/woff2;base64,[A-Za-z0-9+/=]+\)\s*format\(["']woff2["']\))/);
+ if(!source)return;
+ try{
+  const face=new FontFace(verifiedFamily,source[1],{weight:'400',style:'normal',display:'block'});
+  d.fonts.add(face);
+  verifiedLoad=face.load().then(()=>{verifiedReady=true;densityCache.clear();clusterCache.clear();inkCache.clear();return true},()=>false);
+ }catch(_){}
+}
+installVerifiedFont();
+function measureCtx(){return ctxInk||(ctxInk=d.createElement('canvas').getContext('2d'))}
+function clusterSafe(family,word){
+ // U+06DF and related Quran signs must combine with the authored word.
+ // An isolated-font fallback can visibly insert a dotted-circle glyph.
+ if(!verifiedReady||!/[ۖ-ۭ]/u.test(word))return true;
+ const key=family+'|'+word;if(clusterCache.has(key))return clusterCache.get(key);
+ let ok=true;
+ try{
+  const ctx=measureCtx();if(!ctx)return true;
+  ctx.direction='rtl';ctx.textAlign='left';
+  const plain=word.replace(/[۟-ۤۧ-۪ۨ-ۭ]/gu,'');
+  if(plain!==word){
+   ctx.font='400 100px "'+verifiedFamily+'"';const ref=ctx.measureText(word).width-ctx.measureText(plain).width;
+   ctx.font='400 100px '+family;const delta=ctx.measureText(word).width-ctx.measureText(plain).width;
+   // Correct zero-advance combining signs must not add a new spacing glyph.
+   ok=Number.isFinite(delta)&&Math.abs(delta-ref)<=12;
+  }
+ }catch(_){}
+ if(clusterCache.size>4096)clusterCache.clear();clusterCache.set(key,ok);return ok;
+}
+function anchorMetrics(family,pr){
+ const key=family+'|'+pr.minGap;
+ if(densityCache.has(key))return densityCache.get(key);
+ let norm=0,fixed=0;
+ try{
+  const ctx=d.createElement('canvas').getContext('2d');
+  if(!ctx)return {norm:28,fixed:10};
+  for(const [, , tokens] of ANCHOR_ROWS){
+   let width=0,badges=0;
+   for(const raw of tokens){
+    const m=raw.trim().match(/^(.*?)(?:\s+([٠-٩]+))$/),word=m?m[1]:raw;
+    ctx.font='400 100px '+family;
+    width+=ctx.measureText(word).width/100;
+    if(m){
+     ctx.font='700 67px Tahoma,Arial,sans-serif';
+     width+=Math.max(1.70*.67,ctx.measureText(m[2]).width/100+.24*.67)+.12*.67+.10;
+     badges++;
+    }
+   }
+   norm=Math.max(norm,width+Math.max(0,tokens.length-1)*pr.minGap);
+   fixed=Math.max(fixed,badges*2);
+  }
+ }catch(_){return {norm:28,fixed:10}}
+ // One stable conservative ceiling per actual available font family,
+ // not per page. Fixed badge border cost is accounted in CSS pixels.
+ const result={norm:Math.max(10,norm)*1.012,fixed};
+ densityCache.set(key,result);return result;
+}
+function sheetGeometry(host,opening){
+ const p=opening?OPEN:PRINT, w=host.clientWidth,h=host.clientHeight;
+ const scale=Math.min(w/p.w,h/p.h);
+ const ox=(w-p.w*scale)/2,oy=(h-p.h*scale)/2;
+ const x=opening?ox:ox+PRINT.x*scale, y=opening?oy+70*scale:oy+PRINT.y*scale;
+ const b=opening?oy+70*scale:oy+(PRINT.h-PRINT.y-PRINT.th)*scale;
+ return {ref:p.w+'x'+p.h,scale,ox,oy,x,y,b,tw:opening?p.w*scale:PRINT.tw*scale,th:opening?p.h*scale:PRINT.th*scale};
+}
+const put=(n,k,v)=>n.style.setProperty(k,String(v),'important');
+const rect=n=>n.getBoundingClientRect();
+const getStyle=n=>w.getComputedStyle(n);
+const number=(n,f)=>Number.isFinite(Number(n))?Number(n):f;
+const cap=(v,l,h)=>Math.max(l,Math.min(h,v));
+const rowsOf=h=>Array.from(h.querySelectorAll(':scope>.exactLine'));
+const textOf=r=>r.querySelector(':scope>.b327UnicodeLine');
+const attrs=(h,ok,meta={})=>{h.setAttribute(marker,ok?'pass':'fail');h.setAttribute('data-b327-fit',ok?'pass':'fail');if(meta.size>0)h.setAttribute('data-b327-font-size',meta.size.toFixed(3));if(meta.rows)h.setAttribute('data-b327-line-count',String(meta.rows));if(meta.minFill!=null)h.setAttribute('data-b327-min-fill',meta.minFill.toFixed(3));};
+// Selected storage is the existing canonical RC19 preference. Legacy
+// root --stable-font writers can transiently restore Uthmani when Kufi
+// routes through digital; never infer the selection from those writes.
+function selectedKey(){try{return localStorage.getItem('stableFont')||'uthmani'}catch(_){return 'uthmani'}}
+const families={uthmani:"'BasairUthmanicHafs','Traditional Arabic','Noto Naskh Arabic',serif",digital:"'Noto Naskh Arabic','Noto Sans Arabic','Arial',sans-serif",amiri:"'Amiri Quran','Amiri','Traditional Arabic',serif",ruqaa:"'Aref Ruqaa','Ruqaa','Arabic Typesetting','Traditional Arabic',cursive",kufi:"'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif",traditional:"'Traditional Arabic','Noto Naskh Arabic','Amiri',serif",hifz:"'Noto Naskh Arabic','Amiri Quran','Traditional Arabic',serif"};
+function chosenFamily(){return families[selectedKey()]||getStyle(d.documentElement).getPropertyValue('--stable-font').trim()}
+const profiles={uthmani:{lh:1.13,minGap:.13,maxGap:.62},digital:{lh:1.17,minGap:.14,maxGap:.64},amiri:{lh:1.16,minGap:.13,maxGap:.62},traditional:{lh:1.17,minGap:.13,maxGap:.64},ruqaa:{lh:1.18,minGap:.14,maxGap:.66},kufi:{lh:1.16,minGap:.13,maxGap:.62},hifz:{lh:1.16,minGap:.13,maxGap:.63}};
+const profile=p=>{const q=profiles[selectedKey()]||p;return {lh:cap(number(q?.lh,1.15),1.06,1.35),minGap:cap(number(q?.minGap,.13),.09,.25),maxGap:cap(number(q?.maxGap,.62),.4,.76)}};
+const glyphs=r=>Array.from(r.querySelectorAll('.quranWord,.ayahMedallion'));
+function inkBox(n){
+ const g=rect(n),word=n.textContent;if(!word.trim())return g;
+ const a=d.createRange();a.selectNodeContents(n);const t=a.getBoundingClientRect();
+ let left=Math.min(g.left,t.left),right=Math.max(g.right,t.right),top=Math.min(g.top,t.top),bottom=Math.max(g.bottom,t.bottom);
+ if(!n.classList.contains('ayahMedallion')){
+  try{
+   const st=getStyle(n),font=(st.fontStyle||'normal')+' '+(st.fontWeight||'400')+' '+st.fontSize+' '+st.fontFamily;
+   const k=font+'|'+word;let m=inkCache.get(k);
+   if(!m){
+    const ctx=measureCtx();ctx.font=font;ctx.direction='rtl';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    const x=ctx.measureText(word);
+    m={w:x.width,l:x.actualBoundingBoxLeft,r:x.actualBoundingBoxRight,a:x.actualBoundingBoxAscent,b:x.actualBoundingBoxDescent,fa:x.fontBoundingBoxAscent,fb:x.fontBoundingBoxDescent};
+    if(inkCache.size>12000)inkCache.clear();inkCache.set(k,m);
+   }
+   // Range measures advance boxes, not the shaping ink hanging outside
+   // them. Derive the physical overhang and respect ancestor zoom scale.
+   if(m.w>0&&Number.isFinite(m.l)&&Number.isFinite(m.r)&&t.width>0){
+    const sx=t.width/m.w;
+    left=Math.min(left,t.left-Math.max(0,m.l*sx));
+    right=Math.max(right,t.right+Math.max(0,(m.r-m.w)*sx));
+   }
+   if(Number.isFinite(m.fa)&&Number.isFinite(m.fb)&&m.fa+m.fb>0&&t.height>0){
+    const sy=t.height/(m.fa+m.fb),base=t.top+m.fa*sy;
+    if(Number.isFinite(m.a))top=Math.min(top,base-m.a*sy);
+    if(Number.isFinite(m.b))bottom=Math.max(bottom,base+m.b*sy);
+   }
+  }catch(_){}
+ }
+ return {left,right,top,bottom};
+}
+function safeBounds(host,row){
+ const rr=rect(row),sx=rr.width/Math.max(1,row.clientWidth),margin=Number(host.dataset.p425Gutter)||2;
+ let left=rr.left+margin*sx,right=rr.right-margin*sx;
+ const frame=host.querySelector(':scope>.stableFrame');
+ if(frame){
+  const fr=rect(frame),fs=getStyle(frame),fx=fr.width/Math.max(1,frame.offsetWidth);
+  const l=parseFloat(fs.borderLeftWidth)||0,r=parseFloat(fs.borderRightWidth)||0;
+  if(fr.width>1&&Number.isFinite(fx)){
+   left=Math.max(left,fr.left+(l+2)*fx);right=Math.min(right,fr.right-(r+2)*fx);
+  }
+ }
+ return {left,right,top:rr.top,bottom:rr.bottom};
+}
+function proof(host){
+ const rows=rowsOf(host),hr=rect(host);if(!rows.length||hr.width<30||hr.height<60)return {ok:false,reason:'no-visible-page'};
+ let words=0,badges=0,minFill=1;
+ for(const r of rows){
+  let rr=rect(r);if(rr.width<10||rr.height<3)return {ok:false,reason:'no-visible-row'};
+  const line=textOf(r),ns=glyphs(r);
+  const rs=ns.length?ns.map(inkBox):r.textContent.trim()?[(function(){const a=d.createRange();a.selectNodeContents(r);return a.getBoundingClientRect()})()]:[];
+  let left=Infinity,right=-Infinity,bounds=safeBounds(host,r);
+  for(const x of rs){
+   // Whole glyph range, not just the flex wrapper, must stay inside the authored row.
+   if(x.left<bounds.left-.15||x.right>bounds.right+.15||x.top<rr.top-.35||x.bottom>rr.bottom+.35)return {ok:false,reason:'glyph-overflow',row:r.dataset.b327Line};
+   left=Math.min(left,x.left);right=Math.max(right,x.right);
+  }
+  for(const n of ns){if(n.classList.contains('ayahMedallion')){badges++;if(!/^[٠-٩0-9۰-۹]+$/.test(n.textContent.trim()))return {ok:false,reason:'invalid-ayah-badge',row:r.dataset.b327Line};}else words++}
+  if(line&&ns.length>1&&Number.isFinite(left))minFill=Math.min(minFill,(right-left)/rr.width);
+ }
+ return {ok:true,rows:rows.length,words,badges,minFill};
+}
+function fit(host,p,opts={}){
+ if(!host||!host.isConnected)return false;
+ const rows=rowsOf(host),lines=rows.map(textOf).filter(Boolean),pr=profile(p);
+ if(!lines.length||host.clientWidth<30||host.clientHeight<60)return false;
+ const portrait=opts.surface!=='landscape';
+ const opening=rows.length===8&&rows[0].classList.contains('surah-header');
+ // Preserve the outer native reader box for its existing scroll engine.
+ // The centered visible print sheet and the text rectangle retain *exact*
+ // reference proportions in either orientation without resizing the scroller.
+ const g=sheetGeometry(host,opening),frame=host.querySelector(':scope>.stableFrame');
+ if(!Number.isFinite(g.scale)||g.scale<=0)return false;
+ // The decorative digital header lacks the original raster's ornate 98px
+ // panel: use its actual 48px header allowance and keep the footer slot.
+ // Opening sheets retain their independently authored eight-row geometry.
+ const y=opening?g.y:g.oy+48*g.scale,b=g.b;
+ put(host,'padding',y.toFixed(3)+'px '+g.x.toFixed(3)+'px '+b.toFixed(3)+'px');
+ host.setAttribute('data-p425-gutter',Math.max(opening?1.25:2,(opening?5:14)*g.scale).toFixed(3));
+ put(host,'box-sizing','border-box');put(host,'position','relative');
+ put(host,'grid-template-rows','repeat(15,minmax(0,1fr))');
+ if(frame)put(frame,'inset',Math.max(1,g.oy).toFixed(3)+'px '+Math.max(1,g.ox).toFixed(3)+'px');
+ host.setAttribute('data-p424-print-ref',g.ref);
+ host.setAttribute('data-p424-text-rect',[g.x,y,g.tw,host.clientHeight-y-b].map(x=>x.toFixed(3)).join(','));
+ put(host,'-webkit-text-size-adjust','none');put(host,'text-size-adjust','none');
+ host.style.setProperty('--p412-lh',pr.lh);
+ // B327 map rows contain exact word spans. Preserve those nodes and all data-*,
+ // including the special stop signs and the verse marker.
+ for(const [i,r] of rows.entries()){
+   for(const [k,v] of Object.entries({'display':'flex','width':'100%','height':'100%','min-width':'0','min-height':'0','max-width':'100%','box-sizing':'border-box','align-items':'center','justify-content':'center','white-space':'nowrap','letter-spacing':'normal','overflow':'visible','padding':'0','margin':'0','transform':'none'}))put(r,k,v);
+   // Opening pages have eight authored rows and their reference print places
+   // the heading above a centered, narrower calligraphic body. Preserve map
+   // row identifiers; only set their physical positions within the frame.
+   if(opening){
+    const [x,y,width,height]=OPEN_ROWS[i];
+    for(const [k,v] of Object.entries({'position':'absolute','grid-row':'auto',
+      'left':(g.ox+x*g.scale).toFixed(3)+'px','top':(g.oy+y*g.scale).toFixed(3)+'px',
+      'width':(width*g.scale).toFixed(3)+'px','height':(height*g.scale).toFixed(3)+'px',
+      'max-width':'none','justify-self':'center'}))put(r,k,v);
+   }else{
+    for(const k of ['position','left','top','justify-self'])r.style.removeProperty(k);
+   }
+   const line=textOf(r);if(!line)continue;
+   for(const [k,v] of Object.entries({'display':'inline-flex','direction':'rtl','align-items':'center','flex-wrap':'nowrap','flex':'0 0 auto','white-space':'nowrap','width':'max-content','max-width':'none','padding':'0','margin':'0','box-sizing':'border-box','letter-spacing':'normal','transform':'none','text-indent':'0','justify-content':'center'}))put(line,k,v);
+   for(const token of line.querySelectorAll(':scope>.b327Token')){
+    for(const [k,v] of Object.entries({'display':'inline-flex','align-items':'center','flex':'0 0 auto','white-space':'nowrap','margin':'0','padding':'0','gap':'.10em','min-width':'max-content','letter-spacing':'normal','transform':'none'}))put(token,k,v);
+   }
+   for(const n of line.querySelectorAll('.quranWord')){
+    // Full orthographic string stays in a single shaping run.
+    for(const [k,v] of Object.entries({'display':'inline-block','flex':'0 0 auto','margin':'0','padding':'0','letter-spacing':'normal','font-kerning':'normal','font-feature-settings':'normal','font-weight':'400','text-indent':'0','transform':'none'}))put(n,k,v);
+   }
+   for(const n of line.querySelectorAll('.ayahMedallion')){
+    // Clear numeric medallions always fit the line. Keep the user's color/style.
+    for(const [k,v] of Object.entries({'display':'inline-grid','place-items':'center','flex':'0 0 auto','width':'auto','min-width':'1.70em','height':'1.70em','box-sizing':'border-box','line-height':'1','padding':'0 .12em','margin':'0 .06em','transform':'none','font-family':'Tahoma,Arial,sans-serif','font-weight':'700'}))put(n,k,v);
+   }
+ }
+ const exemplar=host.querySelector('.quranWord');
+ if(exemplar){
+   const selectedFamily=chosenFamily();
+   const offered=selectedFamily||getStyle(exemplar).fontFamily,parts=offered.split(',').map(x=>x.trim()).filter(Boolean),generic=/^(serif|sans-serif|cursive|system-ui|monospace|fantasy)$/i;
+   if(!parts.some(x=>x.replace(/['"]/g,'').toLowerCase()==='noto naskh arabic')){
+    const selected=parts.findIndex(x=>generic.test(x));parts.splice(selected<0?parts.length:selected,0,'"Noto Naskh Arabic"');
+   }
+   let family=parts.join(',');
+   if(verifiedReady){
+    const alias='"'+verifiedFamily+'"';
+    if(['digital','hifz'].includes(selectedKey()))family=alias+','+family;
+    else{
+     // Use the selected family first; deterministic verified fallback
+     // comes before generic WebView fonts, never after Arial/system.
+     const i=parts.findIndex(x=>/Noto Naskh Arabic|Arial|sans-serif|serif|cursive/i.test(x));
+     const at=i<0?parts.length:i;parts.splice(at,0,alias);family=parts.join(',');
+    }
+   }
+   for(const r of rows){
+    put(r,'font-family',family);const line=textOf(r);
+    if(line){put(line,'font-family',family);for(const n of line.querySelectorAll('.b327Token,.quranWord')){
+     let selected=family;
+     if(n.classList.contains('quranWord')&&verifiedReady){
+      // Whole word fallback, not a separated combining character. The
+      // high rounded zero and other high Quran annotations must be drawn
+      // together with their base letters even on native partial fonts.
+      const risky=/[ۣ۪ۭ۟۠ۡۢۤۧۨ۫۬]/u.test(n.textContent);
+      if(risky&&!family.startsWith('"'+verifiedFamily+'"'))selected='"'+verifiedFamily+'"';
+      else if(!clusterSafe(family,n.textContent))selected='"'+verifiedFamily+'"';
+     }
+     put(n,'font-family',selected);
+    }}
+   }
+ }
+ const sizes=rows.map(r=>rect(r).height).filter(v=>v>0),rh=Math.min(...sizes);
+ const regular=rows.concat(lines,...lines.map(line=>Array.from(line.querySelectorAll('.b327Token,.quranWord'))));
+ const badges=lines.flatMap(line=>Array.from(line.querySelectorAll('.ayahMedallion')));
+ for(const n of regular){
+  put(n,'font-size','var(--p423-measure-font,2px)');put(n,'line-height',pr.lh);
+  // Android WebView text autosizing can independently boost descendants
+  // after the parent fit. Explicitly disable it on every measured box.
+  put(n,'-webkit-text-size-adjust','none');put(n,'text-size-adjust','none');
+  put(n,'font-size-adjust','none');put(n,'overflow','visible');
+ }
+ for(const n of badges){
+  put(n,'font-size','var(--p423-measure-badge,1.34px)');
+  put(n,'-webkit-text-size-adjust','none');put(n,'text-size-adjust','none');
+ }
+ if(!Number.isFinite(rh))return false;
+ const gap=(s)=>s*pr.minGap;
+ function measure(s){
+  host.style.setProperty('--p412-font',s.toFixed(3)+'px');
+  host.style.setProperty('--p423-measure-font',s.toFixed(3)+'px');
+  host.style.setProperty('--p423-measure-badge',(s*.67).toFixed(3)+'px');
+  for(const line of lines)put(line,'column-gap',gap(s).toFixed(3)+'px');
+  // During search, measure the complete row's ink and line wrapper only;
+  // final validation still checks every glyph and badge individually.
+  for(const r of rows){
+   const line=textOf(r)||r,rr=rect(r),a=d.createRange();a.selectNodeContents(line);const t=a.getBoundingClientRect();
+   const bounds=safeBounds(host,r);
+   if(t.left<bounds.left+.6||t.right>bounds.right-.6||t.top<rr.top-.25||t.bottom>rr.bottom+.25)return false;
+  }
+  return true;
+ }
+ // Ordinary sheets all use one actual-family ceiling at the same sheet
+ // scale. Dense pages do not choose a new large/small size. The DOM proof
+ // remains the last safety check for a font unavailable during calibration.
+ const baseWidth=Math.min(...rows.map(r=>rect(r).width).filter(v=>v>0));
+ const fam=exemplar?getStyle(exemplar).fontFamily:chosenFamily(),density=anchorMetrics(fam,pr);
+ const usable=Math.max(10,g.tw-2*(Number(host.dataset.p425Gutter)||2)-2);
+ const regularTarget=(usable-2-density.fixed)/density.norm;
+ // Strict worst-line scale is a safe lower reference, not the normal
+ // visual size: that would leave all other lines unnecessarily tiny.
+ // A fixed ordinary optical ceiling for each actual family is at most
+ // 18% above that reference. Only an exceptionally dense page may reduce
+ // the entire page's size, using the measured proof; all baselines remain.
+ const normal=Math.min(g.tw*.049,regularTarget*1.18);
+ const target=Math.max(2,Math.min(42,opening?baseWidth*.092:normal,rh*(opening?.62:.57)));
+ let lo=2,hi=target,best=0;
+ if(measure(hi))best=hi;
+ else{
+  if(!measure(lo)){attrs(host,false);return false;}
+  for(let i=0;i<10;i++){const m=(lo+hi)/2;if(measure(m)){best=m;lo=m}else hi=m}
+ }
+ best=Math.max(2,(best||lo)*.985);measure(best);
+ // All regular rows share one font. Justify only via bounded word spacing,
+ // leaving genuinely short/heading rows centered instead of stretching letters.
+ for(const line of lines){
+  const ts=Array.from(line.querySelectorAll(':scope>.b327Token'));if(ts.length<2)continue;
+  const sum=ts.reduce((a,t)=>a+rect(t).width,0),bounds=safeBounds(host,line.parentElement);
+  const rr=rect(line.parentElement),margin=Math.max(bounds.left-rr.left,rr.right-bounds.right);
+  const available=rr.width-2*margin-2;
+  const desired=(available-sum)/(ts.length-1);
+  const natural=(sum+gap(best)*(ts.length-1))/available;
+  // Ordinary full lines are allowed proportionate inter-word justification
+  // without stretching Arabic glyphs; genuinely short lines stay centered.
+  // Preserve a natural, nearly uniform space. Do not force a short row
+  // to fill the whole width with unusually wide gaps; center it instead.
+  const limit=best*(opening?.42:selectedKey()==='amiri'?.48:.52);
+  const g=cap(desired,gap(best),limit);put(line,'column-gap',g.toFixed(3)+'px');
+ }
+ let q=proof(host);
+ if(!q.ok){measure(best);q=proof(host);for(let i=0;i<10&&!q.ok&&best>2.01;i++){best=Math.max(2,best*.97);measure(best);q=proof(host)}}
+ // The follow engine clones the first committed page's innerHTML, not
+ // its parent variables. Materialize literal pixels once after the final fit.
+ for(const n of regular)put(n,'font-size',best.toFixed(3)+'px');
+ for(const n of badges)put(n,'font-size',(best*.67).toFixed(3)+'px');
+ attrs(host,q.ok,{size:best,rows:rows.length,minFill:q.minFill});host.setAttribute('data-p423-font-target',target.toFixed(3));host.setAttribute('data-p423-font-shrink',(best/target).toFixed(4));host.setAttribute('data-p424-safe-font',(regularTarget*.985).toFixed(3));
+ if(q.ok){host.setAttribute('data-p423-surface',portrait?'portrait':'landscape');try{host.setAttribute('data-p423-font-key',localStorage.getItem('stableFont')||'uthmani')}catch(_){}host.setAttribute('data-p423-words',String(q.words));host.setAttribute('data-p423-badges',String(q.badges));}
+ return q.ok;
+}
+// Older P340/P342 and R86 wrappers could independently re-scale a
+// moving line after a valid static fit. Claim only the existing exact
+// 100% digital reader surfaces, never Hifz, teacher, raster or zoom.
+const bridge=w.__BASAIR_B327_LAYOUT_BRIDGE__,originalFit=w.b327FitAndJustify;
+const eligible=h=>h?.matches('#stableDigitalHost.b327ExactDigital,#b345NormalStack > .b345ExactPage:not(.r33PrintShell)')&&
+ d.body?.classList.contains('stableDigital')&&!d.body.matches('.h25-hifz,.h90-review,.h100-teacher')&&w.b327Is100?.()!==false&&!!h.querySelector('.b327UnicodeLine');
+const moving=h=>h?.matches('#b345NormalStack > .b345ExactPage:not(.r33PrintShell)');
+const run=h=>fit(h,w.b327Profile?.(),{surface:'portrait'});
+if(typeof originalFit==='function')w.b327FitAndJustify=function(h){return eligible(h)?run(h):originalFit.apply(this,arguments)};
+if(bridge&&typeof bridge.fit==='function'){
+ const oldFit=bridge.fit,oldBind=bridge.bind;
+ bridge.fit=function(h){return eligible(h)?run(h):oldFit.apply(this,arguments)};
+ if(typeof oldBind==='function')bridge.bind=function(h){
+  const result=oldBind.apply(this,arguments);
+  // First committed clone inherits already-proven literal row metrics.
+  // Never resize it if the clone geometry is identical. If legacy bind
+  // changed anything or its geometry differs, refit before it is visible.
+  if(eligible(h)&&moving(h)&&!h.hasAttribute('data-b345-ready')){
+   const scaled=[...h.querySelectorAll('.b327UnicodeLine')].some(n=>n.style.transform&&n.style.transform!=='none');
+   // The old moving clone copied only innerHTML; its row tracks/padding
+   // belonged to another box. Reapply the same fixed geometry before
+   // painting; the deterministic ceiling keeps identical literal metrics.
+   if(scaled||!h.hasAttribute('data-p424-print-ref')||!proof(h).ok)run(h);
+   else{h.setAttribute(marker,'pass');h.setAttribute('data-p423-surface','portrait');}
+  }
+  return result;
+ };
+}
+function selectKufi(){
+ if(w.b327Is100?.()===false||typeof w.b327RenderDigital!=='function'||d.body?.matches('.h25-hifz,.h90-review,.h100-teacher')||w.__BASAIR_B345_SEQUENCE__?.state?.running)return false;
+ const page=Number(w.currentPage)||Number(d.getElementById('readerPageInput')?.value);
+ if(!Number.isInteger(page)||page<1||page>604)return false;
+ try{
+  localStorage.setItem('stableFont','kufi');d.body.classList.add('stableDigital');d.body.setAttribute('data-rc19-font','kufi');
+  d.documentElement.style.setProperty('--stable-font',families.kufi);
+  w.b327RenderDigital(page,{surah:w.selectedSurah,ayah:w.selectedTilawaAyah});
+  w.v181SyncFontButtons?.();for(const b of d.querySelectorAll('[data-stfont],[data-final-font]'))b.classList.toggle('on',(b.dataset.stfont||b.dataset.finalFont)==='kufi');
+  return true;
+ }catch(_){return false;}
+}
+w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P425.1',ratio,pageRatio,fit,proof,selectKufi,verifiedFont:()=>({ready:verifiedReady,family:verifiedFamily})});
+ // RC19's Kufi branch can change the root family on the already committed
+ // page without replacing its inline measured spans. Refit only on an actual
+ // font-family change; never poll or restart the reader/follow controller.
+ let familyKey=selectedKey()+'|'+chosenFamily(),generation=0;
+ function refitCurrent(){
+  const token=++generation;
+  w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{
+   if(token!==generation)return;
+   const h=d.getElementById('stableDigitalHost');
+   if(!w.__BASAIR_B345_SEQUENCE__?.state?.running&&eligible(h)&&h.dataset.b328State==='ready'&&h.getBoundingClientRect().width>30&&
+      Number(h.dataset.b327Page)===Number(d.getElementById('readerPageInput')?.value||w.currentPage))run(h);
+  }));
+ }
+ function refreshSelection(){
+  const next=selectedKey()+'|'+chosenFamily();
+  if(next!==familyKey){familyKey=next;refitCurrent();}
+ }
+ new MutationObserver(refreshSelection).observe(d.documentElement,{attributes:true,attributeFilter:['style']});
+ if(d.body)new MutationObserver(refreshSelection).observe(d.body,{attributes:true,attributeFilter:['data-rc19-font']});
+ d.addEventListener('click',e=>{if(e.target?.closest?.('[data-v181font],[data-stfont],[data-final-font]'))queueMicrotask(refreshSelection)},true);
+ d.fonts?.addEventListener?.('loadingdone',()=>{densityCache.clear();clusterCache.clear();inkCache.clear();refitCurrent()});
+ verifiedLoad?.then(ok=>{if(ok)refitCurrent()});
+})(window,document);
+
