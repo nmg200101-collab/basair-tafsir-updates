@@ -1,0 +1,3 @@
+EXACT V717 BASELINE: 93 signed APK factory bytes verified, seeded only fresh isolated profile; actual updater unchanged
+ACTUAL SIGNED CHECK { seq: 285, min: 717, changes: 1, newer: true, downloadBytes: 115343 }
+PASS actual original V717 signed OTA285 only, installed all SHA verified, user prefs preserved; new requests: 4 active assets: 95 pageerrors: []
