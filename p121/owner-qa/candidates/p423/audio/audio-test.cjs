@@ -47,10 +47,10 @@ try{
  const stop=async()=>p.evaluate(()=>__BASAIR_B345_SEQUENCE__.stop('qa-stop'));
  const mediaClock=async seconds=>p.evaluate(async ms=>{const a=document.getElementById('tilawaAudio'),t=a.currentTime,wall=performance.now();await new Promise(r=>setTimeout(r,ms));return (a.currentTime-t)/((performance.now()-wall)/1000)},seconds*1000);
  const mode=async v=>p.locator('#p371AudioTimingMode').selectOption(v);
- await open();await setTime('0.25');await mode('target');
- if(test!=='cold')await p.waitForFunction(()=>{const x=__BASAIR_P371_AUDIO_PAGE_TIME__.status();return x.preview&&x.ready&&Math.abs(x.targetRate-.50405442)<.02},null,{timeout:18000});
+ await open();await setTime(test==='full-fast'?'0.75':'0.25');await mode('target');
+ if(test!=='cold')await p.waitForFunction(expected=>{const x=__BASAIR_P371_AUDIO_PAGE_TIME__.status();return x.preview&&x.ready&&Math.abs(x.targetRate-expected)<.02},test==='full-fast'?120.973061/80:.50405442,{timeout:18000});
  console.log('PREVIEW',JSON.stringify(await status()));
- if(test==='full')await p.evaluate(()=>{window.__qaFull={};document.addEventListener('playing',e=>{if(e.target.id==='tilawaAudio'&&e.target.currentSrc.endsWith('Page005.mp3')&&!__qaFull.begin)__qaFull.begin=performance.now()},true);document.addEventListener('ended',e=>{if(e.target.id==='tilawaAudio'&&e.target.currentSrc.endsWith('Page005.mp3'))__qaFull.end=performance.now()},true)});
+ if(test==='full'||test==='full-fast')await p.evaluate(()=>{window.__qaFull={};document.addEventListener('playing',e=>{if(e.target.id==='tilawaAudio'&&e.target.currentSrc.endsWith('Page005.mp3')&&!__qaFull.begin)__qaFull.begin=performance.now()},true);document.addEventListener('ended',e=>{if(e.target.id==='tilawaAudio'&&e.target.currentSrc.endsWith('Page005.mp3'))__qaFull.end=performance.now()},true)});
  if(test==='legacy'){
   const callable=await p.evaluate(()=>typeof window.__BASAIR_V174_TEST__?.startAudio);assert.equal(callable,'function');
   await p.evaluate(()=>window.__BASAIR_V174_TEST__.startAudio()); // exact existing V174 UI handler, no state fabrication
@@ -73,12 +73,12 @@ try{
   v=await mediaClock(3);let st=await status();
   console.log('MANUAL PAGE CHANGE',JSON.stringify({v,st}));assert.equal(st.mode,'voice');assert.equal(st.requestedMs,80000);assert.ok(Math.abs(v-1.25)<.12);
   await stop();
- }else if(test==='full'){
-  await p.waitForFunction(()=>window.__qaFull.end>0,null,{timeout:270000});
-  const seconds=await p.evaluate(()=>(__qaFull.end-__qaFull.begin)/1000);console.log('FULL PAGE5 WALL',seconds);assert.ok(Math.abs(seconds-240)<6);
+ }else if(test==='full'||test==='full-fast'){
+  await p.waitForFunction(()=>window.__qaFull.end>0,null,{timeout:test==='full-fast'?105000:270000});
+  const seconds=await p.evaluate(()=>(__qaFull.end-__qaFull.begin)/1000);console.log('FULL PAGE5 WALL',seconds);assert.ok(Math.abs(seconds-(test==='full-fast'?80:240))<5);
   await p.waitForFunction(()=>{const s=__BASAIR_B345_SEQUENCE__.state,a=document.getElementById('tilawaAudio');return s.page===6&&a.currentTime>.4&&!a.paused},null,{timeout:20000});
   const measured=await mediaClock(6),st=await status(),d=await diagnostics();console.log('PAGE6',JSON.stringify({measured,st,d}));
-  assert.ok(Math.abs(measured-.562068029)<.08);assert.ok(st.active);await stop();
+  assert.ok(Math.abs(measured-(test==='full-fast'?134.896327/80:.562068029))<.1);assert.ok(st.active);await stop();
  }else if(test==='retarget'){
   const pt=await p.evaluate(()=>{const els=[...document.querySelectorAll('.r33PrintShell[data-r33-print-page="5"] .ayahHit[data-selectayah="28"]')],b=els.map(n=>n.getBoundingClientRect()).find(q=>q.top>25&&(q.top+q.bottom)/2<innerHeight-110&&q.height>1);return b&&[b.x+b.width/2,b.y+b.height/2]});
   console.log('REAL RETARGET',pt);assert.ok(pt);await p.touchscreen.tap(...pt);

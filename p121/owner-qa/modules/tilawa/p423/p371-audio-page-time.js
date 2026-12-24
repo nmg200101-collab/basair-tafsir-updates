@@ -232,6 +232,7 @@
  function view(a){
   const {s,el,route}=transport(),requestedMs=wantedMs();a=a||el;
   if(!s||!a||a!==el)return {requestedMs,reason:'not-playing',natural:0};
+  if(s.specialReciter)return {requestedMs,reason:'special-reciter',natural:0};
   const loading={requestedMs,reason:'loading',natural:0};
   const source=matchedSource(s,a,route);if(!source)return loading;
   if(route==='colored'){
@@ -251,7 +252,6 @@
   // The verified source may already have metadata before play() resolves.
   // Waiting on audioEnding on Android permits an audible wrong-rate prefix.
   if(Number(s.audioPage)!==page)return loading;
-  if(s.specialReciter)return {requestedMs,reason:'special-reciter',natural:0};
   const exact=s.exactAyahAudio||s.rasterExactFollow;
   if(exact){
    const timeline=exactTimeline(s,reciter,page),verified=Number(timeline?.total)||0;
