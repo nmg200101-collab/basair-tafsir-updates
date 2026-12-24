@@ -5,7 +5,7 @@
  const E=id=>d.getElementById(id),KEY='basair:tilawa:follow-sheet-mode:v1';
  const engine=()=>w.__BASAIR_P371_AUDIO_PAGE_TIME__;
  const ar=new Intl.NumberFormat('ar',{maximumFractionDigits:2});
- let selected='audio',queued=false,observer=null,lastOpen=false;
+ let selected='audio',queued=false,observer=null,lastOpen=false,dispatching=false;
  const startSelectors={audio:'#sequenceAudio,#sequenceAudioV10,#sequenceAudioB336,#sequenceAudioB337,#sequenceAudioB338,#sequenceAudioB339,#sequenceAudioB340,#sequenceAudioB345,[data-b336-sequence="audio"],[data-b337-sequence="audio"],[data-b338-sequence="audio"],[data-b339-sequence="audio"],[data-b340-sequence="audio"],[data-b345-sequence="audio"],#p212Audio',silent:'#sequenceSilent,#sequenceSilentV10,#sequenceSilentV177,#sequenceSilentV178,#sequenceSilentB336,#sequenceSilentB337,#sequenceSilentB338,#sequenceSilentB339,#sequenceSilentB340,#sequenceSilentB345,[data-b336-sequence="silent"],[data-b337-sequence="silent"],[data-b338-sequence="silent"],[data-b339-sequence="silent"],[data-b340-sequence="silent"],[data-b345-sequence="silent"],#p212Silent'};
  try{if(w.localStorage.getItem(KEY)==='silent')selected='silent'}catch(_){}
  const css=d.createElement('style');css.id='p424FollowSettingsStyle';css.textContent=`
@@ -69,31 +69,49 @@
   const colored=w.__BASAIR_P212_TAJWID_STATIC_FOLLOW__?.status?.();
   return colored?.running&&['audio','silent'].includes(colored.mode)?colored.mode:'';
  }
- function syncStartButtons(sheet){
+ function nativeAction(mode){
   const colored=d.body?.getAttribute('data-p212-tajwid-route')==='1';
-  // Keep the actual native controls and their trusted pointer/keyboard events:
-  // B345/P212, P359 ready-face and P375 page checks continue to run unchanged.
-  // The formerly hidden legacy silent controls are not cloned or dispatched.
-  const actions={audio:E(colored?'p212Audio':'sequenceAudioV10'),
-   silent:E(colored?'p212Silent':'sequenceSilentV178')};
+  return E(colored?(mode==='audio'?'p212Audio':'p212Silent'):(mode==='audio'?'sequenceAudioV10':'sequenceSilentV178'));
+ }
+ function startFromGesture(mode,ev){
+  ev.preventDefault();ev.stopPropagation();
+  const sheet=E('sequenceSheetV10'),native=nativeAction(mode);
+  if(dispatching||!sheet?.classList.contains('open')||currentMode()===mode||!native||native.disabled||native.hasAttribute('data-p368-wait'))return;
+  dispatching=true;
+  try{
+   // One trusted click (also activated by keyboard/assistive technology)
+   // gives one canonical start, even when slow native work stretches the
+   // physical pointerup/touchend/click triplet beyond B345 debounce.
+   // Keep the native controls and owners completely intact. Forward the
+   // existing P359/P375 pointerdown readiness/page checks synchronously
+   // before the existing native click route; never call the audio engine.
+   const P=w.PointerEvent||w.MouseEvent;
+   native.dispatchEvent(new P('pointerdown',{bubbles:true,cancelable:true,pointerType:'touch',isPrimary:true}));
+   if(!native.disabled&&!native.hasAttribute('data-p368-wait')&&sheet.classList.contains('open'))native.click();
+  }finally{dispatching=false;queue()}
+ }
+ function syncStartButtons(sheet){
+  // Existing route buttons are kept offscreen as native dispatch targets,
+  // because their legacy capture listeners start on three event types.
+  const row=sheet.querySelector('.sequenceModeV10');if(!row)return;
   for(const mode of ['audio','silent'])for(const n of sheet.querySelectorAll(startSelectors[mode])){
-   if(n.dataset.p424StartMode!==mode)n.dataset.p424StartMode=mode;
-   if(n===actions[mode]){
-    if(n.dataset.p427Primary!==mode)n.dataset.p427Primary=mode;
-    if(n.style.getPropertyValue('display'))n.style.removeProperty('display');
-    if(n.getAttribute('aria-hidden')==='true')n.removeAttribute('aria-hidden');
-    const name=mode==='audio'?'مع الصوت':'بدون صوت',label=n.querySelector('b');
-    const a='ابدأ متابعة التلاوة '+name;
-    if(n.getAttribute('aria-label')!==a)n.setAttribute('aria-label',a);
-    if(label)text(label,name);
-    else text(n,mode==='audio'?'🔊 '+name:'▤ '+name);
-   }else if(n.hasAttribute('data-p427-primary'))n.removeAttribute('data-p427-primary');
+   if(n.style.getPropertyValue('display')!=='none'||n.style.getPropertyPriority('display')!=='important')n.style.setProperty('display','none','important');
   }
-  const actionRow=sheet.querySelector('.sequenceModeV10');
-  // RTL: صوت on the right, silent on the left. Reorder only the existing
-  // controls, never replace their handlers; hidden legacy nodes stay parked.
-  if(actionRow&&actions.audio?.parentElement===actionRow&&actions.silent?.parentElement===actionRow&&
-     actions.audio.nextElementSibling!==actions.silent)actionRow.insertBefore(actions.silent,actions.audio.nextElementSibling);
+  for(const mode of ['audio','silent']){
+   const id=mode==='audio'?'p427FollowAudioStart':'p427FollowSilentStart';
+   let b=E(id);
+   if(!b){
+    b=d.createElement('button');b.id=id;b.type='button';b.dataset.p427Primary=mode;
+    const title=mode==='audio'?'مع الصوت':'بدون صوت';
+    b.setAttribute('aria-label','ابدأ متابعة التلاوة '+title);
+    const icon=d.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent=mode==='audio'?'🔊':'▤';
+    const name=d.createElement('b');name.textContent=title;b.append(icon,name);
+    b.addEventListener('click',ev=>startFromGesture(mode,ev));row.append(b);
+   }
+   const native=nativeAction(mode),wait=!!native?.hasAttribute('data-p368-wait'),blocked=!native||native.disabled||wait;
+   if(b.disabled!==blocked)b.disabled=blocked;
+   if(b.hasAttribute('data-p368-wait')!==wait)b.toggleAttribute('data-p368-wait',wait);
+  }
   const active=currentMode();
   if(active){
    if(sheet.dataset.p427Active!==active)sheet.dataset.p427Active=active;
@@ -195,6 +213,14 @@
    if(d.body)observer.observe(d.body,{attributes:true,attributeFilter:['data-p212-tajwid-route','data-p212-tajwid-running']});
   }
  }
+ // B345 intercepts the old start handler, which previously wrote v170Repeat.
+ // Save only an explicit repeat-count change here, so opening settings or
+ // choosing silent cannot reset the user's preferred count/loop.
+ d.addEventListener('change',ev=>{
+  const n=ev.target;
+  if(n!==E('sequenceRepeatV17')||!['1','2','3','5','loop'].includes(n.value))return;
+  try{w.localStorage.setItem('v170Repeat',n.value)}catch(_){}
+ },true);
  d.addEventListener('basair:p371-audio-page-time',refreshDiagnostic);
  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',start,{once:true});else start();
  w.__BASAIR_P371_FOLLOW_SETTINGS__=Object.freeze({apply:mount,mode:()=>selected,selectMode:selectedMode,version:427});
