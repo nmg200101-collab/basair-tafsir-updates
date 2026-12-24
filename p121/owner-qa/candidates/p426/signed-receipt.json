@@ -1,0 +1,13 @@
+{
+  "sequence": 286,
+  "module": 403,
+  "minAppVersion": 717,
+  "assets": 95,
+  "unchanged": 87,
+  "new": 8,
+  "newBytes": 315962,
+  "manifest_sha256": "864d43cce27dd08bf9e0f3c2f715200603c4917200adb877176f108c422f4775",
+  "original_rsa_and_owner_ed25519_verified": true,
+  "issuedAt": "2026-12-24T17:24:43Z",
+  "expiresAt": "2026-12-30T17:24:43Z"
+}

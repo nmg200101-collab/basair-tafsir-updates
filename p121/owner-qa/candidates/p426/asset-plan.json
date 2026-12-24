@@ -1,0 +1,52 @@
+{
+  "assets": [
+    {
+      "oldPath": "modules/tilawa/p420/p273-native-surface.js",
+      "newPath": "modules/tilawa/p426/p273-native-surface.js",
+      "file": "p273-native-surface.js",
+      "sha256": "c413d98fd8888536231a7de47af4036c412d3abbc22a57693cd57199aff93955"
+    },
+    {
+      "oldPath": "modules/tilawa/p273-offline-storage.js",
+      "newPath": "modules/tilawa/p426/p273-offline-storage.js",
+      "file": "p273-offline-storage.js",
+      "sha256": "352cb38a276b454ce82cd39b7131aab895b071eff79df36217b7e58a4eb02b60"
+    },
+    {
+      "oldPath": "modules/tilawa/p406/p273-v4-native-lifecycle.js",
+      "newPath": "modules/tilawa/p426/p273-v4-native-lifecycle.js",
+      "file": "p273-v4-native-lifecycle.js",
+      "sha256": "1370e987377c5ab080495751bc79d7ccd7012edc4d94421ba17b96f9af1b9068"
+    },
+    {
+      "oldPath": "modules/tilawa/p310-local-page-worker.js",
+      "newPath": "modules/tilawa/p426/p310-local-page-worker.js",
+      "file": "p310-local-page-worker.js",
+      "sha256": "22c679b84441ff2919926ad1dc67c0d7e30e9a20ca7b331d2429de5458f20b0d"
+    },
+    {
+      "oldPath": "modules/tilawa/p420/p413-landscape-editions.js",
+      "newPath": "modules/tilawa/p426/p413-landscape-editions.js",
+      "file": "p413-landscape-editions.js",
+      "sha256": "d5f1332887a38e7f5e30d150ab879de7af2c2a8ecc7eb9217a164865176a0050"
+    },
+    {
+      "oldPath": "modules/tilawa/p425/p423-page-layout.js",
+      "newPath": "modules/tilawa/p426/p423-page-layout.js",
+      "file": "p423-page-layout.js",
+      "sha256": "e01a871b80fae5efd0b61a00d31cefff56bd0b7a5dff97870d24996d021bad2b"
+    },
+    {
+      "oldPath": "modules/tilawa/p425/p412-landscape-spread.js",
+      "newPath": "modules/tilawa/p426/p412-landscape-spread.js",
+      "file": "p412-landscape-spread.js",
+      "sha256": "070343ef36dce619b2ca1eb148a649a2e918724d2b1550548ee9b7165e1ed1b6"
+    },
+    {
+      "oldPath": "modules/tilawa/p425/p425-landscape-insights.js",
+      "newPath": "modules/tilawa/p426/p425-landscape-insights.js",
+      "file": "p425-landscape-insights.js",
+      "sha256": "6bca102a19f61bb79894d15e33126043d5a39c608dbd35c4c8800739660e3a55"
+    }
+  ]
+}
