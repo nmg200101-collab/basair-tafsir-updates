@@ -1,0 +1,3 @@
+EXACT V717 BASELINE: 95 current signed OTA286 asset bytes verified, seeded only fresh isolated profile; actual updater unchanged
+ACTUAL SIGNED CHECK { seq: 287, min: 717, changes: 1, newer: true, downloadBytes: 371812 }
+PASS actual original V717 signed OTA287 only, installed all SHA verified, user prefs preserved; new requests: 12 active assets: 95 pageerrors: []
