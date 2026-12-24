@@ -135,7 +135,7 @@
   if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size>3000000||!hex(hash))return false;
   try{
    if(await sha(blob)!==hash)return false;
-   const prior=renderCache.get(k);
+   const prior=renderCache.get(k)||await get(k);
    if(prior?.asset.sha256===hash){cacheStats.duplicateWrites++;touch(k);return true}
    const at=Date.now();await transaction(RENDER,'readwrite',s=>s.put({blob,sha256:hash,at},version(k)));
    writes++;remember(k,{blob,asset:{status:'reviewed',sha256:hash},committed:true});touch(k);return true
