@@ -1,0 +1,34 @@
+[
+  {
+    "file": "p423-page-layout.js",
+    "replaces": "modules/tilawa/p424/p423-page-layout.js",
+    "path": "modules/tilawa/p425/p423-page-layout.js",
+    "kind": "js",
+    "size": 31015,
+    "sha256": "f97d3958cee6c7ffd97a8c1bbdc8a1b3786a72dc096c1db56378cac0cca858e2"
+  },
+  {
+    "file": "p412-landscape-spread.js",
+    "replaces": "modules/tilawa/p424/p412-landscape-spread.js",
+    "path": "modules/tilawa/p425/p412-landscape-spread.js",
+    "kind": "js",
+    "size": 52804,
+    "sha256": "2f273d011faf9cc47abc49be82d34bf0f3ff16efe98e99fce10ebc6d8061594f"
+  },
+  {
+    "file": "p425-orientation.js",
+    "replaces": null,
+    "path": "modules/tilawa/p425/p425-orientation.js",
+    "kind": "js",
+    "size": 15738,
+    "sha256": "67d11ec88d865f69df7a2a1a66a4459025c22e7100e3efa57759fe45d58d7b13"
+  },
+  {
+    "file": "p425-landscape-insights.js",
+    "replaces": null,
+    "path": "modules/tilawa/p425/p425-landscape-insights.js",
+    "kind": "js",
+    "size": 15786,
+    "sha256": "5ccd9b838f20e3897d17c84d8eaf5834afe8b8108d93550d70d9574bfd459a24"
+  }
+]
