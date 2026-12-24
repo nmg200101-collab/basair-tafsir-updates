@@ -1,0 +1,19 @@
+{
+  "apk": {
+    "version": 716,
+    "size": 32246803,
+    "sha256": "c1bbbfbb0223e8945277336dee0ad7dce0484c34b696889eca7f86577d4eaf23",
+    "signer_sha256": "35066b87e4b854187b5c8fa8321676bacc2de8bef14624072afb33ebd506dc07",
+    "original_unsigned": "9ee81d1030130eea77941dffdf8ea2fad1e84e72753ed8dd7f39d0a7c1aa1fd3",
+    "verified_v1_v2_v3": true
+  },
+  "ota": {
+    "sequence": 283,
+    "module_version": 400,
+    "min_app_version": 716,
+    "assets": 93,
+    "manifest_sha256": "317a268f8b7046c1b232e3c7099b97e0d207936822eedd4d79f98b63d84064da",
+    "approval": "verified original Ed25519 + RSA",
+    "expiry": "2026-12-30T12:37:10Z"
+  }
+}
