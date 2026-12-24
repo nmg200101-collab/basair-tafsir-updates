@@ -1,13 +1,13 @@
 {
   "candidate": "p422/Basair-v715-unsigned.apk",
-  "sha256": "4cafb587badbb024ac6ebb5a7eb412e3bca3aa9d4f4a7031c9bae645b461b246",
+  "sha256": "9959173014af1dd0d651b6adaeae23d07c934155491510aa92362775bde2dc2c",
   "base": "V714",
   "version": 715,
   "modulesChanged": [
     [
       "modules/tilawa/p421/p371-audio-page-time.js",
       "modules/tilawa/p422/p371-audio-page-time.js",
-      "1417c340d0710d9988f194535595096c80a3f63a1c607aa4d8a86f42d0851143"
+      "b89cfd599de6b83d44dfede3cee365c93f2f8905c2e67df54df713f391e54ee2"
     ],
     [
       "modules/tilawa/p420/p371-follow-settings.js",
