@@ -1,0 +1,84 @@
+BOOT { cache: true, restore: null }
+MIGRATION {
+  mode: 'original',
+  resume: {
+    v: 1,
+    p: 5,
+    s: 2,
+    a: 25,
+    font: 'original',
+    print: 'original',
+    newEdition: false,
+    scale: 130,
+    reciter: 'maher',
+    scroll: null
+  },
+  tilawa: {
+    stableFont: 'original',
+    v129PrintMode: 'original',
+    'basair:tilawa-page-font-scale:v1': '130'
+  },
+  hifz: {
+    stableFont: 'uthmani',
+    v129PrintMode: 'tajwid',
+    'basair:tilawa-page-font-scale:v1': '110'
+  },
+  optional: true
+}
+ARCHIVE DOM [
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 }
+] on v110-home-active v115-home-active v129Original p187-size-ready v132TilawaSession reader-active b313RasterZoom v146-page-tools-open rc20-page-tools-open
+PASS portrait archive [
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 }
+]
+OTHER PRINTS [
+  '۝الأصلية',     '◈الأصلية الجديدة',
+  'لون البرواز', 'الأخضر الأصلي',
+  'زمردي',       'فيروزي',
+  'زيتوني',      'أزرق ملكي',
+  'كحلي',        'أزرق سماوي',
+  'نيلي',        'بنفسجي',
+  'توتي',        'خمري',
+  'قرميدي',      'بني',
+  'نحاسي',       'عسلي',
+  'رمادي',       'فحمي',
+  'أخضر داكن',   'وردي ترابي',
+  'أزرق رمادي',  'استعادة الأخضر',
+  'زمردي',       'أزرق ملكي',
+  'بني ذهبي'
+]
+PASS landscape archive [
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 },
+  { display: 'none', rects: 0 }
+]
+PASS color archive and preserved hifz/data {
+  mode: 'original',
+  resume: {
+    v: 1,
+    p: 5,
+    s: 2,
+    a: 25,
+    font: 'original',
+    print: 'original',
+    newEdition: false,
+    scale: 130,
+    reciter: 'maher',
+    scroll: { id: 'printEditionViewport', top: 0 }
+  },
+  tilawa: {
+    stableFont: 'original',
+    v129PrintMode: 'original',
+    'basair:tilawa-page-font-scale:v1': '130'
+  },
+  hifz: {
+    stableFont: 'uthmani',
+    v129PrintMode: 'tajwid',
+    'basair:tilawa-page-font-scale:v1': '110'
+  },
+  optional: true
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "oldPath": "modules/tilawa/p427/p412-landscape-spread.js",
+    "newPath": "modules/tilawa/p428/p412-landscape-spread.js",
+    "kind": "js",
+    "size": 58579,
+    "sha256": "fbeb1845f4a59b7a2edd3abd6c1b762629ace307cfa6fdbfb26c605cf14e77c4",
+    "blob": "75e4203e102bb89d21e40bef87d188a51618177a"
+  },
+  {
+    "oldPath": "modules/tilawa/p427/p413-landscape-editions.js",
+    "newPath": "modules/tilawa/p428/p413-landscape-editions.js",
+    "kind": "js",
+    "size": 4199,
+    "sha256": "b70e6b205029d241045e2074f5592b78240b1f0244cee5a17efe61e8ce1e1705",
+    "blob": "93593efae9a03be18a701c896cd628020c3cffde"
+  },
+  {
+    "oldPath": "modules/tilawa/p424/p414-landscape-fold.js",
+    "newPath": "modules/tilawa/p428/p414-landscape-fold.js",
+    "kind": "js",
+    "size": 13250,
+    "sha256": "c8014f17a6c4ae77fe498a904b93f6346b35123fc92ffdf7aeb268e1eb8b4c13",
+    "blob": "edf2177d2242911f4572da323a5fbf0d7569f805"
+  },
+  {
+    "oldPath": "modules/tilawa/p423/p423-display-tools.js",
+    "newPath": "modules/tilawa/p428/p423-display-tools.js",
+    "kind": "js",
+    "size": 16196,
+    "sha256": "a85a13a9ff3d44b8bad8ff9ca0ae2b76c9b1d8f125f483adb254073c2beac88c",
+    "blob": "ff431b57f082bfad5baef54dd5d45d361fce4f36"
+  }
+]
