@@ -1,0 +1,65 @@
+--- a/index.html
++++ b/index.html
+@@ -844,7 +844,7 @@
+ function setSequenceChoices(show){var x=el('sequenceChoices');if(x)x.className=show?'sequenceChoices':'sequenceChoices hidden'}
+ function updateSequenceUI(){var active=playing||silentActive,txt=active?'■ إيقاف التلاوة':'▶ تلاوة متتابعة',f=el('sequenceFab'),m=el('sequenceMainBtn');if(f)f.textContent=txt;if(m)m.textContent=txt;if(active)setSequenceChoices(false)}
+ function syncOverlaySpeed(){var o=el('overlayPageSpeed'),p=el('pageSpeed');if(o)o.value=String(pagePerMinute);if(p)p.value=String(pagePerMinute)}
+-function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);playbackRate=Math.max(0.5,Math.min(2,pagePerMinute/0.5));var audio=el('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.targetFor?.(audio)>0)timing.applyRate(audio,playbackRate);else audio.playbackRate=playbackRate;syncOverlaySpeed();toast('السرعة '+(pagePerMinute===1?'صفحة':pagePerMinute===0.75?'¾ صفحة':pagePerMinute===0.5?'½ صفحة':pagePerMinute<0.3?'¼ صفحة':'⅓ صفحة')+' في الدقيقة')}
++function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);playbackRate=Math.max(0.5,Math.min(2,pagePerMinute/0.5));var audio=el('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.owns?.(audio))timing.applyRate(audio,Number(el('sequenceAudioRateV174')?.value)||1);else audio.playbackRate=playbackRate;syncOverlaySpeed();toast('السرعة '+(pagePerMinute===1?'صفحة':pagePerMinute===0.75?'¾ صفحة':pagePerMinute===0.5?'½ صفحة':pagePerMinute<0.3?'¼ صفحة':'⅓ صفحة')+' في الدقيقة')}
+ function currentVerseAtCenter(){var node=document.elementFromPoint(Math.round(innerWidth/2),Math.round(innerHeight*.48));var v=node&&node.closest&&node.closest('[data-selectayah]');if(v){selectedSurah=Number(v.getAttribute('data-s'))||selectedSurah;selectedTilawaAyah=Number(v.getAttribute('data-selectayah'))||selectedTilawaAyah;selectedGlobal=Number(v.getAttribute('data-g'))||selectedGlobal;updateCurrentVerse();set('last',{s:selectedSurah,a:selectedTilawaAyah})}}
+ function silentStep(ts){if(!silentActive)return;if(!silentLast)silentLast=ts;var dt=Math.min(80,ts-silentLast);silentLast=ts;var card=el('continuousText').querySelector('.continuousMushafPage'),pageH=card?card.getBoundingClientRect().height:Math.max(innerHeight,620),pxps=(pageH*pagePerMinute)/60;silentCarry+=pxps*dt/1000;if(silentCarry>=1){var mv=Math.floor(silentCarry);silentCarry-=mv;window.scrollBy(0,mv)}silentCenterTick+=dt;if(silentCenterTick>420){silentCenterTick=0;currentVerseAtCenter();ensureContinuousAhead()}if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4){if(continuousLoadedTo<604){appendContinuousBatch(2).finally(function(){if(silentActive)silentRaf=requestAnimationFrame(silentStep)});return}else{stopSequence();toast('تم الوصول إلى آخر المصحف');return}}silentRaf=requestAnimationFrame(silentStep)}
+ function startSilentSequence(){stopSequence();sequenceMode='silent';closeReaderOverlay();var sp=el('sequenceStatusPill');if(sp){sp.textContent='تمرير متتابع · بدون صوت';sp.className='sequenceStatusPill show'};document.documentElement.classList.add('autoSequenceScroll');var ready=readerMode==='continuous'?Promise.resolve():enterContinuousMode();ready.then(function(){silentActive=true;silentLast=0;silentCenterTick=0;silentCarry=0;updateSequenceUI();silentRaf=requestAnimationFrame(silentStep)})}
+@@ -2828,7 +2828,7 @@
+ function v173TryPageAudio(session){
+  var au=el('tilawaAudio');if(!au||session!==V173_AUDIO_SESSION||!playing||sequenceMode!=='audioPage')return Promise.reject(new Error('stopped'));
+  if(V173_AUDIO_SOURCE>=V173_AUDIO_URLS.length){v173StopSequence(true);toast('تعذر تشغيل التلاوة الصوتية؛ تحقق من الإنترنت');return Promise.reject(new Error('audio'))}
+- var url=V173_AUDIO_URLS[V173_AUDIO_SOURCE++];try{au.pause();au.src=url;au.preload='auto';au.playbackRate=v174AudioRate();au.onloadedmetadata=function(){if(session!==V173_AUDIO_SESSION)return;v173Progress('🔊 تلاوة الصفحة '+arNum(V173_AUDIO_PAGE),0)};au.ontimeupdate=v173AudioSync;au.onwaiting=function(){if(session===V173_AUDIO_SESSION)v173Progress('جاري تحميل الصوت…',0)};au.onerror=function(){if(session===V173_AUDIO_SESSION&&playing)v173TryPageAudio(session).catch(function(){})};au.onended=function(){if(session!==V173_AUDIO_SESSION||!playing)return;if(b106ReplayPageIfSelected(au,session))return;if(V173_AUDIO_PAGE>=604){v173StopSequence(true);toast('تمت التلاوة إلى آخر المصحف');return}V173_AUDIO_PAGE++;currentPage=V173_AUDIO_PAGE;set('lastPage',currentPage);v173EnsureAhead(v173EffectiveY());v173PlayPageAudio(session)};v173ArmAudioWatch(session);var pp=au.play();return Promise.resolve(pp).then(function(){if(session!==V173_AUDIO_SESSION)throw new Error('cancel');clearTimeout(V173_AUDIO_WATCH);v173Progress('🔊 تلاوة الصفحة '+arNum(V173_AUDIO_PAGE),0);v173Mini('🔊');return true}).catch(function(){if(session!==V173_AUDIO_SESSION)throw new Error('cancel');return v173TryPageAudio(session)})}catch(ex){return v173TryPageAudio(session)}
++ var url=V173_AUDIO_URLS[V173_AUDIO_SOURCE++];try{au.pause();au.src=url;au.preload='auto';var timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.owns?.(au))timing.applyRate(au,v174AudioRate());else au.playbackRate=v174AudioRate();au.onloadedmetadata=function(){if(session!==V173_AUDIO_SESSION)return;v173Progress('🔊 تلاوة الصفحة '+arNum(V173_AUDIO_PAGE),0)};au.ontimeupdate=v173AudioSync;au.onwaiting=function(){if(session===V173_AUDIO_SESSION)v173Progress('جاري تحميل الصوت…',0)};au.onerror=function(){if(session===V173_AUDIO_SESSION&&playing)v173TryPageAudio(session).catch(function(){})};au.onended=function(){if(session!==V173_AUDIO_SESSION||!playing)return;if(b106ReplayPageIfSelected(au,session))return;if(V173_AUDIO_PAGE>=604){v173StopSequence(true);toast('تمت التلاوة إلى آخر المصحف');return}V173_AUDIO_PAGE++;currentPage=V173_AUDIO_PAGE;set('lastPage',currentPage);v173EnsureAhead(v173EffectiveY());v173PlayPageAudio(session)};v173ArmAudioWatch(session);var pp=au.play();return Promise.resolve(pp).then(function(){if(session!==V173_AUDIO_SESSION)throw new Error('cancel');clearTimeout(V173_AUDIO_WATCH);v173Progress('🔊 تلاوة الصفحة '+arNum(V173_AUDIO_PAGE),0);v173Mini('🔊');return true}).catch(function(){if(session!==V173_AUDIO_SESSION)throw new Error('cancel');return v173TryPageAudio(session)})}catch(ex){return v173TryPageAudio(session)}
+ }
+ function v173PlayPageAudio(session){V173_AUDIO_URLS=v173PageAudioUrls(V173_AUDIO_PAGE);V173_AUDIO_SOURCE=0;return v173TryPageAudio(session)}
+ function v173StartAudio(e){
+@@ -2916,7 +2916,7 @@
+  V174_PAUSED=false;V174_MANUAL_STOP=true;var r=v173StopSequence(keepView);var b=el('sequenceMiniPause');if(b)b.textContent='⏸ إيقاف مؤقت';return r
+ }
+ function v174StartAudio(e){
+- v174SaveExtraSettings();V174_PAUSED=false;var r=v173StartAudio(e);setTimeout(function(){var au=el('tilawaAudio');if(au&&playing&&sequenceMode==='audioPage')au.playbackRate=v174AudioRate()},0);return r
++ v174SaveExtraSettings();V174_PAUSED=false;var r=v173StartAudio(e);setTimeout(function(){var au=el('tilawaAudio');if(au&&playing&&sequenceMode==='audioPage'){var timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.owns?.(au))timing.applyRate(au,v174AudioRate());else au.playbackRate=v174AudioRate()}},0);return r
+ }
+ function v174OpenSequence(){var r=v170OpenSequence();v174RestoreExtraSettings();return r}
+ function v174BindSequence(){
+@@ -4884,7 +4884,7 @@
+ function s4AudioGuard(){
+  var a=$id('tilawaAudio');if(!a||a.getAttribute('data-v194s4-guard')==='1')return;
+  a.setAttribute('data-v194s4-guard','1');
+- ['loadedmetadata','canplay','playing'].forEach(function(ev){a.addEventListener(ev,function(){try{if(typeof window.v194s3Volume==='function')a.volume=window.v194s3Volume();if(typeof window.v174AudioRate==='function'){var rate=window.v174AudioRate(),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.targetFor?.(a)>0)timing.applyRate(a,rate);else if(Math.abs(a.playbackRate-rate)>.0001)a.playbackRate=rate}}catch(e){}})});
++ ['loadedmetadata','canplay','playing'].forEach(function(ev){a.addEventListener(ev,function(){try{if(typeof window.v194s3Volume==='function')a.volume=window.v194s3Volume();if(typeof window.v174AudioRate==='function'){var rate=window.v174AudioRate(),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.owns?.(a))timing.applyRate(a,rate);else if(Math.abs(a.playbackRate-rate)>.0001)a.playbackRate=rate}}catch(e){}})});
+  a.addEventListener('pause',s4Save);a.addEventListener('ended',s4Save)
+ }
+ /* Finalize clean-reading mode without adding a second UI. */
+@@ -12326,13 +12326,13 @@
+  function bindSettings(){
+    syncSelect('v180ReaderReciter','sequenceReciterV17','v170Reciter',function(v){safe(function(){if(typeof window.v180WarmAround==='function')window.v180WarmAround(Number(window.currentPage)||1,v)})});
+    syncSelect('v180ReaderSpeed','sequenceSpeedV10','v170Speed',function(v){safe(function(){if(typeof window.setPageRate==='function')window.setPageRate(v)})});
+-   syncSelect('v180ReaderAudioRate','sequenceAudioRateV174','v174AudioRate',function(v){safe(function(){var a=E('tilawaAudio');if(a)a.playbackRate=Number(v)||1})});
++   syncSelect('v180ReaderAudioRate','sequenceAudioRateV174','v174AudioRate',function(v){safe(function(){var a=E('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(a){if(timing?.owns?.(a))timing.applyRate(a,Number(v)||1);else a.playbackRate=Number(v)||1}})});
+    syncSelect('v180SleepTimerSettings','v180SleepTimer','v180Sleep',null);
+    var f=E('v180FocusToggle');if(f&&!f.__tilawaFix){f.__tilawaFix=true;f.onclick=function(ev){if(ev){ev.preventDefault();ev.stopPropagation()}closeRail();setTimeout(function(){safe(function(){if(typeof window.v180ToggleFocus==='function')window.v180ToggleFocus();else if(window.__BASAIR_V180_TEST__&&window.__BASAIR_V180_TEST__.focus)window.__BASAIR_V180_TEST__.focus(true)})},40);return false}}
+  }
+  function bindPack(){var m=E('v175MushafPack');if(m&&!m.__tilawaFix){m.__tilawaFix=true;m.onclick=function(ev){ev.preventDefault();ev.stopPropagation();safe(function(){if(typeof window.downloadMushafPack==='function')window.downloadMushafPack();else if(E('packDownload'))E('packDownload').click()});setTimeout(function(){safe(function(){if(typeof window.v175SyncPackTools==='function')window.v175SyncPackTools()})},250)}}}
+  function bindSequenceSettings(){
+-   syncSelect('sequenceReciterV17',null,'v170Reciter',null);syncSelect('sequenceSpeedV10',null,'v170Speed',function(v){safe(function(){if(typeof window.setPageRate==='function')window.setPageRate(v)})});syncSelect('sequenceAudioRateV174',null,'v174AudioRate',function(v){var a=E('tilawaAudio');if(a)a.playbackRate=Number(v)||1});syncSelect('v180SleepTimer',null,'v180Sleep',null);
++   syncSelect('sequenceReciterV17',null,'v170Reciter',null);syncSelect('sequenceSpeedV10',null,'v170Speed',function(v){safe(function(){if(typeof window.setPageRate==='function')window.setPageRate(v)})});syncSelect('sequenceAudioRateV174',null,'v174AudioRate',function(v){var a=E('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(a){if(timing?.owns?.(a))timing.applyRate(a,Number(v)||1);else a.playbackRate=Number(v)||1}});syncSelect('v180SleepTimer',null,'v180Sleep',null);
+  }
+  function install(){bindQuick();bindSettings();bindPack();bindSequenceSettings();document.body.setAttribute('data-tilawa-tools-fix-v1','ready')}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(install,80)},{once:true});else setTimeout(install,80);
+--- a/tilawa-r106-controls.js
++++ b/tilawa-r106-controls.js
+@@ -54,7 +54,7 @@
+   select.parentNode.appendChild(label);
+   function sync(){var v=Number(select.value);if(!isFinite(v)||v<=0)v=1;
+    try{localStorage.setItem('v174AudioRate',String(v))}catch(e){}
+-   try{audio.playbackRate=v;if('preservesPitch' in audio)audio.preservesPitch=true;if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true}catch(e){}
++   try{var timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.owns?.(audio))timing.applyRate(audio,v);else{audio.playbackRate=v;if('preservesPitch' in audio)audio.preservesPitch=true;if('webkitPreservesPitch' in audio)audio.webkitPreservesPitch=true}}catch(e){}
+    var cap=by('b106RateCaption');if(cap)cap.textContent=(v===1?'السرعة الطبيعية للقارئ':('السرعة الحالية '+v.toFixed(2)+'×'));
+   }
+   select.addEventListener('input',sync);select.addEventListener('change',sync);
