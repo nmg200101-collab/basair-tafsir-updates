@@ -1,0 +1,144 @@
+LIVE OTA286 original RSA/Ed25519 +95 asset bytes verified, no trust changes
+Combined candidate [
+  [
+    'modules/tilawa/p428/p423-display-tools.js',
+    'a85a13a9ff3d44b8bad8ff9ca0ae2b76c9b1d8f125f483adb254073c2beac88c'
+  ]
+]
+LIVE BASE ACTIVE { seq: 287, version: 404, assets: 95, trial: null }
+USER ENTRY { active: 'tilawaIndex', font: 'uthmani', entry: 'default', pages: [] }
+PORTRAIT {
+  page: 1,
+  label: 'الصفحة ١',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 29,
+  map: true,
+  badges: [
+    '١', '٢', '٣',
+    '٤', '٥', '٦',
+    '٧'
+  ],
+  expectedBadges: [
+    '١', '٢', '٣',
+    '٤', '٥', '٦',
+    '٧'
+  ],
+  proof: true
+}
+PORTRAIT {
+  page: 2,
+  label: 'الصفحة ٢',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 36,
+  map: true,
+  badges: [ '١', '٢', '٣', '٤', '٥' ],
+  expectedBadges: [ '١', '٢', '٣', '٤', '٥' ],
+  proof: true
+}
+PORTRAIT {
+  page: 13,
+  label: 'الصفحة ١٣',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 115,
+  map: true,
+  badges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  expectedBadges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  proof: true
+}
+PORTRAIT {
+  page: 604,
+  label: 'الصفحة ٦٠٤',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 58,
+  map: true,
+  badges: [
+    '١', '٢', '٣', '٤',
+    '١', '٢', '٣', '٤',
+    '٥', '١', '٢', '٣',
+    '٤', '٥', '٦'
+  ],
+  expectedBadges: [
+    '١', '٢', '٣', '٤',
+    '١', '٢', '٣', '٤',
+    '٥', '١', '٢', '٣',
+    '٤', '٥', '٦'
+  ],
+  proof: true
+}
+PORTRAIT {
+  page: 13,
+  label: 'الصفحة ١٣',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 115,
+  map: true,
+  badges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  expectedBadges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  proof: true
+}
+LANDSCAPE {
+  hidden: true,
+  leaves: [ { page: '13', no: [] }, { page: '14', no: [] } ]
+}
+PORTRAIT {
+  page: 13,
+  label: 'الصفحة ١٣',
+  font: 'uthmani',
+  chosen: 'uthmani',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 115,
+  map: true,
+  badges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  expectedBadges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  proof: true
+}
+PORTRAIT {
+  page: 13,
+  label: 'الصفحة ١٣',
+  font: 'digital',
+  chosen: 'digital',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 115,
+  map: true,
+  badges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  expectedBadges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  proof: true
+}
+PORTRAIT {
+  page: 13,
+  label: 'الصفحة ١٣',
+  font: 'digital',
+  chosen: 'digital',
+  vis: 'flex',
+  inside: true,
+  overlap: false,
+  words: 115,
+  map: true,
+  badges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  expectedBadges: [ '٨٤', '٨٥', '٨٦', '٨٧', '٨٨' ],
+  proof: true
+}
+PASS P428 font default, portrait numbering, rapid change, user selection, restart and landscape
