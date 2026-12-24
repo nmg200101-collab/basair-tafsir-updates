@@ -10,7 +10,7 @@ replace={
  'modules/tilawa/p422/p371-follow-settings.js':'p371-follow-settings.js',
  'modules/tilawa/p422/p412-landscape-spread.js':'p412-landscape-spread.js',
  'modules/tilawa/p420/p414-landscape-fold.js':'p414-landscape-fold.js'}
-new=['p423-offline-naskh.css','p423-page-layout.js']
+new=['p423-offline-naskh.css','p423-page-layout.js','p423-display-tools.js']
 prefix='modules/tilawa/p423/'
 def once(s,old,new):
  assert s.count(old)==1,(old,s.count(old))
@@ -40,13 +40,14 @@ with zipfile.ZipFile(APK) as z:
   path=prefix+fn;content=(SRC/fn).read_bytes();assert path not in files
   files[path]=content;assets.insert(ix,{'path':path,'kind':fn.rsplit('.',1)[1],'size':len(content),'sha256':h(content)});ix+=1;changes.append([None,path,h(content)])
  m['sequence']=283;m['module']['version']=400
- assert len(assets)==len(files)==92 and sum(map(len,files.values()))<32*1024*1024
+ assert len(assets)==len(files)==93 and sum(map(len,files.values()))<32*1024*1024
  data='window.__BASAIR_FACTORY_247__='+json.dumps({a['path']:base64.b64encode(files[a['path']]).decode() for a in assets},separators=(',',':'))+';'
  core=D/'core';core.mkdir(exist_ok=True)
  (core/'index.html').write_bytes(z.read(root+'index.html'))
- for patch in ['core-v715-to-v716-audio.patch','core-v715-to-v716-layout.patch']:
+ (core/'tilawa-arkani-nav-header-final-lock-b255.js').write_bytes(z.read(root+'tilawa-arkani-nav-header-final-lock-b255.js'))
+ for patch in ['core-v715-to-v716-audio.patch','core-v715-to-v716-layout.patch','core-v715-to-v716-kufi.patch','core-v715-to-v716-moving-layout.patch']:
   subprocess.run(['patch','--batch','--forward','-p1','-i',str(SRC/patch)],cwd=core,check=True)
- mods={root+'index.html':(core/'index.html').read_bytes(),root+'p121/factory-seq238-data.js':data.encode()}
+ mods={root+'tilawa-arkani-nav-header-final-lock-b255.js':(core/'tilawa-arkani-nav-header-final-lock-b255.js').read_bytes(),root+'index.html':(core/'index.html').read_bytes(),root+'p121/factory-seq238-data.js':data.encode()}
  up=once(up,'APP_VERSION = 715;','APP_VERSION = 716;');up,n=re.subn(r'  var FACTORY=\{[^\n]+\};','  var FACTORY='+json.dumps(m,separators=(',',':'))+';',up);assert n==1
  mods[root+'p121/universal-updates.js']=up.encode()
  home=once(z.read(root+'home-ux-v2.js').decode(),"VERSION='1.0.0-v715',BUILD=715","VERSION='1.0.0-v716',BUILD=716")

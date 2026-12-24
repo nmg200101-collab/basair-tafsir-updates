@@ -1,0 +1,56 @@
+{
+  "status": "unsigned-local-QA-only",
+  "sha256": "d3e561c75573bb425c54671674b54665b74ae09c1956071ec28581c0aa254b64",
+  "base": "V715",
+  "base_sha256": "727915cd8401a20431017f644d1bcdb1a4178a9cf1ac4d9bdd226537dae23b5b",
+  "version": 716,
+  "sequence": 283,
+  "module_version": 400,
+  "modulesChanged": [
+    [
+      "modules/tilawa/p422/p371-audio-page-time.js",
+      "modules/tilawa/p423/p371-audio-page-time.js",
+      "2e366244456f9f829ed6d62d768d940ca09f3b0cd343527f0995a53bd3ff295f"
+    ],
+    [
+      "modules/tilawa/p422/p371-follow-settings.js",
+      "modules/tilawa/p423/p371-follow-settings.js",
+      "f6d0921bc2aea5215d791cd91acc18af6a27ee790bb13e43e3c4932936af562b"
+    ],
+    [
+      "modules/tilawa/p422/p412-landscape-spread.js",
+      "modules/tilawa/p423/p412-landscape-spread.js",
+      "726dec838bb66803af8e3bcc4ee77f90bfbe7b37011929697d6625366b4cade4"
+    ],
+    [
+      "modules/tilawa/p420/p414-landscape-fold.js",
+      "modules/tilawa/p423/p414-landscape-fold.js",
+      "3b59be11cc731a0d69f53945f36d0e397baf6c2be0e48c142a0e8b2bfa9cfe77"
+    ],
+    [
+      null,
+      "modules/tilawa/p423/p423-offline-naskh.css",
+      "079f6fce167473aada501dd7262d58c302199c10b010afa41e9bec3dc670f978"
+    ],
+    [
+      null,
+      "modules/tilawa/p423/p423-page-layout.js",
+      "50681fd008257b13f64ce7fa2ad16bd14413398b5488693f3d8e41f1172fdcca"
+    ],
+    [
+      null,
+      "modules/tilawa/p423/p423-display-tools.js",
+      "2518aff7abc99dffbc6723ce11e9a3863e25e37fc0cb1e4b22c9a280cfb333ed"
+    ]
+  ],
+  "coreChanged": [
+    "AndroidManifest.xml",
+    "assets/www/home-ux-v2.js",
+    "assets/www/index.html",
+    "assets/www/p121/factory-seq238-data.js",
+    "assets/www/p121/universal-updates.js",
+    "assets/www/tilawa-arkani-nav-header-final-lock-b255.js"
+  ],
+  "assetCount": 93,
+  "mapAssetsUnchanged": true
+}

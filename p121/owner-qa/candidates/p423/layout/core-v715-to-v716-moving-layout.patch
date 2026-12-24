@@ -1,0 +1,10 @@
+--- a/tilawa-arkani-nav-header-final-lock-b255.js
++++ b/tilawa-arkani-nav-header-final-lock-b255.js
+@@ -948,6 +948,7 @@
+     var nativeFit=false,bx=b345ExactBridge();
+     if(bx&&typeof bx.fit==='function')try{nativeFit=!!bx.fit(card)}catch(e){}
+     if(nativeFit){card.setAttribute('data-b345-typography','B327-native');return true;}
++    if(w.__BASAIR_P423_PAGE_LAYOUT__&&d.body.matches('.reader-active.stableDigital:not(.h25-hifz,.h90-review,.h100-teacher)')&&w.b327Is100?.()!==false&&card.querySelector('.b327UnicodeLine'))return false;
+     /* The B327 fitter may return false after constructing valid rows (e.g.
+        WebView subpixel validation). Keep its native font and distribution.
+        Correct only width overflow inside this exact page, never change page

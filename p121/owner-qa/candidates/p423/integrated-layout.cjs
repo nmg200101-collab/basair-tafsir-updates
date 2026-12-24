@@ -1,0 +1,36 @@
+const {chromium}=require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js');
+const fs=require('fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+const root='/workspace/shared/p423-integrated',fixture='/workspace/scratch/86497fd55a7f',web=root+'/web-root/assets/www';
+(async()=>{const b=await chromium.launch({executablePath:fixture+'/p356/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox','--allow-file-access-from-files','--allow-universal-access-from-files']});
+try{const c=await b.newContext({viewport:{width:369,height:730},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
+await c.route('https://**/*',async r=>{const n=r.request().url().match(/\/hafs-wasat\/(\d+)\.jpg$/)?.[1];if(n)for(const p of [fixture+'/p356/'+n+'.jpg',fixture+'/p369/pages/'+n+'.jpg'])if(fs.existsSync(p))return r.fulfill({path:p,headers:{'access-control-allow-origin':'*'}});return r.abort()});
+const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+await p.goto(pathToFileURL(web+'/index.html').href,{waitUntil:'commit'});await p.waitForFunction(()=>window.BasairUniversalOTA&&window.__BASAIR_FACTORY_START__);await p.evaluate(()=>window.__BASAIR_FACTORY_START__);
+await p.waitForFunction(()=>window.__BASAIR_P423_PAGE_LAYOUT__&&window.__BASAIR_P412_SPREAD__&&BasairUniversalOTA.status().some(x=>x.message.includes('تم اعتماد التحديث الشامل بنجاح')),null,{timeout:35000});assert.equal(await p.evaluate(()=>BasairUniversalOTA.baseVersion),716);
+await p.evaluate(async()=>{for(let n of [3,4,5,6])try{await basairPack.downloadPage(n)}catch{};__BASAIR_TILAWA_STEP132__.enter();openPage(9)});
+await p.waitForFunction(()=>+document.getElementById('readerPageInput')?.value===9);
+const tap=s=>p.locator(s).filter({visible:true}).first().tap({timeout:15000});
+const font=async k=>{await p.evaluate(()=>__BASAIR_RC20__.open());await tap('#p423DisplayFonts');await tap('#v181FontPrimary [data-v181font="'+k+'"]');await p.evaluate(()=>__BASAIR_RC20__.close());await p.waitForFunction(k=>{const h=document.querySelector('#stableDigitalHost[data-b327-page="9"][data-p423-layout="pass"]'),expected={uthmani:'BasairUthmanicHafs',digital:'Noto Naskh Arabic',amiri:'Amiri',ruqaa:'Aref Ruqaa',kufi:'Noto Kufi Arabic'};return localStorage.getItem('stableFont')===k&&h&&getComputedStyle(h.querySelector('.quranWord')).fontFamily.includes(expected[k])},k,{timeout:15000}).catch(async e=>{console.log('FONT DIAG',await p.evaluate(()=>{const h=document.getElementById('stableDigitalHost');return{key:localStorage.getItem('stableFont'),root:getComputedStyle(document.documentElement).getPropertyValue('--stable-font'),class:h.className,state:h.dataset.b328State,mark:h.dataset.p423Layout,p423Font:h.dataset.p423FontKey,fit:h.dataset.b327Fit,wordFamily:getComputedStyle(h.querySelector('.quranWord')).fontFamily,style:h.querySelector('.quranWord').getAttribute('style'),proof:__BASAIR_P423_PAGE_LAYOUT__.proof(h),body:document.body.className}}));throw e});await p.evaluate(()=>document.fonts.ready)};
+await p.evaluate(()=>__BASAIR_RC20__.open());await tap('#p423DisplayFonts');
+const fsui=await p.locator('#v181FontPrimary [data-v181font]').evaluateAll(ns=>ns.filter(n=>n.getClientRects().length&&getComputedStyle(n).display!=='none').map(n=>n.dataset.v181font).filter(k=>k!=='original'));
+await p.evaluate(()=>__BASAIR_RC20__.close());console.log('VISIBLE FONT OPTIONS',fsui);assert.ok(fsui.includes('digital')&&fsui.includes('uthmani'));
+const cd=await c.newCDPSession(p);await cd.send('DOM.enable');await cd.send('CSS.enable');
+for(const k of (process.env.ONLY_FONTS||'').split(',').filter(Boolean).length?(process.env.ONLY_FONTS).split(','):[...new Set(fsui)]){
+ await font(k);const x=await p.evaluate(()=>{const h=document.getElementById('stableDigitalHost');return {page:+h.dataset.b327Page,fit:__BASAIR_P423_PAGE_LAYOUT__.proof(h),family:getComputedStyle(h.querySelector('.quranWord')).fontFamily,font:h.dataset.b327FontSize}});
+ const {root:doc}=await cd.send('DOM.getDocument');const {nodeId}=await cd.send('DOM.querySelector',{nodeId:doc.nodeId,selector:'#stableDigitalHost .quranWord'});const actual=(await cd.send('CSS.getPlatformFontsForNode',{nodeId})).fonts;
+ console.log('PORTRAIT',k,JSON.stringify({x,actual}));assert.ok(x.fit.ok&&x.page===9&&actual.length>0);
+}
+await font('digital');await p.screenshot({path:root+'/portrait-9.png'});
+await p.evaluate(()=>__BASAIR_RC20__.open());await p.evaluate(()=>document.getElementById('p412LandscapeToggle').click());await p.setViewportSize({width:698,height:348});
+await p.waitForFunction(()=>__BASAIR_P412_SPREAD__.status().visible&&__BASAIR_P412_SPREAD__.status().shown===9,null,{timeout:20000});
+await p.waitForFunction(()=>[...document.querySelectorAll('#basairP412Spread .p412-digital')].length===2&&[...document.querySelectorAll('#basairP412Spread .p412-digital')].every(n=>n.dataset.p423Layout==='pass'),null,{timeout:15000});
+const spread=()=>p.evaluate(()=>[...document.querySelectorAll('#basairP412Spread .p412-spread>.p412-leaf')].map(n=>({page:+n.dataset.page,ratio:n.clientWidth/n.clientHeight,proof:__BASAIR_P423_PAGE_LAYOUT__.proof(n.querySelector('.p412-digital')),words:n.querySelectorAll('.quranWord').length,marks:n.querySelectorAll('.ayahMedallion').length})));
+let q=await spread();console.log('LANDSCAPE 9/10',JSON.stringify(q));assert.deepEqual(q.map(x=>x.page),[9,10]);assert.ok(q.every(x=>x.proof.ok&&Math.abs(x.ratio-807/1205)<.02));await p.screenshot({path:root+'/landscape-9-10.png'});
+await tap('#p412Next');await p.waitForFunction(()=>__BASAIR_P412_SPREAD__.status().shown===11);await tap('#p412Prev');await p.waitForFunction(()=>__BASAIR_P412_SPREAD__.status().shown===9);assert.ok((await spread()).every(x=>x.proof.ok));console.log('PAIR BUTTONS PASS');
+await tap('#p412Close');await p.setViewportSize({width:369,height:730});await p.waitForFunction(()=>!__BASAIR_P412_SPREAD__.status().enabled);
+await p.evaluate(()=>openPage(9));await p.waitForFunction(()=>document.querySelector('#stableDigitalHost[data-b327-page="9"][data-p423-layout="pass"]'));
+await tap('#dockSequence');await p.locator('#sequenceSpeedV10').selectOption('0.25');await tap('#sequenceSilentV10,#sequenceSilentV178');
+await p.waitForFunction(()=>document.querySelector('#b345NormalStack .b345ExactPage[data-b345-page="9"][data-b345-ready="1"]')&&document.querySelector('#b345NormalStack .b345ExactPage[data-b345-page="10"][data-b345-ready="1"]'),null,{timeout:35000});
+const moving=await p.evaluate(()=>[...document.querySelectorAll('#b345NormalStack .b345ExactPage[data-b345-ready="1"]')].slice(0,2).map(h=>({page:+h.dataset.b345Page,proof:__BASAIR_P423_PAGE_LAYOUT__.proof(h),typography:h.dataset.b345Typography,transforms:[...h.querySelectorAll('.b327UnicodeLine')].map(n=>n.style.transform).filter(x=>x&&x!=='none')})));
+console.log('FOLLOW DIGITAL',JSON.stringify(moving));assert.deepEqual(moving.map(x=>x.page),[9,10]);assert.ok(moving.every(x=>x.proof.ok&&x.transforms.length===0));await p.evaluate(()=>__BASAIR_B345_SEQUENCE__.stop('qa-stop'));console.log('PASS V716 integrated digital fonts, exact spread and moving-page geometry');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

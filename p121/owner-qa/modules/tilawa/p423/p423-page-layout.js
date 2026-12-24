@@ -13,6 +13,12 @@ const cap=(v,l,h)=>Math.max(l,Math.min(h,v));
 const rowsOf=h=>Array.from(h.querySelectorAll(':scope>.exactLine'));
 const textOf=r=>r.querySelector(':scope>.b327UnicodeLine');
 const attrs=(h,ok,meta={})=>{h.setAttribute(marker,ok?'pass':'fail');h.setAttribute('data-b327-fit',ok?'pass':'fail');if(meta.size>0)h.setAttribute('data-b327-font-size',meta.size.toFixed(3));if(meta.rows)h.setAttribute('data-b327-line-count',String(meta.rows));if(meta.minFill!=null)h.setAttribute('data-b327-min-fill',meta.minFill.toFixed(3));};
+// Selected storage is the existing canonical RC19 preference. Legacy
+// root --stable-font writers can transiently restore Uthmani when Kufi
+// routes through digital; never infer the selection from those writes.
+function selectedKey(){try{return localStorage.getItem('stableFont')||'uthmani'}catch(_){return 'uthmani'}}
+const families={uthmani:"'BasairUthmanicHafs','Traditional Arabic','Noto Naskh Arabic',serif",digital:"'Noto Naskh Arabic','Noto Sans Arabic','Arial',sans-serif",amiri:"'Amiri Quran','Amiri','Traditional Arabic',serif",ruqaa:"'Aref Ruqaa','Ruqaa','Arabic Typesetting','Traditional Arabic',cursive",kufi:"'Noto Kufi Arabic','Noto Sans Arabic',Tahoma,Arial,sans-serif",traditional:"'Traditional Arabic','Noto Naskh Arabic','Amiri',serif",hifz:"'Noto Naskh Arabic','Amiri Quran','Traditional Arabic',serif"};
+function chosenFamily(){return families[selectedKey()]||getStyle(d.documentElement).getPropertyValue('--stable-font').trim()}
 const profile=p=>({lh:cap(number(p?.lh,1.15),1.06,1.35),minGap:cap(number(p?.minGap,.13),.09,.25),maxGap:cap(number(p?.maxGap,.45),.25,.62)});
 const glyphs=r=>Array.from(r.querySelectorAll('.quranWord,.ayahMedallion'));
 function inkBox(n){
@@ -77,7 +83,8 @@ function fit(host,p,opts={}){
  }
  const exemplar=host.querySelector('.quranWord');
  if(exemplar){
-   const offered=getStyle(exemplar).fontFamily,parts=offered.split(',').map(x=>x.trim()).filter(Boolean),generic=/^(serif|sans-serif|cursive|system-ui|monospace|fantasy)$/i;
+   const selectedFamily=chosenFamily();
+   const offered=selectedFamily||getStyle(exemplar).fontFamily,parts=offered.split(',').map(x=>x.trim()).filter(Boolean),generic=/^(serif|sans-serif|cursive|system-ui|monospace|fantasy)$/i;
    if(!parts.some(x=>x.replace(/['"]/g,'').toLowerCase()==='noto naskh arabic')){
     const selected=parts.findIndex(x=>generic.test(x));parts.splice(selected<0?parts.length:selected,0,'"Noto Naskh Arabic"');
    }
@@ -125,8 +132,66 @@ function fit(host,p,opts={}){
  for(const n of regular)put(n,'font-size',best.toFixed(3)+'px');
  for(const n of badges)put(n,'font-size',(best*.67).toFixed(3)+'px');
  attrs(host,q.ok,{size:best,rows:rows.length,minFill:q.minFill});
- if(q.ok){host.setAttribute('data-p423-surface',portrait?'portrait':'landscape');host.setAttribute('data-p423-words',String(q.words));host.setAttribute('data-p423-badges',String(q.badges));}
+ if(q.ok){host.setAttribute('data-p423-surface',portrait?'portrait':'landscape');try{host.setAttribute('data-p423-font-key',localStorage.getItem('stableFont')||'uthmani')}catch(_){}host.setAttribute('data-p423-words',String(q.words));host.setAttribute('data-p423-badges',String(q.badges));}
  return q.ok;
 }
-w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P423.2',ratio,fit,proof});
+// Older P340/P342 and R86 wrappers could independently re-scale a
+// moving line after a valid static fit. Claim only the existing exact
+// 100% digital reader surfaces, never Hifz, teacher, raster or zoom.
+const bridge=w.__BASAIR_B327_LAYOUT_BRIDGE__,originalFit=w.b327FitAndJustify;
+const eligible=h=>h?.matches('#stableDigitalHost.b327ExactDigital,#b345NormalStack > .b345ExactPage:not(.r33PrintShell)')&&
+ d.body?.classList.contains('stableDigital')&&!d.body.matches('.h25-hifz,.h90-review,.h100-teacher')&&w.b327Is100?.()!==false&&!!h.querySelector('.b327UnicodeLine');
+const moving=h=>h?.matches('#b345NormalStack > .b345ExactPage:not(.r33PrintShell)');
+const run=h=>fit(h,w.b327Profile?.(),{surface:'portrait'});
+if(typeof originalFit==='function')w.b327FitAndJustify=function(h){return eligible(h)?run(h):originalFit.apply(this,arguments)};
+if(bridge&&typeof bridge.fit==='function'){
+ const oldFit=bridge.fit,oldBind=bridge.bind;
+ bridge.fit=function(h){return eligible(h)?run(h):oldFit.apply(this,arguments)};
+ if(typeof oldBind==='function')bridge.bind=function(h){
+  const result=oldBind.apply(this,arguments);
+  // First committed clone inherits already-proven literal row metrics.
+  // Never resize it if the clone geometry is identical. If legacy bind
+  // changed anything or its geometry differs, refit before it is visible.
+  if(eligible(h)&&moving(h)&&!h.hasAttribute('data-b345-ready')){
+   const scaled=[...h.querySelectorAll('.b327UnicodeLine')].some(n=>n.style.transform&&n.style.transform!=='none');
+   if(scaled||!proof(h).ok)run(h);
+   else{h.setAttribute(marker,'pass');h.setAttribute('data-p423-surface','portrait');}
+  }
+  return result;
+ };
+}
+function selectKufi(){
+ if(w.b327Is100?.()===false||typeof w.b327RenderDigital!=='function'||d.body?.matches('.h25-hifz,.h90-review,.h100-teacher')||w.__BASAIR_B345_SEQUENCE__?.state?.running)return false;
+ const page=Number(w.currentPage)||Number(d.getElementById('readerPageInput')?.value);
+ if(!Number.isInteger(page)||page<1||page>604)return false;
+ try{
+  localStorage.setItem('stableFont','kufi');d.body.classList.add('stableDigital');d.body.setAttribute('data-rc19-font','kufi');
+  d.documentElement.style.setProperty('--stable-font',families.kufi);
+  w.b327RenderDigital(page,{surah:w.selectedSurah,ayah:w.selectedTilawaAyah});
+  w.v181SyncFontButtons?.();for(const b of d.querySelectorAll('[data-stfont],[data-final-font]'))b.classList.toggle('on',(b.dataset.stfont||b.dataset.finalFont)==='kufi');
+  return true;
+ }catch(_){return false;}
+}
+w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P423.6',ratio,fit,proof,selectKufi});
+ // RC19's Kufi branch can change the root family on the already committed
+ // page without replacing its inline measured spans. Refit only on an actual
+ // font-family change; never poll or restart the reader/follow controller.
+ let familyKey=selectedKey()+'|'+chosenFamily(),generation=0;
+ function refitCurrent(){
+  const token=++generation;
+  w.requestAnimationFrame(()=>w.requestAnimationFrame(()=>{
+   if(token!==generation)return;
+   const h=d.getElementById('stableDigitalHost');
+   if(!w.__BASAIR_B345_SEQUENCE__?.state?.running&&eligible(h)&&h.dataset.b328State==='ready'&&h.getBoundingClientRect().width>30&&
+      Number(h.dataset.b327Page)===Number(d.getElementById('readerPageInput')?.value||w.currentPage))run(h);
+  }));
+ }
+ function refreshSelection(){
+  const next=selectedKey()+'|'+chosenFamily();
+  if(next!==familyKey){familyKey=next;refitCurrent();}
+ }
+ new MutationObserver(refreshSelection).observe(d.documentElement,{attributes:true,attributeFilter:['style']});
+ if(d.body)new MutationObserver(refreshSelection).observe(d.body,{attributes:true,attributeFilter:['data-rc19-font']});
+ d.addEventListener('click',e=>{if(e.target?.closest?.('[data-v181font],[data-stfont],[data-final-font]'))queueMicrotask(refreshSelection)},true);
+ d.fonts?.addEventListener?.('loadingdone',refitCurrent);
 })(window,document);
