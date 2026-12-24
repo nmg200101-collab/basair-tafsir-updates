@@ -43,7 +43,7 @@
   const naturalMs=plan?.natural>0?Math.round(plan.natural*1000):q?.natural>0?Math.round(q.natural*1000):null;
   const needed=naturalMs>0?naturalMs/wantedMs():null;
   return {time:Date.now(),mode,transport:route||(audible?'unowned-reader-audio':'none'),
-   legacyMode:String(w.sequenceMode||'').slice(0,36),legacyPlaying:!!w.playing,b345Running:!!state()?.running,
+   legacyMode:String(w.__BASAIR_R106_AUDIO_QA__?.state?.()?.engine||w.sequenceMode||'').slice(0,36),legacyPlaying:!!w.__BASAIR_R106_AUDIO_QA__?.state?.()?.running,b345Running:!!state()?.running,
    media:a?.id||null,page:Number(s?.page)||selectedPage(),audioPage:Number(s?.audioPage)||null,
    ayah:Number(s?.exactAyah)||null,surah:Number(s?.exactAyahSurah)||null,special:s?.specialReciter||null,
    reciter:readerKey(),source:sourceLabel(a,s),controls:selectedControls(),requestedMs:wantedMs(),
@@ -87,8 +87,8 @@
   // navigation flows. Recognize only its authored whole-page transport;
   // never retime unrelated Hifz, selected-verse, teacher or player audio.
   const a=E('tilawaAudio'),old=w.__BASAIR_R106_AUDIO_QA__?.state?.(),p=Number(old?.audioPage);
-  if(w.playing===true&&w.sequenceMode==='audioPage'&&old?.engine==='audioPage'&&isPage(p)){
-   return {el:a,s:{running:true,mode:'audio',page:p,audioPage:p,generation:old.session,
+  if(old?.running===true&&old.engine==='audioPage'&&isPage(p)&&d.body?.classList.contains('reader-active')&&!d.body.matches('.h25-hifz,.h90-review,.h100-teacher')){
+   return {el:a,s:{running:true,mode:'audio',page:p,audioPage:p,generation:old.audioSession,
     paused:!!a?.paused,progress:a?.duration>0?Number(a.currentTime)/a.duration:0},route:'legacy-page'};
   }
   // A player audible in the reader without a recognized follow owner is
