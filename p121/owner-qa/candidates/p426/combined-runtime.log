@@ -1,0 +1,67 @@
+LIVE OTA285 original RSA/Ed25519 +95 asset bytes verified, no trust changes
+LIVE BASE ACTIVE { seq: 285, version: 402, assets: 95, trial: null }
+FINAL 8 SIGNED ASSET BYTES MATCH
+P426 CANDIDATE ACTIVE { seq: 285, version: 402, assets: 95, trial: null }
+ACTUAL SERAJ IMPORT VERIFIED
+MEANING SAFE {"page":86,"zoom":1.15,"viewportTag":"guard-font","q":{"i":11,"s":4,"a":46,"pos":3,"word":"هَادُوا۟","visible":true,"match":true},"pane":129.1875,"book":448.78125,"leaves":[[85,true,197.40625,336],[86,true,197.40625,336]],"pan":[[0,25],[0,25]],"persist":"1.15","pack":true}
+DELIBERATE ZOOM AFTER PANE CLOSE GUARD PASS [ 0, 25 ] [ 0, 59 ]
+DELIBERATE NAV AFTER PANE CLOSE GUARD PASS {
+  enabled: true,
+  visible: true,
+  shown: 87,
+  pending: '',
+  queued: 0,
+  edition: 'digital:amiri',
+  fit: {
+    ok: true,
+    width: 581,
+    height: 336,
+    zoom: 1,
+    leaves: [ [Object], [Object] ]
+  },
+  zoom: 1,
+  inspectionFit: false,
+  effectiveZoom: 1,
+  gestureActive: false,
+  pinching: false,
+  pinchCommits: 0,
+  panMoves: 0,
+  anchor: {
+    target: [ 340, 170 ],
+    error: [ 0, 0.36834309335171156 ],
+    scroll: [ 0, 25 ],
+    range: [ 0, 50 ]
+  },
+  pan: [ 0, 0 ],
+  warm: [
+    { key: '89|digital:amiri', ready: true },
+    { key: '85|digital:amiri', ready: true }
+  ],
+  retryAt: 0,
+  performance: {
+    firstReadyMs: 383,
+    lastReadyMs: 840,
+    lastReadyPage: 87,
+    lastReadyWarm: true,
+    fitRuns: 36,
+    fitReuses: 18
+  }
+}
+FROZEN FONT ORIENTATION PASS {
+  visible: false,
+  active: false,
+  target: 'portrait',
+  page: 87,
+  kind: null,
+  starts: 2,
+  completed: 2,
+  repairs: 1,
+  renders: 0,
+  captured: 2,
+  neutral: 0,
+  aborted: 0,
+  failed: 0,
+  lastReason: 'ready',
+  lastElapsed: 1725
+}
+PASS P426 FINAL RESTORE GUARD
