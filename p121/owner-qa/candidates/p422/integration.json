@@ -1,0 +1,20 @@
+{
+  "module": {
+    "modules/tilawa/p421/p371-audio-page-time.js": [
+      "modules/tilawa/p422/p371-audio-page-time.js",
+      "p422/source/p371-audio-page-time.js"
+    ],
+    "modules/tilawa/p420/p371-follow-settings.js": [
+      "modules/tilawa/p422/p371-follow-settings.js",
+      "p422/source/p371-follow-settings.js"
+    ],
+    "modules/tilawa/p420/p412-landscape-spread.js": [
+      "modules/tilawa/p422/p412-landscape-spread.js",
+      "p422/source/p412-landscape-spread.js"
+    ]
+  },
+  "core": {
+    "index.html": "p422/source/index.html",
+    "tilawa-r106-controls.js": "p422/source/tilawa-r106-controls.js"
+  }
+}
