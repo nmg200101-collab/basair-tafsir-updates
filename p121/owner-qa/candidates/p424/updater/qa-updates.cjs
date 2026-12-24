@@ -52,8 +52,11 @@ async function run(){
   assert.equal(check.newer,false);assert.equal(check.sequence,283);assert.equal(check.version,717);assert(check.modules.some(m=>m.id==='tilawa'&&m.version===400));
   console.log('ORIGINAL RSA+ED283 accepted, already installed and no duplicate download',check);
   await settleTrial(p);
-  await p.evaluate(()=>{document.querySelector('#bqMoreCenter [data-bq-page="updates"]').click()});
+  await p.locator('[data-bq="more"]').filter({visible:true}).first().tap();
+  await p.waitForSelector('#bqMoreCenter:not([hidden])');
+  await p.locator('#bqMoreCenter [data-bq-page="updates"]').tap();
   await p.waitForSelector('#basairUniversalP121Dialog:not([hidden])');
+  assert(await p.evaluate(()=>document.getElementById('bqMoreCenter').hidden));
   assert.equal(await p.locator('#basairUniversalP121Dialog').count(),1);
   assert.equal(await p.locator('#bqMoreCenter > [data-basair-p121-button]').count(),0);
   assert(await p.evaluate(()=>document.querySelector('#p92MenuButton')?.hidden===true));
@@ -63,7 +66,7 @@ async function run(){
   await p.waitForFunction(()=>document.querySelector('#buP121Status').textContent.includes('لا توجد تحديثات أحدث'));
   await p.screenshot({path:work+'/updates-original.png'});
   console.log('REAL MORE CARD → universal center, no legacy duplicate, check reports current');
-  await ctx.close();}
+  await ctx.close();if(process.env.ONLY_ORIGINAL)return;}
   // Test-only signed multi-section candidate; replace ONLY public keys in this
   // isolated harness. Official signing keys are not read or used.
   fixture=true; const tilawa={...liveBody.modules.find(m=>m.id==='tilawa'),version:401};

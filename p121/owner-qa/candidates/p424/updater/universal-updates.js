@@ -339,8 +339,12 @@
       report('تعذر تشغيل التحديث؛ سيُعاد الإصدار السابق عند فتح التطبيق: '+err.message);
     }
   }
+  function rollbackAllowed(state){
+    return !!state.previous&&Object.keys(state.previous).length>0&&
+      (state.previous[FACTORY.module.id]?.version||0)>=FACTORY.module.version;
+  }
   async function rollback(module){
-    var s=await readState();if(!s.previous)throw Error('لا توجد نسخة سابقة');
+    var s=await readState();if(!rollbackAllowed(s))throw Error('لا توجد نسخة تحديث سابقة متوافقة مع إصدار التطبيق المضمّن');
     if(module){if(!MODULES.includes(module))throw Error('قسم غير معروف');if(s.previous[module])s.active[module]=s.previous[module];else delete s.active[module];}
     else s.active=s.previous;
     s.previous=null;s.trial=null;await writeState(s);report('تمت استعادة النسخة السابقة. أعِد فتح التطبيق.');
@@ -511,7 +515,7 @@
       else if(installPromise){ui.apply.textContent='جارٍ تجهيز الملفات…';ui.apply.disabled=true;}
       else if(pendingNotice?.newer){ui.apply.textContent='تنزيل التحديث';ui.apply.disabled=false;}
       else{ui.apply.textContent='فحص التحديثات';ui.apply.disabled=false;}
-      var rb=document.getElementById('buP121Rollback');if(rb)rb.disabled=!state.previous||!!installPromise;
+      var rb=document.getElementById('buP121Rollback');if(rb)rb.disabled=!rollbackAllowed(state)||!!installPromise;
     }).catch(function(){});
   }
   function display(){
@@ -546,7 +550,7 @@
     var legacy=document.getElementById('p92MenuButton');if(legacy)legacy.hidden=true;
     var root=document.getElementById('bqP26Menu');
     if(root&&!root.querySelector('[data-basair-p121-button]')){
-      var b=document.createElement('button');b.dataset.basairP121Button='1';b.type='button';b.textContent='التحديثات الشاملة';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();display();});root.appendChild(b);
+      var b=document.createElement('button');b.dataset.basairP121Button='1';b.type='button';b.textContent='التحديثات الشاملة';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();root.hidden=true;display();});root.appendChild(b);
     }
     // The existing More grid card now opens the same center. Never append
     // a second unstyled button next to the section outside its dialog.

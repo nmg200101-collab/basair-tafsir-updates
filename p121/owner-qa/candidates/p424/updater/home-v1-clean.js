@@ -153,7 +153,7 @@ function startHold(e){
  longPressTimer=setTimeout(()=>{if(!longPressTarget)return;const target=longPressTarget.getAttribute('data-bq');longPressHandled={key:target,time:Date.now()};showChoices(target);cancelHold();},520);
 }
 function moveHold(e){if(!longPressStart)return;if(Math.abs(e.clientX-longPressStart.x)>12||Math.abs(e.clientY-longPressStart.y)>12)cancelHold();}
-function onAction(e){let page=e.target.closest('[data-bq-page]');if(page){if(page.dataset.bqPage==='updates'&&window.BasairUniversalOTA?.open){window.BasairUniversalOTA.open();return;}openMore(page.dataset.bqPage);return;}let b=e.target.closest('[data-bq-layout],[data-bq-light],[data-bq]');if(!b)return;let layout=b.getAttribute('data-bq-layout'),light=b.getAttribute('data-bq-light'),key=b.getAttribute('data-bq');
+function onAction(e){let page=e.target.closest('[data-bq-page]');if(page){if(page.dataset.bqPage==='updates'&&window.BasairUniversalOTA?.open){closeOverlayHistory(()=>window.BasairUniversalOTA.open());return;}openMore(page.dataset.bqPage);return;}let b=e.target.closest('[data-bq-layout],[data-bq-light],[data-bq]');if(!b)return;let layout=b.getAttribute('data-bq-layout'),light=b.getAttribute('data-bq-light'),key=b.getAttribute('data-bq');
 if(layout){state.layout=layout;save();refresh();sheet.hidden=true;fitViewport();return}
 if(light){state.light=light;save();refresh();return}
 if(!key)return;
@@ -167,7 +167,7 @@ else if(key==='close'){if(!morePanel.hidden||!noticePanel.hidden){closeOverlayHi
 else if(key==='task-follow'){followRealTask()}
 else if(key==='setup-hifz'){plan.hidden=true;if(!route('hifz'))announce('يتعذر فتح قسم الحفظ حاليًا')}
 else if(key==='notices'){showNoticesPanel()}
- else if(key==='updates-open'||key==='updates-check'){const r=window.BasairUniversalOTA;if(r&&typeof r.open==='function')r.open();else announce('مركز التحديثات غير جاهز بعد');}
+ else if(key==='updates-open'||key==='updates-check'){const r=window.BasairUniversalOTA;if(r&&typeof r.open==='function')closeOverlayHistory(()=>r.open());else announce('مركز التحديثات غير جاهز بعد');}
  else if(key==='background-reset'){uiPrefs.background='classic';customBackground='';try{localStorage.removeItem(USER_BG_KEY)}catch(_e){}savePrefs();applyFont();syncMoreControls();announce('تمت استعادة الخلفية الافتراضية')}
 else if(key==='more'){openMore('main')}
 else if(key==='toggle-theme'){closeOverlayHistory(()=>{let t=root.querySelector('[data-bq="theme"]');if(t)t.click()})}
