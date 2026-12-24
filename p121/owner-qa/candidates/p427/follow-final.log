@@ -1,0 +1,163 @@
+LIVE OTA286 original RSA/Ed25519 +95 asset bytes verified, no trust changes
+QA candidate only replaces one verified asset modules/tilawa/p427/p371-follow-settings.js 5ddd36fdd92d45e27c1f0cd8bed994daa1eb7383b3821488e3c3f798e32ecf15
+LIVE BASE ACTIVE { seq: 286, version: 403, assets: 95, trial: null }
+LAYOUT portrait-audio-settings {"viewport":[364,768],"panel":[6,8,358,762,352,754],"scroll":{"rect":[17,127,347,753,330,626],"height":626,"content":664,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[185,75,347,123,162,48],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[17,75,179,123,162,48],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+LAYOUT portrait-silent-settings {"viewport":[364,768],"panel":[6,325.265625,358,762,352,436.734375],"scroll":{"rect":[17,444.265625,347,753,330,308.734375],"height":309,"content":309,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[185,392.265625,347,440.265625,162,48],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[17,392.265625,179,440.265625,162,48],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+SILENT DIRECT {
+  starts: 1,
+  running: true,
+  mode: 'silent',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 0,
+  ready: 0,
+  selected: 181818.18181818182,
+  src: '',
+  playing: false,
+  last: 'start-silent',
+  active: false,
+  timer: {
+    mode: '5',
+    custom: 20,
+    elapsedMs: 4932,
+    active: true,
+    remainingMs: 295068,
+    last: null
+  },
+  prefs: {
+    reciter: 'alafasy',
+    speed: '0.33',
+    repeat: '1',
+    scope: 'page',
+    rate: '1'
+  }
+}
+LAYOUT portrait-custom-audio-settings {"viewport":[364,768],"panel":[6,8,358,762,352,754],"scroll":{"rect":[17,127,347,753,330,626],"height":626,"content":664,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[185,75,347,123,162,48],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[17,75,179,123,162,48],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+AUDIO DIRECT TEST FIXTURE {
+  starts: 2,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1.25,
+  time: 1.725122,
+  ready: 4,
+  selected: 181818.18181818182,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  playing: true,
+  last: 'start-audio',
+  active: false,
+  timer: {
+    mode: 'off',
+    custom: 20,
+    elapsedMs: 0,
+    active: false,
+    remainingMs: null,
+    last: null
+  },
+  prefs: {
+    reciter: 'maher',
+    speed: '0.33',
+    repeat: '2',
+    scope: 'page',
+    rate: '1.25'
+  }
+} [
+  'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3'
+]
+LAYOUT landscape-audio-settings {"viewport":[680,340],"panel":[60,8,620,334,560,326],"scroll":{"rect":[71,116,609,329,538,213],"height":213,"content":631,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[343,72,609,112,266,40],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[71,72,337,112,266,40],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+LAYOUT landscape-silent-settings {"viewport":[680,340],"panel":[60,8,620,334,560,326],"scroll":{"rect":[71,116,609,329,538,213],"height":213,"content":293,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[343,72,609,112,266,40],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[71,72,337,112,266,40],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+LANDSCAPE SILENT DIRECT {
+  starts: 3,
+  running: true,
+  mode: 'silent',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 0,
+  ready: 0,
+  selected: 181818.18181818182,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  playing: false,
+  last: 'start-silent',
+  active: false,
+  timer: {
+    mode: 'off',
+    custom: 20,
+    elapsedMs: 0,
+    active: false,
+    remainingMs: null,
+    last: null
+  },
+  prefs: {
+    reciter: 'maher',
+    speed: '0.33',
+    repeat: '2',
+    scope: 'page',
+    rate: '1.25'
+  }
+}
+LANDSCAPE ACTIVE SETTINGS NO RESTART PASS
+LANDSCAPE AUDIO DIRECT TEST FIXTURE {
+  starts: 4,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1.25,
+  time: 0.56035,
+  ready: 4,
+  selected: 181818.18181818182,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  playing: true,
+  last: 'start-audio',
+  active: false,
+  timer: {
+    mode: 'off',
+    custom: 20,
+    elapsedMs: 0,
+    active: false,
+    remainingMs: null,
+    last: null
+  },
+  prefs: {
+    reciter: 'maher',
+    speed: '0.33',
+    repeat: '2',
+    scope: 'page',
+    rate: '1.25'
+  }
+}
+LAYOUT landscape-settings-scrolled {"viewport":[680,340],"panel":[60,8,620,334,560,326],"scroll":{"rect":[71,116,609,329,538,213],"height":213,"content":631,"overflow":"auto"},"row":[{"id":"p427FollowAudioStart","mode":"audio","rect":[343,72,609,112,266,40],"disabled":false,"visible":"visible","text":"🔊مع الصوت"},{"id":"p427FollowSilentStart","mode":"silent","rect":[71,72,337,112,266,40],"disabled":false,"visible":"visible","text":"▤بدون صوت"}],"dupes":0}
+KEYBOARD 1x + SCROLL PIN PASS {
+  starts: 5,
+  running: true,
+  mode: 'audio',
+  page: 5,
+  paused: false,
+  rate: 1,
+  time: 1.007409,
+  ready: 4,
+  selected: 181818.18181818182,
+  src: 'https://www.everyayah.com/data/Maher_AlMuaiqly_64kbps/PageMp3s/Page005.mp3',
+  playing: true,
+  last: 'start-audio',
+  active: false,
+  timer: {
+    mode: 'off',
+    custom: 20,
+    elapsedMs: 0,
+    active: false,
+    remainingMs: null,
+    last: null
+  },
+  prefs: {
+    reciter: 'maher',
+    speed: '0.33',
+    repeat: '2',
+    scope: 'page',
+    rate: '1'
+  }
+}
+PASS P427 DIRECT FOLLOW portrait/landscape actual controls, fixture audio only

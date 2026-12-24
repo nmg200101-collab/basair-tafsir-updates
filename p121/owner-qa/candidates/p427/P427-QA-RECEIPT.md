@@ -11,3 +11,5 @@ Follow independent exact candidate 5 starts: portrait silent/audio, landscape si
 Integrated exact 12-asset browser runtime: direct silent started once at page5, rotated while active without duplicate start or page jump, changed settings without restart, stopped, returned portrait to same page; fit proof valid, no JS errors, orientation return 493ms. Combined log SHA256 0285beeee436cd94ad7cac58dbbc2e92136cede3cf16780a1fd416c713c20cff.
 
 No Android physical test, no real acoustic playback in this QA, no signing, no publication. Await actual acceptance/consolidated release approval. Older signed OTA286 remains live.
+
+Final actual Seraj regression passed: 4:46:3, «دانوا باليهودية.»; compact pane 145.906 CSS px, both leaf proofs true, same DOM leaves open/close, no JS errors. 206 sampled transition frames with 85 prior verified shield frames and zero wrong page. Not all timings faster; isolated page9 landscape 889 vs 880ms, page85 943 vs 850ms; preserve user experience rather than promise universal speed. Exact source 12 files unchanged; physical Android verification required. Logs captured at final QA.
