@@ -1,0 +1,255 @@
+{
+  "source": {
+    "base_version": 716,
+    "base_sha256": "c1bbbfbb0223e8945277336dee0ad7dce0484c34b696889eca7f86577d4eaf23",
+    "module": "p121/owner-qa/modules/tilawa/p424/p423-page-layout.js",
+    "sha256": "8003966c9017e0617b6211413dfe81a55c3057e678eb692dea213da093ce9b61",
+    "git_blob": "bfb749fa860629a18b8fe0bfc040b3c5826604b2",
+    "source_commit": "277e6c355e49a4010abbd346a41f95ca1b16612c"
+  },
+  "reference": {
+    "ordinary": {
+      "width": 725,
+      "height": 1234,
+      "textBox": [
+        24,
+        98,
+        677,
+        1072
+      ],
+      "aspect": 0.5875202593192869,
+      "sourceCrop": [
+        65,
+        67,
+        742,
+        1139
+      ],
+      "actualVerifiedPages": [
+        11,
+        12,
+        15,
+        16
+      ]
+    },
+    "opening": {
+      "width": 843,
+      "height": 1140,
+      "authoredRows": 8,
+      "slotsMeasuredFromArchivedOriginals": true
+    }
+  },
+  "maps": {
+    "files": 604,
+    "allByteIdenticalToV716": true,
+    "anchorRowsExactMatch": 20,
+    "wordsPerOrientation": 77429,
+    "ayahBadgesPerOrientation": 6236
+  },
+  "full": {
+    "cases": 1208,
+    "failures": 0,
+    "portrait": {
+      "sheet": [
+        361,
+        643
+      ],
+      "ordinaryPages": 602,
+      "stableCount": 556,
+      "nominal": 15.01,
+      "actualStable": 14.785,
+      "reducedCount": 46,
+      "min": 12.883
+    },
+    "landscape": {
+      "sheet": [
+        201,
+        343
+      ],
+      "ordinaryPages": 602,
+      "stableCount": 581,
+      "nominal": 8.154,
+      "actualStable": 8.032,
+      "reducedCount": 21,
+      "min": 7.179
+    }
+  },
+  "sample": {
+    "cases": 230,
+    "failures": 0,
+    "pages": [
+      1,
+      2,
+      11,
+      12,
+      15,
+      16,
+      130,
+      377,
+      460,
+      519,
+      552,
+      566,
+      567,
+      569,
+      570,
+      576,
+      577,
+      578,
+      579,
+      585,
+      591,
+      597,
+      604
+    ],
+    "fontChoices": [
+      "digital",
+      "kufi",
+      "uthmani",
+      "amiri",
+      "ruqaa"
+    ],
+    "surfaces": [
+      "portrait",
+      "landscape"
+    ]
+  },
+  "actual": {
+    "portrait": {
+      "viewport": [
+        369,
+        730
+      ],
+      "sheet": [
+        361,
+        643
+      ],
+      "pages": [
+        15,
+        16
+      ],
+      "box": [
+        11.95,
+        63.074,
+        337.099,
+        533.782
+      ],
+      "fontPx": {
+        "digital": 14.785,
+        "kufi": 12.248,
+        "amiri": 14.855,
+        "ruqaa": 14.785,
+        "uthmani": 14.855
+      },
+      "opening1_2": 11.37,
+      "firstMovingCloneAndNextPage": {
+        "pages": [
+          15,
+          16
+        ],
+        "fontPx": 14.785,
+        "proofPass": true,
+        "preloadFailures": 0,
+        "scaleTransforms": 0
+      }
+    },
+    "landscape": {
+      "viewport": [
+        820,
+        380
+      ],
+      "pages": [
+        15,
+        16,
+        17,
+        18
+      ],
+      "ratio": 0.5875166223404256,
+      "actualFontPx": 8.872,
+      "firstVisibleTurnFrames": [
+        [
+          17,
+          "725x1234",
+          "8.872",
+          "pass"
+        ],
+        [
+          18,
+          "725x1234",
+          "8.872",
+          "pass"
+        ]
+      ],
+      "rowRectFirst": [
+        7.34,
+        29.86,
+        206.22,
+        21.77
+      ],
+      "rowRectLast": [
+        7.34,
+        334.72,
+        206.22,
+        21.77
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "p424-15-16.png",
+      "dimensions": [
+        820,
+        380
+      ],
+      "sha256": "0bbc131bf488d252888637ae745f4bb344b7cfce8e12ea9e11792e460251df34",
+      "bytes": 79782,
+      "type": "actual digital landscape (candidate QA; no physical phone)"
+    },
+    {
+      "file": "p424-actual-landscape.png",
+      "dimensions": [
+        820,
+        380
+      ],
+      "sha256": "3256262a2b7695f31dbc1fa99ca2e4c19d0230c3ea6a9d42f0e65c0e7a2bca6e",
+      "bytes": 82006,
+      "type": "actual after turn to17–18"
+    },
+    {
+      "file": "reference-new-original-11.png",
+      "dimensions": [
+        725,
+        1234
+      ],
+      "sha256": "fc3f901e1c24148f19983e5027a2590759cf15eb864629bb75f5c49ae849ee5b",
+      "bytes": 756970
+    },
+    {
+      "file": "reference-new-original-12.png",
+      "dimensions": [
+        725,
+        1234
+      ],
+      "sha256": "81dd0891287e10e275594bea8f0d8407b3fbc0d213b2d6c9317dc55c8d76236f",
+      "bytes": 723717
+    },
+    {
+      "file": "reference-new-original-15.png",
+      "dimensions": [
+        725,
+        1234
+      ],
+      "sha256": "c9c7c964584ba8731b0a157ba17c5110ab7ab333121c27a3c05ef6f78fc34c57",
+      "bytes": 732031
+    },
+    {
+      "file": "reference-new-original-16.png",
+      "dimensions": [
+        725,
+        1234
+      ],
+      "sha256": "6cabd5cab765cf521a9d0ccb8aaa07ae562b8acfd6725aa1341de16c0573e326",
+      "bytes": 710207
+    }
+  ],
+  "limits": "Offline Noto fallback is reused for unavailable external faces, actual Kufi is distinct when installed; glyph artwork cannot be pixel-identical to the old calligraphic raster. Primary ordinary text box is fixed, additional printed marginal bands are not recreated. No physical Android acceptance, no publication."
+}
