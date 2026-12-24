@@ -1,0 +1,205 @@
+LIVE OTA286 original RSA/Ed25519 +95 asset bytes verified, no trust changes
+Combined candidate [
+  [
+    'modules/tilawa/p427/p237-static-fit.js',
+    '4d0619a9c13753e17da951c680322f663915299990f6673045d66393466c3218'
+  ],
+  [
+    'modules/tilawa/p427/p312-static-print-fit.js',
+    'a11b516915c641cd9e657df5013f47a4f6b7a5d4c890f8d7cb587943f02561e2'
+  ],
+  [
+    'modules/tilawa/p427/p423-page-layout.js',
+    '9d6b93ae7866234a109a5b162f45fbca7a730a882e709b470a4661029d8f97e8'
+  ],
+  [
+    'modules/tilawa/p427/p425-orientation.js',
+    'e780d7b0d61008e85568f095dc586c953db21bf4e3b217d9c13fa43fd3208918'
+  ],
+  [
+    'modules/tilawa/p427/p412-landscape-spread.js',
+    'd6418a65982779c56cd5f07f7c31264d5b79158755fc7bfaecec008fce477b50'
+  ],
+  [
+    'modules/tilawa/p427/p413-landscape-editions.js',
+    '9be50d251b288c568597910ae4412936e21be6dd03ecce0cb9da936605a83d4b'
+  ],
+  [
+    'modules/tilawa/p427/p273-native-surface.js',
+    'a23b055229766fd49fbe78285728f279dfa907608ba729fb2c92442acd4f0c04'
+  ],
+  [
+    'modules/tilawa/p427/p273-v4-native-lifecycle.js',
+    'd5c489269e6b8a69aa28e59b22c2a2fac92affe94c00c711aaa6b611294a7ba5'
+  ],
+  [
+    'modules/tilawa/p427/p310-local-page-worker.js',
+    'ab5a766f4222c89f53820316e1a87c35d4ad3db4684ac37cfc656e28f1b08112'
+  ],
+  [
+    'modules/tilawa/p427/p272-delivery-activate.js',
+    '5836eaccad3ec640b564486fabadce1bc825e4db95e4627e9e4a1ded831de073'
+  ],
+  [
+    'modules/tilawa/p427/p228-native-skin.css',
+    '02b1d69556a9938f37ff8d7a99ba01026e20a1b7a99f548c61016a77f24fd8eb'
+  ],
+  [
+    'modules/tilawa/p427/p371-follow-settings.js',
+    '5ddd36fdd92d45e27c1f0cd8bed994daa1eb7383b3821488e3c3f798e32ecf15'
+  ]
+]
+LIVE BASE ACTIVE { seq: 286, version: 403, assets: 95, trial: null }
+COMBINED PORTRAIT DIRECT START {
+  s: true,
+  mode: 'silent',
+  page: 5,
+  starts: 1,
+  spread: {
+    enabled: false,
+    visible: false,
+    shown: 0,
+    pending: '',
+    queued: 0,
+    edition: 'digital:amiri',
+    fit: null,
+    zoom: 1,
+    inspectionFit: false,
+    effectiveZoom: 1,
+    gestureActive: false,
+    pinching: false,
+    pinchCommits: 0,
+    panMoves: 0,
+    anchor: null,
+    pan: [ 0, 0 ],
+    warm: [],
+    retryAt: 0,
+    performance: {
+      firstReadyMs: 0,
+      lastReadyMs: 0,
+      lastReadyPage: 0,
+      lastReadyWarm: false,
+      fitRuns: 0,
+      fitReuses: 0
+    }
+  },
+  orientation: {
+    visible: false,
+    active: false,
+    target: '',
+    page: 0,
+    kind: null,
+    starts: 0,
+    completed: 0,
+    repairs: 0,
+    renders: 0,
+    captured: 0,
+    neutral: 0,
+    aborted: 0,
+    failed: 0,
+    lastReason: 'idle',
+    lastElapsed: 0
+  }
+}
+COMBINED ROTATE WHILE FOLLOWING {
+  s: true,
+  mode: 'silent',
+  page: 5,
+  starts: 1,
+  spread: {
+    enabled: true,
+    visible: true,
+    shown: 5,
+    pending: '',
+    queued: 0,
+    edition: 'digital:amiri',
+    fit: { ok: true, width: 658, height: 360, zoom: 1, leaves: [Array] },
+    zoom: 1,
+    inspectionFit: false,
+    effectiveZoom: 1,
+    gestureActive: false,
+    pinching: false,
+    pinchCommits: 0,
+    panMoves: 0,
+    anchor: null,
+    pan: [ 0, 0 ],
+    warm: [ [Object] ],
+    retryAt: 0,
+    performance: {
+      firstReadyMs: 675,
+      lastReadyMs: 675,
+      lastReadyPage: 5,
+      lastReadyWarm: false,
+      fitRuns: 2,
+      fitReuses: 0
+    }
+  },
+  orientation: {
+    visible: false,
+    active: false,
+    target: 'landscape',
+    page: 5,
+    kind: null,
+    starts: 1,
+    completed: 1,
+    repairs: 0,
+    renders: 0,
+    captured: 1,
+    neutral: 0,
+    aborted: 0,
+    failed: 0,
+    lastReason: 'ready',
+    lastElapsed: 1781
+  }
+}
+PASS P427 combined direct controls + rotation + silent follow continuity {
+  s: false,
+  mode: '',
+  page: 5,
+  starts: 1,
+  spread: {
+    enabled: false,
+    visible: false,
+    shown: 0,
+    pending: '',
+    queued: 0,
+    edition: 'digital:amiri',
+    fit: { ok: true, width: 658, height: 360, zoom: 1, leaves: [Array] },
+    zoom: 1,
+    inspectionFit: false,
+    effectiveZoom: 1,
+    gestureActive: false,
+    pinching: false,
+    pinchCommits: 0,
+    panMoves: 0,
+    anchor: null,
+    pan: [ 0, 0 ],
+    warm: [],
+    retryAt: 0,
+    performance: {
+      firstReadyMs: 675,
+      lastReadyMs: 675,
+      lastReadyPage: 5,
+      lastReadyWarm: false,
+      fitRuns: 4,
+      fitReuses: 0
+    }
+  },
+  orientation: {
+    visible: false,
+    active: false,
+    target: 'portrait',
+    page: 5,
+    kind: null,
+    starts: 2,
+    completed: 2,
+    repairs: 1,
+    renders: 0,
+    captured: 2,
+    neutral: 0,
+    aborted: 0,
+    failed: 0,
+    lastReason: 'ready',
+    lastElapsed: 493
+  }
+}

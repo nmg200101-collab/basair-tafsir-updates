@@ -1,0 +1,39 @@
+BOOT { cache: true, restore: null }
+DIGITAL 85 3227 {"time":6154,"portrait":true,"sh":null,"shieldStatus":{"visible":false,"active":false,"target":"","page":0,"kind":null,"starts":0,"completed":0,"repairs":0,"renders":0,"captured":0,"neutral":0,"aborted":0,"failed":0,"lastReason":"idle","lastElapsed":0},"spread":{"enabled":false,"visible":false,"shown":0,"pending":"","queued":0,"edition":"digital:digital","fit":null,"zoom":1,"inspectionFit":false,"effectiveZoom":1,"gestureActive":false,"pinching":false,"pinchCommits":0,"panMoves":0,"anchor":null,"pan":[0,0],"warm":[],"retryAt":0,"performance":{"firstReadyMs":0,"lastReadyMs":0,"lastReadyPage":0,"lastReadyWarm":false,"fitRuns":0,"fitReuses":0}},"reading":[0,0,364,705],"reader":[0,0,364,773],"dock":[-189,708,364,56],"page":[2,0,360,705],"digital":[3,1,358,703],"digitalFrame":[4,48,356,609],"digitalProof":"pass","state":"ready","firstRow":[23,80,318,19],"img":null,"art":null,"artVis":false,"srcVis":false,"fitPerf":{"fitRuns":1,"fitReuses":0,"fitMisses":{"no-stamp":1},"latestMiss":{"kind":"no-stamp"},"fontEvents":[["basairverifiednaskhp425","noto naskh arabic"]],"fontEpoch":2},"longs":[[137,219],[462,64],[900,87],[988,86],[1367,67],[1659,431],[2380,164],[2696,2066],[4853,494],[5587,63]]}
+UNCHANGED COMPACT MEANING {
+  text: 'دانوا باليهودية.',
+  same: true,
+  pane: 145.90625,
+  fit: true,
+  proofs: [ true, true ]
+}
+UNCHANGED LEAVES AFTER CLOSE
+PASS CANDIDATE {
+  errs: [],
+  stats: {
+    mounted: 0,
+    restored: 0,
+    failures: 0,
+    skipped: 0,
+    layoutRetries: 0,
+    renderCacheHits: 0,
+    preparedNearby: 0,
+    artCommitted: 0,
+    preparedFirst: 0,
+    preparedRestart: 0,
+    reusedSnapshot: 0,
+    paintedPixels: 0,
+    foregroundCompose: 0,
+    workerReuse: 0,
+    workerFallback: 0,
+    scans: 15,
+    mutationBatches: 154,
+    relevantBatches: 15,
+    skippedBatches: 139,
+    running: true,
+    live: 0,
+    pending: 0,
+    approved: 1812,
+    recentFailures: []
+  }
+}
