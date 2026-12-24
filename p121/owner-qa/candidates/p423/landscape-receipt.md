@@ -1,0 +1,24 @@
+# P423 landscape / local V715 integration receipt
+Base signed V715 QA APK fixed SHA-256 727915cd8401a20431017f644d1bcdb1a4178a9cf1ac4d9bdd226537dae23b5b; extracted exact factory sequence 282/module399. No production CI, APK distribution, signing, release, external media or publication.
+
+## Immutable candidate sources
+- p412-landscape-spread.js: 82433130462a7a45b767bec0b8229047331e201a18de00b8cafe106f89e17924
+- p414-landscape-fold.js: 3b59be11cc731a0d69f53945f36d0e397baf6c2be0e48c142a0e8b2bfa9cfe77
+
+Both pass node --check. Shared P423 PAGE_LAYOUT fit contract (landscape surface) with 807/1205 ratio; standalone fallback only for isolated QA. Selected printed material preserves intrinsic ratio (no crop in fit mode), explicit scrollable zoom 100/115/135/160%, compact independent RTL side toolbars, genuine canonical plate/font/tool actions, dedicated settings dialog while active without invoking legacy destructive toggle. Digital labels use Arabic page digits and verified LOCAL_QURAN metadata only for single-surah maps without authored heading. Footer/header positioned inside measured padding, above frame, no overlay of words.
+
+Two adjacent decoded pairs bounded to two cached entries, no bulk preload. Warm pending entries are awaited and failures remove entry; backoff and explicit retry; abandoned caches revoke owned blob URLs. Manual nav uses queued latest intent relative to pending/requested pair, atomic replacement only after both pages available. Gesture from either leaf chooses RTL direction; prevent native image drag; no curl until actual face, reverse and reveal exist and digital leaves pass fit. Button, gesture and automatic turns share canonical route. Pause freeze uses existing B345 controller, including its 700ms debounce. No decorative blank-paper substitute.
+
+## Local Chromium-QA
+Exact factory verified from original V715 entry first; in isolated browser profile only, replacement modules placed in activated IndexedDB with their local hashes. Shared layout/WOFF2 loaded locally for integrated layout QA. No production trust bypass. All external requests aborted except local fixture test routes. Mobile viewport 698×348 CSS DPR2.625, safe insets 3/12/2/8; local browser, not physical Android WebView.
+- Original actual raster pages3/4 intrinsic807×1205, 343px full height, 230px leaf width, 44.7px side rails; zoom ratio unchanged; rapid click 1→5, swipe both directions from center of opposite leaves and exit: PASS.
+- New original genuine framed pages: fit, zoom, bidirectional swipes, rapid queue, tools and exit PASS (new.log).
+- Transient retry: real original bridge wrapped QA-only to reject page5 twice; old pair3/4 stayed decoded and visible, no unavailable fold; third attempt showed5/6. Rapid queue and both swipes afterward PASS (retry2.log).
+- Standalone digital nighttime: 261 words and19 verse badges, no containment violations, zoom, both swipe directions, queue, tools/exit PASS (digital.log).
+- Shared fitter integrated: opening pair1/2 8 authored rows, pages3/4 and9/10 15 exact rows, fit pass, all words/badges measured, correct Arabic page numbers and verified سورة البقرة header on normal pages, footer/header bounds do not touch rows. Local actual custom NotoNaskhArabic-Regular. Screenshot shared-digital-9.png inspected; no dotted circle and labels fully visible above frame. See shared-final.log.
+- Actual silent follow page4 from side control, paused, opened settings without stopping, resumed, automatic fold paused at 0.7128826388888196 for850ms, both genuine faces, same progress, resumed to next pair, stopped and exit retained page5 (follow-final.log PASS). Earlier 250ms resume test intentionally failed due preserved existing 700ms debounce; final accepted test crosses it.
+- Genuine optional Tajwid local import of existing 604-page pack: fit, intrinsic720×1280, zoom, immersive, page tools and canonical exit PASS (tajwid-final.log). Distinct genuine Tajwid navigation test rapid 1→5 and both center-origin gestures PASS (tajwid-navigation.log).
+
+Compact 600×270 night integration: both shared fitter pages pass; old landscape status redundantly checks original 1px rowProof versus new shared 0.45px, yielding false status for two edge words with 0.656px actual inset. No clipping observed. Final source fixes measured() to use shared proof when present, fallback only when absent. Targeted repeat 600×270 night initial and pages 1/2, 3/4, 9/10 pass shared proof, landscape status true, bounds count 0, real custom Noto font and safe headers/footers (compact-proof-final.log). Resize larger/back, zoom, rapid queued navigation 1→5, both directional center-origin gestures, page tools, immersive and exit also PASS in same compact run (compact-proof-final.log).
+
+Physical Android orientation, exact phone performance and all installed font variants require handset acceptance, not claimed by this receipt.
