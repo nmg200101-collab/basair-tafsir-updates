@@ -1,0 +1,60 @@
+{
+  "status": "unsigned-local-QA-only",
+  "sha256": "1d354ec5c5049d14c208acc0d591b7cb90ec79f2923e22f326ec631a02b818b7",
+  "base": "V716",
+  "base_sha256": "c1bbbfbb0223e8945277336dee0ad7dce0484c34b696889eca7f86577d4eaf23",
+  "version": 717,
+  "sequence": 284,
+  "module_version": 401,
+  "modulesChanged": [
+    [
+      "modules/tilawa/p423/p371-audio-page-time.js",
+      "modules/tilawa/p424/p371-audio-page-time.js",
+      "046e22348a57dc90ffe5bb1914d2210707d23398d1e48e20a000f9ad8aa49390"
+    ],
+    [
+      "modules/tilawa/p423/p371-follow-settings.js",
+      "modules/tilawa/p424/p371-follow-settings.js",
+      "57e53ca55886a9c8c91516ff71dac9daa2e288516640a3f6102aed4c2623e242"
+    ],
+    [
+      "modules/tilawa/p423/p423-page-layout.js",
+      "modules/tilawa/p424/p423-page-layout.js",
+      "8003966c9017e0617b6211413dfe81a55c3057e678eb692dea213da093ce9b61"
+    ],
+    [
+      "modules/tilawa/p423/p189-size-shortcut-native-tools.js",
+      "modules/tilawa/p424/p189-size-shortcut-native-tools.js",
+      "54256ed7c56a6b21bd7cc91aece5c1091b51349e3df1f5920b0e4b7ce6ed5181"
+    ],
+    [
+      "modules/tilawa/p423/p412-landscape-spread.js",
+      "modules/tilawa/p424/p412-landscape-spread.js",
+      "a75c4bf045a1d1c718d0fd6966d86267833bcb5834bd3391e1641249c160feb2"
+    ],
+    [
+      "modules/tilawa/p423/p414-landscape-fold.js",
+      "modules/tilawa/p424/p414-landscape-fold.js",
+      "146daa522e1cb57e8474c42d4994f3da9cb517ad22b725ad631e1150175ce346"
+    ],
+    [
+      "modules/tilawa/p423/p415-landscape-follow.js",
+      "modules/tilawa/p424/p415-landscape-follow.js",
+      "c57942e65db1e0455ae9ca02d4d8c652d8bb20a43e2385955c30779df82aef39"
+    ]
+  ],
+  "coreChanged": [
+    "AndroidManifest.xml",
+    "assets/www/app-release-info.js",
+    "assets/www/home-ux-v2.js",
+    "assets/www/home-v1-clean.js",
+    "assets/www/index.html",
+    "assets/www/integrations/navigation-resilience-p79.js",
+    "assets/www/p121/factory-seq238-data.js",
+    "assets/www/p121/universal-updates.js",
+    "assets/www/p92/remote-updates.js",
+    "assets/www/tilawa-arkani-nav-header-final-lock-b255.js"
+  ],
+  "assetCount": 93,
+  "mapAssetsUnchanged": true
+}

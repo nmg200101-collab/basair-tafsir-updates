@@ -59,6 +59,8 @@ with zipfile.ZipFile(APK) as original:
  mods[root+'p121/universal-updates.js']=up.encode()
  for name in ['home-v1-clean.js','app-release-info.js']:
   mods[root+name]=(SRC/name).read_bytes()
+ mods[root+'integrations/navigation-resilience-p79.js']=(SRC/'navigation-resilience-p79.js').read_bytes()
+ mods[root+'p92/remote-updates.js']=(SRC/'remote-updates.js').read_bytes()
  home=once(original.read(root+'home-ux-v2.js').decode(),"VERSION='1.0.0-v716',BUILD=716","VERSION='1.0.0-v717',BUILD=717")
  mods[root+'home-ux-v2.js']=home.encode()
  b=bytearray(original.read('AndroidManifest.xml'));i=8;ids=();found=0

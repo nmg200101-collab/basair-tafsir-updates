@@ -1,0 +1,36 @@
+{
+  "replace": [
+    {
+      "old": "modules/tilawa/p423/p371-audio-page-time.js",
+      "file": "p371-audio-page-time.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p371-follow-settings.js",
+      "file": "p371-follow-settings.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p423-page-layout.js",
+      "file": "p423-page-layout.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p189-size-shortcut-native-tools.js",
+      "file": "p189-size-shortcut-native-tools.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p412-landscape-spread.js",
+      "file": "p412-landscape-spread.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p414-landscape-fold.js",
+      "file": "p414-landscape-fold.js"
+    },
+    {
+      "old": "modules/tilawa/p423/p415-landscape-follow.js",
+      "file": "p415-landscape-follow.js"
+    }
+  ],
+  "add": [],
+  "corePatches": [
+    "core-v716-p424-natural-audio.patch"
+  ]
+}

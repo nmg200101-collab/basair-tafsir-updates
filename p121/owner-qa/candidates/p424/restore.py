@@ -13,7 +13,7 @@ shutil.copyfile(candidate/'module-plan.json',SRC/'module-plan.json')
 modules=R/'p121/owner-qa/modules/tilawa/p424'
 paths=[modules/e['file'] for e in plan['replace']+plan.get('add',[])]
 paths += [candidate/'audio/core-v716-p424-natural-audio.patch']
-paths += [candidate/'updater'/n for n in ['universal-updates.js','home-v1-clean.js','app-release-info.js']]
+paths += [candidate/'updater'/n for n in ['universal-updates.js','home-v1-clean.js','app-release-info.js','navigation-resilience-p79.js','remote-updates.js']]
 for p in paths:
  assert p.is_file(),p
  shutil.copyfile(p,SRC/p.name)

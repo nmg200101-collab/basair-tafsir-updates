@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path'),http=require('http'),crypto=require('crypto'),assert=require('assert');
-const root='/workspace/shared/p424-base/extracted/assets/www', work='/workspace/shared/p424-updater';
+const root=process.env.BASE_WEB||'/workspace/shared/p424-base/extracted/assets/www', work='/workspace/shared/p424-updater';
 const live=JSON.parse(fs.readFileSync(work+'/live-283.json','utf8'));
 const liveBody=JSON.parse(Buffer.from(live.payload,'base64').toString());
 const bytes=new Map(); const getSha=b=>crypto.createHash('sha256').update(b).digest('hex');
@@ -9,7 +9,7 @@ const ed=crypto.generateKeyPairSync('ed25519',{publicKeyEncoding:{type:'spki',fo
 const core=fs.readFileSync(work+'/universal-updates.js','utf8');
 const fixtureCore=core.replace(/var PUB = '[^']+';/,()=> "var PUB = '"+rsa.publicKey.toString('base64')+"';").replace(/var OWNER_ED25519 = '[^']+';/,()=> "var OWNER_ED25519 = '"+ed.publicKey.subarray(-32).toString('base64')+"';");
 const mimes={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg'};
-const overrides={'/p121/universal-updates.js':'universal-updates.js','/home-v1-clean.js':'home-v1-clean.js','/app-release-info.js':'app-release-info.js'};
+const overrides=process.env.INTEGRATED?{}:{'/p121/universal-updates.js':'universal-updates.js','/home-v1-clean.js':'home-v1-clean.js','/app-release-info.js':'app-release-info.js'};
 let fixture=false, currentEnvelope=live, actualAssetRequests=[], tamperPath=null;
 const server=http.createServer((req,res)=>{let u=new URL(req.url,'http://localhost');let name=decodeURIComponent(u.pathname);if(name==='/')name='/index.html';let f=overrides[name]?path.join(work,overrides[name]):path.join(root,name);
  if(!f.startsWith(root)&&!f.startsWith(work)){res.writeHead(403);return res.end();}
@@ -48,8 +48,8 @@ async function run(){
   let ctx,p;
   if(!process.env.ONLY_FIXTURE){ctx=await b.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true});await route(ctx);p=await ctx.newPage();
   await boot(p,url);
-  let check=await p.evaluate(async()=>{let c=await BasairUniversalOTA.check(),i=await BasairUniversalOTA.info();return{newer:c.newer,sequence:c.manifest.sequence,modules:i.modules,version:i.appVersion}});
-  assert.equal(check.newer,false);assert.equal(check.sequence,283);assert.equal(check.version,717);assert(check.modules.some(m=>m.id==='tilawa'&&m.version===400));
+  let check=await p.evaluate(async()=>{let c=await BasairUniversalOTA.check(),i=await BasairUniversalOTA.info();return{newer:c.newer,sequence:c.manifest.sequence,modules:i.modules,version:i.appVersion,installed:i.sequence}});
+  assert.equal(check.newer,false);assert.equal(check.sequence,283);assert.equal(check.version,717);assert(check.modules.some(m=>m.id==='tilawa'&&m.version===(process.env.INTEGRATED?401:400)));assert.equal(check.installed,process.env.INTEGRATED?284:283);
   console.log('ORIGINAL RSA+ED283 accepted, already installed and no duplicate download',check);
   await settleTrial(p);
   await p.locator('[data-bq="more"]').filter({visible:true}).first().tap();
@@ -64,7 +64,8 @@ async function run(){
   await p.waitForFunction(()=>document.querySelector('#buP121Apply').textContent==='فحص التحديثات'&&!document.querySelector('#buP121Apply').disabled);
   await p.locator('#buP121Apply').click();
   await p.waitForFunction(()=>document.querySelector('#buP121Status').textContent.includes('لا توجد تحديثات أحدث'));
-  await p.screenshot({path:work+'/updates-original.png'});
+  await p.screenshot({path:work+(process.env.INTEGRATED?'/updates-integrated.png':'/updates-original.png')});
+  if(process.env.INTEGRATED){const screen=await p.evaluate(()=>document.querySelector('.view.active')?.id);await p.evaluate(()=>window.bqNativeBack());await p.waitForFunction(()=>document.getElementById('basairUniversalP121Dialog').hidden);assert.equal(await p.evaluate(()=>document.querySelector('.view.active')?.id),screen);console.log('ANDROID BACK BRIDGE closes universal dialog without navigating away');}
   console.log('REAL MORE CARD → universal center, no legacy duplicate, check reports current');
   await ctx.close();if(process.env.ONLY_ORIGINAL)return;}
   // Test-only signed multi-section candidate; replace ONLY public keys in this
