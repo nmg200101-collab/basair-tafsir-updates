@@ -1,0 +1,18 @@
+[
+  {
+    "index": 89,
+    "replaces": "modules/tilawa/p425/p412-landscape-spread.js",
+    "path": "modules/tilawa/p426/p412-landscape-spread.js",
+    "kind": "js",
+    "size": 53824,
+    "sha256": "070343ef36dce619b2ca1eb148a649a2e918724d2b1550548ee9b7165e1ed1b6"
+  },
+  {
+    "index": 94,
+    "replaces": "modules/tilawa/p425/p425-landscape-insights.js",
+    "path": "modules/tilawa/p426/p425-landscape-insights.js",
+    "kind": "js",
+    "size": 18192,
+    "sha256": "6bca102a19f61bb79894d15e33126043d5a39c608dbd35c4c8800739660e3a55"
+  }
+]
