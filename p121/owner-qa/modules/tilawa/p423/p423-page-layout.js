@@ -1,0 +1,132 @@
+/* P423: a single exact-line typesetter. Quran text and line maps are read-only.
+   It fits a complete authored page using one font size and measured word/badge
+   boxes. No per-line scaling, word reordering, rewriting or random wrap. */
+((w,d)=>{
+'use strict';
+if(w.__BASAIR_P423_PAGE_LAYOUT__)return;
+const ratio=807/1205, marker='data-p423-layout';
+const put=(n,k,v)=>n.style.setProperty(k,String(v),'important');
+const rect=n=>n.getBoundingClientRect();
+const getStyle=n=>w.getComputedStyle(n);
+const number=(n,f)=>Number.isFinite(Number(n))?Number(n):f;
+const cap=(v,l,h)=>Math.max(l,Math.min(h,v));
+const rowsOf=h=>Array.from(h.querySelectorAll(':scope>.exactLine'));
+const textOf=r=>r.querySelector(':scope>.b327UnicodeLine');
+const attrs=(h,ok,meta={})=>{h.setAttribute(marker,ok?'pass':'fail');h.setAttribute('data-b327-fit',ok?'pass':'fail');if(meta.size>0)h.setAttribute('data-b327-font-size',meta.size.toFixed(3));if(meta.rows)h.setAttribute('data-b327-line-count',String(meta.rows));if(meta.minFill!=null)h.setAttribute('data-b327-min-fill',meta.minFill.toFixed(3));};
+const profile=p=>({lh:cap(number(p?.lh,1.15),1.06,1.35),minGap:cap(number(p?.minGap,.13),.09,.25),maxGap:cap(number(p?.maxGap,.45),.25,.62)});
+const glyphs=r=>Array.from(r.querySelectorAll('.quranWord,.ayahMedallion'));
+function inkBox(n){
+ const g=rect(n);if(!n.textContent.trim())return g;
+ const a=d.createRange();a.selectNodeContents(n);const t=a.getBoundingClientRect();
+ return {left:Math.min(g.left,t.left),right:Math.max(g.right,t.right),top:Math.min(g.top,t.top),bottom:Math.max(g.bottom,t.bottom)};
+}
+function proof(host){
+ const rows=rowsOf(host),hr=rect(host);if(!rows.length||hr.width<30||hr.height<60)return {ok:false,reason:'no-visible-page'};
+ let words=0,badges=0,minFill=1;
+ for(const r of rows){
+  let rr=rect(r);if(rr.width<10||rr.height<3)return {ok:false,reason:'no-visible-row'};
+  const line=textOf(r),ns=glyphs(r);
+  const rs=ns.length?ns.map(inkBox):r.textContent.trim()?[(function(){const a=d.createRange();a.selectNodeContents(r);return a.getBoundingClientRect()})()]:[];
+  let left=Infinity,right=-Infinity;
+  for(const x of rs){
+   // Whole glyph range, not just the flex wrapper, must stay inside the authored row.
+   if(x.left<rr.left+.45||x.right>rr.right-.45||x.top<rr.top-.35||x.bottom>rr.bottom+.35)return {ok:false,reason:'glyph-overflow',row:r.dataset.b327Line};
+   left=Math.min(left,x.left);right=Math.max(right,x.right);
+  }
+  for(const n of ns){if(n.classList.contains('ayahMedallion')){badges++;if(!/^[٠-٩0-9۰-۹]+$/.test(n.textContent.trim()))return {ok:false,reason:'invalid-ayah-badge',row:r.dataset.b327Line};}else words++}
+  if(line&&ns.length>1&&Number.isFinite(left))minFill=Math.min(minFill,(right-left)/rr.width);
+ }
+ return {ok:true,rows:rows.length,words,badges,minFill};
+}
+function fit(host,p,opts={}){
+ if(!host||!host.isConnected)return false;
+ const rows=rowsOf(host),lines=rows.map(textOf).filter(Boolean),pr=profile(p);
+ if(!lines.length||host.clientWidth<30||host.clientHeight<60)return false;
+ const portrait=opts.surface!=='landscape';
+ const opening=rows.length===8&&rows[0].classList.contains('surah-header');
+ // Keep native page geometry so scrolling/zoom and follow-reading aren't disrupted.
+ // A minimum clear inset derives from the actual frame, not from the chosen font.
+ const frame=host.querySelector(':scope>.stableFrame'),fs=frame?getStyle(frame):null;
+ const bw=fs?Math.max(...['borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth'].map(k=>parseFloat(fs[k])||0)):0;
+ const x=Math.ceil(Math.max(6,bw+4,host.clientWidth*.041)),y=Math.ceil(Math.max(portrait?8:12,bw+4,host.clientHeight*.034));
+ put(host,'padding',y+'px '+x+'px');put(host,'box-sizing','border-box');
+ put(host,'grid-template-rows','repeat(15,minmax(0,1fr))');
+ put(host,'-webkit-text-size-adjust','none');put(host,'text-size-adjust','none');
+ host.style.setProperty('--p412-lh',pr.lh);
+ // B327 map rows contain exact word spans. Preserve those nodes and all data-*,
+ // including the special stop signs and the verse marker.
+ for(const [i,r] of rows.entries()){
+   for(const [k,v] of Object.entries({'display':'flex','width':'100%','height':'100%','min-width':'0','min-height':'0','max-width':'100%','box-sizing':'border-box','align-items':'center','justify-content':'center','white-space':'nowrap','letter-spacing':'normal','overflow':'visible','padding':'0','margin':'0','transform':'none'}))put(r,k,v);
+   // Opening pages have eight authored rows and their reference print places
+   // the heading above a centered, narrower calligraphic body. Preserve map
+   // row identifiers; only set their physical positions within the frame.
+   if(opening){put(r,'grid-row',i===0?'2':String(i+4));put(r,'width',i===0?'67%':'76%');put(r,'justify-self','center');}
+   const line=textOf(r);if(!line)continue;
+   for(const [k,v] of Object.entries({'display':'inline-flex','direction':'rtl','align-items':'center','flex-wrap':'nowrap','flex':'0 0 auto','white-space':'nowrap','width':'max-content','max-width':'none','padding':'0','margin':'0','box-sizing':'border-box','letter-spacing':'normal','transform':'none','text-indent':'0','justify-content':'center'}))put(line,k,v);
+   for(const token of line.querySelectorAll(':scope>.b327Token')){
+    for(const [k,v] of Object.entries({'display':'inline-flex','align-items':'center','flex':'0 0 auto','white-space':'nowrap','margin':'0','padding':'0','gap':'.10em','min-width':'max-content','letter-spacing':'normal','transform':'none'}))put(token,k,v);
+   }
+   for(const n of line.querySelectorAll('.quranWord')){
+    // Full orthographic string stays in a single shaping run.
+    for(const [k,v] of Object.entries({'display':'inline-block','flex':'0 0 auto','margin':'0','padding':'0','letter-spacing':'normal','font-kerning':'normal','font-feature-settings':'normal','font-weight':'400','text-indent':'0','transform':'none'}))put(n,k,v);
+   }
+   for(const n of line.querySelectorAll('.ayahMedallion')){
+    // Clear numeric medallions always fit the line. Keep the user's color/style.
+    for(const [k,v] of Object.entries({'display':'inline-grid','place-items':'center','flex':'0 0 auto','width':'auto','min-width':'1.70em','height':'1.70em','box-sizing':'border-box','line-height':'1','padding':'0 .12em','margin':'0 .06em','transform':'none','font-family':'Tahoma,Arial,sans-serif','font-weight':'700'}))put(n,k,v);
+   }
+ }
+ const exemplar=host.querySelector('.quranWord');
+ if(exemplar){
+   const offered=getStyle(exemplar).fontFamily,parts=offered.split(',').map(x=>x.trim()).filter(Boolean),generic=/^(serif|sans-serif|cursive|system-ui|monospace|fantasy)$/i;
+   if(!parts.some(x=>x.replace(/['"]/g,'').toLowerCase()==='noto naskh arabic')){
+    const selected=parts.findIndex(x=>generic.test(x));parts.splice(selected<0?parts.length:selected,0,'"Noto Naskh Arabic"');
+   }
+   const family=parts.join(',');
+   for(const r of rows){put(r,'font-family',family);const line=textOf(r);if(line){put(line,'font-family',family);for(const n of line.querySelectorAll('.b327Token,.quranWord'))put(n,'font-family',family);}}
+ }
+ const sizes=rows.map(r=>rect(r).height).filter(v=>v>0),rh=Math.min(...sizes);
+ const regular=rows.concat(lines,...lines.map(line=>Array.from(line.querySelectorAll('.b327Token,.quranWord'))));
+ const badges=lines.flatMap(line=>Array.from(line.querySelectorAll('.ayahMedallion')));
+ for(const n of regular){put(n,'font-size','var(--p423-measure-font,2px)');put(n,'line-height',pr.lh);}
+ for(const n of badges)put(n,'font-size','var(--p423-measure-badge,1.34px)');
+ if(!Number.isFinite(rh))return false;
+ const gap=(s)=>s*pr.minGap;
+ function measure(s){
+  host.style.setProperty('--p412-font',s.toFixed(3)+'px');
+  host.style.setProperty('--p423-measure-font',s.toFixed(3)+'px');
+  host.style.setProperty('--p423-measure-badge',(s*.67).toFixed(3)+'px');
+  for(const line of lines)put(line,'column-gap',gap(s).toFixed(3)+'px');
+  // During search, measure the complete row's ink and line wrapper only;
+  // final validation still checks every glyph and badge individually.
+  for(const r of rows){
+   const line=textOf(r)||r,rr=rect(r),a=d.createRange();a.selectNodeContents(line);const t=a.getBoundingClientRect();
+   if(t.left<rr.left+.6||t.right>rr.right-.6||t.top<rr.top-.25||t.bottom>rr.bottom+.25)return false;
+  }
+  return true;
+ }
+ // Estimate from page height, then binary-search the *entire* page.
+ // No shape transform, unlike the old moving-page fallback.
+ let lo=2,hi=Math.max(2,Math.min(42,rh/pr.lh*1.15)),best=0;
+ if(!measure(lo)){attrs(host,false);return false;}
+ for(let i=0;i<10;i++){const m=(lo+hi)/2;if(measure(m)){best=m;lo=m}else hi=m}
+ best=Math.max(2,(best||lo)*.985);measure(best);
+ // All regular rows share one font. Justify only via bounded word spacing,
+ // leaving genuinely short/heading rows centered instead of stretching letters.
+ for(const line of lines){
+  const ts=Array.from(line.querySelectorAll(':scope>.b327Token'));if(ts.length<2)continue;
+  const sum=ts.reduce((a,t)=>a+rect(t).width,0),available=rect(line.parentElement).width-2;
+  const desired=(available-sum)/(ts.length-1);
+  const g=cap(desired,gap(best),best*pr.maxGap);put(line,'column-gap',g.toFixed(3)+'px');
+ }
+ let q=proof(host);
+ if(!q.ok){measure(best);q=proof(host);for(let i=0;i<6&&!q.ok;i++){best*=.97;measure(best);q=proof(host)}}
+ // The follow engine clones the first committed page's innerHTML, not
+ // its parent variables. Materialize literal pixels once after the final fit.
+ for(const n of regular)put(n,'font-size',best.toFixed(3)+'px');
+ for(const n of badges)put(n,'font-size',(best*.67).toFixed(3)+'px');
+ attrs(host,q.ok,{size:best,rows:rows.length,minFill:q.minFill});
+ if(q.ok){host.setAttribute('data-p423-surface',portrait?'portrait':'landscape');host.setAttribute('data-p423-words',String(q.words));host.setAttribute('data-p423-badges',String(q.badges));}
+ return q.ok;
+}
+w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P423.2',ratio,fit,proof});
+})(window,document);
