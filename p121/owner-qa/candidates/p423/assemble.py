@@ -6,6 +6,9 @@ APK=Path(sys.argv[1]) if len(sys.argv)>1 else Path('/workspace/shared/p423-base/
 assert hashlib.file_digest(APK.open('rb'),'sha256').hexdigest()=='727915cd8401a20431017f644d1bcdb1a4178a9cf1ac4d9bdd226537dae23b5b'
 def h(data):return hashlib.sha256(data).hexdigest()
 replace={
+ 'modules/tilawa/p409/p399-digital-visible-ink.js':'p399-digital-visible-ink.js',
+ 'modules/tilawa/p417/p415-landscape-follow.js':'p415-landscape-follow.js',
+ 'modules/tilawa/p189-size-shortcut-native-tools.js':'p189-size-shortcut-native-tools.js',
  'modules/tilawa/p422/p371-audio-page-time.js':'p371-audio-page-time.js',
  'modules/tilawa/p422/p371-follow-settings.js':'p371-follow-settings.js',
  'modules/tilawa/p422/p412-landscape-spread.js':'p412-landscape-spread.js',

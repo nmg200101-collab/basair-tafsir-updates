@@ -1,0 +1,18 @@
+const {chromium}=require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.js');
+const fs=require('fs'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
+const root='/workspace/shared/p423-integrated',fixture='/workspace/scratch/86497fd55a7f',web=root+'/web-root/assets/www';
+(async()=>{const b=await chromium.launch({executablePath:fixture+'/p356/chrome-headless-shell-linux64/chrome-headless-shell',args:['--no-sandbox','--allow-file-access-from-files','--allow-universal-access-from-files']});
+try{const c=await b.newContext({viewport:{width:369,height:730},deviceScaleFactor:2.625,isMobile:true,hasTouch:true});
+await c.route('https://**/*',async r=>{const n=r.request().url().match(/\/hafs-wasat\/(\d+)\.jpg$/)?.[1];if(n)for(const p of [fixture+'/p356/'+n+'.jpg',fixture+'/p369/pages/'+n+'.jpg'])if(fs.existsSync(p))return r.fulfill({path:p,headers:{'access-control-allow-origin':'*'}});return r.abort()});
+const p=await c.newPage();p.on('pageerror',e=>console.log('PAGEERROR',e.message));
+await p.goto(pathToFileURL(web+'/index.html').href,{waitUntil:'commit'});await p.waitForFunction(()=>window.BasairUniversalOTA&&window.__BASAIR_FACTORY_START__);await p.evaluate(()=>window.__BASAIR_FACTORY_START__);
+await p.waitForFunction(()=>window.__BASAIR_P423_PAGE_LAYOUT__&&window.__BASAIR_P412_SPREAD__&&BasairUniversalOTA.status().some(x=>x.message.includes('تم اعتماد التحديث الشامل بنجاح')),null,{timeout:35000});assert.equal(await p.evaluate(()=>BasairUniversalOTA.baseVersion),716);
+await p.evaluate(async()=>{for(let n of [3,4,5,6])try{await basairPack.downloadPage(n)}catch{};__BASAIR_TILAWA_STEP132__.enter();openPage(5)});
+await p.waitForFunction(()=>+document.getElementById('readerPageInput')?.value===5);
+const tap=s=>p.locator(s).filter({visible:true}).first().tap({timeout:15000});
+await p.waitForFunction(()=>document.querySelector('#pageReading img[data-mushaf-page="5"]')?.naturalWidth>0);await p.evaluate(()=>__BASAIR_RC20__.open());await tap('#p423DisplayFonts');await tap('#v181FontPrimary [data-v181font="digital"]');await p.evaluate(()=>__BASAIR_RC20__.close());await p.waitForFunction(()=>document.querySelector('#stableDigitalHost[data-b327-page="5"][data-p423-layout="pass"]'));
+await tap('#dockSequence');await p.locator('#sequenceSpeedV10').selectOption('6');await tap('#sequenceSilentV10,#sequenceSilentV178');
+await p.waitForFunction(()=>__BASAIR_B345_SEQUENCE__.state.running&&__BASAIR_B345_SEQUENCE__.state.mode==='silent',null,{timeout:20000});
+let samples=[];for(let i=0;i<10;i++){await p.waitForTimeout(2000);let st=await p.evaluate(()=>{const s=__BASAIR_B345_SEQUENCE__.state;return{page:s.page,progress:s.progress,running:s.running,paused:s.paused,reason:s.lastReason,preload:s.normalLoadedTo,fail:s.normalPreloadFailures,waiting:s.normalPreloadPending,scroll:document.getElementById('mushafReader')?.scrollTop,cards:[...document.querySelectorAll('#b345NormalStack .b345ExactPage')].map(h=>({p:h.dataset.b345Page,ready:h.dataset.b345Ready,fit:h.dataset.p423Layout,transform:[...h.querySelectorAll('.b327UnicodeLine')].some(n=>n.style.transform&&n.style.transform!=='none')}))}});samples.push(st);console.log('SAMPLE',i,JSON.stringify(st));if(st.page>=6)break}
+assert.ok(samples.some(q=>q.progress>.05||q.page>=6),'silent progress did not advance');assert.ok(samples.some(q=>q.page>=6),'did not turn within 20s for 10s setting');assert.ok(samples.every(q=>q.cards.every(x=>!x.transform)));await p.evaluate(()=>__BASAIR_B345_SEQUENCE__.stop('qa-stop'));console.log('PASS digital silent real page progression, no shape transforms');
+}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1})

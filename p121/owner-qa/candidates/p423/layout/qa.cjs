@@ -42,7 +42,7 @@ for(const font of fonts){
     const map=bridge.cached(n)||await bridge.load(n);
     h.innerHTML=bridge.render(map,n);bridge.frame(h);
     const ok=api.fit(h,profile,{surface:kind}),q=api.proof(h),count=map.lines.reduce((a,r)=>a+(r.words?.length||0),0),actual=h.querySelectorAll('.b327Token').length;
-    const e={font,kind,page:n,ok,reason:q.reason??null,row:q.row??null,fontPx:+h.getAttribute('data-b327-font-size'),count,actual,words:q.words,badges:q.badges,minFill:q.minFill};
+    const e={font,kind,page:n,ok,reason:q.reason??null,row:q.row??null,fontPx:+h.getAttribute('data-b327-font-size'),target:+h.getAttribute('data-p423-font-target'),shrink:+h.getAttribute('data-p423-font-shrink'),count,actual,words:q.words,badges:q.badges,minFill:q.minFill};
     if(!ok||!q.ok||actual!==count||h.querySelectorAll('.b327Token .quranWord').length!==count)res.push({...e,bad:true});else res.push(e);
   }
   h.remove();

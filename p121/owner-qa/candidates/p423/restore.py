@@ -8,7 +8,7 @@ assert hashlib.file_digest(A.open('rb'),'sha256').hexdigest()=='727915cd8401a204
 SRC=D/'source';SRC.mkdir(exist_ok=True)
 M=R/'p121/owner-qa/modules/tilawa/p423'
 C=R/'p121/owner-qa/candidates/p423'
-paths=[M/x for x in ['p371-audio-page-time.js','p371-follow-settings.js','p412-landscape-spread.js','p414-landscape-fold.js','p423-offline-naskh.css','p423-page-layout.js','p423-display-tools.js']]
+paths=[M/x for x in ['p399-digital-visible-ink.js','p415-landscape-follow.js','p189-size-shortcut-native-tools.js','p371-audio-page-time.js','p371-follow-settings.js','p412-landscape-spread.js','p414-landscape-fold.js','p423-offline-naskh.css','p423-page-layout.js','p423-display-tools.js']]
 paths += [C/'audio/core-v715-to-v716-audio.patch',C/'layout/core-v715-to-v716-layout.patch',C/'layout/core-v715-to-v716-kufi.patch',C/'layout/core-v715-to-v716-moving-layout.patch']
 for p in paths:
  assert p.is_file(),p

@@ -1,12 +1,22 @@
 {
   "status": "unsigned-local-QA-only",
-  "sha256": "d3e561c75573bb425c54671674b54665b74ae09c1956071ec28581c0aa254b64",
+  "sha256": "9ee81d1030130eea77941dffdf8ea2fad1e84e72753ed8dd7f39d0a7c1aa1fd3",
   "base": "V715",
   "base_sha256": "727915cd8401a20431017f644d1bcdb1a4178a9cf1ac4d9bdd226537dae23b5b",
   "version": 716,
   "sequence": 283,
   "module_version": 400,
   "modulesChanged": [
+    [
+      "modules/tilawa/p189-size-shortcut-native-tools.js",
+      "modules/tilawa/p423/p189-size-shortcut-native-tools.js",
+      "006555fa181b74baf52d6c3a6737aa68d104007bda56bc1dab366275a3200715"
+    ],
+    [
+      "modules/tilawa/p409/p399-digital-visible-ink.js",
+      "modules/tilawa/p423/p399-digital-visible-ink.js",
+      "fc11c87c3c01615cf3caf02399a4e96b6250a151a202e3528572bf84951bcd29"
+    ],
     [
       "modules/tilawa/p422/p371-audio-page-time.js",
       "modules/tilawa/p423/p371-audio-page-time.js",
@@ -28,6 +38,11 @@
       "3b59be11cc731a0d69f53945f36d0e397baf6c2be0e48c142a0e8b2bfa9cfe77"
     ],
     [
+      "modules/tilawa/p417/p415-landscape-follow.js",
+      "modules/tilawa/p423/p415-landscape-follow.js",
+      "56f02e0194de5b61114a935fdbdbb991e71714f04433bf78088617f1c0d2abd4"
+    ],
+    [
       null,
       "modules/tilawa/p423/p423-offline-naskh.css",
       "079f6fce167473aada501dd7262d58c302199c10b010afa41e9bec3dc670f978"
@@ -35,7 +50,7 @@
     [
       null,
       "modules/tilawa/p423/p423-page-layout.js",
-      "50681fd008257b13f64ce7fa2ad16bd14413398b5488693f3d8e41f1172fdcca"
+      "88f52768029dcb0e53efa0f6e24f87ea87f5c282b65f47595ef7138e225ea1b3"
     ],
     [
       null,

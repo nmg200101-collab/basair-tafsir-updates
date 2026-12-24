@@ -1,6 +1,19 @@
 --- a/tilawa-arkani-nav-header-final-lock-b255.js
 +++ b/tilawa-arkani-nav-header-final-lock-b255.js
-@@ -948,6 +948,7 @@
+@@ -892,7 +892,11 @@
+     if(!line)return false;
+     var number=Number(base.getAttribute('data-b327-font-size'))||0;
+     if(!(number>0))try{number=parseFloat(w.getComputedStyle(line).fontSize)||0}catch(e){}
+-    if(!(number>=11.5&&number<=36))return false;
++    /* P423 exact typography is proven at sub-11.5 CSS px on a compact
++       landscape backing surface. Its geometry has already been validated;
++       allow its measured anchor instead of endlessly deferring the clock. */
++    var p423=!!w.__BASAIR_P423_PAGE_LAYOUT__&&base.getAttribute('data-p423-layout')==='pass'&&Number(base.getAttribute('data-b327-page'))===Number(state.page);
++    if(!(number>=(p423?2:11.5)&&number<=(p423?42:36)))return false;
+     /* P77: The static page is the styling authority. Preserve native font;
+        V646's 20 px follow-only cap caused an immediate visual jump. */
+     state.normalAnchorFontPx=number;
+@@ -948,6 +952,7 @@
      var nativeFit=false,bx=b345ExactBridge();
      if(bx&&typeof bx.fit==='function')try{nativeFit=!!bx.fit(card)}catch(e){}
      if(nativeFit){card.setAttribute('data-b345-typography','B327-native');return true;}

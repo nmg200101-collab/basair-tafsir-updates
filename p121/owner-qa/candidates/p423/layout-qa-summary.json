@@ -1,0 +1,47 @@
+{
+  "sample": {
+    "cases": 196,
+    "failures": 0,
+    "source_sha256": "df5859efd7a1a15d3e5a32a36c97e9987600826c2675e54dd3d02372948bcf18"
+  },
+  "opening": {
+    "cases": 56,
+    "failures": 0,
+    "source_sha256": "03c9178ca53527bf5b1229667ed7812d54024d327295b2b3ade1f0fe31467786"
+  },
+  "all-default": {
+    "cases": 1208,
+    "failures": 0,
+    "source_sha256": "286207cb74e53a67fa8ff3e02e9a96b07393266008c312ddc77b4ce62c09feb9"
+  },
+  "all-stable": {
+    "cases": 1208,
+    "failures": 0,
+    "source_sha256": "bf91930d962376dce6773c80b3574c5f470e620e21980798dd61ae48706d3c02",
+    "portrait": {
+      "ordinary_pages": 602,
+      "targets": [
+        15.502
+      ],
+      "same_size": 543,
+      "minimum_font_px": 13.399,
+      "maximum_font_px": 15.269
+    },
+    "landscape": {
+      "ordinary_pages": 602,
+      "targets": [
+        9.614
+      ],
+      "same_size": 539,
+      "minimum_font_px": 8.203,
+      "maximum_font_px": 9.47
+    }
+  },
+  "maps": {
+    "pages": 604,
+    "ordered_word_positions": 77429,
+    "verse_badges": 6236,
+    "missing_fallback_font_codepoints": 0,
+    "authored_codepoints": 82
+  }
+}

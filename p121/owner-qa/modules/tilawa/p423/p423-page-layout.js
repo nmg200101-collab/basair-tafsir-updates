@@ -113,9 +113,23 @@ function fit(host,p,opts={}){
  }
  // Estimate from page height, then binary-search the *entire* page.
  // No shape transform, unlike the old moving-page fallback.
- let lo=2,hi=Math.max(2,Math.min(42,rh/pr.lh*1.15)),best=0;
- if(!measure(lo)){attrs(host,false);return false;}
- for(let i=0;i<10;i++){const m=(lo+hi)/2;if(measure(m)){best=m;lo=m}else hi=m}
+ // Stable optical ceiling for the selected font and actual page geometry,
+ // independent of page content. Sparse pages must *not* increase their font
+ // compared with normal printed pages. Only dense rows may reduce it safely.
+ const baseWidth=host.clientWidth-2*x;
+ let optical=1;
+ try{const c=d.createElement('canvas').getContext('2d'),phrase='بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ';
+  c.font='400 100px "Noto Naskh Arabic"';const ref=c.measureText(phrase).width;
+  c.font='400 100px '+(exemplar?getStyle(exemplar).fontFamily:chosenFamily());const cur=c.measureText(phrase).width;
+  if(ref>0&&cur>0)optical=cap(ref/cur,.9,1.09);
+ }catch(_){}
+ const target=Math.max(2,Math.min(42,baseWidth*(opening?.043:.046),rh*.52)*optical);
+ let lo=2,hi=target,best=0;
+ if(measure(hi))best=hi;
+ else{
+  if(!measure(lo)){attrs(host,false);return false;}
+  for(let i=0;i<10;i++){const m=(lo+hi)/2;if(measure(m)){best=m;lo=m}else hi=m}
+ }
  best=Math.max(2,(best||lo)*.985);measure(best);
  // All regular rows share one font. Justify only via bounded word spacing,
  // leaving genuinely short/heading rows centered instead of stretching letters.
@@ -131,7 +145,7 @@ function fit(host,p,opts={}){
  // its parent variables. Materialize literal pixels once after the final fit.
  for(const n of regular)put(n,'font-size',best.toFixed(3)+'px');
  for(const n of badges)put(n,'font-size',(best*.67).toFixed(3)+'px');
- attrs(host,q.ok,{size:best,rows:rows.length,minFill:q.minFill});
+ attrs(host,q.ok,{size:best,rows:rows.length,minFill:q.minFill});host.setAttribute('data-p423-font-target',target.toFixed(3));host.setAttribute('data-p423-font-shrink',(best/target).toFixed(4));
  if(q.ok){host.setAttribute('data-p423-surface',portrait?'portrait':'landscape');try{host.setAttribute('data-p423-font-key',localStorage.getItem('stableFont')||'uthmani')}catch(_){}host.setAttribute('data-p423-words',String(q.words));host.setAttribute('data-p423-badges',String(q.badges));}
  return q.ok;
 }
@@ -172,7 +186,7 @@ function selectKufi(){
   return true;
  }catch(_){return false;}
 }
-w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P423.6',ratio,fit,proof,selectKufi});
+w.__BASAIR_P423_PAGE_LAYOUT__=Object.freeze({version:'P423.7',ratio,fit,proof,selectKufi});
  // RC19's Kufi branch can change the root family on the already committed
  // page without replacing its inline measured spans. Refit only on an actual
  // font-family change; never poll or restart the reader/follow controller.
