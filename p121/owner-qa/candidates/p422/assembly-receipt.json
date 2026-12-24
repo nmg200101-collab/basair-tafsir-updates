@@ -1,0 +1,32 @@
+{
+  "candidate": "p422/Basair-v715-unsigned.apk",
+  "sha256": "4cafb587badbb024ac6ebb5a7eb412e3bca3aa9d4f4a7031c9bae645b461b246",
+  "base": "V714",
+  "version": 715,
+  "modulesChanged": [
+    [
+      "modules/tilawa/p421/p371-audio-page-time.js",
+      "modules/tilawa/p422/p371-audio-page-time.js",
+      "1417c340d0710d9988f194535595096c80a3f63a1c607aa4d8a86f42d0851143"
+    ],
+    [
+      "modules/tilawa/p420/p371-follow-settings.js",
+      "modules/tilawa/p422/p371-follow-settings.js",
+      "18c68b7a38fd4a316ee520dd185a765428a895b1fd3778d0f71c1956fecd23b5"
+    ],
+    [
+      "modules/tilawa/p420/p412-landscape-spread.js",
+      "modules/tilawa/p422/p412-landscape-spread.js",
+      "a2f88c847f49af10f45d7f56c898b1b63fea67da6e38ea30354e704b34d99931"
+    ]
+  ],
+  "coreChanged": [
+    "AndroidManifest.xml",
+    "assets/www/home-ux-v2.js",
+    "assets/www/index.html",
+    "assets/www/p121/factory-seq238-data.js",
+    "assets/www/p121/universal-updates.js",
+    "assets/www/tilawa-r106-controls.js"
+  ],
+  "assetCount": 90
+}
