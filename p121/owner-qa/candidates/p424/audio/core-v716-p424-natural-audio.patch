@@ -1,0 +1,159 @@
+--- a/index.html
++++ b/index.html
+@@ -794,7 +794,7 @@
+ var SEARCH_INDEX=[];Q.forEach(function(su){su.ayahs.forEach(function(a){SEARCH_INDEX.push({s:su.n,a:a.n,g:a.g,t:a.t,n: norm(a.t)})})});
+ var SURAH_START=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+ var tafsirCurrent=null, selected=null, availableTabs=[], currentTab='', mode='home';
+-var currentPage=1, readerMode='page', selectedSurah=1, selectedTilawaAyah=1, selectedGlobal=1, playing=false, repeatCount=1, repeated=0, pagePerMinute=Number(get('ppm',0.5))||0.5, playbackRate=Math.max(0.5,Math.min(2,(Number(get('ppm',0.5))||0.5)/0.5)), touchStartX=0, pageBusy=false, controlsTimer=null, controlsLocked=false, sequenceMode='', silentActive=false, silentRaf=0, silentLast=0, silentCenterTick=0, silentCarry=0, navTab='surah', continuousLoadedFrom=0, continuousLoadedTo=0, continuousLoading=false, continuousToken=0, mushafFontKey=get('mushafFont','uthmani');
++var currentPage=1, readerMode='page', selectedSurah=1, selectedTilawaAyah=1, selectedGlobal=1, playing=false, repeatCount=1, repeated=0, pagePerMinute=Number(get('ppm',0.5))||0.5, playbackRate=1, touchStartX=0, pageBusy=false, controlsTimer=null, controlsLocked=false, sequenceMode='', silentActive=false, silentRaf=0, silentLast=0, silentCenterTick=0, silentCarry=0, navTab='surah', continuousLoadedFrom=0, continuousLoadedTo=0, continuousLoading=false, continuousToken=0, mushafFontKey=get('mushafFont','uthmani');
+ function el(id){return document.getElementById(id)}
+ function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel))}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]})}
+@@ -844,7 +844,7 @@
+ function setSequenceChoices(show){var x=el('sequenceChoices');if(x)x.className=show?'sequenceChoices':'sequenceChoices hidden'}
+ function updateSequenceUI(){var active=playing||silentActive,txt=active?'■ إيقاف التلاوة':'▶ تلاوة متتابعة',f=el('sequenceFab'),m=el('sequenceMainBtn');if(f)f.textContent=txt;if(m)m.textContent=txt;if(active)setSequenceChoices(false)}
+ function syncOverlaySpeed(){var o=el('overlayPageSpeed'),p=el('pageSpeed');if(o)o.value=String(pagePerMinute);if(p)p.value=String(pagePerMinute)}
+-function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);playbackRate=Math.max(0.5,Math.min(2,pagePerMinute/0.5));var audio=el('tilawaAudio'),timing=window.__BASAIR_P371_AUDIO_PAGE_TIME__;if(timing?.isFollowMedia?.(audio)||timing?.owns?.(audio))timing.applyRate(audio,Number(el('sequenceAudioRateV174')?.value)||1);else audio.playbackRate=playbackRate;syncOverlaySpeed();toast('السرعة '+(pagePerMinute===1?'صفحة':pagePerMinute===0.75?'¾ صفحة':pagePerMinute===0.5?'½ صفحة':pagePerMinute<0.3?'¼ صفحة':'⅓ صفحة')+' في الدقيقة')}
++function setPageRate(v){pagePerMinute=Number(v)||0.5;set('ppm',pagePerMinute);syncOverlaySpeed();toast('زمن الصفحة بدون صوت: '+arNum(Math.round(60/pagePerMinute))+' ثانية')}
+ function currentVerseAtCenter(){var node=document.elementFromPoint(Math.round(innerWidth/2),Math.round(innerHeight*.48));var v=node&&node.closest&&node.closest('[data-selectayah]');if(v){selectedSurah=Number(v.getAttribute('data-s'))||selectedSurah;selectedTilawaAyah=Number(v.getAttribute('data-selectayah'))||selectedTilawaAyah;selectedGlobal=Number(v.getAttribute('data-g'))||selectedGlobal;updateCurrentVerse();set('last',{s:selectedSurah,a:selectedTilawaAyah})}}
+ function silentStep(ts){if(!silentActive)return;if(!silentLast)silentLast=ts;var dt=Math.min(80,ts-silentLast);silentLast=ts;var card=el('continuousText').querySelector('.continuousMushafPage'),pageH=card?card.getBoundingClientRect().height:Math.max(innerHeight,620),pxps=(pageH*pagePerMinute)/60;silentCarry+=pxps*dt/1000;if(silentCarry>=1){var mv=Math.floor(silentCarry);silentCarry-=mv;window.scrollBy(0,mv)}silentCenterTick+=dt;if(silentCenterTick>420){silentCenterTick=0;currentVerseAtCenter();ensureContinuousAhead()}if(window.scrollY+innerHeight>=document.documentElement.scrollHeight-4){if(continuousLoadedTo<604){appendContinuousBatch(2).finally(function(){if(silentActive)silentRaf=requestAnimationFrame(silentStep)});return}else{stopSequence();toast('تم الوصول إلى آخر المصحف');return}}silentRaf=requestAnimationFrame(silentStep)}
+ function startSilentSequence(){stopSequence();sequenceMode='silent';closeReaderOverlay();var sp=el('sequenceStatusPill');if(sp){sp.textContent='تمرير متتابع · بدون صوت';sp.className='sequenceStatusPill show'};document.documentElement.classList.add('autoSequenceScroll');var ready=readerMode==='continuous'?Promise.resolve():enterContinuousMode();ready.then(function(){silentActive=true;silentLast=0;silentCenterTick=0;silentCarry=0;updateSequenceUI();silentRaf=requestAnimationFrame(silentStep)})}
+--- a/tilawa-arkani-nav-header-final-lock-b255.js
++++ b/tilawa-arkani-nav-header-final-lock-b255.js
+@@ -553,15 +553,13 @@
+   }
+   function selectedDurationMs() { return 60000 / selectedPpm(); }
+   function selectedAudioMultiplier() {
+-    var target = w.__BASAIR_P371_AUDIO_PAGE_TIME__?.targetFor?.(audioEl());
+-    if (Number.isFinite(target)&&target>0) return target;
+     var x = E('sequenceAudioRateV174'), v = Number(x && x.value);
+     if (!(v > 0)) {
+       try { v = Number(w.localStorage && w.localStorage.getItem('v174AudioRate')); } catch (e) {}
+     }
+     return clamp(v > 0 ? v : 1, 0.75, 1.75);
+   }
+-  function effectiveAudioTargetMs() { var target=w.__BASAIR_P371_AUDIO_PAGE_TIME__?.effectiveTargetMs?.(audioEl()); return target>0?target:selectedDurationMs()/selectedAudioMultiplier(); }
++  function effectiveAudioTargetMs() { var a=audioEl(),timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__,dur=Number(a&&a.duration),rate=Number(a&&a.playbackRate);return a&&timing?.hasClockSource?.(a)&&isFinite(dur)&&dur>0&&rate>0?dur*1000/rate:0; }
+   function reciterKey() {
+     var x = E('sequenceReciterV17'), k = (x && x.value) || '';
+     if (!k) { try { k = w.localStorage && w.localStorage.getItem('v170Reciter') || ''; } catch (e) {} }
+@@ -1589,7 +1587,6 @@
+       var p = preserveProgress ? clamp(state.progress, 0, 1) : 0;
+       state.selectedDurationMs = n;
+       if (state.mode === 'silent') state.pageStartAt = now() - p * n;
+-      if (state.mode === 'audio') configureAudioRate();
+     }
+     return n;
+   }
+@@ -1616,23 +1613,16 @@
+ 
+   function configureAudioRate() {
+     if (!state.running || state.mode !== 'audio') return 1;
+-    var a = audioEl(); if (!a) return 1;
+-    state.selectedDurationMs = selectedDurationMs();
+-    state.effectiveAudioTargetMs = effectiveAudioTargetMs();
+-    var natural = mediaDuration(a);
+-    if (natural > 0) state.audioNaturalDuration = natural;
+-    else natural = state.audioNaturalDuration;
+-    var rate;
+-    /* R62: special reciters use the SAME user speed control as ordinary transport but are
+-       never auto-stretched to a synthetic page target. Teacher audio contains pedagogical
+-       repeats, and Arkani uses timed surah segments. */
+-    if (state.specialReciter === 'arkani' || state.specialReciter === 'minshawy_teacher') rate = selectedAudioMultiplier();
+-    else if (state.exactAyahAudio) rate = selectedAudioMultiplier();
+-    else if (natural > 0) rate = selectedAudioMultiplier(); /* R106: natural 1x, no synthetic time stretching. Follow tracks audio.currentTime/duration. */
+-    else rate = selectedAudioMultiplier();
+-    rate = clamp(rate, 0.5, 8.0);
+-    try { var timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__; if(timing?.applyRate) timing.applyRate(a,rate); else if(Math.abs(a.playbackRate-rate)>.0001) a.playbackRate=rate; } catch (e) {}
+-    state.audioPlaybackRate = Number(a.playbackRate || rate) || rate;
++    var a=audioEl(); if(!a)return 1;
++    var rate=selectedAudioMultiplier();
++    try { var timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__; if(timing?.applyRate) timing.applyRate(a,rate); else if(Math.abs(a.playbackRate-rate)>.0001) a.playbackRate=rate; } catch(e){}
++    return readAudioClockRate();
++  }
++
++  function readAudioClockRate() {
++    var a=audioEl(),rate=Number(a&&a.playbackRate);
++    state.audioPlaybackRate=rate>0?rate:1;
++    state.effectiveAudioTargetMs=effectiveAudioTargetMs();
+     return state.audioPlaybackRate;
+   }
+ 
+@@ -1640,7 +1630,9 @@
+     if (state.specialReciter === 'arkani' && state.specialPlan) return arkaniFollowProgress();
+     if (state.specialReciter === 'minshawy_teacher' && state.specialTeacherPage) return teacherAudioProgress();
+     var a = audioEl(); if (!a) return state.progress;
+-    var cur = Math.max(0, Number(a.currentTime || 0)), dur = mediaDuration(a);
++    var timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__; if(!timing?.hasClockSource?.(a)||a.seeking)return state.progress;
++    var cur = Number(a.currentTime), dur = Number(a.duration);
++    if(!isFinite(cur)||cur<0||!isFinite(dur)||dur<=0)return state.progress;
+     state.lastAudioCurrentTime = cur;
+     if (dur > 0) {
+       state.lastAudioDuration = dur; state.audioNaturalDuration = dur;
+@@ -1651,9 +1643,7 @@
+       }
+       return clamp(cur / dur, 0, 1);
+     }
+-    if (!state.audioPlaying) return 0;
+-    var elapsed = Math.max(0, now() - state.audioStartedAt);
+-    return clamp(elapsed / Math.max(1000, state.effectiveAudioTargetMs || selectedDurationMs()), 0, 0.985);
++    return state.progress;
+   }
+ 
+   function print100FollowActive() {
+@@ -1673,6 +1663,7 @@
+   }
+ 
+   function audioFollowProgress() {
++    if(!state.specialReciter){var a=audioEl(),timing=w.__BASAIR_P371_AUDIO_PAGE_TIME__,dur=Number(a&&a.duration),cur=Number(a&&a.currentTime);if(!a||a.seeking||!timing?.hasClockSource?.(a)||!isFinite(dur)||!(dur>0)||!isFinite(cur)||cur<0)return state.progress;}
+     var raw = audioProgress();
+     if (state.rasterTimedFollow && printZoomFollowActive()) return updateRasterTimedFollow(raw);
+     if (print100FollowActive() && state.printAnchorPage === state.page) {
+@@ -1895,6 +1886,11 @@
+     return {start:clamp(start,0,1),end:clamp(end,0,1)};
+   }
+ 
++  // Capture the actual source after the existing verified local-blob hook.
++  // This proof belongs only to the precise B345 source assignment.
++  function rememberClockSource(a,requested,exact) {
++    state.p424ClockSource={generation:state.generation,page:state.page,audioPage:state.audioPage,exact:!!exact,index:exact?state.exactAudioSourceIndex:state.audioSourceIndex,requested:String(requested||''),actual:String(a.src||''),token:exact?state.exactPlaybackToken:0,surah:exact?state.exactAyahSurah:0,ayah:exact?state.exactAyah:0};
++  }
+   function playNextExactAyahSource(generation) {
+     if(generation!==state.generation||!state.running||state.mode!=='audio'||state.paused||!state.exactAyahAudio) return Promise.resolve(false);
+     var a=audioEl(); if(!a) return Promise.resolve(false);
+@@ -1953,7 +1949,7 @@
+     a.addEventListener('canplay',state.exactCanPlayHandler);
+     try {
+       a.pause();
+-      a.src=src;
++      a.src=src; rememberClockSource(a,src,true);
+       a.preload='auto';
+       configureAudioRate();
+     } catch(e3) { return retryOrNext(); }
+@@ -2266,7 +2262,7 @@
+ 
+   function onAudioClock() {
+     if (!state.running || state.mode !== 'audio' || state.paused) return;
+-    syncSelectedDuration(true); configureAudioRate();
++    readAudioClockRate();
+     state.progress = audioFollowProgress();
+     applyFollow();
+     if (state.specialReciter === 'arkani' && state.specialPlan && !state.specialTransition) {
+@@ -2502,7 +2498,7 @@
+     var src = state.audioSources[state.audioSourceIndex++];
+     state.audioNaturalDuration = 0; state.lastAudioDuration = 0; state.lastAudioCurrentTime = 0; state.audioPlaying = false; state.audioEnding = true;
+     try {
+-      a.pause(); a.src = src; a.preload = 'auto'; a.load(); try { a.currentTime = 0; } catch (_e) {}
++      a.pause(); a.src = src; rememberClockSource(a,src,false); a.preload = 'auto'; a.load(); try { a.currentTime = 0; } catch (_e) {}
+       configureAudioRate();
+     } catch (e) {}
+     if(waitForFace&&w.__BASAIR_P360_NEW_PRINT_SHADE__?.waitForArt){
+@@ -2654,7 +2650,7 @@
+        setStatus(p68Waiting ? (state.normalNextRetryFailures>0 ? '▤ انتظار خريطة الصفحة الدقيقة · تحقق من الاتصال · صفحة '+state.page : '▤ تجهيز خريطة الصفحة · صفحة '+state.page) : '▤ بدون صوت · صفحة ' + state.page, state.progress * 100);
+       if (state.progress >= 1) advancePage('silent-page-end');
+     } else if (state.mode === 'audio' && !state.surfaceBusy) {
+-      syncSelectedDuration(true); configureAudioRate();
++      readAudioClockRate();
+       state.progress = audioFollowProgress();
+       applyFollow();
+       w.__BASAIR_P360_NEW_PRINT_SHADE__?.audioFrame?.();
