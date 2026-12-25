@@ -1,0 +1,72 @@
+PASS actual signed V720→OTA302 {"appVersion":720,"sequence":302,"modules":[{"id":"tilawa","version":412,"label":"التلاوة"},{"id":"tafsir","version":60,"label":"التفسير"},{"id":"shared","version":1,"label":"الوظائف المشتركة"},{"id":"navigation","version":1,"label":"التنقل"}],"pending":false}
+PASS exact local candidate assets and actual engine snapshot [["modules/tafsir/p446/p446-source.js","53263468d884847e1e0373e5c9a86262e212b3a9c7c2998cd159588c0d778a2f"],["modules/tafsir/p446/p446-manual-feed.js","c9ff3fd74064f70c4416c5990382b3849f149b22b6de1282de0f72d94be9fdbe"],["modules/tafsir/p446/p446-source-exact.js","5174537ac092c1e8f32a47872d6db738c56fe509c37f91a024dfaff7eb19d32a"],["modules/tafsir/p446/p446-reference-content.js","29fb5d1a6db53e7186442e43035a20fbc8820e17b41c1525ce78274270095c28"],["modules/tafsir/p446/p446-tafsir-packages.js","1294b15bab7ef85d0ed7b86b9b18d6f9c2b935dfd54167668317dc59129ea4e1"],["modules/tafsir/p446/p446-tafsir-packages.css","1c727b49a3e57bebec11ac9018975b2eaa441f7653eac07880fd95eb861c6e1b"]]
+options [
+  [ 'basair', false, 'بصائر القرآن المختصر' ],
+  [ 'basair-expanded', false, 'بصائر القرآن الموسّع' ],
+  [ 'muyassar', false, 'التفسير الميسر' ],
+  [ 'saadi', false, 'تفسير السعدي' ],
+  [ 'ibn_kathir', false, 'تفسير ابن كثير' ],
+  [ 'baghawi', false, 'تفسير البغوي' ],
+  [ 'qurtubi', false, 'تفسير القرطبي' ],
+  [ 'jalalayn', false, 'تفسير الجلالين' ],
+  [ 'tahrir', false, 'التحرير والتنوير' ],
+  [ 'muharrar', false, 'التفسير المحرر' ],
+  [ 'shawkani', true, 'فتح القدير للشوكاني · غير متاح للتنزيل' ],
+  [ 'tabari', true, 'جامع البيان للطبري · غير متاح للتنزيل' ],
+  [ 'ibn_atiyya', true, 'المحرر الوجيز لابن عطية · غير متاح للتنزيل' ],
+  [ 'nasafi', true, 'مدارك التنزيل للنسفي · غير متاح للتنزيل' ],
+  [ 'zubda', true, 'زبدة التفسير · حقوق التوزيع غير مؤكدة' ]
+]
+PASS signed empty catalogue disables unapproved/unknown choices without fallback 15
+PASS expanded independent signed content and native shell preserved 11
+PASS genuine signed rev2 seven approved sources and exact variants [["nasafi","tafsir-book-26"],["shawkani","tafsir-book-343"],["tabari","tafsir-book-4"],["ibn_atiyya","tafsir-book-350"],["ibn_kathir","tafsir-book-331"],["baghawi","tafsir-book-2"],["qurtubi","tafsir-book-366"]]
+PASS signed available but uninstalled: honest offer, no automatic download "تنزيل الحزمة\nالحزمة الموثقة متاحة للتنزيل"
+page.waitForFunction: Timeout 15000ms exceeded.
+    at status (/workspace/scratch/86497fd55a7f/p446-reader/qa/test-real.cjs:12:63)
+    at /workspace/scratch/86497fd55a7f/p446-reader/qa/test-real.cjs:40:57 {
+  log: [],
+  name: 'TimeoutError'
+}
+STATE {
+  source: {
+    selected: 'tabari',
+    expanded: false,
+    managed: true,
+    managedType: 'tabari',
+    position: { s: 1, a: 1, section: 'ayah', revision: null }
+  },
+  step: { s: 1, a: 1, type: 'tabari' },
+  rows: [ [ '1', '1', 'tabari', 'unavailable' ] ],
+  options: [
+    [ 'basair', false ],
+    [ 'basair-expanded', false ],
+    [ 'muyassar', false ],
+    [ 'saadi', false ],
+    [ 'ibn_kathir', false ],
+    [ 'baghawi', false ],
+    [ 'qurtubi', false ],
+    [ 'jalalayn', false ],
+    [ 'tahrir', false ],
+    [ 'muharrar', false ],
+    [ 'shawkani', false ],
+    [ 'tabari', false ],
+    [ 'ibn_atiyya', false ],
+    [ 'nasafi', false ],
+    [ 'zubda', true ],
+    [ 'basair', false ],
+    [ 'basair-expanded', false ],
+    [ 'muyassar', false ],
+    [ 'saadi', false ],
+    [ 'ibn_kathir', false ],
+    [ 'baghawi', false ],
+    [ 'qurtubi', false ],
+    [ 'jalalayn', false ],
+    [ 'tahrir', false ],
+    [ 'muharrar', false ],
+    [ 'shawkani', false ],
+    [ 'tabari', false ],
+    [ 'ibn_atiyya', false ],
+    [ 'nasafi', false ],
+    [ 'zubda', true ]
+  ]
+}
