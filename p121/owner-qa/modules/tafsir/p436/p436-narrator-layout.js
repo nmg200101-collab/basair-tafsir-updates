@@ -653,6 +653,9 @@ function syncNextButtons(){
 }
 function sizeChip(btn){
  if(!btn)return;
+ // P436: redundant old note chip has its native R2 action in More.
+ // Remove only its inline layout reserve in a unified row.
+ if(btn.classList.contains('p144NoteChip')&&btn.closest('.v194T2Ayah[data-p436-strip="1"]')){[['display','none'],['height','0px'],['min-height','0px'],['max-height','0px'],['margin','0px'],['padding','0px']].forEach(function(pair){setPriority(btn,pair[0],pair[1])});return;}
  if(btn.classList.contains('p144MicButton')){
   // P436 only: native mic is one measured cell in the unified per-ayah strip.
   // Keep the same button/gesture/audio owner and active Stop state.
