@@ -1,0 +1,64 @@
+BEFORE { s: 4, a: 1, type: 'basair' } db3ac61e73751bf91b2b48d6661667243f9652376a159cd0afd608028f79f2e4
+CHECK [ [ 'tafsir', 54, 39 ] ] 133045
+TRANSFER 6 133045
+SERAJ_AND_TILAWA_96_RETAINED { s: 4, a: 1, type: 'basair' }
+SOURCE_10_ACTUAL [
+  'بصائر القرآن المختصر',
+  'بصائر القرآن الموسّع',
+  'التفسير الميسر',
+  'تفسير السعدي',
+  'تفسير ابن كثير',
+  'تفسير البغوي',
+  'تفسير القرطبي',
+  'تفسير الجلالين',
+  'التحرير والتنوير',
+  'التفسير المحرر'
+]
+EXPANDED_DISTINCT_EMPTY_SECTIONS
+EXPANDED_NESTED_NATIVE_BACK
+LOWER_TOOL_STRIP_ACTUAL {"below":true,"buttons":[{"text":"الناطق","rect":{"x":297.609375,"y":390.1875,"width":64.390625,"height":40,"top":390.1875,"right":362,"bottom":430.1875,"left":297.609375}},{"text":"ض\nالإعراب","rect":{"x":230.203125,"y":390.1875,"width":64.40625,"height":40,"top":390.1875,"right":294.609375,"bottom":430.1875,"left":230.203125}},{"text":"▶\nمتابعة","rect":{"x":162.8125,"y":390.1875,"width":64.390625,"height":40,"top":390.1875,"right":227.203125,"bottom":430.1875,"left":162.8125}},{"text":"☆\nمفضلة","rect":{"x":95.40625,"y":390.1875,"width":64.40625,"height":40,"top":390.1875,"right":159.8125,"bottom":430.1875,"left":95.40625}},{"text":"•••\nالمزيد","rect":{"x":28,"y":390.1875,"width":64.40625,"height":40,"top":390.1875,"right":92.40625,"bottom":430.1875,"left":28}}],"width":334,"left":28,"right":362}
+CONTEXT_NATIVE_BACK_EXACT 452 452
+NARRATOR_NATIVE_BACK_PRESERVED
+MORE_NATIVE_BACK
+REAL_GRAMMAR_50_NEXT_CONTINUOUS
+STANDALONE_NATIVE_BACK_READER_INDEX_HOME
+TILAWA_LANDSCAPE_AFTER_TAFSIR {
+  enabled: true,
+  visible: true,
+  shown: 1,
+  pending: '',
+  queued: 0,
+  edition: 'digital:uthmani',
+  fit: {
+    ok: true,
+    width: 686,
+    height: 386,
+    zoom: 1,
+    leaves: [ [Object], [Object] ]
+  },
+  zoom: 1,
+  inspectionFit: false,
+  effectiveZoom: 1,
+  gestureActive: false,
+  pinching: false,
+  pinchCommits: 0,
+  panMoves: 0,
+  anchor: null,
+  pan: [ 0, 0 ],
+  warm: [],
+  retryAt: 0,
+  performance: {
+    firstReadyMs: 514,
+    lastReadyMs: 514,
+    lastReadyPage: 1,
+    lastReadyWarm: true,
+    fitRuns: 2,
+    fitReuses: 2,
+    retainedHits: 0,
+    obsoleteRenders: 0,
+    warming: false
+  }
+}
+TILAWA_SEQUENTIAL_BACK_UNCHANGED tilawaIndex
+HOME_PREP_SEQUENTIAL_BACK_UNCHANGED
+JS_ERRORS []
