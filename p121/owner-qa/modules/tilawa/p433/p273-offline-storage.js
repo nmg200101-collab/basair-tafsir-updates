@@ -373,7 +373,7 @@ if(w.__BASAIR_P429_PREP__)return;
 const N=604,E=id=>d.getElementById(id), LS='basair:p429:prep-enabled';
 const modes=['original','new-original','digital'];
 const label={digital:'الخطوط الآلية',original:'الطبعة الأصلية','new-original':'الطبعة الأصلية الجديدة'};
-const rows=new Map(), failed=new Map(),preparedKeys=new Map(),attempts=new Map();let sourceFingerprint='',inventoryDone=false,hydratedPalette='',hydrating=false,sourceKnown=false,sourceNative=false,sourcePages=new Set(),nextInventory=0;const deadline=(job,ms)=>new Promise((resolve,reject)=>{const t=w.setTimeout(()=>resolve(null),ms);Promise.resolve(job).then(resolve,reject).finally(()=>w.clearTimeout(t))});
+const rows=new Map(), failed=new Map(),preparedKeys=new Map(),attempts=new Map(),transientStreak=new Map(),retryAt=new Map(),transientPages=new Map();let sourceFingerprint='',inventoryDone=false,hydratedPalette='',hydrating=false,sourceKnown=false,sourceNative=false,sourcePages=new Set(),nextInventory=0;const deadline=(job,ms)=>new Promise((resolve,reject)=>{const t=w.setTimeout(()=>resolve(null),ms);Promise.resolve(job).then(resolve,reject).finally(()=>w.clearTimeout(t))});
  const checkpoint='basair:p429:prep-checkpoint:v1';let hints={};
  try{hints=JSON.parse(localStorage.getItem(checkpoint)||'{}')||{}}catch(_){}
  // Digital source maps are immutable bundled files, not downloaded render
@@ -452,13 +452,13 @@ async function prepare(m,p,k){
  // Read installed raw data only; large print package is an explicit import.
  // On an unchanged, already verified original, a durable signed-key cache
  // row can be reused without reading and hashing the same source twice.
- if(m==='original'){const original=await store.readSaved(p);return original instanceof Blob&&await store.digest(original)===proof.sourceHash}
+ if(m==='original'){const original=await store.readSaved(p);return original instanceof Blob?await store.digest(original)===proof.sourceHash:sourceNative?null:false}
  const pal=k.split(':')[1], bundle=await res.prepareBundle(), item=bundle?.pages?.[p-1], asset=item?.assets?.[pal];
  if(item?.page!==p||item.sourceHash!==proof.sourceHash||!asset?.sha256)return false;
  const id=store.cacheKey(p,pal,proof.sourceHash,asset.sha256);
  const cached=item.compose?await store.get(id):null;
  if(cached?.committed&&record('original').has(p)){preparedKeys.set(id,[k,p]);return true}
- const original=await store.readSaved(p);if(!(original instanceof Blob)||await store.digest(original)!==proof.sourceHash)return false;
+ const original=await store.readSaved(p);if(!(original instanceof Blob))return sourceNative?null:false;if(await store.digest(original)!==proof.sourceHash)return false;
  if(!item.compose){const art=await res.image(asset);return art instanceof Blob&&await store.digest(art)===asset.sha256}
  if(cached?.committed){preparedKeys.set(id,[k,p]);return true}
  // Use the actual composed PNG in the existing canonical cache. No extra
@@ -470,7 +470,7 @@ async function prepare(m,p,k){
    if(blob instanceof Blob&&await store.saveRendered(id,blob,await store.digest(blob))){preparedKeys.set(id,[k,p]);return true}}
  }
  // Non-worker palette fallback runs one at a time only after reading input is idle.
- if(d.body?.classList.contains('reader-active')&&!d.hidden&&performance.now()-lastInput<1600)return null;
+ if(d.body?.classList.contains('reader-active')&&!d.hidden&&performance.now()-lastInput<1600)return 'defer';
  const art=await w.__BASAIR_P413_SPREAD_EDITION__?.material(p,k,{background:true});
  const ok=!!art?.blob&&!!(await store.get(id))?.committed;if(ok)preparedKeys.set(id,[k,p]);return ok
 }
@@ -491,6 +491,7 @@ async function run(){
  inflight=true;
  try{
   hydrateDigital();
+  for(const [id,at] of retryAt)if(Date.now()>=at){retryAt.delete(id);transientStreak.delete(id);for(const n of transientPages.get(id)||[])errors(id).delete(n);transientPages.delete(id);passed.delete(id);editionStates.set(id,'waiting')}
   if(!inventoryDone&&Date.now()>=nextInventory&&w.__BASAIR_P244_OFFLINE__&&w.__BASAIR_P230_RESOURCES__){
    nextInventory=Date.now()+5000;await ensureInventory()
   }
@@ -516,24 +517,29 @@ async function run(){
   state='preparing';editionStates.set(k,state);render();const token=epoch;
   const results=await Promise.all([...batch].map(async n=>{try{return [n,await deadline(prepare(m,n,k),20000)]}catch(_){return [n,null]}}));
   if(token===epoch){
-   let last=0,originalLast=0;
+   let last=0,originalLast=0,transient=0,deferred=false;
    for(const [n,result] of results){
     const id=k+':'+n;
     if(result===true){record(k).add(n);attempts.delete(id);last=n;if(m==='new-original'&&!record('original').has(n)){record('original').add(n);originalLast=n}}
     else if(result===false){errors(k).add(n);attempts.delete(id)}
-    else{const tries=(attempts.get(id)||0)+1;attempts.set(id,tries);if(tries>=2){errors(k).add(n);attempts.delete(id)}}
+    else if(result==='defer'){deferred=true}
+    else{transient++;if(!transientPages.has(k))transientPages.set(k,new Set());transientPages.get(k).add(n);const tries=(attempts.get(id)||0)+1;attempts.set(id,tries);if(tries>=2){errors(k).add(n);attempts.delete(id)}}
    }
    if(last)saveCheckpoint(k,last);if(originalLast)saveCheckpoint('original',originalLast);
-   editionStates.set(k,record(k).size===N?'complete':'waiting');if(record(k).size===N)passed.add(k);
+   const streak=last||!transient?0:(transientStreak.get(k)||0)+transient;transientStreak.set(k,streak);
+   if(record(k).size===N){editionStates.set(k,'complete');passed.add(k)}
+   else if(streak>=4){retryAt.set(k,Date.now()+30000);blockedMode(m,k,'retry');for(const id of attempts.keys())if(id.startsWith(k+':'))attempts.delete(id)}
+   else editionStates.set(k,'waiting');
+   if(deferred)delay=500;
   }
-  delay=reader?60:10;
+  if(delay!==500)delay=reader?60:10;
  }catch(_){if(k){editionStates.set(k,'waiting')}delay=500}
- finally{inflight=false;render();if(enabled&&(modes.some(x=>!passed.has(key(x)))||!inventoryDone))schedule(delay)}
+ finally{inflight=false;render();if(enabled&&(modes.some(x=>!passed.has(key(x)))||!inventoryDone))schedule(delay);else if(enabled&&retryAt.size)schedule(Math.max(200,Math.min(...retryAt.values())-Date.now()))}
 }
 function el(tag,txt){const x=d.createElement(tag);if(txt)x.textContent=txt;return x}
 function action(txt,fn){const x=el('button',txt);x.type='button';x.className='btn';x.onclick=fn;return x}
-function resetPass(k){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();for(const id of attempts.keys())if(id.startsWith(k+':'))attempts.delete(id);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting');epoch++;state='waiting';schedule(30)}
-function retryAll(){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();attempts.clear();nextInventory=0;for(const m of modes){const k=key(m);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting')}selected=null;epoch++;inventoryDone=false;state='waiting';schedule(30)}
+function resetPass(k){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();retryAt.delete(k);transientStreak.delete(k);transientPages.delete(k);for(const id of attempts.keys())if(id.startsWith(k+':'))attempts.delete(id);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting');epoch++;state='waiting';schedule(30)}
+function retryAll(){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();attempts.clear();retryAt.clear();transientStreak.clear();transientPages.clear();nextInventory=0;for(const m of modes){const k=key(m);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting')}selected=null;epoch++;inventoryDone=false;state='waiting';schedule(30)}
 function toggle(){enabled=!enabled;localStorage.setItem(LS,enabled?'on':'off');epoch++;state=enabled?'waiting':'paused';if(enabled)retryAll();else clearTimeout(timer);render()}
 // The native Back route has a scoped P433 owner. Keep panel visibility
 // and close semantics here, without competing one-time wrappers.
@@ -558,7 +564,7 @@ function mount(){
 }
 function render(){
  mount();const s=status(),bar=E('p429PrepareBand'),pane=E('p429PreparePanel');if(!bar||!pane)return;
- const button=E('p429PrepareTool'),overall=s.overall,short=overall.state==='complete'?'تم التهيئة':overall.state==='paused'?'متوقفة':overall.state==='storage'?'التخزين منخفض':overall.state==='missing'?'غير مكتملة':'جاري التهيئة';
+ const button=E('p429PrepareTool'),overall=s.overall,short=overall.state==='complete'?'تم التهيئة':overall.state==='paused'?'متوقفة':overall.state==='storage'?'التخزين منخفض':overall.state==='missing'?'غير مكتملة':overall.state==='waiting'?'بانتظار التهيئة':'جاري التهيئة';
  if(button){const txt='تهيئة التطبيق '+overall.percent+'%';if(button.textContent!==txt)button.textContent=txt;button.setAttribute('aria-label',txt+'؛ '+short+'؛ التفاصيل')}
  bar.style.display=(d.body.classList.contains('bq-home-visible')||(!E('bqStandaloneHome')&&E('home')?.classList.contains('active')))?'block':'none';
  const summary='تهيئة التطبيق · '+short+' · '+overall.percent+'%';if(E('p429PrepareLabel').textContent!==summary)E('p429PrepareLabel').textContent=summary;
@@ -572,8 +578,8 @@ function render(){
  }
  const container=E('p429PrepareRows');if(!container)return;const detail=E('p433PrepOverallDetail');if(detail)detail.textContent='المحتوى المثبت: '+overall.prepared+'/'+overall.total+' ('+overall.percent+'%)';
  if(!container.firstChild){for(const m of modes){const row=el('p'),t=el('span');t.dataset.mode=m;row.append(t,action('تهيئة',()=>{selected=m;mode=m;enabled=true;localStorage.setItem(LS,'on');resetPass(key(m));render()}));container.append(row)}container.append(el('small'))}
- for(const m of modes){const q=editionStatus(m),word=q.state==='complete'?'تم التهيئة':q.state==='paused'?'متوقفة':q.state==='missing'?'غير مكتملة':q.state==='storage'?'التخزين منخفض':q.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';const node=container.querySelector('[data-mode="'+m+'"]'),txt=label[m]+' — '+word+' '+q.prepared+'/'+N+' ('+q.percent+'%) ';if(node.textContent!==txt)node.textContent=txt}
- container.lastChild.textContent=sourceKnown&&!sourceNative&&!sourcePages.size?'الخطوط الآلية مدمجة؛ ثبّت حزمة المصحف لتهيئة الطبعتين الأصلية والجديدة. النسبة العامة للمحتوى المثبت فقط.':overall.state==='storage'?'مساحة التخزين منخفضة؛ استأنف بعد إخلاء مساحة.':overall.state==='missing'?'بعض الصفحات غير متوفرة؛ استورد حزمة المصحف ثم أعد المحاولة.':overall.state==='paused'?'التهيئة متوقفة مؤقتًا.':'تستمر التهيئة في الخلفية عند سماح أندرويد؛ وتستأنف تلقائيًا عند فتح التطبيق. لا تكرار للحزم.';
+ for(const m of modes){const q=editionStatus(m),word=q.state==='complete'?'تم التهيئة':q.state==='paused'?'متوقفة':q.state==='missing'?'غير مكتملة':q.state==='storage'?'التخزين منخفض':q.state==='retry'?'تعذر الوصول مؤقتًا':q.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';const node=container.querySelector('[data-mode="'+m+'"]'),txt=label[m]+' — '+word+' '+q.prepared+'/'+N+' ('+q.percent+'%) ';if(node.textContent!==txt)node.textContent=txt}
+ container.lastChild.textContent=sourceKnown&&!sourceNative&&!sourcePages.size?'الخطوط الآلية مدمجة؛ ثبّت حزمة المصحف لتهيئة الطبعتين الأصلية والجديدة. النسبة العامة للمحتوى المثبت فقط.':overall.state==='storage'?'مساحة التخزين منخفضة؛ استأنف بعد إخلاء مساحة.':s.editions.some(q=>q.state==='retry')?'تعذر الوصول لبعض الصفحات مؤقتًا. ستعاد المحاولة تلقائيًا.':overall.state==='missing'?'بعض الصفحات غير متوفرة؛ استورد حزمة المصحف ثم أعد المحاولة.':overall.state==='paused'?'التهيئة متوقفة مؤقتًا.':'تستمر التهيئة في الخلفية عند سماح أندرويد؛ وتستأنف تلقائيًا عند فتح التطبيق. لا تكرار للحزم.';
 }
 w.__BASAIR_P429_PREP__=Object.freeze({status,resume:retryAll,show:openPanel,close:closePanel,isOpen:()=>panelOpen});
 for(const e of ['pointerdown','touchstart','keydown','wheel'])d.addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true});
