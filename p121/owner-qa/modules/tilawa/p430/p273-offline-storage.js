@@ -383,8 +383,8 @@ async function prepare(m,p,k){
   if(worker){const blob=await worker.compose(p,original,proof.sourceHash,asset.sha256);
    if(blob instanceof Blob&&await store.saveRendered(id,blob,await store.digest(blob))){const ok=!!(await store.get(id))?.committed;if(ok)preparedKeys.set(id,[k,p]);return ok}}
  }
- // Fallback composition is deferred while reading; keep the main thread free.
- if(d.body?.classList.contains('reader-active')&&!d.hidden)return null;
+ // Non-worker palette fallback runs one at a time only after reading input is idle.
+ if(d.body?.classList.contains('reader-active')&&!d.hidden&&performance.now()-lastInput<1600)return null;
  const art=await w.__BASAIR_P413_SPREAD_EDITION__?.material(p,k,{background:true});
  const ok=!!art?.blob&&!!(await store.get(id))?.committed;if(ok)preparedKeys.set(id,[k,p]);return ok
 }
