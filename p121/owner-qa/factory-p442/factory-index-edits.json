@@ -1,0 +1,18 @@
+[
+  [
+    "function getData(type,s,a){\n var p=packs()[type]||packs().basair;\n if(type==='basair')return Promise.resolve({type:'basair',body:basairBody(s,a,null),source:'بصائر القرآن · محلي دون إنترنت'});\n if(type==='muyassar')return Promise.resolve(CORE.getMuyassarSurah?CORE.getMuyassarSurah(s,true):null).then(function(base){var txt=base&&base.ayahs&&base.ayahs[a-1]||'';if(!valid(txt))throw new Error('empty');return {type:type,body:field(p.name,txt,'external',base&&base.source||p.source),source:p.name}}).catch(function(){return {type:'basair',fallback:true,body:basairBody(s,a,null),source:'بصائر · بديل دون اتصال'}});\n if(p&&p.official)return Promise.resolve({type:'basair',fallback:true,body:basairBody(s,a,null),source:'بصائر · المصدر الرسمي غير مفعّل'});\n return Promise.resolve(T2.getPack(type,s,true)).then(function(base){var txt=base&&base.ayahs&&base.ayahs[a-1]||'';if(!valid(txt))throw new Error('empty');return {type:type,body:field(p.name,clean(txt),'external',base&&base.source||p.source),source:p.name}}).catch(function(){return {type:'basair',fallback:true,body:basairBody(s,a,null),source:'بصائر · تعذر '+(p&&p.short||p&&p.name||'التفسير')}})\n}\n",
+    "function getData(type,s,a){\n if(type==='basair')return Promise.resolve({type:'basair',body:basairBody(s,a,null),source:'بصائر القرآن · محلي دون إنترنت'});\n return Promise.resolve({type:type,body:'<section class=\"v194T2Field pending b258AyahLoading\" data-p442-load=\"1\"><div class=\"v194T2FieldTitle\"><b>'+esc(packName(type))+'</b><small>جارٍ جلب الآية</small></div><p>جارٍ التحقق من مادة التفسير المحدد…</p></section>'});\n}\n"
+  ],
+  [
+    "getData(type,p.s,p.a).then(function(d){var div=document.createElement('div');",
+    "getData(type,p.s,p.a).then(function(d){if(!last.isConnected||last.parentNode!==HOST||!E('tafsirReader')?.classList.contains('active')||state().type!==type)return;var div=document.createElement('div');"
+  ],
+  [
+    "sum=quickSummary(s,a);if(!su||!ay)return '';",
+    "sum=type==='basair'?quickSummary(s,a):'';if(!su||!ay)return '';"
+  ],
+  [
+    "var sum=quickSummary(s,ay);if(sum&&!a.querySelector('.v194T5Quick'))",
+    "var sum=type==='basair'?quickSummary(s,ay):'';if(sum&&!a.querySelector('.v194T5Quick'))"
+  ]
+]

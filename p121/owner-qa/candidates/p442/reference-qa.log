@@ -1,0 +1,6 @@
+PASS actual signed empty catalog: no fake download
+PASS synthetic offline reference interruption preserves 2 chapters
+PASS wrong integrity rejected
+PASS resumable synthetic 114/6236 source-specific rows and bytes
+PASS persistent exact reference records after restart
+PASS 5 synthetic/empty tests; no real new published reference data

@@ -1,0 +1,6 @@
+PASS authentic signed empty feed: no new concise content
+PASS synthetic one-surah signed update exact and other surahs unchanged
+PASS offline restart restores signed update
+PASS invalid signature preserves prior text
+PASS signed withdrawal restores original text
+PASS 5 tests; test-key data not for publication
