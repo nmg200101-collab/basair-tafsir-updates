@@ -31,3 +31,6 @@ body.dark #p437Packages #p437PkgPick,body.dark #p437Packages #p437PkgMuyDownload
 body.dark #p437Packages .p437PkgMessage[data-error="true"],body.night #p437Packages .p437PkgMessage[data-error="true"],body[data-theme="dark"] #p437Packages .p437PkgMessage[data-error="true"]{color:#ffc5ad}
 
 #p437Packages #p437PkgImportState:empty,#p437Packages #p437PkgMessage:empty{display:none!important}
+
+#p437Packages .p437PkgToggle{width:100%;text-align:right;background:transparent!important;border:0!important;min-height:36px!important;padding:5px 0!important;color:var(--p437-pkg-green);font-weight:800}
+#p437Packages .p437PkgToggleContent{display:grid;gap:3px;min-width:0}
