@@ -1,0 +1,90 @@
+ACTUAL_BASE_STATE { s: 4, a: 1, t: 'basair' }
+CHECK 295 [ [ 'tafsir', 53, 37 ] ] 109071
+TRANSFER 7 109071 [ 'tafsir' ]
+STATEFUL_LOCK_96_EXACT db3ac61e73751bf91b2b48d6661667243f9652376a159cd0afd608028f79f2e4
+SERAJ_RETAINED_AFTER_SIGNED_UPDATE
+LAST_STATE_RESTORED { s: 4, a: 1, type: 'basair' }
+EXPANDED_PICKER basair-expanded بصائر الموسّع · مستقل عن التفسير المختصر
+استقبال الحزم المعتمدة فقط، وحفظ كل إصدار ومراجعه دون اتصال.
+التحقق من الفهرس…
+استيراد حزمة موسّعة معتمدة
+تفسير الآيات
+مقدمة السورة
+ترابط السورة
+عرض الآية الموسّعة
+STANDALONE_GRAMMAR {
+  state: { s: 2, a: 255, type: 'basair' },
+  header: 'إعراب القرآن',
+  words: 50
+}
+INTEGRATED_MIC_GRAMMAR_GEOMETRY { a: 92, b: 75, overlap: false, aInside: true, bInside: true }
+CONTEXT_GRAMMAR_BACK_PASS
+REAL_TAFSIR_INDEX_NARRATOR_GRAMMAR_BACK_PASS
+TILAWA_LANDSCAPE_AFTER_TAFSIR {
+  enabled: true,
+  visible: true,
+  shown: 1,
+  pending: '',
+  queued: 0,
+  edition: 'digital:uthmani',
+  fit: {
+    ok: true,
+    width: 686,
+    height: 386,
+    zoom: 1,
+    leaves: [ [Object], [Object] ]
+  },
+  zoom: 1,
+  inspectionFit: false,
+  effectiveZoom: 1,
+  gestureActive: false,
+  pinching: false,
+  pinchCommits: 0,
+  panMoves: 0,
+  anchor: null,
+  pan: [ 0, 0 ],
+  warm: [ { key: '3|digital:uthmani', ready: false } ],
+  retryAt: 0,
+  performance: {
+    firstReadyMs: 572,
+    lastReadyMs: 572,
+    lastReadyPage: 1,
+    lastReadyWarm: true,
+    fitRuns: 2,
+    fitReuses: 2,
+    retainedHits: 0,
+    obsoleteRenders: 0,
+    warming: true
+  }
+}
+TILAWA_PREP_BACK_FIRST { reader: true, prep: false, view: 'mushafReader', spread: false }
+TILAWA_BACK_SECOND { reader: false, prep: false, view: 'tilawaIndex', spread: false }
+HOME_PREP_BACK_AFTER_TAFSIR_PASS { reader: false, prep: false, view: 'home', spread: false }
+CHECK 295 [ [ 'tilawa', 410, 96 ], [ 'tafsir', 53, 37 ] ] 508317
+TRANSFER 41 508317 [ 'tilawa', 'tafsir' ]
+FRESH_BOTH_SECTIONS {
+  appVersion: 719,
+  sequence: 295,
+  modules: [
+    { id: 'tilawa', version: 410, label: 'التلاوة' },
+    { id: 'tafsir', version: 53, label: 'التفسير' }
+  ],
+  pending: false
+}
+EXPANDED_PICKER basair-expanded بصائر الموسّع · مستقل عن التفسير المختصر
+استقبال الحزم المعتمدة فقط، وحفظ كل إصدار ومراجعه دون اتصال.
+التحقق من الفهرس…
+استيراد حزمة موسّعة معتمدة
+تفسير الآيات
+مقدمة السورة
+ترابط السورة
+عرض الآية الموسّعة
+STANDALONE_GRAMMAR {
+  state: { s: 2, a: 255, type: 'basair' },
+  header: 'إعراب القرآن',
+  words: 50
+}
+INTEGRATED_MIC_GRAMMAR_GEOMETRY { a: 92, b: 75, overlap: false, aInside: true, bInside: true }
+CONTEXT_GRAMMAR_BACK_PASS
+REAL_TAFSIR_INDEX_NARRATOR_GRAMMAR_BACK_PASS
+JS_ERRORS []

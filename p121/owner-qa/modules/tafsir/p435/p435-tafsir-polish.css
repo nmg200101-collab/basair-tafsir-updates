@@ -1,0 +1,60 @@
+/* P435: only the Tafsir index/reader, plus one independent Home entry. */
+#bqStandaloneHome #v521Home .bq-modules>#p435GrammarHome{
+ grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;
+ width:100%;box-sizing:border-box;text-align:start;direction:rtl;min-height:45px;padding:6px 12px;border:1px solid #c2a577;border-radius:13px;
+ background:linear-gradient(110deg,#183d35,#0e5140);color:#fff6de;box-shadow:0 2px 5px #17211c40;text-shadow:none;font:inherit;cursor:pointer;
+}
+#p435GrammarHome>span{grid-row:1/3;display:grid;place-items:center;width:34px;height:34px;border:1px solid #d8bd84;border-radius:10px;background:#fff2c21a;color:#ffdf9f;font-size:21px;font-weight:800;line-height:1}
+#p435GrammarHome>b{font-size:clamp(13px,3.7vw,16px);line-height:1.35}#p435GrammarHome>small{font-size:11px;color:#e1f1dc;line-height:1.3}
+/* Preserve all native handlers. Only duplicate Resume card becomes invisible. */
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"]{
+ grid-template-columns:minmax(0,2.2fr) minmax(0,1.28fr) minmax(0,.88fr) minmax(0,.88fr)!important;grid-template-rows:minmax(62px,auto)!important;gap:4px!important;
+}
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] .bq-tf117-actions,
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] #bqTf117Resume{display:none!important;visibility:hidden!important;pointer-events:none!important;}
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] :is(.bq-tf117-type,#bq175P118Saved,#bqTf118Last,#p435GrammarIndex){min-height:62px!important;box-sizing:border-box!important;min-width:0!important;width:100%!important;max-width:none!important;height:auto!important;white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important;}
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] #bqTf118Last{grid-column:3!important;grid-row:1!important;padding:4px 2px!important}
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] #p435GrammarIndex{grid-column:4!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:3px!important;padding:4px 2px!important;border-radius:12px!important;background:#edf6f1!important;color:#184d3d!important;border:1px solid #b5d1c0!important;font:inherit;text-align:center!important;cursor:pointer;}
+#p435GrammarIndex>span{font-size:17px;line-height:1;font-weight:850}#p435GrammarIndex>b{font-size:11px;line-height:1.2;font-weight:850}
+html body.dark #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"] #p435GrammarIndex{background:#223c31!important;color:#e6f5e9!important;border-color:#698a78!important}
+@media(max-width:350px){html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p435-tools="1"]{grid-template-columns:minmax(0,2.05fr) minmax(0,1.2fr) minmax(0,.85fr) minmax(0,.85fr)!important;gap:3px!important}#p435GrammarIndex>b{font-size:10px}}
+/* One real P324 owner remains connected but concealed. Every mounted ayah
+ * gets one compact actual row shortcut in its existing narrator/ayah dock. */
+html body #tafsirReader #basairTafsirPrimaryTabs:not(:has([data-p324-grammar])){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+html body #tafsirReader #tafsirReaderP324Grammar.p435GrammarOwner[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+html body #tafsirReader #tafsirAyahs .v194T2Ayah .p177VoiceDock>.p435RowGrammar{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;gap:4px!important;min-height:36px!important;min-width:65px!important;padding:4px 9px!important;border:1px solid #b5d1c0!important;border-radius:10px!important;background:#edf6f1!important;color:#185340!important;white-space:normal!important;font:inherit;cursor:pointer;}
+.p435RowGrammar>span{font-weight:850;font-size:14px;line-height:1}.p435RowGrammar>b{font-size:11px;line-height:1.25;font-weight:800}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Ayah .p177VoiceDock>.p435RowGrammar{background:#244639!important;color:#ecf6ef!important;border-color:#698a78!important}
+/* Independent expanded picker within the source card; old select remains
+ * transparent over its normal choice area; button above it is not an option. */
+html body #tafsirIndex #bqTf118Topbar [data-p435-expanded="1"] #p435ExpandedPicker{z-index:5!important;position:relative!important;display:block!important;pointer-events:auto!important;min-height:23px!important;width:100%!important;margin:3px 0 0!important;padding:2px 4px!important;border:1px solid #9bbdad!important;border-radius:7px!important;background:#e7f3e9!important;color:#15583f!important;font-size:10px!important;line-height:1.3!important;font-weight:850!important;text-align:center!important;}
+html body.dark #tafsirIndex #bqTf118Topbar [data-p435-expanded="1"] #p435ExpandedPicker{background:#28483a!important;color:#e4f5e8!important;border-color:#658b74!important}
+/* Keep typographic metrics and cards in their existing flow. Color and title
+ * weight change only in the Tafsir reader, including night mode. */
+#tafsirReader #tafsirAyahs .v194T2Field{--p435-heading:#185640;--p435-title-bg:transparent;--p435-title-rule:#c3d7cb;}
+#tafsirReader #tafsirAyahs .v194T2Field.meaning{--p435-heading:#795115;--p435-title-rule:#d8c59e}
+#tafsirReader #tafsirAyahs .v194T2Field.bayan{--p435-heading:#155a43;--p435-title-rule:#b1d3c2}
+#tafsirReader #tafsirAyahs .v194T2Field.tadabbur{--p435-heading:#174b78;--p435-title-rule:#c1d6eb}
+#tafsirReader #tafsirAyahs .v194T2Field.knowledge{--p435-heading:#654581;--p435-title-rule:#dfcfea}
+#tafsirReader #tafsirAyahs .v194T2Field.summary{--p435-heading:#0d634a;--p435-title-rule:#afd8c8}
+#tafsirReader #tafsirAyahs .v194T2Field.external{--p435-heading:#654581;--p435-title-rule:#dfcfea}
+html body #tafsirReader #tafsirAyahs .v194T2FieldTitle b{color:var(--p435-heading,#185640)!important;font-weight:900!important;}
+html body #tafsirReader #tafsirAyahs .v194T2FieldTitle{border-bottom-color:var(--p435-title-rule,#c3d7cb)!important}
+html body #tafsirReader #tafsirAyahs .v194T2FieldTitle small{color:#56695e!important;font-weight:600!important}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field{--p435-heading:#c4f0d7;--p435-title-rule:#557365;}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.meaning{--p435-heading:#ffdda0;--p435-title-rule:#8f7951}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.bayan{--p435-heading:#b6f0d7;--p435-title-rule:#547a68}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.tadabbur{--p435-heading:#b8dcff;--p435-title-rule:#567b9b}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.knowledge,html body.dark #tafsirReader #tafsirAyahs .v194T2Field.external{--p435-heading:#e7cfff;--p435-title-rule:#77668b}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.summary{--p435-heading:#a9f0cf;--p435-title-rule:#4b866f}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field.pending{background:#1e3130!important;--p435-heading:#edf5f1}
+html body.dark #tafsirReader #tafsirAyahs .v194T2FieldTitle small{color:#b9d0c5!important}
+html body.dark #tafsirReader #tafsirAyahs .v194T2Field p{color:#edf5f0!important}
+html body #tafsirReader #v194T4Pager #v194T4Pos{font-size:11px!important;font-weight:850!important;line-height:1.35!important;color:var(--ink,#183d34)!important}
+html body #tafsirReader #v194T4Pager #v194T4Source{font-size:9px!important;line-height:1.2!important;color:#586c61!important}
+html body.dark #tafsirReader #v194T4Pager #v194T4Pos{color:#f1f7f3!important}html body.dark #tafsirReader #v194T4Pager #v194T4Source{color:#c2d7ca!important}
+
+/* Standalone entry from Home/index, not contextual grammar inside Tafsir. */
+html body[data-p435-standalone-grammar="1"] #tafsirReader :is(#basairTafsirToolsPanel,#basairTafsirPrimaryTabs,#v194T2ReaderNav label:has(#v194T2ReaderType)){display:none!important;}
+html body[data-p435-standalone-grammar="1"] #tafsirReader #v194T2ReaderNav .v194T2Controls{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;}
+html body[data-p435-standalone-grammar="1"] #tafsirReader #v194T2ReaderNav .v194T2Controls label{grid-column:auto!important;min-width:0!important;}

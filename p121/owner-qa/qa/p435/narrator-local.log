@@ -1,0 +1,63 @@
+DIAG {
+  diag: {
+    nativeTTS: { ready: true, voices: [Array] },
+    arabicTTS: true,
+    localArabicVoices: 1,
+    reciterSelected: true,
+    reciterChoice: 'follow',
+    supportedReciters: 8,
+    nextEnabled: false,
+    visibleSettings: true,
+    compactMic: true,
+    singleMic: true,
+    unifiedNote: true,
+    compactActions: true,
+    framedStatus: true,
+    contextualArabic: true,
+    dualRootCleanup: true,
+    originalV695Cleanup: true,
+    legacyCleanup: true,
+    verifiedLocalVoice: false,
+    voiceSource: 'local',
+    serverAvailable: false,
+    lastNativeIssue: '',
+    narratorTakeover: false,
+    religiousGuideEnabled: true,
+    hasReciterSelector: true,
+    exactAyahSource: true,
+    mounted: true,
+    currentVersion: 'P435-EXACT-AYAH-NARRATOR'
+  },
+  core: { count: 7, ayahs: 7 },
+  row: {
+    t2ayah: '1',
+    bq163NoteReady: '1',
+    t5Ready: '1',
+    t5S: '1',
+    t5A: '1',
+    t5Type: 'basair',
+    bq166VoiceReady: '1',
+    p177VoiceReady: '1'
+  },
+  list: [
+    { id: 'alafasy', name: 'مشاري راشد العفاسي' },
+    { id: 'husary', name: 'محمود خليل الحصري' },
+    { id: 'minshawy', name: 'محمد صديق المنشاوي' },
+    { id: 'abdulbasit', name: 'عبدالباسط عبدالصمد' },
+    { id: 'sudais', name: 'عبدالرحمن السديس' },
+    { id: 'maher', name: 'ماهر المعيقلي' },
+    { id: 'shuraym', name: 'سعود الشريم' },
+    {
+      id: 'minshawy_teacher',
+      name: 'محمد صديق المنشاوي · المعلم مع ترديد الأطفال'
+    }
+  ]
+}
+PASS ayat-first explicit Maher + stop during exact ayah
+PASS ayah ended then Tafsir speech, no duplicate auto playback
+PASS stop in ayah-to-Tafsir pause
+PASS Tafsir-only mode, no Quran request, restart
+PASS one Quran-only exact ayah using current Tilawa reader
+PASS failed recording does not silently speak Tafsir
+PASS only one visible microphone, portrait dark no clipping
+RESULT: pass; 127 assets hash-checked; reciter URL via exact app catalogue, media completion/TTS simulated; no device claims.
