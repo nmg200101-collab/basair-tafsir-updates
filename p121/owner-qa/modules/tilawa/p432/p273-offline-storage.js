@@ -9,14 +9,14 @@
  const jobs=new Map(),confirmed=new Map(),retries=new Map(),verified=new WeakMap(),artJobs=new Map();
  // Derived art is a recreatable cache, never the user's downloaded source
  // pages. Keep recent verified PNGs within explicit disk and memory budgets.
- const MEM_ROWS=8,MEM_BYTES=12*1024*1024,DISK_ROWS=48,DISK_BYTES=40*1024*1024,BULK_BYTES=768*1024*1024,LRU='p426-render-lru:v1';
+ const MEM_ROWS=8,MEM_BYTES=12*1024*1024,DISK_ROWS=48,DISK_BYTES=40*1024*1024,MAX_PNG_BYTES=3000000,BULK_MAX_BYTES=604*MAX_PNG_BYTES,BULK_FALLBACK_BYTES=768*1024*1024,STORAGE_RESERVE=64*1024*1024,LRU='p426-render-lru:v1';
  // Persistent selected-palette preparation is opt-in through the user's
  // approved automatic preparation policy. Never duplicate orientation art.
  function bulkPalette(){try{const p=w.localStorage.getItem('basair:p429:prep-palette');return /^(green|blue|brown)$/.test(p)?p:null}catch(_){return null}}
  function bulkKey(k,p){return !!p&&k.includes(':'+p+'|')}
  const readJobs=new Map(),renderCache=new Map(),renderWork=new Map(),nativeReads=new Map(),sourceJobs=new Map(),sourceCache=new Map(),touches=new Map();
  let renderBytes=0,sourceBytes=0,maintenanceTimer=0,maintenanceJob=null,maintenanceAgain=false;
- const cacheStats={memoryHits:0,joinedReads:0,joinedRenders:0,sourceHits:0,sourceRequests:0,sourceJoined:0,duplicateWrites:0,resumeSkips:0,evicted:0,diskRows:null,diskBytes:null};
+ const cacheStats={memoryHits:0,joinedReads:0,joinedRenders:0,sourceHits:0,sourceRequests:0,sourceJoined:0,duplicateWrites:0,resumeSkips:0,evicted:0,diskRows:null,diskBytes:null,bulkBytes:null,bulkRows:0,bulkPalette:null,storageBlocked:false};
  const E=id=>d.getElementById(id);
  function sha(b){
   if(!(b instanceof Blob))return Promise.reject(Error('invalid blob'));
@@ -108,11 +108,11 @@
       }
       rows.sort((a,b)=>Number(bulkKey(b.key,palette))-Number(bulkKey(a.key,palette))||b.at-a.at);let bytes=0,bulkBytes=0,bulkCount=0,regularCount=0;const kept=[];
       for(const r of rows){
-       const bulk=bulkKey(r.key,palette),fits=bulk?bulkCount<604&&bulkBytes+r.bytes<=BULK_BYTES:regularCount<DISK_ROWS&&bytes-bulkBytes+r.bytes<=DISK_BYTES;
+       const bulk=bulkKey(r.key,palette),fits=bulk?bulkCount<604:regularCount<DISK_ROWS&&bytes-bulkBytes+r.bytes<=DISK_BYTES;
        if(fits){kept.push([r.key,r.at]);bytes+=r.bytes;if(bulk){bulkCount++;bulkBytes+=r.bytes}else regularCount++}
        else{render.delete(r.key);removed.push(r.key.slice(KEY.length+1));touches.delete(r.key);evictMemory(r.key.slice(KEY.length+1));cacheStats.evicted++}
       }
-      meta.put(kept,LRU);cacheStats.diskRows=kept.length;cacheStats.diskBytes=bytes;
+      meta.put(kept,LRU);cacheStats.diskRows=kept.length;cacheStats.diskBytes=bytes;cacheStats.bulkBytes=bulkBytes;cacheStats.bulkRows=bulkCount;cacheStats.bulkPalette=palette;
      }
     }
    })
@@ -120,6 +120,31 @@
   maintenanceJob=job;
   try{return await job}finally{if(maintenanceJob===job)maintenanceJob=null;if(maintenanceAgain){maintenanceAgain=false;scheduleMaintenance()}}
  }
+ // A selected-palette atlas has at most 604 verified PNGs (max 3 MB each).
+ // Existing committed rows are retained even when available quota shrinks.
+ // Compute additional budget from origin quota minus all origin usage and
+ // reserve; unknown quota uses the prior conservative 768 MiB ceiling.
+ function preparationBudget(retained,estimate,remaining=604,batch=2){
+  retained=Math.max(0,Number(retained)||0);
+  const measured=Number.isFinite(estimate?.quota)&&Number.isFinite(estimate?.usage)&&estimate.quota>=0&&estimate.usage>=0;
+  const free=measured?Math.max(0,estimate.quota-estimate.usage-STORAGE_RESERVE):Math.max(0,BULK_FALLBACK_BYTES-retained);
+  const limit=Math.min(BULK_MAX_BYTES,retained+free),required=Math.min(remaining,batch)*MAX_PNG_BYTES;
+  return {retained,limit,remainingBytes:Math.max(0,limit-retained),required,measured,ok:required===0||limit-retained>=required};
+ }
+ let capacityProbe=null;
+ async function preparationCapacity(remaining,batch=2){
+  const palette=bulkPalette();
+  if(cacheStats.bulkBytes==null||cacheStats.bulkPalette!==palette)await maintain();
+  const retained=cacheStats.bulkBytes||0,now=Date.now();
+  if(!capacityProbe||capacityProbe.palette!==palette||now-capacityProbe.at>=5000||retained<capacityProbe.retained){
+   const estimate=await w.navigator.storage?.estimate?.().catch(()=>null);
+   capacityProbe={at:now,palette,retained,estimate}
+  }
+  const old=capacityProbe.estimate,estimate=old&&{quota:old.quota,usage:old.usage+Math.max(0,retained-capacityProbe.retained)};
+  const q=preparationBudget(retained,estimate,remaining,batch);
+  return {...q,ok:q.ok&&!cacheStats.storageBlocked}
+ }
+ function resetPreparationStorage(){cacheStats.storageBlocked=false;capacityProbe=null}
  async function get(k){
   if(!validKey(k))return null;
   if(renderCache.has(k)){cacheStats.memoryHits++;const row=remember(k,renderCache.get(k));touch(k);return row}
@@ -143,8 +168,10 @@
    const prior=renderCache.get(k)||await get(k);
    if(prior?.asset.sha256===hash){cacheStats.duplicateWrites++;touch(k);return true}
    const at=Date.now();await transaction(RENDER,'readwrite',s=>s.put({blob,sha256:hash,at},version(k)));
-   writes++;remember(k,{blob,asset:{status:'reviewed',sha256:hash},committed:true});touch(k);return true
-  }catch(_){failed++;return false}
+   writes++;if(cacheStats.bulkBytes!=null&&cacheStats.bulkPalette===bulkPalette()&&bulkKey(k,cacheStats.bulkPalette)){
+    cacheStats.bulkBytes+=blob.size-(prior?.blob?.size||0);if(!prior)cacheStats.bulkRows++;
+   }remember(k,{blob,asset:{status:'reviewed',sha256:hash},committed:true});touch(k);return true
+  }catch(err){if(err?.name==='QuotaExceededError'){cacheStats.storageBlocked=true}failed++;return false}
  }
  // Only callers using the signed source/template composer may persist.
  function saveRendered(key,blob,hash){
@@ -332,7 +359,7 @@
   w.addEventListener('online',()=>{lastProbe='';queue()});w.addEventListener('offline',()=>{lastProbe='';queue()});
   w.addEventListener('basair-p230-resources',()=>{lastProbe='';queue()});queue()
  }
- w.__BASAIR_P244_OFFLINE__=Object.freeze({get,savePage,saveRendered,readResume,saveResume,cacheKey,coalesceRender,sourceFor,digest:sha,readSaved:async page=>Number.isInteger(page)&&page>=1&&page<=604?readSource(page):null,preparedInventory,bulkPalette,maintain,status:()=>({reads,writes,resumeReading,resumeWriting,failed,sourceRepairs,saved:confirmed.size,savedPages:[...confirmed.keys()].map(id=>Number(id.split('|',1)[0])),pending:jobs.size,localCheck,cache:{...cacheStats,memoryRows:renderCache.size,memoryBytes:renderBytes,sourceRows:sourceCache.size,sourceBytes,pendingRenders:renderWork.size}})});
+ w.__BASAIR_P244_OFFLINE__=Object.freeze({get,savePage,saveRendered,readResume,saveResume,cacheKey,coalesceRender,sourceFor,digest:sha,readSaved:async page=>Number.isInteger(page)&&page>=1&&page<=604?readSource(page):null,preparedInventory,bulkPalette,maintain,preparationCapacity,resetPreparationStorage,status:()=>({reads,writes,resumeReading,resumeWriting,failed,sourceRepairs,saved:confirmed.size,savedPages:[...confirmed.keys()].map(id=>Number(id.split('|',1)[0])),pending:jobs.size,localCheck,cache:{...cacheStats,memoryRows:renderCache.size,memoryBytes:renderBytes,sourceRows:sourceCache.size,sourceBytes,pendingRenders:renderWork.size}})});
  if(d.body)init();else d.addEventListener('DOMContentLoaded',init,{once:true})
 })(window,document);
 
@@ -437,7 +464,7 @@ async function prepare(m,p,k){
  const ok=!!art?.blob&&!!(await store.get(id))?.committed;if(ok)preparedKeys.set(id,[k,p]);return ok
 }
 function schedule(ms=60){clearTimeout(timer);if(enabled)timer=w.setTimeout(run,d.hidden?Math.max(ms,120):ms)}
-let estimateAt=0,storageOK=true;
+
 async function run(){
  if(!canRun()){schedule(180);return}
  const m=selected||modes.find(x=>!passed.has(key(x)))||null;if(!m)return;const k=key(m);
@@ -451,12 +478,12 @@ async function run(){
  }
  inflight=true;
  if(m==='new-original'){
-  if(performance.now()-estimateAt>5000||!estimateAt){
-   estimateAt=performance.now();const estimate=await w.navigator.storage?.estimate?.().catch(()=>null);
-   storageOK=!estimate||estimate.quota-estimate.usage>=20*1024*1024;
-  }
-  if(!storageOK){inflight=false;state='storage';editionStates.set(k,state);render();return}
   try{localStorage.setItem('basair:p429:prep-palette',palette())}catch(_){}
+  const cap=await w.__BASAIR_P244_OFFLINE__.preparationCapacity(N-record(k).size,2).catch(()=>({ok:false}));
+  if(!cap.ok){
+   inflight=false;state='storage';editionStates.set(k,state);passed.add(k);selected=null;render();
+   if(modes.some(x=>!passed.has(key(x))))schedule(30);return
+  }
  }
  // Original and digital are bounded independent reads; derived PNG work is
  // bounded to two idle green-worker jobs, otherwise serialized. Each item
@@ -478,8 +505,8 @@ async function run(){
 }
 function el(tag,txt){const x=d.createElement(tag);if(txt)x.textContent=txt;return x}
 function action(txt,fn){const x=el('button',txt);x.type='button';x.className='btn';x.onclick=fn;return x}
-function resetPass(k){errors(k).clear();passed.delete(k);editionStates.set(k,'waiting');epoch++;state='waiting';schedule(30)}
-function retryAll(){for(const m of modes){const k=key(m);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting')}selected=null;epoch++;inventoryDone=false;state='waiting';schedule(30)}
+function resetPass(k){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();errors(k).clear();passed.delete(k);editionStates.set(k,'waiting');epoch++;state='waiting';schedule(30)}
+function retryAll(){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();for(const m of modes){const k=key(m);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting')}selected=null;epoch++;inventoryDone=false;state='waiting';schedule(30)}
 function toggle(){enabled=!enabled;localStorage.setItem(LS,enabled?'on':'off');epoch++;state=enabled?'waiting':'paused';if(enabled)retryAll();else clearTimeout(timer);render()}
 // Real V718 MainActivity dispatches hardware Back through bqNativeBack.
 // P89 periodically rebinds that handler; when it captures this wrapper as
@@ -522,7 +549,7 @@ function render(){
 }
 w.__BASAIR_P429_PREP__=Object.freeze({status,resume:retryAll,show:openPanel,close:closePanel,isOpen:()=>panelOpen});
 for(const e of ['pointerdown','touchstart','keydown','wheel'])d.addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true});
-d.addEventListener('visibilitychange',()=>schedule(50));
+d.addEventListener('visibilitychange',()=>{if(!d.hidden&&enabled&&editionStates.get(key('new-original'))==='storage')resetPass(key('new-original'));schedule(50)});
 w.addEventListener('pageshow',()=>schedule(50));
 w.addEventListener('pagehide',()=>{clearTimeout(timer)});
 w.addEventListener('basair-p429-evict',e=>{const q=preparedKeys.get(e.detail);if(q){preparedKeys.delete(e.detail);record(q[0]).delete(q[1]);errors(q[0]).add(q[1]);state='storage';saveCheckpoint(q[0],q[1]);render()}});
