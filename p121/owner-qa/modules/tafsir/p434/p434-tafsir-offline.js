@@ -65,9 +65,18 @@ async function readMuyassar(s){const pin=pinMap.get(Number(s));if(!pin)return nu
    if(id==='tafsirPackDownload'||id==='tafsirPackUpdate'||pack==='muyassar')void downloadMuyassar();else if(id==='tafsirPackPause')pause();else if(id==='v194T107DoUpdate'||id==='basairRemoteUpdateBtn')void checkBasairParts();else toast('المحتوى المحلي السابق محفوظ؛ التنزيل الكامل غير معتمد لهذا المصدر.');return}
   if(['v194T107SheetLibrary','v194T105LibraryToggle','v194T105TopLibrary'].includes(id)||b.getAttribute('data-t107-hub')==='library'||b.getAttribute('data-t107-tool')==='library'||b.getAttribute('data-t105-library')==='1')w.setTimeout(ensureLibrary,0);
  }
- async function decorateReader(){readerQueued=false;if(!E('tafsirReader')?.classList.contains('active'))return;decorateSelectors();const line=E('tafsirAyahs')?.querySelector('.b258SourceLine');if(!line)return;const type=line.dataset.b258SourceOpen||'basair',s=Number(line.dataset.s)||Number(E('v194T2ReaderSurah')?.value)||1,span=line.querySelector('span'),badge=line.querySelector('em');if(!span||!badge)return;
- let label=null,tag=null;if(type==='muyassar'){const q=await readMuyassar(s);if(!line.isConnected||!E('tafsirReader')?.classList.contains('active'))return;label=q?.verified?'المصدر: '+source+' · النص مطابق للحزمة المحلية':'المرجع: التفسير الميسر · QuranEnc · لم تتم مطابقة النص المحلي بالحزمة الكاملة';tag=q?.verified?'✓ مطابق للحزمة ↗':'غير مدقق كحزمة ↗'}else if(type==='basair'){label='بصائر القرآن · مادة تحريرية للمشروع (لا تُنسب إلى كتاب تفسير واحد)';tag='مادة المشروع'}else if(type!=='muharrar'){label=span.textContent.replace(/ · النص المحلي غير مدقق كحزمة$/,'')+' · النص المحلي غير مدقق كحزمة';tag='مرجع فقط ↗'}
- if(label&&span.textContent!==label)span.textContent=label;if(tag&&badge.textContent!==tag)badge.textContent=tag
+ async function decorateReader(){
+  readerQueued=false;const reader=E('tafsirReader');if(!reader?.classList.contains('active'))return;decorateSelectors();
+  const lines=[...reader.querySelectorAll('#tafsirAyahs .b258SourceLine')];const st=w.__BASAIR_TAFSIR_STEP2__?.__b258State||{};
+  for(const line of lines){
+   const type=line.getAttribute('data-b258-source-open')||st.type||E('v194T2ReaderType')?.value||'basair',s=Number(line.getAttribute('data-s'))||Number(st.s)||Number(E('v194T2ReaderSurah')?.value)||1,span=line.querySelector('span'),badge=line.querySelector('em');if(!span||!badge)continue;
+   let label=null,tag=null;if(type==='muyassar'){
+    const q=await readMuyassar(s);if(!line.isConnected||!reader.classList.contains('active'))continue;
+    label=q?.verified?'المصدر: '+source+' · النص مطابق للحزمة المحلية':'المرجع: التفسير الميسر · QuranEnc · لم تتم مطابقة النص المحلي بالحزمة الكاملة';tag=q?.verified?'✓ مطابق للحزمة ↗':'غير مدقق كحزمة ↗'
+   }else if(type==='basair'){label=span.textContent.includes('مادة تحريرية للمشروع')?span.textContent:span.textContent+' · مادة تحريرية للمشروع';tag='مادة المشروع'}
+   else if(type!=='muharrar'){label=span.textContent.replace(/ · النص المحلي غير مدقق كحزمة$/,'')+' · النص المحلي غير مدقق كحزمة';tag='مرجع فقط ↗'}
+   if(label&&span.textContent!==label)span.textContent=label;if(tag&&badge.textContent!==tag)badge.textContent=tag
+  }
  }
  function queueReader(){if(readerQueued)return;readerQueued=true;w.requestAnimationFrame(()=>void decorateReader())}
  function boot(){w.addEventListener('click',capture,true);
@@ -75,7 +84,7 @@ async function readMuyassar(s){const pin=pinMap.get(Number(s));if(!pin)return nu
  // base to the already audited immutable project revision, not mutable main.
  try{w.__BASAIR_REMOTE_UPDATER__?.setBase?.(BASE.replace(/\/$/,''))}catch(_){}
  if(!ensureLibrary()&&!E('v194T107LibraryCenter')&&d.body){libraryBirth=new MutationObserver(()=>{if(E('v194T107LibraryCenter')){libraryBirth.disconnect();libraryBirth=null;ensureLibrary();w.setTimeout(ensureLibrary,100)}});libraryBirth.observe(d.body,{childList:true})}
- const host=E('tafsirAyahs');if(host){readerObserver=new MutationObserver(queueReader);readerObserver.observe(host,{childList:true,subtree:true});queueReader()}decorateSelectors()}
+ const reader=E('tafsirReader');if(reader){readerObserver=new MutationObserver(rs=>{if(!reader.classList.contains('active'))return;if(rs.some(r=>r.target===reader&&r.attributeName==='class'||r.target.closest?.('.b258SourceLine')||[...r.addedNodes].some(n=>n.nodeType===1&&(n.matches?.('#tafsirAyahs,.b258SourceLine')||n.querySelector?.('.b258SourceLine')))))queueReader()});readerObserver.observe(reader,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});queueReader()}decorateSelectors()}
  w.__BASAIR_P434_TAFSIR_OFFLINE__=Object.freeze({status,downloadMuyassar,pause,readMuyassar,checkBasairParts,validateLegacyPart,manifest:()=>({commit:COMMIT,muyassarManifestSha:MANIFEST_SHA,basairManifestSha:BASAIR_MANIFEST_SHA})});
  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })(window,document);
