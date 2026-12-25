@@ -63,3 +63,17 @@ html body #tafsirReader #v194T4Pager #v194T4Pos{font-size:11px!important;font-we
 html body #tafsirReader #v194T4Pager #v194T4Source{font-size:9px!important;line-height:1.2!important;color:#586c61!important}
 html body.dark #tafsirReader #v194T4Pager #v194T4Pos{color:#f1f7f3!important}html body.dark #tafsirReader #v194T4Pager #v194T4Source{color:#c2d7ca!important}
 
+/* Source owner provides a compact 56px card. Match all four controls. */
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p436-equal="1"]{grid-template-rows:56px!important;align-items:stretch!important;}
+html body.bq-tf117-index #tafsirIndex #bqTf117Dashboard #bqTf118Topbar[data-p436-equal="1"]> :is(.bq-tf117-type,#bq175P118Saved,#bqTf118Last,#p435GrammarIndex){height:56px!important;min-height:56px!important;max-height:56px!important;align-self:stretch!important;padding:3px 2px!important;overflow:hidden!important;}
+/* The preserved P435 narrator carries a native inline-important 92px minimum.
+   Size the first grid column to its actual width; never overlap or clip Stop. */
+html body #tafsirReader #tafsirAyahs[data-p436-tools="1"] .v194T2Ayah[data-p436-strip="1"]>.p177VoiceDock[data-p436-strip="1"]{grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:3px 0 0!important;gap:3px!important}
+html body #tafsirReader #tafsirAyahs .v194T2Ayah[data-p436-strip="1"] .basairB231AyahActions{position:absolute!important;width:1px!important;overflow:hidden!important;clip-path:inset(50%)!important;visibility:hidden!important;pointer-events:none!important}
+/* Shape is accessible through the real lower More menu, no empty upper row. */
+html body #tafsirReader:has(#tafsirAyahs[data-p436-tools="1"] .p177VoiceDock[data-p436-strip="1"]) #basairTafsirToolsPanel{display:none!important;min-height:0!important;height:0!important;margin:0!important;padding:0!important;}
+@media(max-width:350px){html body #tafsirReader #tafsirAyahs .p177VoiceDock[data-p436-strip="1"]>button:not(.p144MicButton)>b{font-size:9px!important;line-height:1.15!important}}
+
+html body #tafsirReader.active #tafsirAyahs .v194T2Ayah[data-p436-strip="1"][data-p177-voice-ready="1"] > .p177VoiceDock[data-p436-strip="1"] > button.p144MicButton[data-p177-voice-original="1"]:not([hidden]){min-width:0!important;width:100%!important;max-width:100%!important;height:40px!important;min-height:40px!important;max-height:40px!important;flex-direction:column!important;gap:2px!important;padding:2px!important;border-radius:9px!important;overflow:hidden!important}
+html body #tafsirReader.active #tafsirAyahs .v194T2Ayah[data-p436-strip="1"] > .p177VoiceDock[data-p436-strip="1"] > button.p144MicButton[data-p177-voice-original="1"] > b{font-size:10px!important;line-height:1.15!important;max-width:100%!important;white-space:normal!important}
+html body #tafsirReader #tafsirAyahs .v194T2Ayah[data-p436-strip="1"] :is(.b263r3NoteChip,.p144NoteChip,.p144MicBar,.p144MicLive){position:absolute!important;visibility:hidden!important;pointer-events:none!important;width:1px!important;max-width:1px!important;height:1px!important;min-height:0!important;overflow:hidden!important;clip-path:inset(50%)!important; margin:0!important;padding:0!important;}
