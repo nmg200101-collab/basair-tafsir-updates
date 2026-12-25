@@ -1,0 +1,12 @@
+PASS exact signed OTA302 profile retained, final engine snapshot [["modules/tafsir/p446/p446-reference-content.js","7d430afaa34c89513ee3adcd1bfeccf81194baf2d795ee75cd0f1bd16d0dcff5"],["modules/tafsir/p446/p446-tafsir-packages.js","1a3ca87f47a63ade8e5158bcc4ea2035c5681065e3c2087a751e2ee6759e6fe5"]]
+PASS genuine signed rev2 active [["nasafi","Quranpedia","tafsir-book-26"],["shawkani","Quranpedia","tafsir-book-343"],["tabari","Quranpedia","tafsir-book-4"],["ibn_atiyya","Quranpedia","tafsir-book-350"],["ibn_kathir","Quranpedia","tafsir-book-331"],["baghawi","Quranpedia","tafsir-book-2"],["qurtubi","Quranpedia","tafsir-book-366"]]
+PASS genuine signed Tabari first surah actually installed/read exact {"s":1,"key":"tafsir-book-4","tools":5}
+PASS genuine signed distinct Shawkani first surah, no mixed content 7
+PASS delayed actual verified old source cannot overwrite selected new source true
+PASS wrong verse coordinate rejected by reader true
+PASS P445 previous/next exact managed source preserved true
+PASS legacy key managed Quranpedia variant, no duplicate/QUL attribution true
+PASS native Back preserves selected reference index true
+PASS original concise data unchanged and source route stable "529bdbc58139c13c32dbaefc46fbf0c4bbed07ff36c1060856ed7124545153bb"
+PASS validated reference pack survives offline restart true
+PASS_MATRIX 11 JS_ERRORS []
