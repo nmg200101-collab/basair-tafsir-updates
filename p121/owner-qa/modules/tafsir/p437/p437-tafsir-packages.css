@@ -1,0 +1,36 @@
+/* P437: scoped Tafsir package center, does not touch Tilawa or global V211. */
+#v194T107LibraryScroll[data-p437-package-owner="1"]>:not(#p437Packages){display:none!important}
+#v194T107LibraryScroll #p437Packages{display:grid!important;gap:10px;padding:1px 0 12px;direction:rtl;min-width:0;box-sizing:border-box;color:var(--ink,#173830);line-height:1.45;--p437-pkg-ink:var(--ink,#173830);--p437-pkg-green:var(--green,#176853);--p437-pkg-muted:var(--muted,#566b60);--p437-pkg-line:var(--line,#cadbd2);--p437-pkg-paper:var(--paper,#fffdf8);--p437-pkg-soft:var(--soft,#eff6f1)}
+#p437Packages *,#p437Packages *::before,#p437Packages *::after{box-sizing:border-box}
+#p437Packages .p437PkgIntro,#p437Packages .p437PkgCard,#p437Packages .p437PkgReferences{display:grid;gap:7px;min-width:0;margin:0!important;padding:12px!important;border:1px solid var(--p437-pkg-line);border-radius:14px;background:var(--p437-pkg-paper);color:var(--p437-pkg-ink);box-shadow:none!important}
+#p437Packages .p437PkgIntro{background:var(--p437-pkg-soft)}
+#p437Packages .p437PkgCardHead{display:grid;gap:2px;margin:0;padding:0;border:0;background:transparent;color:inherit}
+#p437Packages .p437PkgIntro>b,#p437Packages .p437PkgCardHead>b{font-size:1rem;font-weight:800;color:var(--p437-pkg-ink)}
+#p437Packages small{font-size:.78rem;line-height:1.45;font-weight:500;display:block;overflow-wrap:anywhere}
+#p437Packages .p437PkgSub,#p437Packages .p437PkgIntro>small{color:var(--p437-pkg-muted)}
+#p437Packages .p437PkgStatus{color:var(--p437-pkg-green);font-weight:700}
+#p437Packages .p437PkgActions{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:1px 0}
+#p437Packages button.p437PkgButton{min-height:39px;flex:1 1 auto;border:1px solid var(--p437-pkg-line);border-radius:10px;padding:6px 8px;background:var(--p437-pkg-soft);color:var(--p437-pkg-green);font:inherit;font-size:.83rem;font-weight:750;white-space:normal;line-height:1.3;cursor:pointer}
+#p437Packages button#p437PkgPick,#p437Packages button#p437PkgMuyDownload:not(:disabled){background:var(--p437-pkg-green);color:#fff}
+#p437Packages button:disabled{cursor:default;opacity:.6}
+#p437Packages button:focus-visible,#p437Packages summary:focus-visible{outline:2px solid var(--p437-pkg-green);outline-offset:2px}
+#p437Packages [hidden]{display:none!important}
+#p437Packages progress{height:7px;width:100%;margin:0;border:0;border-radius:10px;overflow:hidden;accent-color:var(--p437-pkg-green);background:var(--p437-pkg-line);color:var(--p437-pkg-green)}
+#p437Packages progress::-webkit-progress-bar{background:var(--p437-pkg-line)}
+#p437Packages progress::-webkit-progress-value{background:var(--p437-pkg-green)}
+#p437Packages .p437PkgExpandedRows{display:grid;gap:4px;border-top:1px solid var(--p437-pkg-line);padding-top:5px}
+#p437Packages .p437PkgSection,#p437Packages .p437PkgEntry{display:grid;gap:3px;padding:6px 0;border-bottom:1px solid var(--p437-pkg-line);min-width:0}
+#p437Packages .p437PkgSection:last-child,#p437Packages .p437PkgEntry:last-child{border-bottom:0}
+#p437Packages .p437PkgSection>b,#p437Packages .p437PkgEntry>b{font-size:.88rem;color:var(--p437-pkg-ink)}
+#p437Packages summary{color:var(--p437-pkg-green);cursor:pointer;font-size:.9rem;font-weight:700;line-height:1.5;padding:4px 0}
+#p437Packages .p437PkgEntry button{justify-self:start;min-width:90px}
+#p437Packages .p437PkgMessage:not(:empty){font-size:.82rem;font-weight:700;background:var(--p437-pkg-paper);color:var(--p437-pkg-green);border-radius:9px;padding:7px;border:1px solid var(--p437-pkg-line)}
+#p437Packages .p437PkgMessage[data-error="true"]{color:#9f3c24}
+body.dark #p437Packages,body.night #p437Packages,body[data-theme="dark"] #p437Packages{--p437-pkg-ink:#ecf3ee;--p437-pkg-green:#9bdec3;--p437-pkg-muted:#c4d4ca;--p437-pkg-line:#496658;--p437-pkg-paper:#1b3028;--p437-pkg-soft:#284338}
+body.dark #p437Packages #p437PkgPick,body.dark #p437Packages #p437PkgMuyDownload:not(:disabled),body.night #p437Packages #p437PkgPick,body.night #p437Packages #p437PkgMuyDownload:not(:disabled),body[data-theme="dark"] #p437Packages #p437PkgPick,body[data-theme="dark"] #p437Packages #p437PkgMuyDownload:not(:disabled){color:#10261e}
+body.dark #p437Packages .p437PkgMessage[data-error="true"],body.night #p437Packages .p437PkgMessage[data-error="true"],body[data-theme="dark"] #p437Packages .p437PkgMessage[data-error="true"]{color:#ffc5ad}
+
+#p437Packages #p437PkgImportState:empty,#p437Packages #p437PkgMessage:empty{display:none!important}
+
+#p437Packages .p437PkgToggle{width:100%;text-align:right;background:transparent!important;border:0!important;min-height:36px!important;padding:5px 0!important;color:var(--p437-pkg-green);font-weight:800}
+#p437Packages .p437PkgToggleContent{display:grid;gap:3px;min-width:0}
