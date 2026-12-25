@@ -1,0 +1,71 @@
+FINAL_STRIP_GEOMETRY 390 {"dock":[28,362,434.1875],"rowBottom":442.1875,"gap":8,"items":[{"w":64.390625,"h":40,"l":297.609375,"r":362,"hit":true},{"w":64.40625,"h":40,"l":230.203125,"r":294.609375,"hit":true},{"w":64.390625,"h":40,"l":162.8125,"r":227.203125,"hit":true},{"w":64.40625,"h":40,"l":95.40625,"r":159.8125,"hit":true},{"w":64.40625,"h":40,"l":28,"r":92.40625,"hit":true}],"children":[["v194T5AyahMeta",0,"none","static","0px","4px"],["qrow v194T2Qrow",55,"flex","static","0px","9px"],["v194T5Quick",0,"none","static","9px","11px"],["v194T2Body",593.1875,"block","static","0px","0px"],["p177VoiceDock",44,"grid","relative","7px","0px"],["bq163NoteLower",0,"none","static","0px","0px"],["b263r3NoteChip p144NoteChip",0,"none","absolute","0px","0px"],["p144MicLive",0,"none","absolute","0px","0px"]]}
+FINAL_STRIP_GEOMETRY 320 {"dock":[28,292,429.65625],"rowBottom":437.65625,"gap":8,"items":[{"w":50.390625,"h":40,"l":241.609375,"r":292,"hit":true},{"w":50.40625,"h":40,"l":188.203125,"r":238.609375,"hit":true},{"w":50.390625,"h":40,"l":134.8125,"r":185.203125,"hit":true},{"w":50.40625,"h":40,"l":81.40625,"r":131.8125,"hit":true},{"w":50.40625,"h":40,"l":28,"r":78.40625,"hit":true}],"children":[["v194T5AyahMeta",0,"none","static","0px","4px"],["qrow v194T2Qrow",55,"flex","static","0px","9px"],["v194T5Quick",0,"none","static","9px","11px"],["v194T2Body",644.65625,"block","static","0px","0px"],["p177VoiceDock",44,"grid","relative","7px","0px"],["bq163NoteLower",0,"none","static","0px","0px"],["b263r3NoteChip p144NoteChip",0,"none","absolute","0px","0px"],["p144MicLive",0,"none","absolute","0px","0px"]]}
+DIAG {
+  diag: {
+    nativeTTS: { ready: true, voices: [Array] },
+    arabicTTS: true,
+    localArabicVoices: 1,
+    reciterSelected: true,
+    reciterChoice: 'follow',
+    supportedReciters: 8,
+    nextEnabled: false,
+    visibleSettings: true,
+    compactMic: true,
+    singleMic: true,
+    unifiedNote: true,
+    compactActions: true,
+    framedStatus: true,
+    contextualArabic: true,
+    dualRootCleanup: true,
+    originalV695Cleanup: true,
+    legacyCleanup: true,
+    verifiedLocalVoice: false,
+    voiceSource: 'local',
+    serverAvailable: false,
+    lastNativeIssue: '',
+    narratorTakeover: false,
+    religiousGuideEnabled: true,
+    hasReciterSelector: true,
+    exactAyahSource: true,
+    mounted: true,
+    currentVersion: 'P435-EXACT-AYAH-NARRATOR'
+  },
+  core: { count: 7, ayahs: 7 },
+  row: {
+    t2ayah: '1',
+    bq163NoteReady: '1',
+    t5Ready: '1',
+    t5S: '1',
+    t5A: '1',
+    t5Type: 'basair',
+    bq166VoiceReady: '1',
+    p177VoiceReady: '1',
+    p436Strip: '1'
+  },
+  list: [
+    { id: 'alafasy', name: 'مشاري راشد العفاسي' },
+    { id: 'husary', name: 'محمود خليل الحصري' },
+    { id: 'minshawy', name: 'محمد صديق المنشاوي' },
+    { id: 'abdulbasit', name: 'عبدالباسط عبدالصمد' },
+    { id: 'sudais', name: 'عبدالرحمن السديس' },
+    { id: 'maher', name: 'ماهر المعيقلي' },
+    { id: 'shuraym', name: 'سعود الشريم' },
+    {
+      id: 'minshawy_teacher',
+      name: 'محمد صديق المنشاوي · المعلم مع ترديد الأطفال'
+    }
+  ]
+}
+REAL_TOUCH_HOLD both
+PASS ayat-first explicit Maher + stop during exact ayah
+PASS ayah ended then Tafsir speech, no duplicate auto playback
+PAUSE_STOP_TIMING {"before":"تلاوة الآية بصوت ماهر المعيقلي","afterEnded":"تلاوة الآية بصوت ماهر المعيقلي","afterStop":"","running":false,"tts":0}
+PASS stop in ayah-to-Tafsir pause
+REAL_TOUCH_HOLD tafsir
+PASS Tafsir-only mode, no Quran request, restart
+REAL_TOUCH_HOLD recitation
+PASS one Quran-only exact ayah using current Tilawa reader
+REAL_TOUCH_HOLD both
+PASS failed recording does not silently speak Tafsir
+PASS only one visible microphone, portrait dark no clipping
+RESULT: pass; 133 assets hash-checked; reciter URL via exact app catalogue, media completion/TTS simulated; no device claims.
