@@ -1,0 +1,8 @@
+PASS actual V720 factory boot, five exact P443/P444 candidate assets replaced in original manifest order true
+PASS actual independent library signed feed installed eleven verses 8
+first {"type":"basair-expanded","q":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","fields":["المعنى والتفسير","اللمسات البيانية","التدبر والمعرفة","الفوائد والتطبيقات"],"body":"يفتتح القارئ باسم الله، مستعينًا به ومتعلقًا بفضله، قبل أن يقرأ كلامه. ومعنى «بسم الله» في هذا المقا","tools":5,"top":["▤الشكل","⇄مقارنة","▶متابعة","⇩تصدير","•••المزيد"],"source":"بصائر القرآن الموسّع · نسخة تجريبية غير معتمدة شرعيًا · مراجعة 1","pilot":false,"expected":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"}
+PASS native shared top/bottom tools and exact Quran text, four fields ["المعنى والتفسير","اللمسات البيانية","التدبر والمعرفة","الفوائد والتطبيقات"]
+PASS native next exact installed expanded verse offline true
+PASS return to unchanged concise source true
+PASS concise source data unchanged "529bdbc58139c13c32dbaefc46fbf0c4bbed07ff36c1060856ed7124545153bb"
+PASS MATRIX 6 JS_ERRORS []
