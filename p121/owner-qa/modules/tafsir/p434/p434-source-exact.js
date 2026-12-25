@@ -18,7 +18,21 @@ function sourceLabel(t){return B()?.sourceMeta?.(t)?.name||names[t]}
 function titleMatches(t,x){return [sourceLabel(t),T()?.packs?.[t]?.name,names[t]].filter(Boolean).some(v=>norm(v)===norm(x))}
 function norm(x){return String(x??'').replace(/\s+/g,' ').trim()}
 function clean(x){try{return norm(new DOMParser().parseFromString(String(x??''),'text/html').body.textContent)}catch(_){return norm(x)}}
-function validRecord(record,type,s,a=null){if(!record||known(record.type)!==type||Number(record.s)!==Number(s)||!Array.isArray(record.ayahs))return false;return a===null||typeof record.ayahs[a-1]==='string'&&!!norm(record.ayahs[a-1])}
+const originKeys={muyassar:['arabic_moyassar'],saadi:['arabic_saadi'],ibn_kathir:['ar-tafsir-ibn-kathir'],baghawi:['ar-tafsir-al-baghawi'],qurtubi:['ar-tafseer-al-qurtubi'],jalalayn:['ar-tafsir-al-jalalayn'],tahrir:['ar-tafseer-tahrir-al-tanwir']},resources={ibn_kathir:22,baghawi:27,qurtubi:23,jalalayn:523,tahrir:25};
+function validRecord(record,type,s,a=null){
+ if(!record||known(record.type)!==type||Number(record.s)!==Number(s)||!Array.isArray(record.ayahs)||record.fallback===true)return false;
+ if(record.k&&record.k!==type+':'+s&&!(type==='tahrir'&&record.k==='tahrir_tanwir:'+s))return false;
+ const src=norm(record.source),provider=norm(record.provider).toLowerCase();
+ if(/^(?:تفسير\s+)?بصائر(?:\s|$)/.test(src)||/^(?:basair|fallback)$/.test(provider)||/بديل\s+(?:بصائر|تفسير بصائر)/.test(src))return false;
+ const keys=originKeys[type]||[];
+ for(const k of [record.sourceKey,record.slug])if(k&&keys.length&&!keys.includes(String(k)))return false;
+ if(/^arabic_/.test(String(record.sourceRevision||''))&&!keys.includes(String(record.sourceRevision)))return false;
+ if(provider==='quranenc'&&!['muyassar','saadi'].includes(type))return false;
+ const upstream=String(record.upstream||'')+' '+String(record.sourceUrl||record.url||'');
+ const id=upstream.match(/(?:resource\s+|\/resources\/tafsir\/)(\d+)/i);if(id&&resources[type]&&Number(id[1])!==resources[type])return false;
+ const key=upstream.match(/(arabic_(?:moyassar|saadi)|ar-tafs(?:ee|i)r-[a-z-]+)/i);if(key&&keys.length&&!keys.includes(key[1]))return false;
+ return a===null||typeof record.ayahs[a-1]==='string'&&!!norm(record.ayahs[a-1])
+}
 function read(type,s){return new Promise((ok,no)=>{const q=w.indexedDB.open('basair-tafsir-library-v2',1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('surahs'))q.result.createObjectStore('surahs',{keyPath:'k'})};q.onerror=()=>no(q.error);q.onsuccess=()=>{const db=q.result;try{const tx=db.transaction('surahs','readonly'),r=tx.objectStore('surahs').get(type+':'+s);r.onsuccess=()=>ok(r.result||null);r.onerror=()=>no(r.error);tx.oncomplete=tx.onabort=()=>db.close()}catch(e){db.close();no(e)}}})}
 function pending(type,s,a,reason){
  const section=d.createElement('section');section.className='v194T2Field pending p434SourceUnavailable';section.dataset.p434Source=type;
