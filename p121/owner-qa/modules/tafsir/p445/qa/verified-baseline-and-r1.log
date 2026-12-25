@@ -1,0 +1,121 @@
+signed activation info {
+  appVersion: 720,
+  sequence: 301,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 59, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS actual V720→signed OTA301 verified "a755932f428f2e61d08869131aba600cc478e5121b7c50052256245894f005b1"
+BASELINE {"before":[[112,3]],"after":[[112,3]]}
+PASS baseline no previous-feed owner reproduced true
+PASS authentic independent expanded packages retained 11
+PASS test-only exact candidate injection on verified OTA301, offline reboot [["modules/tafsir/p445/p445-manual-feed.js","81ac4f46b63ee42410dd7c628059b56cfde970c416683c573be4b7234892d644"],["modules/tafsir/p445/p445-source.js","cee116e30584734caea1afaeef190133d8f760e1dde3c9dd87d6569c16099b45"],["modules/tafsir/p445/p445-expanded.js","57377c49204e6a8c0514074d4aa14a1b0f0410d5eb62de3517dd0bb88ace508e"]]
+anchor { a: 3, y: 735.625 } 775.625 40
+PASS previous restored after genuine auto-follow Stop [[112,2],[112,3]]
+up [ [ 111, 4 ], [ 111, 5 ], [ 112, 1 ], [ 112, 2 ], [ 112, 3 ] ] { mode: 'hide', n: 5, top: 68, opacity: '0', inert: true }
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+'hide' !== 'show'
+
+    at /workspace/scratch/86497fd55a7f/p445-reader/qa/test.cjs:42:460 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'hide',
+  expected: 'show',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+STATE {
+  state: { s: 111, a: 5, type: 'basair' },
+  feed: {
+    intended: false,
+    tries: 0,
+    saved: { s: 112, a: 1, type: 'basair', at: 1798239768250, scroll: 0 },
+    lastObserved: '112:1:basair',
+    manualStopAt: 0,
+    exportBusy: false,
+    feedBusy: false,
+    manualScrollAt: 1798239768720,
+    mode: 'manual',
+    cleanupCount: 0,
+    cursor: '112:3:basair',
+    head: '111:4:basair',
+    pending: false,
+    gestures: 3,
+    completed: 4,
+    faulted: 0,
+    manualStat: {
+      prefetches: 0,
+      appends: 0,
+      prepends: 4,
+      retries: 0,
+      stale: 0,
+      unavailable: 0,
+      anchorCorrections: 3,
+      maxAnchorResidual: 479.359375
+    }
+  },
+  follow: {
+    running: false,
+    dialog: false,
+    secondsPerLine: 0.1,
+    timerMinutes: 0,
+    autoNext: true,
+    elapsedSeconds: 1.8133740000000005,
+    returnSaved: false,
+    active: true,
+    touchPaused: false,
+    scrollTarget: null,
+    carryVisible: false,
+    carries: 0,
+    loadingCover: false,
+    seam: false,
+    loadingSuppressed: 2,
+    articlesAppended: 2,
+    fallbackTransitions: 0,
+    verseElapsed: 1.6800000000000006,
+    verseKey: '112:2:basair',
+    versesAdvanced: 1
+  },
+  rows: [
+    [
+      '111',
+      '4',
+      'basair',
+      'ayah v194T2Ayah v194T5Ayah v194T5Generated v194TFFinalAyah',
+      -833
+    ],
+    [
+      '111',
+      '5',
+      'basair',
+      'ayah v194T2Ayah v194T5Ayah v194T5Generated v194TFFinalAyah',
+      -262.21875
+    ],
+    [
+      '112',
+      '1',
+      'basair',
+      'ayah v194T2Ayah v194T5Ayah v194T5Generated v194TFFinalAyah',
+      257.09375
+    ],
+    [
+      '112',
+      '2',
+      'basair',
+      'ayah v194T2Ayah v194T5Ayah v194T5Generated v194TFFinalAyah',
+      750.671875
+    ],
+    [
+      '112',
+      '3',
+      'basair',
+      'ayah v194T2Ayah v194T5Ayah v194TFFinalAyah',
+      1295.71875
+    ]
+  ]
+}
