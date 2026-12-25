@@ -45,7 +45,7 @@ async function readMuyassar(s){const pin=pinMap.get(Number(s));if(!pin)return nu
  async function validateLegacyPart(pin,raw){
   if(!KNOWN_LEGACY_PARTS.some(x=>x.length===pin?.length&&x.every((v,i)=>v===pin[i])))throw Error('unlisted-part');const [s,total,from,to,bytes,hash,path]=pin;if(raw.byteLength!==bytes||await sha(raw)!==hash)throw Error('part-integrity');
   const j=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw));
-  if(j.schema!=='basair-tafsir-part-v1'||j.surah!==s||j.ayah_count!==total||j.from!==from||j.to!==to||!Array.isArray(j.ayahs)||j.ayahs.length!==to-from+1)throw Error('part-range');
+  if(j.schema!=='basair-tafsir-content-v1'||j.surah!==s||j.ayah_count!==total||j.from!==from||j.to!==to||!Array.isArray(j.ayahs)||j.ayahs.length!==to-from+1)throw Error('part-range');
   for(let i=0;i<j.ayahs.length;i++){const x=j.ayahs[i];if(x.ayah!==from+i||!['meaning','bayan','tadabbur','summary'].every(f=>typeof x[f]==='string'&&x[f].trim())||(typeof x.text==='string'&&x.text.trim()&&x.text!==w.LOCAL_QURAN?.[s-1]?.ayahs?.[from+i-1]?.t))throw Error('part-ayah')}
   return {surah:s,from,to,path,sha256:hash,rows:j.ayahs.length}
  }
