@@ -1,0 +1,6 @@
+PASS independent signed check while legacy OTA broken
+PASS interruption retains 1 pack(s)
+PASS corrupted pack rejected
+PASS exact 11 ayahs, two introductions, two threads; no duplicate downloads
+PASS forged feed rejected; installed content retained
+PASS offline restart, no calls to comprehensive check/install; legacy seed tried once { check: 0, install: 0, readAsset: 1 }
