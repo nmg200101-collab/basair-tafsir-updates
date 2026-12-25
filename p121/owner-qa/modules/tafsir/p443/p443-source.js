@@ -63,7 +63,13 @@ let originalState=null,originalOpen=null,patched=null,loaded=new Map(),sectionRe
 const NATIVE_KEY=KEY+':native-position';
 function officialRecord(r,s,a,section='ayah'){return !!(r&&r.source===X&&r.section===section&&Number(r.surah)===s&&typeof r.sha256==='string'&&/^[0-9a-f]{64}$/.test(r.sha256)&&r.packageId&& (section==='ayah'?r.ayah===a&&r.key===s+':'+a:section==='surah_intro'||r.from<=a&&r.to>=a))}
 function joined(r){return [['المعنى والتفسير',r.meaning],['اللمسات البيانية',r.bayan],['التدبر والمعرفة',(r.tadabbur||[]).map(x=>[x.question,x.answer].filter(Boolean).join('\n')).join('\n\n')],['الفوائد والتطبيقات',r.benefits],['مراجعة المصدر',r.review+' · '+r.version+' · '+r.revision],['المراجع',(r.citations||[]).map(c=>c.title+' · '+c.edition+' · '+c.locator).join('\n')]].filter(x=>x[1]?.trim()).map(x=>x.join('\n')).join('\n\n')}
-function exactAyah(s,a,revision){const key=s+':'+a+':'+(revision??'latest'),old=loaded.get(key);if(old)return old;const promise=Promise.resolve(api()?.getAyah(s,a,revision??undefined)).then(r=>officialRecord(r,s,a)?r:null).catch(()=>null);loaded.set(key,promise);if(loaded.size>12)loaded.delete(loaded.keys().next().value);promise.then(r=>{if(!r)w.setTimeout(()=>{if(loaded.get(key)===promise)loaded.delete(key)},4000)});return promise}
+const ayahKey=(s,a,revision)=>s+':'+a+':'+(revision??'latest');
+function cachedAyah(s,a,revision){return loaded.get(ayahKey(s,a,revision))?.record||null}
+function exactAyah(s,a,revision){
+ const key=ayahKey(s,a,revision),old=loaded.get(key);if(old)return old.promise;const entry={promise:null,record:null};
+ entry.promise=Promise.resolve(api()?.getAyah(s,a,revision??undefined)).then(r=>officialRecord(r,s,a)?r:null).catch(()=>null).then(r=>{entry.record=r;if(!r)w.setTimeout(()=>{if(loaded.get(key)===entry)loaded.delete(key)},4000);return r});
+ loaded.set(key,entry);if(loaded.size>12)loaded.delete(loaded.keys().next().value);return entry.promise
+}
 function recordAsPack(s,a,r){const q=Q()[s-1],ayahs=new Array(Number(q?.count)||0).fill('');if(r)ayahs[a-1]=joined(r);return {record:{k:X+':'+s,type:X,s,source:NAMES[X],ayahs,sourceKey:X,sourceRevision:r?.revision||'',provider:X},cached:true,sourceLabel:NAMES[X]}}
 function restoreNativePosition(){try{const q=JSON.parse(localStorage.getItem('v194TafsirLast')||'null');if(q?.type===X){const previous=nativeSaved||localStorage.getItem(NATIVE_KEY);if(previous)localStorage.setItem('v194TafsirLast',previous);else localStorage.removeItem('v194TafsirLast')}}catch(_){}}
 function compareOptions(){const a=E('v194T5CmpA'),b=E('v194T5CmpB');if(!a||!b)return;
@@ -96,7 +102,7 @@ function syncPositionControls(){
  for(const [part,id,val] of [['Surah','p443ReaderSurah',position.s],['Ayah','p443ReaderAyah',position.a]]){
   const native=E('v194T2Reader'+part);if(!native)continue;let x=E(id);
   if(!x||x.parentNode!==native.parentNode){x?.remove();x=native.cloneNode(false);x.id=id;x.removeAttribute('aria-hidden');x.removeAttribute('tabindex');native.after(x);x.addEventListener('change',e=>{e.stopPropagation();const s=Number(E('p443ReaderSurah')?.value)||position.s,a=part==='Surah'?1:Number(x.value)||position.a;openExpanded(s,a,position.section)})}
-  const labels=part==='Surah'?Q().map((q,i)=>[i+1,q.name]):Array.from({length:Number(Q()[position.s-1]?.count)||1},(_,i)=>[i+1,'الآية '+new Intl.NumberFormat('ar').format(i+1)]);
+  const labels=part==='Surah'?Q().map((q,i)=>[i+1,(i+1)+' · '+q.name]):Array.from({length:Number(Q()[position.s-1]?.count)||1},(_,i)=>[i+1,'الآية '+new Intl.NumberFormat('ar').format(i+1)]);
   if(x.options.length!==labels.length||x.dataset.s!==String(position.s)&&part==='Ayah'){x.replaceChildren(...labels.map(([v,label])=>{const o=node('option',null,label);o.value=v;return o}));x.dataset.s=position.s}
   x.value=String(val);x.disabled=part==='Ayah'&&position.section==='surah_intro';
  }
@@ -129,13 +135,19 @@ function fields(r,body,where,revision){
  body.append(provenance(r,where,revision));
 }
 function missing(body,where){body.replaceChildren(pending('لم تثبت مادة بصائر الموسّع لهذا الموضع بعد. لا يُعرض المختصر بدلًا منه.'));const b=button('', 'مكتبة الحزم والتحديثات',()=>api()?.open?.());b.className='btn p443Library';body.append(b)}
-async function renderRow(row,p,revision,request){
- const body=row.querySelector('.v194T2Body');if(!body)return;const seq=(XROWS.get(row)||0)+1;XROWS.set(row,seq);row.dataset.p434SourceStatus='checking';body.replaceChildren(pending('جارٍ التحقق من محتوى بصائر الموسّع المثبت…'));
- let r=null;try{r=await (request||exactAyah(p.s,p.a,revision))}catch(_){}
- if(!expanded||!reader()||position.section!=='ayah'||!row.isConnected||XROWS.get(row)!==seq||row.dataset.t5Type!==X)return;
- body.replaceChildren();if(!officialRecord(r,p.s,p.a)){row.dataset.p434SourceStatus='unavailable';missing(body,{...p,section:'ayah'});return}
- fields(r,body,{s:p.s,a:p.a,section:'ayah'},revision);row.dataset.p434SourceStatus='verified-source';
- const n=Number(Q()[p.s-1]?.count)||1,ns=p.a<n?p.s:p.s+1,na=p.a<n?p.a+1:1;if(valid(ns,na))void exactAyah(ns,na,null);
+function renderRow(row,p,revision,request){
+ const body=row.querySelector('.v194T2Body');if(!body)return;const seq=(XROWS.get(row)||0)+1;XROWS.set(row,seq);
+ function paint(r){
+  if(!expanded||!reader()||position.section!=='ayah'||!row.isConnected||XROWS.get(row)!==seq||row.dataset.t5Type!==X)return;
+  body.replaceChildren();if(!officialRecord(r,p.s,p.a)){row.dataset.p434SourceStatus='unavailable';missing(body,{...p,section:'ayah'});return}
+  fields(r,body,{s:p.s,a:p.a,section:'ayah'},revision);row.dataset.p434SourceStatus='verified-source';
+  const n=Number(Q()[p.s-1]?.count)||1,ns=p.a<n?p.s:p.s+1,na=p.a<n?p.a+1:1;if(valid(ns,na))void exactAyah(ns,na,null);
+ }
+ // A prefetched, authenticated immutable verse is rendered in the same task
+ // as its Quran card, so the reader cannot paint a transient loading/fallback.
+ const cached=cachedAyah(p.s,p.a,revision);if(cached){paint(cached);return}
+ row.dataset.p434SourceStatus='checking';body.replaceChildren(pending('جارٍ التحقق من محتوى بصائر الموسّع المثبت…'));
+ Promise.resolve(request||exactAyah(p.s,p.a,revision)).then(paint,()=>paint(null))
 }
 function openExpanded(s,a,section){
  s=Number(s);a=Number(a);if(!valid(s,a)||!api())return false;
