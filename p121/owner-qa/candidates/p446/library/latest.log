@@ -1,0 +1,4 @@
+PASS previous portable 114/6236 checkpoint retained after cold reload true
+PASS latest optimized exact portable Baghawi download and final verified button {"ms":149683,"verifiedBytes":39089706,"bundleRequests":1,"shardRequests":0}
+PASS offline exact source and protected app state true
+PASS_MATRIX 3 JS_ERRORS []

@@ -1,0 +1,4 @@
+PASS bounded legacy status skips all 798 managed records; giant getAll disabled 0
+PASS actual exact pinned Muyassar component imported into same seven-book profile via final bounded engine {"imported":114,"duplicate":0,"count":114,"ms":1023,"verifiedAyahs":6236}
+PASS all eight books exact after offline reload, no all-row materialization {"verses":49888,"surahs":912}
+JS_ERRORS []

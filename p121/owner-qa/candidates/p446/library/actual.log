@@ -1,0 +1,8 @@
+PASS signed live V720 OTA302 genuine {"appVersion":720,"sequence":302,"modules":[{"id":"tilawa","version":412,"label":"التلاوة"},{"id":"tafsir","version":60,"label":"التفسير"},{"id":"shared","version":1,"label":"الوظائف المشتركة"},{"id":"navigation","version":1,"label":"التنقل"}],"pending":false}
+PASS live empty signed catalog and honest unavailable reference entries true
+PASS RTL mobile no horizontal overflow {"width":390,"scroll":390}
+PASS invalid direct reference import rejected (UI picker) true
+PASS invalid complete archive rejected via actual import true
+PASS native back returns to index true
+PASS offline reload preserves non-Tafsir exact hashes true
+PASS_MATRIX 7 JS_ERRORS []

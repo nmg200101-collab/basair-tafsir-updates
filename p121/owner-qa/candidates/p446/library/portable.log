@@ -1,0 +1,3 @@
+PASS signed live V720 OTA302 genuine {"appVersion":720,"sequence":302,"modules":[{"id":"tilawa","version":412,"label":"التلاوة"},{"id":"tafsir","version":60,"label":"التفسير"},{"id":"shared","version":1,"label":"الوظائف المشتركة"},{"id":"navigation","version":1,"label":"التنقل"}],"pending":false}
+PASS valid signed wrong book refused by expected identity, no writes/fallback true
+PASS real remote portable pause at third verified save, exact checkpoint retained 3

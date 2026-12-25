@@ -1,0 +1,26 @@
+PROGRESS null
+PROGRESS {
+  phase: 'verify',
+  done: 201611806,
+  total: 395875353,
+  doneSurahs: 0,
+  totalSurahs: 798
+}
+PROGRESS {
+  phase: 'save',
+  done: 64313562,
+  total: 395875353,
+  doneSurahs: 115,
+  totalSurahs: 798
+}
+PROGRESS {
+  phase: 'save',
+  done: 216693878,
+  total: 395875353,
+  doneSurahs: 571,
+  totalSurahs: 798
+}
+PASS actual browser engine imports all 798 signed compressed shards from real aggregate {"imported":798,"duplicate":0,"books":7,"bytes":395875353,"ms":25347,"peakJSHeap":10000000}
+PASS all seven exact counts and final ayahs [["shawkani",6236,64043052],["tabari",6236,59462583],["ibn_atiyya",6236,47243261],["nasafi",6236,6558167],["baghawi",6236,39089706],["qurtubi",6236,86137983],["ibn_kathir",6236,93340601]]
+PASS actual cold offline 7-book exact texts retained true
+JS_ERRORS []
