@@ -1,0 +1,13 @@
+/* P439: prevent accidental native WebView selection on non-editable UI.
+ * Custom gestures still receive pointer/click/contextmenu events.
+ * Keep explicit copy fallback textarea and user-editable fields selectable. */
+html body,html body *{
+ -webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important
+}
+html body :is(textarea,input:not([type]),input[type="text"],input[type="search"],input[type="email"],input[type="tel"],input[type="url"],input[type="password"],input[type="number"],[contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"]),
+html body :is([contenteditable=""],[contenteditable="true"],[contenteditable="plaintext-only"]) *{
+ -webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important
+}
+html body [contenteditable="false"],html body [contenteditable="false"] *{
+ -webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important
+}
