@@ -6,3 +6,18 @@
 /ci/tilawa_* @nmg200101-collab
 /ci/tilawa-* @nmg200101-collab
 /.github/CODEOWNERS @nmg200101-collab
+
+# P431 protected namespaces; the universal manifest is classified semantically by the trusted guard.
+/p121/owner-qa/modules/tilawa/ @nmg200101-collab
+/p121/owner-qa/modules/shared/ @nmg200101-collab
+/p121/owner-qa/modules/navigation/ @nmg200101-collab
+/p121/owner-qa/modules/reciters/ @nmg200101-collab
+/p121/owner-qa/modules/updates/ @nmg200101-collab
+/public-assets/tilawa/ @nmg200101-collab
+/public-assets/mushaf/ @nmg200101-collab
+/public-assets/reciters/ @nmg200101-collab
+/public-assets/audio/ @nmg200101-collab
+/public-assets/shared/ @nmg200101-collab
+/public-assets/navigation/ @nmg200101-collab
+/public-assets/updates/ @nmg200101-collab
+/public-assets/meanings-word-api/ @nmg200101-collab
