@@ -5,7 +5,20 @@
 (function(w,d){'use strict';
  if(w.__BASAIR_TAFSIR_AYAH_RECITER_BRIDGE__)return;
  var E=id=>d.getElementById(id), active=null;
- function catalogue(){return w.V170_RECITERS||{}}
+ // V719 embeds V170_RECITERS in the private app IIFE; it is not a window
+ // property. Keep the exact approved V170 registry (index.html 2485 + 4159)
+ // as a read-only mirror of the source actually used by B345, no new provider.
+ var approved={
+ alafasy:{name:'مشاري راشد العفاسي',paths:['Alafasy_128kbps','Alafasy_64kbps']},
+ husary:{name:'محمود خليل الحصري',paths:['Husary_128kbps','Husary_64kbps']},
+ minshawy:{name:'محمد صديق المنشاوي',paths:['Minshawy_Murattal_128kbps','Menshawi_32kbps']},
+ abdulbasit:{name:'عبدالباسط عبدالصمد',paths:['Abdul_Basit_Murattal_192kbps','Abdul_Basit_Murattal_64kbps']},
+ sudais:{name:'عبدالرحمن السديس',paths:['Abdurrahmaan_As-Sudais_192kbps','Abdurrahmaan_As-Sudais_64kbps']},
+ maher:{name:'ماهر المعيقلي',paths:['MaherAlMuaiqly128kbps','Maher_AlMuaiqly_64kbps']},
+ shuraym:{name:'سعود الشريم',paths:['Saood_ash-Shuraym_128kbps','Saood_ash-Shuraym_64kbps']},
+ minshawy_teacher:{name:'محمد صديق المنشاوي · المعلم مع ترديد الأطفال',paths:['Minshawy_Teacher_128kbps']}
+ };
+ function catalogue(){return approved}
  function chosen(){
   var select=E('sequenceReciterV17'),key=select&&select.value;
   try{key=key||w.localStorage.getItem('v170Reciter')}catch(_){}
