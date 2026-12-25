@@ -1,0 +1,23 @@
+PASS actual V720 factory boot, only three candidate assets replaced true
+PASS actual independent library signed feed installed eleven verses 8
+first {"type":"basair-expanded","q":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ","fields":["المعنى والتفسير","اللمسات البيانية","التدبر والمعرفة","الفوائد والتطبيقات"],"body":"يفتتح القارئ باسم الله، مستعينًا به ومتعلقًا بفضله، قبل أن يقرأ كلامه. ومعنى «بسم الله» في هذا المقا","tools":5,"top":["▤الشكل","⇄مقارنة","▶متابعة","⇩تصدير","•••المزيد"],"source":"بصائر القرآن الموسّع · نسخة تجريبية غير معتمدة شرعيًا · مراجعة 1","pilot":false,"expected":"بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ"}
+PASS native shared top/bottom tools and exact Quran text, four fields ["المعنى والتفسير","اللمسات البيانية","التدبر والمعرفة","الفوائد والتطبيقات"]
+PASS actual narrator sees verified expanded fields only 4
+PASS native export targets expanded book true
+PASS native comparison reads exact expanded and concise independently true
+PASS manual next appends canonical second card true
+transition 2 774
+transition 3 804
+transition 4 902
+transition 5 934
+transition 6 860
+transition 7 663
+PASS adjacent offline verses exact without internet {"verses":6,"ms":[29.300000000046566,28.600000000034925,31.5,28.699999999953434,32.79999999998836,26.70000000001164]}
+PASS native intro tab exact independently installed true
+PASS native thread exact independently installed true
+PASS source switch to original concise; native reader preserved true
+PASS actual Ikhlas index entry true
+PASS rapid navigation frame sample exact source/no old verse text {"frames":20}
+PASS unavailable verse: no concise fallback true
+PASS concise source data unchanged "529bdbc58139c13c32dbaefc46fbf0c4bbed07ff36c1060856ed7124545153bb"
+PASS MATRIX 15 JS_ERRORS []
