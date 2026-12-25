@@ -1,0 +1,62 @@
+CHECK 297 [ [ 'tilawa', 410, 96 ], [ 'tafsir', 55, 42 ] ] 594434
+TRANSFER 297 46 594434
+SIGNED_292_TO_297_96_EXACT
+TOOL_STRIPS {
+  top: [
+    [ '▤\nالشكل', 72, '1', '1' ],
+    [ '⇄\nمقارنة', 72, '1', '1' ],
+    [ '▶\nمتابعة', 72, '1', '1' ],
+    [ '⇩\nتصدير', 72, '1', '1' ],
+    [ '•••\nالمزيد', 72, '1', '1' ]
+  ],
+  bottom: [
+    [ 'الناطق', 64.390625, '1', '1' ],
+    [ 'ض\nالإعراب', 64.40625, '1', '1' ],
+    [ '▶\nمتابعة', 64.390625, '1', '1' ],
+    [ '☆\nمفضلة', 64.40625, '1', '1' ],
+    [ '•••\nالمزيد', 64.40625, '1', '1' ]
+  ],
+  state: { s: 1, a: 1, type: 'basair' }
+}
+BRIGHTNESS_GRAMMAR_NATIVE_BACK_PASS
+TOOL_STRIPS {
+  top: [
+    [ '▤\nالشكل', 72, '1', '1' ],
+    [ '⇄\nمقارنة', 72, '1', '1' ],
+    [ '▶\nمتابعة', 72, '1', '1' ],
+    [ '⇩\nتصدير', 72, '1', '1' ],
+    [ '•••\nالمزيد', 72, '1', '1' ]
+  ],
+  bottom: [
+    [ 'الناطق', 64.390625, '1', '1' ],
+    [ 'ض\nالإعراب', 64.40625, '1', '1' ],
+    [ '▶\nمتابعة', 64.390625, '1', '1' ],
+    [ '☆\nمفضلة', 64.40625, '1', '1' ],
+    [ '•••\nالمزيد', 64.40625, '1', '1' ]
+  ],
+  state: { s: 1, a: 1, type: 'muyassar' }
+}
+PACKAGE_CENTER_NATIVE_BACK_PASS {
+  busy: false,
+  conciseInstalled: false,
+  muyassar: {
+    verifiedSurahs: 0,
+    verifiedAyahs: 0,
+    legacySurahs: 0,
+    legacyAyahs: 0,
+    totalSurahs: 114,
+    totalAyahs: 6236,
+    totalBytes: 2548274,
+    verifiedBytes: 0,
+    running: false,
+    importing: false,
+    paused: false,
+    failed: 0,
+    current: 0,
+    percent: 0
+  },
+  expanded: 'pending',
+  message: '',
+  messageError: false
+}
+JS_ERRORS []
