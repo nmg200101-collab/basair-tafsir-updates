@@ -1,0 +1,560 @@
+/* Basair local edition storage. Derived pages are tied to a verified signed source and
+ * written only after their native renderer has accepted both source and decoration. */
+(function(w,d){
+ 'use strict';
+ if(w.__BASAIR_P244_OFFLINE__)return;
+ const NAME='basair:p244:offline-edition:v1',RENDER='render',STATUS='status',KEY='p243-generic-green-v1';
+ let dbPromise=null,sourceDbPromise=null,queued=0,currentStatus,checkEpoch=0,lastProbe='';
+ let localCheck=null,reads=0,writes=0,failed=0,sourceRepairs=0,permissionsRequested=false;
+ const jobs=new Map(),confirmed=new Map(),retries=new Map(),verified=new WeakMap(),artJobs=new Map();
+ // Derived art is a recreatable cache, never the user's downloaded source
+ // pages. Keep recent verified PNGs within explicit disk and memory budgets.
+ const MEM_ROWS=8,MEM_BYTES=12*1024*1024,DISK_ROWS=48,DISK_BYTES=40*1024*1024,MAX_PNG_BYTES=3000000,BULK_MAX_BYTES=604*MAX_PNG_BYTES,BULK_FALLBACK_BYTES=768*1024*1024,STORAGE_RESERVE=64*1024*1024,LRU='p426-render-lru:v1';
+ // Persistent selected-palette preparation is opt-in through the user's
+ // approved automatic preparation policy. Never duplicate orientation art.
+ function bulkPalette(){try{const p=w.localStorage.getItem('basair:p429:prep-palette');return /^(green|blue|brown)$/.test(p)?p:null}catch(_){return null}}
+ function bulkKey(k,p){return !!p&&k.includes(':'+p+'|')}
+ const readJobs=new Map(),renderCache=new Map(),renderWork=new Map(),nativeReads=new Map(),sourceJobs=new Map(),sourceCache=new Map(),touches=new Map();
+ let renderBytes=0,sourceBytes=0,maintenanceTimer=0,maintenanceJob=null,maintenanceAgain=false;
+ const cacheStats={memoryHits:0,joinedReads:0,joinedRenders:0,sourceHits:0,sourceRequests:0,sourceJoined:0,duplicateWrites:0,resumeSkips:0,evicted:0,diskRows:null,diskBytes:null,bulkBytes:null,bulkRows:0,bulkPalette:null,storageBlocked:false};
+ const E=id=>d.getElementById(id);
+ function sha(b){
+  if(!(b instanceof Blob))return Promise.reject(Error('invalid blob'));
+  let job=verified.get(b);
+  if(!job){job=(async()=>Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',await b.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join(''))();verified.set(b,job);job.catch(()=>{if(verified.get(b)===job)verified.delete(b)})}
+  return job
+ }
+ const hex=h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h);
+ function db(){
+  if(!w.indexedDB||!w.crypto?.subtle)return Promise.reject(Error('storage unavailable'));
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+   const q=w.indexedDB.open(NAME,1);
+   q.onupgradeneeded=()=>{q.result.createObjectStore(RENDER);q.result.createObjectStore(STATUS)};
+   q.onsuccess=()=>{const x=q.result;x.onversionchange=()=>{x.close();dbPromise=null};resolve(x)};
+   q.onerror=()=>reject(q.error||Error('storage unavailable'));
+   q.onblocked=()=>reject(Error('storage busy'))
+  }).catch(e=>{dbPromise=null;throw e});
+  return dbPromise
+ }
+ function sourceDb(){
+  if(!w.indexedDB||!w.crypto?.subtle)return Promise.reject(Error('storage unavailable'));
+  // V695's renderer uses this exact native store. Its helper functions are private.
+  if(sourceDbPromise)return sourceDbPromise;
+  sourceDbPromise=new Promise((resolve,reject)=>{
+   const q=w.indexedDB.open('basair-mushaf-pack-v2-original',1);
+   q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains('pages'))q.result.createObjectStore('pages')};
+   q.onsuccess=()=>{const x=q.result;x.onversionchange=()=>{x.close();sourceDbPromise=null};resolve(x)};
+   q.onerror=()=>reject(q.error||Error('source-storage-unavailable'));
+   q.onblocked=()=>reject(Error('source-storage-busy'));
+  }).catch(e=>{sourceDbPromise=null;throw e});
+  return sourceDbPromise
+ }
+ async function transaction(table,mode,operation){
+  const x=await (table==='pages'?sourceDb():db());
+  return new Promise((resolve,reject)=>{
+   let t;
+   try{t=mode==='readwrite'?x.transaction(table,mode,{durability:'strict'}):x.transaction(table,mode)}catch(_){t=x.transaction(table,mode)}
+   const q=operation(t.objectStore(table));let value;
+   q.onsuccess=()=>{value=q.result};
+   q.onerror=()=>reject(q.error||Error('storage unavailable'));
+   t.oncomplete=()=>resolve(value);
+   t.onabort=t.onerror=()=>reject(t.error||Error('storage unavailable'))
+  })
+ }
+ function version(k){return KEY+'|'+k}
+ function validKey(k){return typeof k==='string'&&k.length>2&&k.length<=270}
+ function cacheKey(page,palette,sourceHash,assetHash){
+  const composer=w.__BASAIR_P228_V4_COMPOSER__,recipe=composer?.revisionFor?.(page)||(typeof composer?.REVISION==='string'?composer.REVISION:(composer?.revision||'p243-generic-green'));
+  return recipe+'|'+page+':'+palette+'|'+sourceHash+'|'+assetHash
+ }
+ function touch(k){
+  const id=version(k);touches.delete(id);touches.set(id,Date.now());if(touches.size>128)touches.delete(touches.keys().next().value);
+  scheduleMaintenance()
+ }
+ function remember(k,row){
+  const old=renderCache.get(k);if(old){renderBytes-=old.blob.size;renderCache.delete(k)}
+  renderCache.set(k,row);renderBytes+=row.blob.size;
+  while(renderCache.size>MEM_ROWS||renderBytes>MEM_BYTES){const first=renderCache.keys().next().value,q=renderCache.get(first);renderCache.delete(first);renderBytes-=q.blob.size}
+  return row
+ }
+ function evictMemory(k){const q=renderCache.get(k);if(q){renderBytes-=q.blob.size;renderCache.delete(k)}}
+ function safeRow(row){return row?.blob instanceof Blob&&row.blob.type==='image/png'&&row.blob.size>0&&row.blob.size<=3000000&&hex(row.sha256)}
+ function scheduleMaintenance(){
+  if(maintenanceJob){maintenanceAgain=true;return}
+  if(maintenanceTimer)return;
+  maintenanceTimer=w.setTimeout(()=>{maintenanceTimer=0;maintain().catch(()=>{})},bulkPalette()?60000:1800)
+ }
+ async function maintain(){
+  if(maintenanceJob)return maintenanceJob;
+  const job=(async()=>{
+   const x=await db();
+   return new Promise((resolve,reject)=>{
+    const palette=bulkPalette(),removed=[];const t=x.transaction([RENDER,STATUS],'readwrite'),render=t.objectStore(RENDER),meta=t.objectStore(STATUS),q=meta.get(LRU);
+    q.onerror=()=>reject(q.error);t.onerror=t.onabort=()=>reject(t.error);t.oncomplete=()=>{for(const k of removed)w.dispatchEvent(new CustomEvent('basair-p429-evict',{detail:k}));resolve()};
+    q.onsuccess=()=>{
+     const old=new Map(Array.isArray(q.result)?q.result.filter(r=>Array.isArray(r)&&typeof r[0]==='string'&&Number.isFinite(r[1])):[]);
+     const rows=[],cursor=render.openCursor();
+     cursor.onerror=()=>reject(cursor.error);
+     cursor.onsuccess=()=>{
+      const c=cursor.result;
+      if(c){
+       // Do not touch unknown namespaces or any user/source data store.
+       if(typeof c.key==='string'&&c.key.startsWith(KEY+'|')){
+        if(!safeRow(c.value)){c.delete();removed.push(c.key.slice(KEY.length+1));evictMemory(c.key.slice(KEY.length+1));cacheStats.evicted++}
+        else rows.push({key:c.key,bytes:c.value.blob.size,at:Math.max(old.get(c.key)||0,touches.get(c.key)||0,Number(c.value.at)||0)})
+       }
+       c.continue();return
+      }
+      rows.sort((a,b)=>Number(bulkKey(b.key,palette))-Number(bulkKey(a.key,palette))||b.at-a.at);let bytes=0,bulkBytes=0,bulkCount=0,regularCount=0;const kept=[];
+      for(const r of rows){
+       const bulk=bulkKey(r.key,palette),fits=bulk?bulkCount<604:regularCount<DISK_ROWS&&bytes-bulkBytes+r.bytes<=DISK_BYTES;
+       if(fits){kept.push([r.key,r.at]);bytes+=r.bytes;if(bulk){bulkCount++;bulkBytes+=r.bytes}else regularCount++}
+       else{render.delete(r.key);removed.push(r.key.slice(KEY.length+1));touches.delete(r.key);evictMemory(r.key.slice(KEY.length+1));cacheStats.evicted++}
+      }
+      meta.put(kept,LRU);cacheStats.diskRows=kept.length;cacheStats.diskBytes=bytes;cacheStats.bulkBytes=bulkBytes;cacheStats.bulkRows=bulkCount;cacheStats.bulkPalette=palette;
+     }
+    }
+   })
+  })();
+  maintenanceJob=job;
+  try{return await job}finally{if(maintenanceJob===job)maintenanceJob=null;if(maintenanceAgain){maintenanceAgain=false;scheduleMaintenance()}}
+ }
+ // A selected-palette atlas has at most 604 verified PNGs (max 3 MB each).
+ // Existing committed rows are retained even when available quota shrinks.
+ // Compute additional budget from origin quota minus all origin usage and
+ // reserve; unknown quota uses the prior conservative 768 MiB ceiling.
+ function preparationBudget(retained,estimate,remaining=604,batch=2){
+  retained=Math.max(0,Number(retained)||0);
+  const measured=Number.isFinite(estimate?.quota)&&Number.isFinite(estimate?.usage)&&estimate.quota>=0&&estimate.usage>=0;
+  const free=measured?Math.max(0,estimate.quota-estimate.usage-STORAGE_RESERVE):Math.max(0,BULK_FALLBACK_BYTES-retained);
+  const limit=Math.min(BULK_MAX_BYTES,retained+free),required=Math.min(remaining,batch)*MAX_PNG_BYTES;
+  return {retained,limit,remainingBytes:Math.max(0,limit-retained),required,measured,ok:required===0||limit-retained>=required};
+ }
+ let capacityProbe=null;
+ async function preparationCapacity(remaining,batch=2){
+  const palette=bulkPalette();
+  if(cacheStats.bulkBytes==null||cacheStats.bulkPalette!==palette)await maintain();
+  const retained=cacheStats.bulkBytes||0,now=Date.now();
+  if(!capacityProbe||capacityProbe.palette!==palette||now-capacityProbe.at>=5000||retained<capacityProbe.retained){
+   const estimate=await w.navigator.storage?.estimate?.().catch(()=>null);
+   capacityProbe={at:now,palette,retained,estimate}
+  }
+  const old=capacityProbe.estimate,estimate=old&&{quota:old.quota,usage:old.usage+Math.max(0,retained-capacityProbe.retained)};
+  const q=preparationBudget(retained,estimate,remaining,batch);
+  return {...q,ok:q.ok&&!cacheStats.storageBlocked}
+ }
+ function resetPreparationStorage(){cacheStats.storageBlocked=false;capacityProbe=null}
+ async function get(k){
+  if(!validKey(k))return null;
+  if(renderCache.has(k)){cacheStats.memoryHits++;const row=remember(k,renderCache.get(k));touch(k);return row}
+  if(readJobs.has(k)){cacheStats.joinedReads++;return readJobs.get(k)}
+  const job=(async()=>{
+   try{
+    const row=await transaction(RENDER,'readonly',s=>s.get(version(k)));
+    if(!row)return null;
+    if(!safeRow(row)||await sha(row.blob)!==row.sha256){
+     await transaction(RENDER,'readwrite',s=>s.delete(version(k)));w.dispatchEvent(new CustomEvent('basair-p429-evict',{detail:k}));return null
+    }
+    reads++;touch(k);return remember(k,{blob:row.blob,asset:{status:'reviewed',sha256:row.sha256},committed:true})
+   }catch(_){failed++;return null}
+  })().finally(()=>{if(readJobs.get(k)===job)readJobs.delete(k)});
+  readJobs.set(k,job);return job
+ }
+ async function put(k,blob,hash){
+  if(!(blob instanceof Blob)||blob.type!=='image/png'||blob.size>3000000||!hex(hash))return false;
+  try{
+   if(await sha(blob)!==hash)return false;
+   const prior=renderCache.get(k)||await get(k);
+   if(prior?.asset.sha256===hash){cacheStats.duplicateWrites++;touch(k);return true}
+   const at=Date.now();await transaction(RENDER,'readwrite',s=>s.put({blob,sha256:hash,at},version(k)));
+   writes++;if(cacheStats.bulkBytes!=null&&cacheStats.bulkPalette===bulkPalette()&&bulkKey(k,cacheStats.bulkPalette)){
+    cacheStats.bulkBytes+=blob.size-(prior?.blob?.size||0);if(!prior)cacheStats.bulkRows++;
+   }remember(k,{blob,asset:{status:'reviewed',sha256:hash},committed:true});touch(k);return true
+  }catch(err){if(err?.name==='QuotaExceededError'){cacheStats.storageBlocked=true}failed++;return false}
+ }
+ // Only callers using the signed source/template composer may persist.
+ function saveRendered(key,blob,hash){
+  if(!validKey(key)||!hex(hash)||!(blob instanceof Blob))return Promise.resolve(false);
+  const prior=artJobs.get(key);
+  if(prior?.hash===hash)return prior.job;
+  const job=put(key,blob,hash).finally(()=>{if(artJobs.get(key)?.job===job)artJobs.delete(key)});
+  artJobs.set(key,{hash,job});return job;
+ }
+ // Portrait and landscape may prepare the same signed recipe concurrently.
+ // Join only that exact key; failed/abandoned work is never cached.
+ function coalesceRender(key,work){
+  if(!validKey(key)||typeof work!=='function')return Promise.resolve(null);
+  if(renderWork.has(key)){cacheStats.joinedRenders++;return renderWork.get(key)}
+  const job=Promise.resolve().then(work).finally(()=>{if(renderWork.get(key)===job)renderWork.delete(key)});
+  renderWork.set(key,job);return job
+ }
+ // A blob URL identifies immutable bytes within this document. Reuse that
+ // verified source across compose, mount and save, but never retain mutable
+ // HTTP URLs after their in-flight request. The mount still checks its
+ // actual currentSrc and independently signed source hash before painting.
+ function sourceFor(src){
+  if(typeof src!=='string'||!src)return Promise.reject(Error('missing source'));
+  if(sourceCache.has(src)){const q=sourceCache.get(src);sourceCache.delete(src);sourceCache.set(src,q);cacheStats.sourceHits++;return Promise.resolve(q)}
+  if(sourceJobs.has(src)){cacheStats.sourceJoined++;return sourceJobs.get(src)}
+  cacheStats.sourceRequests++;
+  const job=w.fetch(src).then(r=>{if(!r.ok)throw Error('source unavailable');return r.blob()}).then(b=>{
+   if(src.startsWith('blob:')&&b instanceof Blob&&b.size<4000000){
+    sourceCache.set(src,b);sourceBytes+=b.size;
+    while(sourceCache.size>4||sourceBytes>12*1024*1024){const k=sourceCache.keys().next().value,q=sourceCache.get(k);sourceCache.delete(k);sourceBytes-=q.size}
+   }
+   return b
+  }).finally(()=>{if(sourceJobs.get(src)===job)sourceJobs.delete(src)});
+  sourceJobs.set(src,job);return job
+ }
+ async function validBlob(b,h){
+  return b instanceof Blob&&b.size>=10000&&b.size<4000000&&hex(h)&&await sha(b)===h
+ }
+ const RESUME='basair:p266:last-verified-raster:v1',limitFor=p=>p<=2?1200000:950000;
+ let resumeTicket=0,resumeWriting=0,resumeReading=0,resumePending=null,resumeKnown='';
+ async function readResume(page,key,expected=null){
+  try{
+   const resumeLimit=limitFor(page),text=w.localStorage.getItem(RESUME);
+   if(!text||text.length>4*Math.ceil(resumeLimit/3)+750)return null;
+   const r=JSON.parse(text);
+   if(!r||r.p!==page||r.key!==key||!hex(r.sha)||expected&&r.sha!==expected||
+      typeof r.bytes!=='string'||r.bytes.length>4*Math.ceil(resumeLimit/3))return null;
+   let bytes;
+   if(typeof Uint8Array.fromBase64==='function')bytes=Uint8Array.fromBase64(r.bytes);
+   else{const raw=w.atob(r.bytes);bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i)}
+   if(bytes.length<1024||bytes.length>resumeLimit)return null;
+   const b=new w.Blob([bytes],{type:'image/png'});
+   if(await sha(b)!==r.sha)return null;
+   resumeReading++;resumeKnown=page+'|'+key+'|'+r.sha;return {blob:b,asset:{status:'reviewed',sha256:r.sha}}
+  }catch(_){return null}
+ }
+ function flushResume(){
+  const row=resumePending;if(!row||row.token!==resumeTicket||currentPage()!==row.p)return;
+  resumePending=null;
+  try{w.localStorage.setItem(RESUME,row.record);resumeWriting++;resumeKnown=row.identity}catch(_){} // Bounded optional cache; never clears user files.
+ }
+ function saveResume(p,key,blob,hash){
+  if(!Number.isInteger(p)||p<1||p>604||typeof key!=='string'||key.length>260||
+     !(blob instanceof w.Blob)||blob.type!=='image/png'||blob.size<1024||blob.size>limitFor(p)||!hex(hash))return;
+  const identity=p+'|'+key+'|'+hash;if(resumeKnown===identity){cacheStats.resumeSkips++;return}
+  const token=++resumeTicket;resumePending=null;
+  // Prepare the verified bytes now. Idle time was previously used to begin
+  // the conversion; a quick close could preserve the previous page instead.
+  void blob.arrayBuffer().then(buffer=>{
+   if(token!==resumeTicket||currentPage()!==p)return;
+   const raw=new Uint8Array(buffer);let bytes;
+   if(typeof raw.toBase64==='function')bytes=raw.toBase64();
+   else{let b='';for(let i=0;i<raw.length;i+=0x4000)b+=String.fromCharCode.apply(null,raw.subarray(i,i+0x4000));bytes=w.btoa(b)}
+   if(token!==resumeTicket||currentPage()!==p)return;
+   resumePending={token,p,identity,record:JSON.stringify({p,key,sha:hash,bytes})};
+   // The page is already on screen and this is a single bounded record.
+   flushResume();
+  }).catch(()=>{});
+ }
+ d.addEventListener('visibilitychange',()=>{if(d.hidden)flushResume()});
+ w.addEventListener('pagehide',flushResume);
+ // Only prior cryptographically committed cache keys are candidates. The
+ // real reader still verifies every row it opens; never recreate the image
+ // just because the application or module version changed.
+ async function preparedInventory(){
+  const source=await transaction('pages','readonly',s=>s.getAllKeys()).catch(()=>[]);
+  const keys=await transaction(RENDER,'readonly',s=>s.getAllKeys()).catch(()=>[]);
+  return {source:source.filter(p=>Number.isInteger(p)&&p>=1&&p<=604),render:keys.filter(k=>typeof k==='string'&&k.startsWith(KEY+'|')).map(k=>k.slice(KEY.length+1)),native:w.basairNativePackStatus?.()||{}};
+ }
+ function requestPersistence(){
+  if(permissionsRequested)return;
+  permissionsRequested=true;
+  Promise.resolve().then(()=>w.navigator.storage?.persist?.()).catch(()=>{});
+ }
+ function readSource(page){
+  if(nativeReads.has(page))return nativeReads.get(page);
+  const job=transaction('pages','readonly',s=>s.get(page)).then(async b=>{
+   if(b instanceof Blob)return b;
+   // Native verified package bytes already exist on disk; use directly.
+   if(w.basairNativePackStatus?.().available&&typeof w.basairNativePage==='function')return w.basairNativePage(page);
+   return null
+  }).finally(()=>{if(nativeReads.get(page)===job)nativeReads.delete(page)});
+  nativeReads.set(page,job);return job
+ }
+ async function savePage(page,hash,source,render=null){
+  if(!Number.isInteger(page)||page<1||page>604||!hex(hash))return false;
+  const id=page+'|'+hash,identity=id+'|'+(render?.key||'opening');
+  if(confirmed.get(id)===identity)return true;
+  if(jobs.has(identity))return jobs.get(identity);
+  const job=(async()=>{
+   try{
+    let local=await readSource(page);
+    if(!await validBlob(local,hash)){
+     if(!await validBlob(source,hash))throw Error('rendered source hash mismatch');
+     await transaction('pages','readwrite',s=>s.put(source,page));
+     nativeReads.delete(page);
+     local=await readSource(page);
+     if(!await validBlob(local,hash))throw Error('page commit not verified');
+     sourceRepairs++;
+    }
+    if(render&&!render.cached){
+     if(!await saveRendered(render.key,render.blob,render.sha256))throw Error('render commit failed');
+    }
+    const api=w.__BASAIR_P230_RESOURCES__;
+    if(!await (api?.ensureLocal?.(page)??api?.localReady?.(page)))throw Error('edition data not committed');
+    confirmed.set(id,identity);retries.delete(identity);return true
+   }catch(_){failed++;return false}
+  })();
+  jobs.set(identity,job);
+  job.then(ok=>{
+   jobs.delete(identity);lastProbe='';queue();
+   // WebView can transiently deny writes when switching activities; retry only
+   // while reading that page, never download anything in this path.
+   const n=retries.get(identity)||0;
+   if(!ok&&n<1&&currentPage()===page){
+    retries.set(identity,n+1);
+    w.setTimeout(()=>{if(currentPage()===page)savePage(page,hash,source,render)},500);
+   }
+  });
+  requestPersistence();
+  return job
+ }
+ function currentPage(){
+  const r=E('mushafReader');
+  if(!r?.classList.contains('active')||!r.hasAttribute('data-p233-edition'))return 0;
+  return Number(r.querySelector('.localPageStage img[data-mushaf-page]')?.dataset.mushafPage)||0
+ }
+ const number=n=>String(n).replace(/[0-9]/g,c=>'٠١٢٣٤٥٦٧٨٩'[Number(c)]);
+ async function verifyCurrent(){
+  if(!currentStatus)return;
+  const p=currentPage(),row=w.__BASAIR_P228_SOURCE_WORD_CATALOG__?.pages?.[p-1];
+  // A page id alone is not evidence of a successful download. Also read its bytes and required edition data.
+  const node=E('mushafReader')?.querySelector('.localPageStage img[data-mushaf-page]');
+  const key=[p,row?.sourceSha256||'',node?.src||'',w.navigator.onLine].join('|');
+  if(lastProbe===key)return;
+  lastProbe=key;const ticket=++checkEpoch;
+  if(!p||!row){currentStatus.textContent='';return}
+  currentStatus.textContent='جارٍ التحقق من حفظ الصفحة '+number(p)+'…';
+  try{
+   const blob=await readSource(p);
+   const good=await validBlob(blob,row.sourceSha256)&&await w.__BASAIR_P230_RESOURCES__?.localReady?.(p);
+   if(ticket!==checkEpoch||p!==currentPage())return;
+   localCheck={page:p,ready:!!good};
+   currentStatus.textContent=good?'الصفحة '+number(p)+' محفوظة وتعمل دون إنترنت':'الصفحة '+number(p)+' ستُحفظ تلقائيًا عند فتحها مع اتصال بالإنترنت';
+  }catch(_){
+   if(ticket!==checkEpoch||p!==currentPage())return;
+   localCheck={page:p,ready:false};currentStatus.textContent='تعذّر التحقق من تخزين الصفحة '+number(p)+' على الهاتف';
+  }
+ }
+ function mount(){
+  queued=0;const rail=E('v14PrintQuick'),edition=E('p228NativeEdition');if(!rail||!edition)return;
+  let band=E('p245LocalPageStatus');
+  if(!band){
+   E('p244OfflineInstall')?.remove();
+   band=d.createElement('small');band.id='p245LocalPageStatus';band.dir='rtl';
+   band.setAttribute('role','status');band.style.cssText='display:block;margin:8px 0;';rail.append(band);lastProbe='';
+  }
+  currentStatus=band;
+  verifyCurrent()
+ }
+ function queue(){if(!queued)queued=w.requestAnimationFrame(mount)}
+ const observer=new w.MutationObserver(articles=>{if(articles.some(r=>!E('p245LocalPageStatus')?.contains(r.target)))queue()});
+ function init(){
+  observer.observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src','data-mushaf-page','data-p233-edition']});
+  w.addEventListener('online',()=>{lastProbe='';queue()});w.addEventListener('offline',()=>{lastProbe='';queue()});
+  w.addEventListener('basair-p230-resources',()=>{lastProbe='';queue()});queue()
+ }
+ w.__BASAIR_P244_OFFLINE__=Object.freeze({get,savePage,saveRendered,readResume,saveResume,cacheKey,coalesceRender,sourceFor,digest:sha,readSaved:async page=>Number.isInteger(page)&&page>=1&&page<=604?readSource(page):null,preparedInventory,bulkPalette,maintain,preparationCapacity,resetPreparationStorage,status:()=>({reads,writes,resumeReading,resumeWriting,failed,sourceRepairs,saved:confirmed.size,savedPages:[...confirmed.keys()].map(id=>Number(id.split('|',1)[0])),pending:jobs.size,localCheck,cache:{...cacheStats,memoryRows:renderCache.size,memoryBytes:renderBytes,sourceRows:sourceCache.size,sourceBytes,pendingRenders:renderWork.size}})});
+ if(d.body)init();else d.addEventListener('DOMContentLoaded',init,{once:true})
+})(window,document);
+
+/* P429: resumable verified preparation for installed content. Immutable source
+ * data is not copied per viewport; original and digital are validated in-place.
+ * Native import has its own persistent Android job. This foreground coordinator
+ * never claims to execute when Android suspends its WebView. */
+(function(w,d){
+'use strict';
+if(w.__BASAIR_P429_PREP__)return;
+const N=604,E=id=>d.getElementById(id), LS='basair:p429:prep-enabled';
+const modes=['original','new-original','digital'];
+const label={digital:'الخطوط الآلية',original:'الطبعة الأصلية','new-original':'الطبعة الأصلية الجديدة'};
+const rows=new Map(), failed=new Map(),preparedKeys=new Map();let sourceFingerprint='',inventoryDone=false,hydratedPalette='',hydrating=false;
+ const checkpoint='basair:p429:prep-checkpoint:v1';let hints={};
+ try{hints=JSON.parse(localStorage.getItem(checkpoint)||'{}')||{}}catch(_){}
+ function saveCheckpoint(k,p){try{const r=hints[k]||(hints[k]={});r.last=p;const same=k==='digital'||!sourceFingerprint||r.sourceFingerprint===sourceFingerprint||(!r.sourceFingerprint&&r.base===718&&sourceFingerprint===LEGACY_P429_SOURCE_PROOF);r.verified=[...new Set([...(same&&Array.isArray(r.verified)?r.verified:[]),...record(k)])].filter(n=>!errors(k).has(n));r.schema=1;if(sourceFingerprint&&k!=='digital')r.sourceFingerprint=sourceFingerprint;delete r.base;localStorage.setItem(checkpoint,JSON.stringify(hints))}catch(_){}}
+ // Checkpoints are hints, not proof. Existing digital maps are validated in place;
+ // original and generated data keep their recipe/source hash keys across any app update.
+ const LEGACY_P429_SOURCE_PROOF='9dda4c1c9ff5309f35d1ece05d7c21bd99f1fce4e93c140ca4f2f59dc8020d15';
+ async function hydratePrior(){
+  const store=w.__BASAIR_P244_OFFLINE__,res=w.__BASAIR_P230_RESOURCES__;
+  if(!store?.preparedInventory||!res?.restartProof)return false;
+  let proofs=Array.from({length:N},(_,i)=>res.restartProof(i+1));
+  if(proofs.some(p=>!p?.sourceHash)){await res.prepareBundle?.();proofs=Array.from({length:N},(_,i)=>res.restartProof(i+1))}
+  if(proofs.some(p=>!p?.sourceHash))return false;
+  const bytes=new TextEncoder().encode(proofs.map(p=>p.sourceHash+':'+p.width+':'+p.height).join('|'));
+  const fingerprint=Array.from(new Uint8Array(await w.crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+  if(sourceFingerprint&&sourceFingerprint!==fingerprint){for(const k of [...rows.keys()])if(k!=='digital'){rows.delete(k);errors(k).clear();passed.delete(k)}preparedKeys.clear()}
+  sourceFingerprint=fingerprint;
+  const prior=hints.original;
+  const compatible=prior?.sourceFingerprint===sourceFingerprint||(!prior?.sourceFingerprint&&prior?.base===718&&sourceFingerprint===LEGACY_P429_SOURCE_PROOF);
+  const inv=await store.preparedInventory();const existing=new Set(inv.source),cached=new Set(inv.render);
+  const native=!!inv.native?.available;
+  for(const p of record('original'))if(!native&&!existing.has(p)){record('original').delete(p);passed.delete('original')}
+  // Native verified imported packs have already passed all-page verification.
+  // A legacy checkpoint is accepted only for the exact signed P429 catalogue.
+  const old=compatible&&Array.isArray(prior?.verified)?prior.verified:[];
+  for(const p of old)if(Number.isInteger(p)&&p>=1&&p<=N&&(native||existing.has(p)))record('original').add(p);
+  // Reconcile exact durable recipe/source/asset keys against the verified
+  // checkpoint. No stale palette or missing row is reported as prepared.
+  const pal=palette(),k='new-original:'+pal,q=hints[k];
+  const keep=q?.sourceFingerprint===sourceFingerprint||(!q?.sourceFingerprint&&q?.base===718&&sourceFingerprint===LEGACY_P429_SOURCE_PROOF);
+  if(keep&&Array.isArray(q?.verified)){
+   const bundle=await res.prepareBundle();
+   for(const [id,pair] of preparedKeys){if(pair[0]===k&&!cached.has(id)){record(k).delete(pair[1]);preparedKeys.delete(id);passed.delete(k)}}
+   for(const p of q.verified){
+    if(!Number.isInteger(p)||p<1||p>N||!record('original').has(p))continue;
+    const item=bundle?.pages?.[p-1],a=item?.assets?.[pal];if(item?.page!==p||!a?.sha256||item.sourceHash!==proofs[p-1].sourceHash)continue;
+    if(!item.compose){try{const art=await res.image(a);if(art instanceof Blob&&await store.digest(art)===a.sha256)record(k).add(p)}catch(_){}continue}
+    const id=store.cacheKey(p,pal,proofs[p-1].sourceHash,a.sha256);if(cached.has(id)){record(k).add(p);preparedKeys.set(id,[k,p])}
+   }
+  }
+  if(record('original').size)saveCheckpoint('original',prior?.last||current());
+  if(record(k).size)saveCheckpoint(k,q?.last||current());
+  hydratedPalette=pal;return true;
+ }
+ async function ensureInventory(){if(hydrating)return;hydrating=true;try{inventoryDone=await hydratePrior()}catch(_){inventoryDone=false}finally{hydrating=false;render()}}
+ let timer=0,inflight=false,lastInput=0,mode=null,state='waiting',selected=null,panelOpen=false,epoch=0;const passed=new Set(),editionStates=new Map();let nativeDelegate=null,nativeForwarding=false;
+let enabled=localStorage.getItem(LS)!=='off';
+function key(k){return k==='new-original'?k+':'+palette():k}
+function palette(){const p=localStorage.getItem('basair.p228.palette');return /^(green|blue|brown)$/.test(p)?p:'green'}
+function active(){if(d.body?.classList.contains('stableDigital')||!['original','muallam'].includes(localStorage.getItem('stableFont')))return 'digital';return localStorage.getItem('basair.p228.skin')==='on'?'new-original':'original'}
+function record(k){if(!rows.has(k))rows.set(k,new Set());return rows.get(k)}
+function errors(k){if(!failed.has(k))failed.set(k,new Set());return failed.get(k)}
+function current(){let n=Number(E('readerPageInput')?.value||localStorage.getItem('basair:lastPage'));return Number.isInteger(n)&&n>=1&&n<=N?n:1}
+function wanted(k,exclude=new Set()){const set=record(k),bad=errors(k),p=current();for(const n of [p,p+1,p-1,p+2,p-2])if(n>=1&&n<=N&&!set.has(n)&&!bad.has(n)&&!exclude.has(n))return n;
+ // Resume verified prior disk rows ahead of never-prepared pages; the
+ // checkpoint is only a priority hint for mutable imported/derived bytes.
+ const q=hints[k];if(Array.isArray(q?.verified))for(const n of q.verified)if(Number.isInteger(n)&&n>=1&&n<=N&&!set.has(n)&&!bad.has(n)&&!exclude.has(n))return n;
+ const last=Number(q?.last)||0;for(let i=1;i<=N;i++){const n=(last+i-1)%N+1;if(!set.has(n)&&!bad.has(n)&&!exclude.has(n))return n}return null}
+function editionStatus(m){const k=key(m),prepared=record(k).size,failed=errors(k).size;return {mode:m,key:k,prepared,total:N,failed,percent:Math.floor(prepared*100/N),state:prepared===N?'complete':!enabled?'paused':editionStates.get(k)||'waiting'}}
+function status(){const m=mode||active(),x=editionStatus(m);return {...x,state,enabled,backgroundAwaitingAndroid:d.hidden&&!inflight,backgroundGuaranteed:false,inflight,activeEdition:editionStatus(active()),editions:modes.map(editionStatus)}}
+function canRun(){return enabled&&!inflight&&(d.hidden||performance.now()-lastInput>250)&&!w.navigator.scheduling?.isInputPending?.()&&!w.__BASAIR_P414_CURL__?.status?.()?.active&&!w.__BASAIR_P425_ORIENTATION__?.status?.()?.active&&!w.__BASAIR_B345_SEQUENCE__?.state?.running;}
+async function prepare(m,p,k){
+ const store=w.__BASAIR_P244_OFFLINE__, res=w.__BASAIR_P230_RESOURCES__;
+ if(m==='digital'){const api=w.__BASAIR_B327_LAYOUT_BRIDGE__;if(!api?.load)return null;const map=await api.load(p);return !!(map&&Number(map.page)===p&&Array.isArray(map.lines))}
+ if(!store||!res?.restartProof)return null;let proof=res.restartProof(p);if(!proof){await res.prepareBundle?.();proof=res.restartProof(p)}if(!proof)return null;
+ // Read installed raw data only; large print package is an explicit import.
+ // On an unchanged, already verified original, a durable signed-key cache
+ // row can be reused without reading and hashing the same source twice.
+ if(m==='original'){const original=await store.readSaved(p);return original instanceof Blob&&await store.digest(original)===proof.sourceHash}
+ const pal=k.split(':')[1], bundle=await res.prepareBundle(), item=bundle?.pages?.[p-1], asset=item?.assets?.[pal];
+ if(item?.page!==p||item.sourceHash!==proof.sourceHash||!asset?.sha256)return false;
+ const id=store.cacheKey(p,pal,proof.sourceHash,asset.sha256);
+ const cached=item.compose?await store.get(id):null;
+ if(cached?.committed&&record('original').has(p)){preparedKeys.set(id,[k,p]);return true}
+ const original=await store.readSaved(p);if(!(original instanceof Blob)||await store.digest(original)!==proof.sourceHash)return false;
+ if(!item.compose){const art=await res.image(asset);return art instanceof Blob&&await store.digest(art)===asset.sha256}
+ if(cached?.committed){preparedKeys.set(id,[k,p]);return true}
+ // Use the actual composed PNG in the existing canonical cache. No extra
+ // orientation-specific copies. Green uses existing signed worker first.
+ if(pal==='green'){
+  w.__BASAIR_P427_WORKER_PRIME__?.();
+  const worker=w.__BASAIR_P427_PAGE_WORKER__;
+  if(worker){const blob=await worker.compose(p,original,proof.sourceHash,asset.sha256,{preparedMiss:!cached});
+   if(blob instanceof Blob&&await store.saveRendered(id,blob,await store.digest(blob))){preparedKeys.set(id,[k,p]);return true}}
+ }
+ // Non-worker palette fallback runs one at a time only after reading input is idle.
+ if(d.body?.classList.contains('reader-active')&&!d.hidden&&performance.now()-lastInput<1600)return null;
+ const art=await w.__BASAIR_P413_SPREAD_EDITION__?.material(p,k,{background:true});
+ const ok=!!art?.blob&&!!(await store.get(id))?.committed;if(ok)preparedKeys.set(id,[k,p]);return ok
+}
+function schedule(ms=60){clearTimeout(timer);if(enabled)timer=w.setTimeout(run,d.hidden?Math.max(ms,120):ms)}
+
+async function run(){
+ if(!canRun()){schedule(180);return}
+ const m=selected||modes.find(x=>!passed.has(key(x)))||null;if(!m)return;const k=key(m);
+ mode=m;
+ if(!w.__BASAIR_P244_OFFLINE__||!w.__BASAIR_P230_RESOURCES__||!w.__BASAIR_B327_LAYOUT_BRIDGE__){schedule(250);return}
+ if(m!=='digital'&&(!inventoryDone||hydratedPalette!==palette())){inflight=true;await ensureInventory();inflight=false;if(!inventoryDone){schedule(250);return}}
+ const p=wanted(k);if(!p){
+  if(m==='new-original')await w.__BASAIR_P244_OFFLINE__?.maintain?.().catch(()=>{});
+  state=record(k).size===N?'complete':errors(k).size?'missing':'waiting';editionStates.set(k,state);passed.add(k);selected=null;render();
+  if(modes.some(x=>!passed.has(key(x))))schedule(10);return
+ }
+ inflight=true;
+ if(m==='new-original'){
+  try{localStorage.setItem('basair:p429:prep-palette',palette())}catch(_){}
+  const cap=await w.__BASAIR_P244_OFFLINE__.preparationCapacity(N-record(k).size,2).catch(()=>({ok:false}));
+  if(!cap.ok){
+   inflight=false;state='storage';editionStates.set(k,state);passed.add(k);selected=null;render();
+   if(modes.some(x=>!passed.has(key(x))))schedule(30);return
+  }
+ }
+ // Original and digital are bounded independent reads; derived PNG work is
+ // bounded to two idle green-worker jobs, otherwise serialized. Each item
+ // remains hash verified before it advances the checkpoint.
+ const reader=d.body?.classList.contains('reader-active')&&!d.hidden,greenWorker=m==='new-original'&&k.endsWith(':green')&&!!w.__BASAIR_P427_PAGE_WORKER__,quiet=!reader||panelOpen||performance.now()-lastInput>1800;
+ const batch=new Set([p]),limit=m==='new-original'?(greenWorker&&quiet?2:1):4;
+ for(let i=1;i<limit;i++){const n=wanted(k,batch);if(!n)break;batch.add(n)}
+ state='preparing';editionStates.set(k,state);render();const token=epoch;
+ try{
+  const results=await Promise.all([...batch].map(async n=>{try{return [n,await prepare(m,n,k)]}catch(_){return [n,false]}}));
+  if(token===epoch){
+   let deferred=false,last=0;
+   for(const [n,result] of results){if(result===true){record(k).add(n);last=n}else if(result===false)errors(k).add(n);else deferred=true}
+   if(last)saveCheckpoint(k,last);
+   if(deferred){state='idle';editionStates.set(k,state);schedule(300);return}
+  }
+ }finally{inflight=false;render()}
+ schedule(m==='new-original'&&greenWorker&&quiet?0:reader?60:10)
+}
+function el(tag,txt){const x=d.createElement(tag);if(txt)x.textContent=txt;return x}
+function action(txt,fn){const x=el('button',txt);x.type='button';x.className='btn';x.onclick=fn;return x}
+function resetPass(k){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();errors(k).clear();passed.delete(k);editionStates.set(k,'waiting');epoch++;state='waiting';schedule(30)}
+function retryAll(){w.__BASAIR_P244_OFFLINE__?.resetPreparationStorage?.();for(const m of modes){const k=key(m);errors(k).clear();passed.delete(k);editionStates.set(k,'waiting')}selected=null;epoch++;inventoryDone=false;state='waiting';schedule(30)}
+function toggle(){enabled=!enabled;localStorage.setItem(LS,enabled?'on':'off');epoch++;state=enabled?'waiting':'paused';if(enabled)retryAll();else clearTimeout(timer);render()}
+// Real V718 MainActivity dispatches hardware Back through bqNativeBack.
+// P89 periodically rebinds that handler; when it captures this wrapper as
+// its delegate, avoid the cycle by using the original stable router only on
+// reentry. Never change basairBack or add history entries.
+function panelNativeBack(){
+ if(panelOpen){closePanel();return false}
+ if(nativeForwarding||nativeDelegate===w.bqNativeBack||typeof nativeDelegate!=='function')return w.__BASAIR_NAV_P79__?.back?.('prep-delegate')??false;
+ nativeForwarding=true;try{return nativeDelegate.apply(this,arguments)}finally{nativeForwarding=false}
+}
+function openPanel(){if(panelOpen)return;panelOpen=true;if(w.bqNativeBack!==panelNativeBack){nativeDelegate=typeof w.bqNativeBack==='function'?w.bqNativeBack:null;w.bqNativeBack=panelNativeBack}render()}
+function closePanel(){if(!panelOpen)return false;panelOpen=false;if(w.bqNativeBack===panelNativeBack&&typeof nativeDelegate==='function')w.bqNativeBack=nativeDelegate;render();return true}
+w.addEventListener('keydown',e=>{if(panelOpen&&['Escape','BrowserBack','GoBack'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();closePanel()}},true);
+function mount(){
+ if(!d.body)return;
+ let bar=E('p429PrepareBand');
+ if(!bar){bar=el('div');bar.id='p429PrepareBand';bar.dir='rtl';bar.style.cssText='position:fixed;z-index:54;top:0;inset-inline:12px;padding:5px 10px;font:12px system-ui;background:#f8faf6e8;color:#315849;border-radius:6px;pointer-events:none;display:none';let l=el('span');l.id='p429PrepareLabel';l.setAttribute('role','status');let prog=el('progress');prog.max=N;prog.id='p429PrepareProgress';prog.style.cssText='display:block;width:100%;height:3px';bar.append(l,prog);d.body.append(bar)}
+ let pane=E('p429PreparePanel');
+ if(!pane){pane=el('div');pane.id='p429PreparePanel';pane.dir='rtl';pane.setAttribute('role','dialog');pane.setAttribute('aria-modal','true');pane.hidden=true;pane.style.cssText='position:fixed;z-index:10001;inset:15% 12px auto;max-height:72%;overflow:auto;background:#fffef8;color:#21493e;border:1px solid #9ab8ad;border-radius:12px;padding:14px;box-shadow:0 4px 24px #0004';d.body.append(pane);}
+ const tools=E('p430PrepareSlot')||E('v175ToolGroups')||E('p423DisplayGroup')||E('readerOverlay');if(tools){let b=E('p429PrepareTool');if(!b){b=action('تهيئة المصحف',openPanel);b.id='p429PrepareTool'}if(b.parentElement!==tools)tools.append(b)}
+}
+function render(){
+ mount();const s=status(),bar=E('p429PrepareBand'),pane=E('p429PreparePanel');if(!bar||!pane)return;
+ const button=E('p429PrepareTool'),activeRow=s.activeEdition,short=activeRow.state==='complete'?'تم التهيئة':activeRow.state==='paused'?'متوقفة':activeRow.state==='missing'?'غير مكتملة':activeRow.state==='storage'?'التخزين منخفض':activeRow.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';
+ if(button){const txt=short+' '+activeRow.percent+'%';if(button.textContent!==txt)button.textContent=txt;button.setAttribute('aria-label',label[activeRow.mode]+'؛ '+short+' '+activeRow.prepared+' من '+N);}
+
+ bar.style.display=enabled&&s.state==='preparing'&&s.prepared<N?'block':'none';
+ const summary=label[activeRow.mode]+' — '+short+' '+activeRow.prepared+'/'+N+' — '+activeRow.percent+'%';if(E('p429PrepareLabel').textContent!==summary)E('p429PrepareLabel').textContent=summary;
+ E('p429PrepareProgress').value=activeRow.prepared;
+ pane.hidden=!panelOpen;if(panelOpen)pane.setAttribute('open','');else{pane.removeAttribute('open');pane.replaceChildren();return}
+ // Do not replace an active button under a finger; status updates in-place.
+ if(!pane.firstChild){
+  const title=el('h3','تهيئة المصحف');const body=el('div');body.id='p429PrepareRows';
+  pane.append(title,body,action('استئناف / إعادة المحاولة',()=>{enabled=true;localStorage.setItem(LS,'on');retryAll();render()}),action('إيقاف / تشغيل التهيئة',toggle),action('العودة إلى القراءة',closePanel));
+ }
+ const container=E('p429PrepareRows');if(!container)return;
+ if(!container.firstChild){for(const m of modes){const row=el('p'),t=el('span');t.dataset.mode=m;row.append(t,action('تهيئة',()=>{selected=m;mode=m;enabled=true;localStorage.setItem(LS,'on');resetPass(key(m));render()}));container.append(row)}container.append(el('small'))}
+ for(const m of modes){const q=editionStatus(m),word=q.state==='complete'?'تم التهيئة':q.state==='paused'?'متوقفة':q.state==='missing'?'غير مكتملة':q.state==='storage'?'التخزين منخفض':q.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';const node=container.querySelector('[data-mode="'+m+'"]'),txt=label[m]+' — '+word+' '+q.prepared+'/'+N+' ('+q.percent+'%) ';if(node.textContent!==txt)node.textContent=txt}
+ container.lastChild.textContent=s.state==='storage'?'مساحة التخزين منخفضة؛ استأنف بعد إخلاء مساحة.':s.state==='missing'?'بعض الصفحات غير متوفرة؛ استورد حزمة المصحف ثم أعد المحاولة.':s.state==='paused'?'التهيئة متوقفة مؤقتًا.':'تستمر التهيئة في الخلفية عند سماح أندرويد؛ وتستأنف تلقائيًا عند فتح التطبيق. لا تكرار للحزم.';
+}
+w.__BASAIR_P429_PREP__=Object.freeze({status,resume:retryAll,show:openPanel,close:closePanel,isOpen:()=>panelOpen});
+for(const e of ['pointerdown','touchstart','keydown','wheel'])d.addEventListener(e,()=>{lastInput=performance.now()},{passive:true,capture:true});
+d.addEventListener('visibilitychange',()=>{if(!d.hidden&&enabled&&editionStates.get(key('new-original'))==='storage')resetPass(key('new-original'));schedule(50)});
+w.addEventListener('pageshow',()=>schedule(50));
+w.addEventListener('pagehide',()=>{clearTimeout(timer)});
+w.addEventListener('basair-p429-evict',e=>{const q=preparedKeys.get(e.detail);if(q){preparedKeys.delete(e.detail);record(q[0]).delete(q[1]);errors(q[0]).add(q[1]);state='storage';saveCheckpoint(q[0],q[1]);render()}});
+w.addEventListener('online',retryAll);
+for(const ev of ['basair-package-import-committed'])w.addEventListener(ev,retryAll);
+function start(){render();schedule(1200);let poll=0,prior=active(),native=!!w.basairNativePackStatus?.().available;w.setInterval(()=>{if(d.hidden)return;mount();if(!enabled&&(!inventoryDone||hydratedPalette!==palette())&&!inflight&&!hydrating&&w.__BASAIR_P244_OFFLINE__&&w.__BASAIR_P230_RESOURCES__){ensureInventory()}const a=active(),n=!!w.basairNativePackStatus?.().available;if(a!==prior){prior=a;render();if(!inflight)schedule(30)}if(hydratedPalette&&hydratedPalette!==palette()&&!inflight&&!hydrating){inventoryDone=false;passed.delete(key('new-original'));render();schedule(30)}if(n&&!native){retryAll()}native=n;if(++poll%3===0&&panelOpen)render()},800)}
+if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
+})(window,document);
