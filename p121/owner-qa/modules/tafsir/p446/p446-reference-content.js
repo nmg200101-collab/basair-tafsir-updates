@@ -60,21 +60,30 @@ function pause(type){let job=run.get(type);if(!job?.running)return false;job.pau
    is validated before any catalog or book write. File slices bound memory to a
    single surah. Completed shard checkpoints survive reload; reimport skips them. */
 const MAXBUNDLE=1024*1024*1024;
+async function inflateBounded(file,rec){
+ const raw=await readSlice(file,rec.off,rec.stored);
+ if(!rec.gzip)return raw;
+ if(typeof w.DecompressionStream!=='function')fail('لا يدعم هذا الجهاز الحزمة المضغوطة؛ اختر الحزمة العادية');
+ let reader;try{reader=new Blob([raw]).stream().pipeThrough(new w.DecompressionStream('gzip')).getReader()}catch(_){fail('تعذر فتح الحزمة المضغوطة')}
+ const out=new Uint8Array(rec.x.size);let off=0;
+ try{for(;;){const {done,value}=await reader.read();if(done)break;if(off+value.length>out.length){await reader.cancel();fail('رفض تضخم الحزمة المضغوطة')}out.set(value,off);off+=value.length}}finally{reader.releaseLock()}
+ if(off!==out.length)fail('حجم مفكوك غير مطابق');return out.buffer
+}
 async function readSlice(file,off,n){if(!int(off,0,file.size)||!int(n,0,MAX)||off+n>file.size)fail('ملف ناقص');return file.slice(off,off+n).arrayBuffer()}
 async function u32(file,off){return new DataView(await readSlice(file,off,4)).getUint32(0,true)}
 async function importBundle(file,progress){if(writeBusy||Array.from(run.values()).some(x=>x.running))fail('عملية حفظ جارية');if(!file?.slice||!int(file.size,16,MAXBUNDLE))fail('حجم الحزمة غير مقبول');writeBusy=true;
- try{if(checkJob)try{await checkJob}catch(_){}let off=0;const magic=new TextDecoder().decode(await readSlice(file,off,8));off+=8;if(magic!=='BQREF001')fail('نوع الحزمة غير صالح');
+ try{if(checkJob)try{await checkJob}catch(_){}let off=0;const magic=new TextDecoder().decode(await readSlice(file,off,8));off+=8;if(magic!=='BQREF001'&&magic!=='BQREF002')fail('نوع الحزمة غير صالح');const gzip=magic==='BQREF002';if(gzip&&typeof w.DecompressionStream!=='function')fail('لا يدعم الجهاز هذه الحزمة؛ استخدم النسخة العادية');
  const n=await u32(file,off);off+=4;if(!int(n,2,MAX))fail('حجم الفهرس غير صالح');const raw=await readSlice(file,off,n);off+=n;const incoming=await verify(raw),prior=await cached();
  if(prior&&(incoming.revision<prior.revision||incoming.revision===prior.revision&&incoming.digest!==prior.digest))fail('الفهرس أقدم أو متعارض؛ استخدم الحزمة الأحدث');
  const count=await u32(file,off);off+=4;if(!int(count,114,Object.keys(refs).length*114)||count%114!==0)fail('عدد الحزم غير صالح');
  const records=[],seen=new Map();let bytes=0;
- for(let k=0;k<count;k++){let h=new DataView(await readSlice(file,off,8));off+=8;let bi=h.getUint16(0,true),s=h.getUint16(2,true),len=h.getUint32(4,true),book=incoming.books[bi];if(!book||!int(s,1,114))fail('مصدر أو سورة غير معتمدة');let x=book.surahs[s-1],set=seen.get(bi)||new Set();if(set.has(s)||len!==x.size||off+len>file.size)fail('حزمة مكررة أو غير مطابقة');set.add(s);seen.set(bi,set);records.push({book,x,off});bytes+=len;off+=len}
+ for(let k=0;k<count;k++){let h=new DataView(await readSlice(file,off,gzip?12:8));off+=gzip?12:8;let bi=h.getUint16(0,true),s=h.getUint16(2,true),len=h.getUint32(4,true),stored=gzip?h.getUint32(8,true):len,book=incoming.books[bi];if(!book||!int(s,1,114))fail('مصدر أو سورة غير معتمدة');let x=book.surahs[s-1],set=seen.get(bi)||new Set();if(set.has(s)||len!==x.size||!int(stored,1,MAX)||off+stored>file.size)fail('حزمة مكررة أو غير مطابقة');set.add(s);seen.set(bi,set);records.push({book,x,off,stored,gzip});bytes+=len;off+=stored}
  if(off!==file.size||Array.from(seen.values()).some(x=>x.size!==114))fail('ملف غير كامل أو يحتوي بيانات زائدة');
- let checked=0;for(const rec of records){await validatePack(rec.book,rec.x,await readSlice(file,rec.off,rec.x.size));checked+=rec.x.size;try{progress?.({phase:'verify',done:checked,total:bytes,doneSurahs:0,totalSurahs:count})}catch(_){}}
+ let checked=0;for(const rec of records){await validatePack(rec.book,rec.x,await inflateBounded(file,rec));checked+=rec.x.size;try{progress?.({phase:'verify',done:checked,total:bytes,doneSurahs:0,totalSurahs:count})}catch(_){}}
  // Recheck runtime state after validation (no downloads can begin while locked).
  const current=await cached();if(current&&(incoming.revision<current.revision||incoming.revision===current.revision&&incoming.digest!==current.digest))fail('الفهرس تغير أثناء الفحص؛ أعد المحاولة');
  if(!current||current.digest!==incoming.digest){if(current){await archiveCatalog(current);history=null}await putCatalog(incoming.raw);local=incoming;emit('catalog-changed',{revision:incoming.revision})}
- let done=0,imported=0,duplicate=0;for(const rec of records){let row=await getRow(rec.book.type,rec.x.s);if(await validRow(rec.book,rec.x,row)){duplicate++}else{const pack=await validatePack(rec.book,rec.x,await readSlice(file,rec.off,rec.x.size));await savePack(rec.book,rec.x,pack);imported++}done+=rec.x.size;try{progress?.({phase:'save',done,total:bytes,doneSurahs:imported+duplicate,totalSurahs:count})}catch(_){}}
+ let done=0,imported=0,duplicate=0;for(const rec of records){let row=await getRow(rec.book.type,rec.x.s);if(await validRow(rec.book,rec.x,row)){duplicate++}else{const pack=await validatePack(rec.book,rec.x,await inflateBounded(file,rec));await savePack(rec.book,rec.x,pack);imported++}done+=rec.x.size;try{progress?.({phase:'save',done,total:bytes,doneSurahs:imported+duplicate,totalSurahs:count})}catch(_){}}
  return {imported,duplicate,books:seen.size,bytes}
  }finally{writeBusy=false}}
 w.__BASAIR_REFERENCE_CONTENT__=Object.freeze({status,download,pause,check,sources,getAyah,importBundle});

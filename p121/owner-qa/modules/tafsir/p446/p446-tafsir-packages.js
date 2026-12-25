@@ -287,7 +287,7 @@ async function aggregateFiles(file){
 }
 async function importOne(f){
  if(!f||f.size<=0||f.size>MAXBUNDLE)throw Error('size');const head=new TextDecoder().decode(await f.slice(0,8).arrayBuffer());
- if(head==='BQREF001'){
+ if(head==='BQREF001'||head==='BQREF002'){
    if(typeof R()?.importBundle!=='function')throw Error('reference adapter unavailable');referenceImporting=true;const pr=E('p437PkgImportProgress');if(pr)pr.hidden=false;
    try{let r=await R().importBundle(f,q=>{const phase=q.phase==='save'?'جارٍ حفظ السور':'جارٍ التحقق من سلامة الملف';setProgress('p437PkgImportProgress',q.done,q.total);text('p437PkgImportState',phase+' · '+num(q.total?q.done/q.total*100:0)+'٪'+(q.phase==='save'?' · '+num(q.doneSurahs)+' من '+num(q.totalSurahs)+' سورة':''))});return {good:r.imported,duplicate:r.duplicate}}
    finally{referenceImporting=false;if(pr)pr.hidden=true}
