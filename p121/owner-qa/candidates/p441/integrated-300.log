@@ -1,0 +1,5 @@
+PASS authentic V719 to signed 299 true
+PASS signed 300 bootstrap only two scripts; protected and concise unchanged {"declared":49975,"requests":["modules/tafsir/p441/p441-expanded.js","modules/tafsir/p441/p441-tafsir-packages.js"]}
+PASS actual library button independent of broken OTA {"ayahs":11,"packages":6,"downloads":8}
+PASS offline restart retained both surahs and exact locked modules 11
+PASS MATRIX 4 JS_ERRORS []

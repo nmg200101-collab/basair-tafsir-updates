@@ -1,0 +1,4 @@
+PASS original stale connection reproduces InvalidStateError
+PASS reconnect read retains both active module records
+PASS checkpoint after closed connection retains download progress
+PASS reconnect write; no database deletion
