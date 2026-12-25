@@ -1,0 +1,17 @@
+const fs=require('fs'),assert=require('assert/strict'),crypto=require('crypto'),{IDBFactory}=require('../qa-deps/node_modules/fake-indexeddb');
+const src=fs.readFileSync(__dirname+'/p442-concise-content.js','utf8'),real=fs.readFileSync(__dirname+'/feed.json');
+const {privateKey,publicKey}=crypto.generateKeyPairSync('rsa',{modulusLength:2048});const pub=publicKey.export({type:'spki',format:'der'}).toString('base64');
+const code=src.replace(/PUB='[^']+'/,"PUB='"+pub+"'");const sign=j=>{const p=Buffer.from(JSON.stringify(j));return Buffer.from(JSON.stringify({payload:p.toString('base64'),signature:crypto.sign('sha256',p,privateKey).toString('base64')}))};
+const meta={id:'test-s001-r1',revision:1,surah:1,editor:'LOCAL TEST ONLY',review:'SYNTHETIC NOT TAFSIR',date:'2026-12-25'};
+const rows=Array.from({length:7},(_,i)=>({ayah:i+1,meaning:'LOCAL TEST ONLY '+(i+1),bayan:'',tadabbur:'',knowledge:'',summary:''}));
+const pack=Buffer.from(JSON.stringify({schema:'basair-concise-surah-v1',source:'basair-concise',...meta,rows}));let cat=sign({schema:'basair-concise-feed-v1',source:'basair-concise',revision:1,packages:[{...meta,size:pack.length,sha256:crypto.createHash('sha256').update(pack).digest('hex'),path:'parts/test-s001-r1.json'}]});
+const base={1:{meta:{name:'LOCAL TEST'},ayahs:{1:{meaning:'BASE TEST'}}},2:{meta:{},ayahs:{1:{meaning:'OTHER TEST'}}}};
+const doc={readyState:'complete'},clone=x=>JSON.parse(JSON.stringify(x));
+let mode='normal',fetchLog=[];
+global.CustomEvent=class{};
+function boot(code,idb,feed,data,source){const window={crypto:crypto.webcrypto,indexedDB:idb,setTimeout,clearTimeout,CURATED_INSIGHTS:data,dispatchEvent(){},fetch:async u=>{fetchLog.push(u);if(mode==='offline')throw Error('offline');let b=u.endsWith('/feed.json')?feed():source;if(mode==='tampered'&&u.endsWith('/feed.json')){let e=JSON.parse(b);e.signature='A'+e.signature.slice(1);b=Buffer.from(JSON.stringify(e))}return new Response(b)}};new Function('window','document',code)(window,doc);return window.__BASAIR_CONCISE_CONTENT__}
+(async()=>{let actual=boot(src,new IDBFactory(),()=>real,clone(base),null);assert.deepEqual((await actual.check()).available,false);console.log('PASS authentic signed empty feed: no new concise content');
+const idb=new IDBFactory(),data=clone(base);let x=boot(code,idb,()=>cat,data,pack);const c=await x.check();assert.equal(c.available,true);assert.equal(c.surahs,1);assert.equal(c.downloadBytes,pack.length);await x.apply(c.digest);assert.equal(data[1].ayahs[1].meaning,'LOCAL TEST ONLY 1');assert.equal(data[2].ayahs[1].meaning,'OTHER TEST');console.log('PASS synthetic one-surah signed update exact and other surahs unchanged');
+mode='offline';const cold=clone(base);x=boot(code,idb,()=>cat,cold,pack);await x.hydrate();assert.equal(cold[1].ayahs[1].meaning,'LOCAL TEST ONLY 1');console.log('PASS offline restart restores signed update');mode='tampered';await assert.rejects(()=>x.check());assert.equal(cold[1].ayahs[1].meaning,'LOCAL TEST ONLY 1');console.log('PASS invalid signature preserves prior text');
+mode='normal';cat=sign({schema:'basair-concise-feed-v1',source:'basair-concise',revision:2,packages:[]});let q=await x.check();assert.equal(q.available,true);await x.apply(q.digest);assert.equal(cold[1].ayahs[1].meaning,'BASE TEST');console.log('PASS signed withdrawal restores original text');console.log('PASS 5 tests; test-key data not for publication')
+})().catch(e=>{console.error(e);process.exitCode=1})
