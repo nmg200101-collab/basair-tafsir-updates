@@ -120,13 +120,18 @@ def check_closure(ref):
     baseline=json.loads(raw)
     if baseline.get('schema')!=1 or baseline.get('closure_id')!='BASAIR-TILAWA-P431-STABLE':
         raise ValueError('invalid closure baseline')
-    _,payload,projection=verified_projection(ref)
+    manifest_raw,payload,projection=verified_projection(ref)
     if baseline['projection_sha256']!=sha(canonical(baseline['projection'])):
         raise ValueError('closure baseline internally inconsistent')
     if baseline['projection']!=projection:
         raise ValueError('protected manifest no longer matches frozen projection; refresh only under exact owner-signed exception')
     if type(baseline['reference_sequence']) is not int or payload['sequence']<baseline['reference_sequence']:
         raise ValueError('universal manifest sequence precedes closure')
+    frozen_sha=baseline['reference_manifest_sha256']
+    if not isinstance(frozen_sha,str) or len(frozen_sha)!=64 or any(c not in '0123456789abcdef' for c in frozen_sha):
+        raise ValueError('invalid frozen manifest SHA256')
+    if payload['sequence']==baseline['reference_sequence'] and sha(manifest_raw)!=frozen_sha:
+        raise ValueError('closure reference manifest changed without a new sequence')
     return projection
 
 def closure_paths(base,head):
