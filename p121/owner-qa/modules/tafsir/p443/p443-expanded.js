@@ -162,7 +162,7 @@ async function getSection(section,s,a,revision){
  const c=await getCatalog();if(!c)return null;
  const options=c.packages.filter(p=>p.section===section&&p.surah===s&&p.from<=a&&p.to>=a&&(revision===undefined||revision===p.revision)).sort((x,y)=>y.revision-x.revision);
  for(const p of options){
-  try{const v=await verifiedRead(p);if(!v)continue;const row=v.rows[section==='ayah'?a-p.from:0];return {...row,source:ID,label:LABEL,section,packageId:p.id,version:p.version,revision:p.revision,editor:p.editor,review:p.review,date:p.date,sha256:p.sha256}}catch(_){}
+  try{const v=await verifiedRead(p);if(!v)continue;const row=JSON.parse(JSON.stringify(v.rows[section==='ayah'?a-p.from:0]));return {...row,source:ID,label:LABEL,section,packageId:p.id,version:p.version,revision:p.revision,editor:p.editor,review:p.review,date:p.date,sha256:p.sha256}}catch(_){}
  }
  return null;
 }
