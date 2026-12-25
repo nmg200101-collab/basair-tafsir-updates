@@ -1,0 +1,10 @@
+PASS actual isolated V720-style factory boot with P439/P441 true
+PASS QuranEnc nested response selected exact source, no unverified package option [["arabic_saadi",2,1],["arabic_saadi",2,2]]
+PASS continuation exact new verse and prior card preserved [["arabic_saadi",2,1],["arabic_saadi",2,2]]
+PASS rapid switch, exact immutable Ibn Kathir reference and no old/fallback/strip-less frames {"requests":[["arabic_saadi",2,1],["arabic_saadi",2,2],["arabic_saadi",2,3],["arabic_moyassar",2,2],["arabic_moyassar",2,3],["ar-tafsir-ibn-kathir",2,2],["ar-tafsir-ibn-kathir",2,3]],"frames":92}
+PASS mismatched verse rejected; retry in same row true
+PASS HTTP failure with retry true
+PASS offline missing only verified Muyassar package offered true
+PASS offline cached exact verse true
+PASS Muharrar official link only true
+PASS MATRIX 9 JS_ERRORS []
