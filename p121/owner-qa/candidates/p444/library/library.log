@@ -1,0 +1,10 @@
+PASS V720 actual factory signed OTA300 baseline {"height":561,"groupHeight":322,"scrollWidth":390,"clientWidth":390,"direction":"rtl","groupBg":"rgb(255, 253, 250)","cardBorders":["0px","0px"],"cards":2,"buttonClickTarget":[null,null],"otherBg":"rgb(255, 253, 250)"}
+PASS compact distinctive actual edition cards {"height":639,"groupHeight":400,"scrollWidth":390,"clientWidth":390,"direction":"rtl","groupBg":"rgb(236, 245, 238)","cardBorders":["9px","9px"],"cards":2,"buttonClickTarget":[58.453125,58.453125],"otherBg":"rgb(255, 253, 250)"}
+PASS night layout {"height":639,"groupHeight":400,"scrollWidth":390,"clientWidth":390,"direction":"rtl","groupBg":"rgb(23, 44, 36)","cardBorders":["9px","9px"],"cards":2,"buttonClickTarget":[58.453125,58.453125],"otherBg":"rgb(27, 48, 40)"}
+PASS 320px plus 125% font {"height":732,"groupHeight":467,"scrollWidth":320,"clientWidth":320,"direction":"rtl","groupBg":"rgb(23, 44, 36)","cardBorders":["9px","9px"],"cards":2,"buttonClickTarget":[62.3125,81.625],"otherBg":"rgb(27, 48, 40)"}
+PASS actual six verified expanded packs and progress "٢ من ٢ سورة · حُفظ ٧٤٫٠٩ ك.ب من ٧٤٫٠٩ ك.ب · ١٠٠٪"
+PASS unverified reference disabled true
+PASS real package details accessible true
+PASS native back returns to index true
+PASS offline restart verified content retained, protected modules unchanged true
+PASS_MATRIX 9 JS_ERRORS []
