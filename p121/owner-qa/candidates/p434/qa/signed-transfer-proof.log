@@ -1,0 +1,17 @@
+CHECK 293 [ [ 'tilawa', 410, 96 ] ] 114541
+TRANSFER 4 114541 [ 'tilawa' ]
+CHECK 294 [ [ 'tafsir', 52, 31 ] ] 343964
+TRANSFER 31 343964 [ 'tafsir' ]
+STATEFUL_LOCK_96_EXACT db3ac61e73751bf91b2b48d6661667243f9652376a159cd0afd608028f79f2e4
+locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('#bqStandaloneHome [data-bq="tafsir"].bq-medallion')[22m
+
+    at tafsirIndex (/workspace/scratch/86497fd55a7f/tafsir294-stage/qa/signed-upgrade.cjs:18:115)
+    at async smoke (/workspace/scratch/86497fd55a7f/tafsir294-stage/qa/signed-upgrade.cjs:19:24)
+    at async /workspace/scratch/86497fd55a7f/tafsir294-stage/qa/signed-upgrade.cjs:37:254 {
+  log: [
+    `  - waiting for locator('#bqStandaloneHome [data-bq="tafsir"].bq-medallion')`
+  ],
+  name: 'TimeoutError'
+}
