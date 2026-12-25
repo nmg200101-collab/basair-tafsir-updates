@@ -1,0 +1,12 @@
+CHECK [ [ 'tilawa', 410, 96 ], [ 'tafsir', 54, 39 ] ] 554041
+TRANSFER 43 554041
+FRESH_292_TO_296_BOTH_MODULES_96_EXACT_AND_SOURCE_PASS {
+  appVersion: 719,
+  sequence: 296,
+  modules: [
+    { id: 'tilawa', version: 410, label: 'التلاوة' },
+    { id: 'tafsir', version: 54, label: 'التفسير' }
+  ],
+  pending: false
+}
+JS_ERRORS []
