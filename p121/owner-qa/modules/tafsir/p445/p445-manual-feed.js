@@ -439,7 +439,7 @@
     if(base && manualBaseArticle!==base){
       // STEP2 opened a new reader/surah/verse. Old successful transitions
       // must NOT prevent re-reading the same verse in the new DOM chain.
-      if(manualBaseArticle){manualCompleted.clear();manualFaulted.clear();manualFailures.clear();cancelPendingManual('reader-replaced');prefetched.clear()}
+      if(manualBaseArticle){manualCompleted.clear();manualFaulted.clear();manualFailures.clear();cancelPendingManual('reader-replaced');prefetched.clear();if(!api()?.status?.().running){manualDirection=0;manualGateAt=manualGestures;manualLastGestureAt=0}}
       manualBaseArticle=base;if(!api()?.status?.().running)updateTopTools(0,true);
     }
     return Array.prototype.filter.call(host.querySelectorAll('.v194T2Ayah:not(.b118CarryArticle)'),function(r){
@@ -476,17 +476,23 @@
     var x=E('tafsirAyahs');while(x&&x!==document.body){try{if(/(auto|scroll)/.test(getComputedStyle(x).overflowY)&&x.scrollHeight>x.clientHeight+4)return x}catch(_){}x=x.parentElement}
     return document.scrollingElement||document.documentElement
   }
-  function preserveAnchor(anchor,action){
+  function preserveAnchor(anchor,action,replacement){
     var root=scrollRoot(),before=anchor?.isConnected?anchor.getBoundingClientRect().top:null;
-    action();
-    if(before===null||!anchor?.isConnected)return;
-    var delta=anchor.getBoundingClientRect().top-before;
-    // Browser native anchoring may already compensate; only correct residual.
-    if(Math.abs(delta)>.8){anchorUntil=performance.now()+100;root.scrollTop=Math.max(0,Math.min(root.scrollHeight-root.clientHeight,root.scrollTop+delta));manualStat.anchorCorrections++;manualStat.maxAnchorResidual=Math.max(manualStat.maxAnchorResidual,Math.abs(anchor.getBoundingClientRect().top-before))}
+    if(before===null){action();return}
+    var style=root.style,prior=['scroll-behavior','overflow-anchor'].map(k=>[k,style.getPropertyValue(k),style.getPropertyPriority(k)]);
+    // Native R114 uses this same instantaneous scroll ownership. Disable smooth
+    // CSS & delayed browser anchoring only across the synchronous DOM mutation.
+    style.setProperty('scroll-behavior','auto','important');style.setProperty('overflow-anchor','none','important');
+    try{
+      anchorUntil=performance.now()+250;action();if(!anchor.isConnected)anchor=typeof replacement==='function'?replacement():null;if(!anchor?.isConnected)return;
+      var delta=anchor.getBoundingClientRect().top-before;
+      if(Math.abs(delta)>.8){for(var n=0;n<2&&Math.abs(delta)>.8;n++){root.scrollTop=Math.max(0,Math.min(root.scrollHeight-root.clientHeight,root.scrollTop+delta));delta=anchor.getBoundingClientRect().top-before}manualStat.anchorCorrections++;manualStat.maxAnchorResidual=Math.max(manualStat.maxAnchorResidual,Math.abs(delta));}
+      topY=root.scrollTop||0;
+    }finally{for(const [k,v,priority] of prior){if(v)style.setProperty(k,v,priority);else style.removeProperty(k)}}
   }
   function preserveBeforeRow(row,action){
     var anchor=art(),rect=row?.getBoundingClientRect(),reader=E('tafsirReader');
-    if(reader&&anchor&&anchor!==row&&rect&&rect.bottom<=Math.max(0,topOffset())+4&&(row.compareDocumentPosition(anchor)&Node.DOCUMENT_POSITION_FOLLOWING))preserveAnchor(anchor,action);else action()
+    if(reader&&anchor&&anchor!==row&&rect&&rect.bottom<=Math.max(topOffset()+4,Math.min(window.innerHeight*.56,window.innerHeight-145))&&(row.compareDocumentPosition(anchor)&Node.DOCUMENT_POSITION_FOLLOWING))preserveAnchor(anchor,action);else action()
   }
   function validatedTail(){
     var rows=manualRows(),seen=new Set(),tail=null;
@@ -612,7 +618,7 @@
     synchronizeReaderMode();
     if(manualDisabled()||manualPending||(!force&&(manualDirection!==1||!manualNearEnd()||Date.now()-manualLastGestureAt>3500||manualGestures<=manualGateAt)))return false;
     var tail=validatedTail(),p=tail&&nextLocation(tail.location),host=E('tafsirAyahs'),sentinel=E('v194T5Sentinel');
-    if(!tail||!p||!host||!sentinel||sentinel.parentNode!==host)return false;
+    if(!tail||!p||!host||!sentinel||sentinel.parentNode!==host||(!force&&manualDirection!==1))return false;
     // A pending B258 initial navigation still owns its root; its eventual
     // replacement would discard every appended verse. Resume on mutation.
     if(host.querySelector('.v194T2Ayah:not(.v194T5Generated) .b258AyahLoading'))return false;
@@ -631,21 +637,25 @@
     synchronizeReaderMode();
     if(manualDisabled()||manualPending||(!force&&(manualDirection!==-1||!manualNearStart()||Date.now()-manualLastGestureAt>3500||manualGestures<=manualGateAt)))return false;
     var head=validatedHead(),prior=head&&prevLocation(head.location),host=E('tafsirAyahs');
-    if(!head||!prior||!host||head.node.parentNode!==host)return false;
+    if(!head||!prior||!host||head.node.parentNode!==host||(!force&&manualDirection!==-1))return false;
     if(host.querySelector('.v194T2Ayah:not(.v194T5Generated) .b258AyahLoading'))return false;
     var key=locKey(prior);if(manualRows().some(n=>locKey(manualLocation(n))===key))return false;
     var row=buildManualArticle(prior);if(!row)return false;row.dataset.p445Prepended='1';
     manualPending={target:key};feedBusy=true;manualGateAt=manualGestures;
     try{
-      preserveAnchor(head.node,function(){
-        // R114 owns the old inert carries; don't turn them into active rows
-        // that it would later remove. Replace the matching carry atomically.
-        host.querySelectorAll('.b118CarryArticle').forEach(old=>{if(locKey(manualLocation(old))===key)old.remove()});
+      // When Stop leaves an outgoing R114 verse actually on screen, preserve
+      // the visible paragraph of that same verse, not a later offscreen row.
+      const carries=[...host.querySelectorAll('.b118CarryArticle')].filter(old=>locKey(manualLocation(old))===key),carry=carries[0];
+      const line=Math.max(topOffset()+20,Math.min(window.innerHeight*.56,window.innerHeight-145)),cr=carry?.getBoundingClientRect();
+      const visibleCarry=!!(cr&&cr.top<=line&&cr.bottom>=line),paras=visibleCarry?[...carry.querySelectorAll('.v194T2Body .v194T2Field p')]:[];
+      const pi=paras.findIndex(n=>{const r=n.getBoundingClientRect();return r.top<=line&&r.bottom>=line}),anchor=visibleCarry?(paras[pi]||carry):head.node;
+      preserveAnchor(anchor,function(){
+        // R114 owns the old inert carries; never re-use a node it may delete.
+        for(const old of carries)old.remove();
         host.insertBefore(row,head.node);
         if(prior.type!=='basair'&&prior.type!=='muharrar')renderLater(row,prior,false);
-        // Attach original native tools before calculating insertion height.
         window.__BASAIR_TAFSIR_NATIQ_P132__?.refreshRowsNow?.([row]);window.__BASAIR_TAFSIR_P177_FINAL__?.refreshRowsNow?.([row]);
-      });
+      },()=>pi>=0?row.querySelectorAll('.v194T2Body .v194T2Field p')[pi]||row:row);
       manualCompleted.add(key+'>'+locKey(head.location));manualStat.prepends++;
     }finally{manualPending=null;feedBusy=false}
     syncManualSentinel();scheduleDecorate();return true
@@ -687,7 +697,7 @@
   function handleScroll(){
     if(!inTafsir())return;var y=scrollRoot().scrollTop||0,dy=topY===null?0:y-topY;
     if(performance.now()<anchorUntil){topY=y;scheduleFeed();return}
-    if(Math.abs(dy)>3){updateTopTools(Math.sign(dy),false)}
+    if(Math.abs(dy)>3){const intent=Date.now()-manualLastGestureAt<1200&&manualDirection?manualDirection:Math.sign(dy);updateTopTools(intent,false)}
     else if(topY===null)updateTopTools(0,true);
     scheduleFeed()
   }
@@ -699,6 +709,9 @@
   function markManualGesture(dir){manualDirection=dir<0?-1:1;manualLastGestureAt=Date.now();manualScrollAt=manualLastGestureAt;++manualGestures;updateTopTools(manualDirection,false)}
   function setupManualFeed(){
     var reader=E('tafsirReader');if(!reader)return;
+    // Native R114 handles its buttons on document capture. Observe on window
+    // only; after native Stop, restore the previous verse in that next frame.
+    window.addEventListener('click',function(ev){const b=ev.target?.closest?.('#b114Stop,#basairTafsirR114Follow');if(!b||!inTafsir()||!api()?.status?.().running)return;requestAnimationFrame(function(){if(!api()?.status?.().running)synchronizeReaderMode()})},true);
     // P167 Android/WebView: touchend is delivered even when the scroll surface is
     // already at its bottom and no scroll event fires. Capture the actual swipe;
     // never synthesize scroll gestures or request an ayah while Follow is running.
