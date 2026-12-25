@@ -1,0 +1,9 @@
+/* P178 compatibility: P177 owns the sole original narrator control. Older
+ * P166 hid every P144 microphone whenever its proxy was mounted. The P177
+ * dock deliberately moves that original, so restore only the actual owner.
+ * All parked, hidden or duplicate microphones remain untouched. */
+html body #tafsirReader.active #tafsirAyahs .v194T2Ayah[data-p177-voice-ready="1"] > .p177VoiceDock > button.p144MicButton[data-p177-voice-original="1"]:not([hidden]):not([data-bq162-duplicate-mic]){
+ visibility:visible!important;
+ opacity:1!important;
+ pointer-events:auto!important;
+}
