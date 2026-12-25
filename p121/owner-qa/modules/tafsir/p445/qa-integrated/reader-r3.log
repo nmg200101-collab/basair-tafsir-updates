@@ -1,0 +1,22 @@
+PASS exact active signed OTA301 profile, updated isolated R3 feed, retained 11 pilot verses "89c0fbc0bc2e7b196c7c9566e45690585a478a4e7fead4d92dd46740360ef1c1"
+visible-anchor {"before":{"s":112,"a":2,"pi":-1,"y":190.578125},"after":{"y":190.578125},"delta":0,"stats":{"prefetches":0,"appends":0,"prepends":1,"retries":0,"stale":0,"unavailable":0,"anchorCorrections":0,"maxAnchorResidual":0}}
+PASS previous restored after genuine auto-follow Stop [[112,2],[112,3]]
+up [ [ 111, 4 ], [ 111, 5 ], [ 112, 1 ], [ 112, 2 ], [ 112, 3 ] ] { mode: 'show', n: 5, top: 68, opacity: '1', inert: false }
+PASS upward wheel previous and single original tool strip visible {"mode":"show","n":5,"top":68,"opacity":"1","inert":false}
+PASS actual CDP touch downward swipe reveals earlier reading and upper tools true
+down [
+  [ 111, 4 ],
+  [ 111, 5 ],
+  [ 112, 1 ],
+  [ 112, 2 ],
+  [ 112, 3 ],
+  [ 112, 4 ],
+  [ 113, 1 ]
+] { mode: 'hide', opacity: '0', inert: true }
+PASS downward wheel original upper tools hidden; reading continues {"mode":"hide","opacity":"0","inert":true}
+PASS surah transitions and canonical start/end boundaries [[111,5],[112,1]]
+PASS cold offline expanded first exact read, browser ms 1930
+PASS cached next expanded verse, browser ms 98.3000000002794
+expanded after stop [ [ 112, 1, 'basair-expanded' ], [ 112, 2, 'basair-expanded' ] ]
+PASS expanded actual follow+stop reverse feed retains correct source [[111,4],[111,5],[112,1],[112,2]]
+PASS MATRIX 9 JS_ERRORS []

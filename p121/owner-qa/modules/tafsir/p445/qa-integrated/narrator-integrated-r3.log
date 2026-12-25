@@ -1,0 +1,25 @@
+APP {
+  ota: [ 'tafsir', 'tilawa', 'navigation', 'shared' ],
+  reader: { s: 1, a: 1, type: 'basair' },
+  core: true
+}
+PASS 1 exact signed live expanded feed + six packs installed
+mic { x: 297.609375, y: 433.71875, width: 64.390625, height: 40 } <svg class="p144MicIcon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" 
+PASS 2 settings retain independent shade/follow toggles
+PASS 3 no claimed speaking or shadow before native start event
+PASS 4 actual native-start highlights the correct concise ayah location
+PASS 5 pause stops native chunk and retains paused location
+PASS 6 resume replays same interrupted clause (native lacks word boundary pause)
+PASS 7 disabled follow never forces scroll on resumed voice
+PASS 8 spoken prose clause highlighted by exact DOM Range
+PASS 9 stop clears active shade and dock
+xm { x: 297.609375, y: 434.421875, width: 64.390625, height: 40 } <svg class="p144MicIcon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" 
+PASS 10 expanded recitation awaits real media playing signal
+PASS 11 correct Quran audio URL and natural speed (recorded Quran, not TTS)
+PASS 12 shade disabled: active voice status remains, no text shadow
+PASS 13 recording pauses
+PASS 14 recording resume waits for playback confirmation
+PASS 15 next audio ayah is exact and previous verse is retained
+PASS 16 expanded stop works after transition
+PASS 17 zero JS page errors
+RESULT 17 PASS
