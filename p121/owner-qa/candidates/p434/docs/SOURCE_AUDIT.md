@@ -18,3 +18,5 @@ Base: exact V719 signed APK (SHA-256 `3bd6886677d8f6fe35c41d4bcab0a30a36a6906b2d
 - Unit QA with actual 114 pinned file bytes, exact candidate logic and isolated in-memory IndexedDB mock: 13 legacy parts /279 rows accepted, 26 corrupt/unlisted variants rejected; corrupt source2 rejected and exact old partial retained; pause kept 4 verified surahs; resume all 114/6,236, 114 unique writes, repeat skipped all. Browser full end-to-end result is recorded separately once verified.
 
 No production signing, feed change, APK change, or publication in this preparation branch.
+
+Recovery retest: exact unit QA reproduced (log SHA `e55561f2389eea11b1db08e193053bd4d7a4429c025b00e384cc0ee6e3ec08c9`, 5 pause-committed surahs in that scheduling run). Actual browser after recovery: UI More→Library opens controls; existing partial cache 1 ayah shown as legacy, corrupted file rejected; pause retained 6 verified surahs /874 ayahs (14%), legacy ayah preserved; resume continued from 14%, reached 20 verified surahs /2,483 ayahs (39%) with 0 errors. Full completion/restart remains in progress at this checkpoint.
