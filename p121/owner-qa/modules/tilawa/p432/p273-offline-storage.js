@@ -503,7 +503,7 @@ function mount(){
 }
 function render(){
  mount();const s=status(),bar=E('p429PrepareBand'),pane=E('p429PreparePanel');if(!bar||!pane)return;
- const button=E('p429PrepareTool'),activeRow=s.activeEdition,short=activeRow.state==='complete'?'تم التهيئة':activeRow.state==='paused'?'متوقفة':activeRow.state==='missing'?'تهيئة غير مكتملة':'جاري التهيئة';
+ const button=E('p429PrepareTool'),activeRow=s.activeEdition,short=activeRow.state==='complete'?'تم التهيئة':activeRow.state==='paused'?'متوقفة':activeRow.state==='missing'?'غير مكتملة':activeRow.state==='storage'?'التخزين منخفض':activeRow.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';
  if(button){const txt=short+' '+activeRow.percent+'%';if(button.textContent!==txt)button.textContent=txt;button.setAttribute('aria-label',label[activeRow.mode]+'؛ '+short+' '+activeRow.prepared+' من '+N);}
 
  bar.style.display=enabled&&s.state==='preparing'&&s.prepared<N?'block':'none';
