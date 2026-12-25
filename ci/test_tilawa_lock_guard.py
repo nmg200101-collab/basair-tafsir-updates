@@ -78,6 +78,11 @@ class ClosureTests(unittest.TestCase):
         with patch.object(g,'blob',side_effect=lambda ref,path: {'BASE':base,'HEAD':head}[ref].get(path)):
             with self.assertRaises(ValueError):g.check_closure('HEAD')
         self.assertEqual(self.scope(base,head,[g.LIVE_ROOT+self.asset['path']])['protected_files'],[g.LIVE_ROOT+self.asset['path']])
+    def test_same_sequence_envelope_change_rejected(self):
+        p=copy.deepcopy(self.payload);p['title']='same-sequence alteration'
+        baseline=self.pin(self.payload);head=self.fixture(p,pin=baseline)
+        with patch.object(g,'blob',side_effect=lambda ref,path:head.get(path)):
+            with self.assertRaises(ValueError):g.check_closure('HEAD')
     def test_shared_or_routing_change_pinned(self):
         p=copy.deepcopy(self.payload);p['sequence']+=1;p['restartRequired']=False
         self.assertNotEqual(self.projection(p),self.projection(self.payload))
