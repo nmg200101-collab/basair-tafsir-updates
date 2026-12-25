@@ -97,7 +97,7 @@ function drawMuy(q){
  text('p439MuySurahs',num(q.verifiedSurahs||0)+' من '+num(114)+' سورة');
  text('p437PkgMuySize','المحفوظ: '+size(q.verifiedBytes||0)+' من '+size(q.totalBytes||O()?.packageBytes?.()?.payloadBytes)+' · '+num((q.verifiedAyahs||0)*100/6236)+'٪');
  setProgress('p437PkgMuyProgress',q.verifiedAyahs,6236);
- text('p437PkgMuyDownload',q.verifiedSurahs===114?'مثبتة ومطابقة':q.running?'جارٍ التنزيل':q.failed?'إعادة المحاولة':q.verifiedSurahs?'استكمال التنزيل':'تنزيل الحزمة');
+ text('p437PkgMuyDownload',q.verifiedSurahs===114?'مثبتة ومطابقة':q.running?(q.phase==='verify'?'جارٍ التحقق':q.phase==='save'?'جارٍ الحفظ':'جارٍ التنزيل'):q.failed?'إعادة المحاولة':q.verifiedSurahs?'استكمال التنزيل':'تنزيل الحزمة');
  refreshControls()
 }
 function drawConcise(s){
@@ -200,10 +200,12 @@ function referenceState(key,q){
   drawRefs(latest?.other);if(key==='zubda'){const op=E('p446RefOpen-zubda');if(op)op.hidden=true}return
  }
  refStates.set(key,q);const destination=E('p442AvailableRefs');if(destination&&row.parentNode!==destination)destination.append(row);
- let label=q.running?'جارٍ التنزيل':q.failed?'إعادة المحاولة':q.paused?'استكمال التنزيل':q.updateAvailable?'تحديث الحزمة':q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0?'مثبتة':q.verifiedSurahs>0?'استكمال التنزيل':'تنزيل';
+ let label=q.running?(q.phase==='verify'?'جارٍ التحقق':q.phase==='save'?'جارٍ الحفظ':'جارٍ التنزيل'):q.failed?'إعادة المحاولة':q.paused?'استكمال التنزيل':q.updateAvailable?'تحديث الحزمة':q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0?'مثبتة':q.verifiedSurahs>0?'استكمال التنزيل':'تنزيل';
  text(btn?.id,label);toggle(btn?.id,!!q.running||!!batchJob||busy||refJobs.has(key)||q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0);if(pause){pause.hidden=!(q.running&&typeof R()?.pause==='function')}
  const knownSurahs=exactCount(q.verifiedSurahs,114)&&exactCount(q.totalSurahs,114)&&q.verifiedSurahs<=q.totalSurahs,knownAyahs=exactCount(q.verifiedAyahs,6236)&&exactCount(q.totalAyahs,6236)&&q.verifiedAyahs<=q.totalAyahs,knownBytes=exactCount(q.verifiedBytes,Number.MAX_SAFE_INTEGER)&&exactCount(q.totalBytes,Number.MAX_SAFE_INTEGER)&&q.totalBytes>0&&q.verifiedBytes<=q.totalBytes;
- let status=(knownSurahs?num(q.verifiedSurahs)+' من '+num(q.totalSurahs)+' سورة':'السور غير محددة')+(knownAyahs?' · '+num(q.verifiedAyahs)+' آية':'')+(knownBytes?' · '+size(q.verifiedBytes)+' / '+size(q.totalBytes)+' · '+num(q.verifiedBytes/q.totalBytes*100)+'٪':' · الحجم غير محدد');
+ let status=(knownSurahs?num(q.verifiedSurahs)+' من '+num(q.totalSurahs)+' سورة':'السور غير محددة')+(knownAyahs?' · '+num(q.verifiedAyahs)+' آية':'')+(knownBytes?' · حجم المحتوى '+size(q.verifiedBytes)+' / '+size(q.totalBytes)+' · '+num(q.verifiedBytes/q.totalBytes*100)+'٪':' · الحجم غير محدد');
+ if(q.phase==='transfer'&&q.running){status='جارٍ تنزيل الملف · '+size(q.transferBytes)+(Number.isSafeInteger(q.transferTotal)&&q.transferTotal>0?' من '+size(q.transferTotal)+' · '+num(q.transferBytes/q.transferTotal*100)+'٪':' · الحجم المنقول حتى الآن');if(pr&&Number.isSafeInteger(q.transferTotal)&&q.transferTotal>0){pr.hidden=false;setProgress(pr.id,q.transferBytes,q.transferTotal)}else if(pr)pr.hidden=true;text('p437PkgRef-'+key,status);return}
+ if(q.running&&(q.phase==='verify'||q.phase==='save')&&Number.isSafeInteger(q.phaseTotal)&&q.phaseTotal>0){status=(q.phase==='verify'?'جارٍ التحقق من الحزمة':'جارٍ حفظ السور')+' · '+num(q.phaseDone/q.phaseTotal*100)+'٪';if(q.phase==='save')status+=' · '+num(q.phaseSurahs)+' من '+num(q.phaseTotalSurahs)+' سورة';if(pr){pr.hidden=false;setProgress(pr.id,q.phaseDone,q.phaseTotal)}text('p437PkgRef-'+key,status);return}
  if(q.updateAvailable)status+=' · '+num(q.previousSurahs||0)+' سورة من النسخة السابقة محفوظة';if(q.version)status+=' · '+q.version;
  text('p437PkgRef-'+key,status);if(pr){pr.hidden=!knownBytes||(!q.running&&!q.paused&&!q.failed);if(knownBytes)setProgress(pr.id,q.verifiedBytes,q.totalBytes)}
 }
@@ -229,10 +231,10 @@ async function batchDownload(){
 }
 function stopBatch(){const j=batchJob;if(!j)return;j.stop=true;toggle('p446BatchStop',true);text('p446BatchStatus','جارٍ الإيقاف عند نقطة حفظ آمنة…');if(j.active==='muyassar')O()?.pause?.();else if(j.active&&j.active!=='basair'&&j.active!=='expanded')R()?.pause?.(j.active)}
 async function downloadReference(key){
- const api=R(),state=refStates.get(key);if(batchJob||busy||refJobs.has(key)||state?.available!==true||typeof api?.download!=='function')return;
+ const api=R(),state=refStates.get(key);if(batchJob||busy||refJobs.size||state?.available!==true||typeof api?.download!=='function')return;
  refJobs.add(key);referenceState(key,{...state,running:true});
  try{const r=await api.download(key,(done,total)=>{
-  if(done&&typeof done==='object')referenceState(key,{...refStates.get(key),...done,available:true});
+  if(done&&typeof done==='object')referenceState(key,{...done,available:true});
   else if(exactCount(done,Number.MAX_SAFE_INTEGER)&&exactCount(total,Number.MAX_SAFE_INTEGER)&&total>0&&done<=total){const pr=E('p442RefProgress-'+key);if(pr){pr.hidden=false;setProgress(pr.id,done,total)}text('p437PkgRef-'+key,'جارٍ التنزيل: '+size(done)+' من '+size(total)+' · '+num(done/total*100)+'٪')}
  });if(r===false)result('بقيت الأجزاء المحفوظة؛ يمكن استكمال التنزيل.')
  }catch(_){result('تعذر تنزيل الحزمة؛ المحتوى المحفوظ باقٍ.',true)}finally{refJobs.delete(key);await refreshReference(key)}
@@ -301,11 +303,11 @@ async function importOne(f){
 }
 async function importLocal(files){
  if(!files?.length||files.length>114)throw Error('عدد الملفات غير مدعوم');
- let good=0,duplicate=0,bad=0,remaining=0,work=[];
+ let good=0,duplicate=0,bad=0,remaining=0,unsupported=false,work=[];
  for(const f of files){try{const h=new TextDecoder().decode(await f.slice(0,8).arrayBuffer());if(h==='BQTALL01')work.push(...await aggregateFiles(f));else work.push(f)}catch(_){bad++}}
  if(work.length>400)throw Error('عدد الحزم غير مدعوم');
- for(let i=0;i<work.length;i++){text('p437PkgImportState','الملف '+num(i+1)+' / '+num(work.length));try{const r=await importOne(work[i]);good+=r.good;duplicate+=r.duplicate}catch(_){bad++;if(I()?.status?.()?.phase==='paused'){remaining=work.length-i-1;break}}}
- result('تم حفظ '+num(good)+' · موجودة مسبقًا '+num(duplicate)+' · غير مطابقة أو لم تكتمل '+num(bad)+(remaining?' · ملفات أخرى لم تبدأ '+num(remaining):'')+(I()?.status?.()?.phase==='paused'?' · الاستيراد محفوظ للاستئناف':''),bad>0);
+ for(let i=0;i<work.length;i++){text('p437PkgImportState','الملف '+num(i+1)+' / '+num(work.length));try{const r=await importOne(work[i]);good+=r.good;duplicate+=r.duplicate}catch(e){bad++;if(String(e?.message||e).includes('لا يدعم'))unsupported=true;if(I()?.status?.()?.phase==='paused'){remaining=work.length-i-1;break}}}
+ result('تم حفظ '+num(good)+' · موجودة مسبقًا '+num(duplicate)+' · غير مطابقة أو لم تكتمل '+num(bad)+(remaining?' · ملفات أخرى لم تبدأ '+num(remaining):'')+(I()?.status?.()?.phase==='paused'?' · الاستيراد محفوظ للاستئناف':'')+(unsupported?' · الجهاز لا يدعم الحزمة المضغوطة؛ اختر النسخة العادية.':''),bad>0);
  return {text:message,error:bad>0}
 }
 function tickImport(){if(!openNow()){w.clearInterval(jobTicker);jobTicker=0;return}drawLegacyImport()}

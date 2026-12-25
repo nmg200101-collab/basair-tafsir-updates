@@ -19,9 +19,10 @@ const allMeta=()=>tx(DB,STORE,'id','readonly',(st,set)=>{const q=st.getAll();q.o
 const archiveCatalog=c=>tx(DB,STORE,'id','readwrite',(st,set)=>{const q=st.put({id:'history:'+c.digest,raw:c.raw});q.onsuccess=()=>set(true)});
 const getCatalog=()=>tx(DB,STORE,'id','readonly',(s,set)=>{const r=s.get('catalog');r.onsuccess=()=>set(r.result)}),putCatalog=raw=>tx(DB,STORE,'id','readwrite',(s,set)=>{const r=s.put({id:'catalog',raw});r.onsuccess=()=>set(true)});
 const getRow=(type,s)=>tx('basair-tafsir-library-v2','surahs','k','readonly',(st,set)=>{const q=st.get(type+':'+s);q.onsuccess=()=>set(q.result)});
+const getKeys=type=>tx('basair-tafsir-library-v2','surahs','k','readonly',(st,set)=>{const q=st.getAllKeys(IDBKeyRange.bound(type+':',type+':\uffff'));q.onsuccess=()=>set(q.result||[])});
 const putRow=row=>tx('basair-tafsir-library-v2','surahs','k','readwrite',(st,set)=>{const q=st.put(row);q.onsuccess=()=>set(true)});
 async function fetchBytes(url,max,want,signal){let control=new AbortController(),timer=setTimeout(()=>control.abort(),30000),abort=()=>control.abort();signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();
- try{const r=await w.fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:control.signal});if(!r.ok)fail('تعذر وصول الملف ('+r.status+')');const len=r.headers.get('content-length');if(len!==null&&Number(len)>max)fail('حجم غير صالح');
+ try{const r=await w.fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:control.signal});if(!r.ok){const e=Error('تعذر وصول الملف ('+r.status+')');e.httpStatus=r.status;throw e}const len=r.headers.get('content-length');if(len!==null&&Number(len)>max)fail('حجم غير صالح');
  if(!r.body?.getReader){const b=await r.arrayBuffer();if(b.byteLength>max||want!==undefined&&b.byteLength!==want)fail('حجم غير مطابق');return b}
  const reader=r.body.getReader(),chunks=[];let n=0;try{for(;;){const {done,value}=await reader.read();if(done)break;n+=value.byteLength;if(n>max){await reader.cancel();fail('حجم غير صالح')}chunks.push(value)}}finally{reader.releaseLock()}if(want!==undefined&&n!==want)fail('حجم غير مطابق');const b=new Uint8Array(n);let j=0;for(const a of chunks){b.set(a,j);j+=a.length}return b.buffer
  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}}
@@ -38,17 +39,28 @@ function emit(event,detail){try{w.dispatchEvent(new CustomEvent('basair:p446-ref
 async function histories(){if(history)return history;let rs=await allMeta(),out=[];for(const x of rs)if(x.id.startsWith('history:'))try{out.push(await verify(x.raw))}catch(_){}history=out.sort((a,b)=>b.revision-a.revision);return history}
 async function findBook(type){let j=await cached();if(checkJob||!lastCheck||Date.now()-lastCheck>300000)try{j=await check()}catch(_){}return j?.books.find(x=>x.type===type)||null}
 function baseStatus(b){return {available:true,type:b.type,label:refs[b.type].title,version:b.version,license:b.license,attribution:b.attribution,sourceUrl:b.sourceUrl,verifiedSurahs:0,verifiedAyahs:0,totalSurahs:114,totalAyahs:6236,verifiedBytes:0,totalBytes:b.surahs.reduce((n,x)=>n+x.size,0),previousSurahs:0,updateAvailable:false,running:false,paused:false,failed:0}}
-async function scan(b){let q=baseStatus(b);for(const x of b.surahs){const row=await getRow(b.type,x.s);if(await validRow(b,x,row)){q.verifiedSurahs++;q.verifiedAyahs+=x.ayahs;q.verifiedBytes+=x.size}else if(row?.p442ReferenceProof){for(const c of await histories()){let old=c.books.find(k=>k.type===b.type);if(old&&await validRow(old,old.surahs[x.s-1],row)){q.previousSurahs++;break}}}}q.updateAvailable=q.previousSurahs>0;return q}
+async function scan(b){let q=baseStatus(b),present=new Set(await getKeys(b.type));for(const x of b.surahs){if(!present.has(b.type+':'+x.s))continue;const row=await getRow(b.type,x.s);if(await validRow(b,x,row)){q.verifiedSurahs++;q.verifiedAyahs+=x.ayahs;q.verifiedBytes+=x.size}else if(row?.p442ReferenceProof){for(const c of await histories()){let old=c.books.find(k=>k.type===b.type);if(old&&await validRow(old,old.surahs[x.s-1],row)){q.previousSurahs++;break}}}}q.updateAvailable=q.previousSurahs>0;return q}
 function progressState(q,job){return {...q,running:!!job?.running,paused:!!job?.paused,failed:job?.failed||0}}
 async function status(type){if(!Object.hasOwn(refs,type))return null;const b=await findBook(type);return b?progressState(await scan(b),run.get(type)):null}
 async function sources(){let j=await cached();if(checkJob||!lastCheck||Date.now()-lastCheck>300000)try{j=await check()}catch(_){}return Object.entries(refs).map(([type,r])=>{let b=j?.books.find(x=>x.type===type);let active=b?bookRef(b):r;return {type,label:active.title,provider:active.provider,sourceKey:active.key,sourceUrl:active.url,available:!!b,version:b?.version||null,license:b?.license||null,attribution:b?.attribution||null}})}
-async function getAyah(type,s,a){if(!Object.hasOwn(refs,type)||!int(s,1,114)||!int(a,1,N[s-1]))return null;const row=await getRow(type,s);if(!row?.p442ReferenceProof)return null;let c=await cached();for(const j of [c,...await histories()]){const b=j?.books.find(x=>x.type===type);if(b&&await validRow(b,b.surahs[s-1],row))return {body:row.ayahs[a-1],surah:s,ayah:a,source:bookRef(b).title,provider:bookRef(b).provider,sourceKey:bookRef(b).key,version:b.version,license:b.license,attribution:b.attribution}}return null}
+async function getAyah(type,s,a){if(!Object.hasOwn(refs,type)||!int(s,1,114)||!int(a,1,N[s-1]))return null;const row=await getRow(type,s);if(!row?.p442ReferenceProof)return null;let c=await cached();for(const j of [c,...await histories()]){const b=j?.books.find(x=>x.type===type);if(b&&await validRow(b,b.surahs[s-1],row))return {body:row.ayahs[a-1],type:b.type,surah:s,ayah:a,source:bookRef(b).title,provider:bookRef(b).provider,sourceKey:bookRef(b).key,version:b.version,license:b.license,attribution:b.attribution}}return null}
 async function validatePack(book,x,raw){if(raw.byteLength!==x.size||await sha(raw)!==x.sha256)fail('رفض بصمة الملف');const pack=parse(raw);if(!keys(pack,['schema','source','version','surah','ayahs'])||pack.schema!=='basair-reference-surah-v1'||pack.source!==book.type||pack.version!==book.version||pack.surah!==x.s||!Array.isArray(pack.ayahs)||pack.ayahs.length!==x.ayahs||!pack.ayahs.every(t=>txt(t,240000))||await sha(encode(JSON.stringify(pack.ayahs)))!==x.textSha256)fail('محتوى غير مطابق للمصدر أو الآيات');return pack}
 async function savePack(book,x,pack){const r=bookRef(book);await putRow({k:book.type+':'+x.s,type:book.type,s:x.s,source:r.title,provider:r.provider,sourceKey:r.key,sourceRevision:book.version,upstream:book.sourceUrl,attribution:book.attribution,license:book.license,saved:Date.now(),ayahs:pack.ayahs,p442ReferenceProof:{sha256:x.sha256,textSha256:x.textSha256}});emit('book-changed',{type:book.type,s:x.s})}
 function advance(q,x){q.verifiedSurahs++;q.verifiedAyahs+=x.ayahs;q.verifiedBytes+=x.size}
-async function download(type,progress){if(!Object.hasOwn(refs,type)||writeBusy||run.get(type)?.running)return false;let j=await check(),book=j.books.find(x=>x.type===type);if(!book||writeBusy||run.get(type)?.running)return false;
+async function download(type,progress){if(!Object.hasOwn(refs,type)||writeBusy||Array.from(run.values()).some(j=>j.running))return false;let j=await check(),book=j.books.find(x=>x.type===type);if(!book||writeBusy||Array.from(run.values()).some(j=>j.running))return false;
  const job={running:true,paused:false,failed:0,controller:new AbortController()};run.set(type,job);let q=await scan(book);
- try{progress?.(progressState(q,job));for(const x of book.surahs){if(job.paused)break;let existing=await getRow(type,x.s);if(await validRow(book,x,existing))continue;const raw=await fetchBytes(ROOT+x.path,x.size,x.size,job.controller.signal),pack=await validatePack(book,x,raw);if(job.paused)break;
+ try{progress?.(progressState(q,job));if(q.verifiedSurahs===114)return true;
+ if(bookRef(book)?.provider==='Quranpedia'&&typeof w.DecompressionStream==='function'){
+  let portable;
+  try{portable=await fetchPortable(ROOT+'bundles/'+type+'-'+book.version+'.bqref002',Math.min(MAXBUNDLE,q.totalBytes+10*1024*1024),job.controller.signal,(done,total)=>progress?.({...progressState(q,job),phase:'transfer',transferBytes:done,transferTotal:total}))}
+  catch(e){if(e?.httpStatus!==404||job.paused)throw e}
+  if(portable){
+   if(job.paused)return false;
+   const r=await importComplete(portable,u=>{const verified=u.phase==='save';try{progress?.({...progressState(q,job),phase:u.phase,phaseDone:u.done,phaseTotal:u.total,phaseSurahs:u.doneSurahs,phaseTotalSurahs:u.totalSurahs,...(verified?{verifiedSurahs:u.doneSurahs,verifiedBytes:u.done}:{} )})}catch(_){}},{type,digest:j.digest,job});
+   return !!r&&!job.paused
+  }
+ }
+ for(const x of book.surahs){if(job.paused)break;let existing=await getRow(type,x.s);if(await validRow(book,x,existing))continue;const raw=await fetchApprovedShard(book,x,job.controller.signal),pack=await validatePack(book,x,raw);if(job.paused)break;
  await savePack(book,x,pack);advance(q,x);try{progress?.(progressState(q,job))}catch(_){}}
  return !job.paused
  }catch(e){if(!job.paused)job.failed++;if(job.paused)return false;throw e}finally{job.running=false;try{progress?.(progressState(await scan(book),job))}catch(_){}}}
@@ -60,31 +72,52 @@ function pause(type){let job=run.get(type);if(!job?.running)return false;job.pau
    is validated before any catalog or book write. File slices bound memory to a
    single surah. Completed shard checkpoints survive reload; reimport skips them. */
 const MAXBUNDLE=1024*1024*1024;
+async function fetchPortable(url,max,signal,onProgress){
+ const control=new AbortController(),abort=()=>control.abort(),chunks=[];let timer,n=0;
+ const arm=()=>{clearTimeout(timer);timer=setTimeout(abort,45000)};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();arm();
+ try{const r=await w.fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:control.signal});if(!r.ok){const e=Error('تعذر وصول الحزمة ('+r.status+')');e.httpStatus=r.status;throw e}
+  const h=r.headers.get('content-length'),enc=r.headers.get('content-encoding'),total=h!==null&&(!enc||enc==='identity')&&int(Number(h),1,max)?Number(h):null;if(h!==null&&Number(h)>max)fail('حجم الحزمة غير صالح');
+  if(!r.body?.getReader)fail('تنزيل الحزمة المتكاملة يحتاج دعم تدفق الملفات');
+  const reader=r.body.getReader();try{for(;;){const {done,value}=await reader.read();if(done)break;arm();n+=value.byteLength;if(n>max){await reader.cancel();fail('تجاوز حجم الحزمة المسموح')}chunks.push(value);try{onProgress?.(n,total)}catch(_){}}}finally{reader.releaseLock()}
+  if(n<16||total!==null&&total!==n)fail('الحزمة لم تكتمل');return new Blob(chunks,{type:'application/octet-stream'})
+ }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
+}
+async function fetchApprovedShard(book,x,signal){
+ if(bookRef(book)?.provider==='Quranpedia'&&typeof w.DecompressionStream==='function'){
+  let compressed;try{compressed=await fetchBytes(ROOT+x.path+'.gz',MAX,undefined,signal)}catch(e){if(e?.httpStatus!==404||signal?.aborted)throw e}
+  if(compressed)return inflateRaw(compressed,x.size);
+ }
+ return fetchBytes(ROOT+x.path,x.size,x.size,signal)
+}
 async function inflateBounded(file,rec){
  const raw=await readSlice(file,rec.off,rec.stored);
- if(!rec.gzip)return raw;
+ return rec.gzip?inflateRaw(raw,rec.x.size):raw
+}
+async function inflateRaw(raw,expected){
  if(typeof w.DecompressionStream!=='function')fail('لا يدعم هذا الجهاز الحزمة المضغوطة؛ اختر الحزمة العادية');
+ if(!int(expected,2,MAX)||raw.byteLength>MAX)fail('حجم مضغوط غير صالح');
  let reader;try{reader=new Blob([raw]).stream().pipeThrough(new w.DecompressionStream('gzip')).getReader()}catch(_){fail('تعذر فتح الحزمة المضغوطة')}
- const out=new Uint8Array(rec.x.size);let off=0;
+ const out=new Uint8Array(expected);let off=0;
  try{for(;;){const {done,value}=await reader.read();if(done)break;if(off+value.length>out.length){await reader.cancel();fail('رفض تضخم الحزمة المضغوطة')}out.set(value,off);off+=value.length}}finally{reader.releaseLock()}
  if(off!==out.length)fail('حجم مفكوك غير مطابق');return out.buffer
 }
 async function readSlice(file,off,n){if(!int(off,0,file.size)||!int(n,0,MAX)||off+n>file.size)fail('ملف ناقص');return file.slice(off,off+n).arrayBuffer()}
 async function u32(file,off){return new DataView(await readSlice(file,off,4)).getUint32(0,true)}
-async function importBundle(file,progress){if(writeBusy||Array.from(run.values()).some(x=>x.running))fail('عملية حفظ جارية');if(!file?.slice||!int(file.size,16,MAXBUNDLE))fail('حجم الحزمة غير مقبول');writeBusy=true;
+async function importComplete(file,progress,expected=null){if(writeBusy||Array.from(run.values()).some(x=>x.running&&x!==expected?.job))fail('عملية حفظ جارية');if(!file?.slice||!int(file.size,16,MAXBUNDLE))fail('حجم الحزمة غير مقبول');writeBusy=true;
  try{if(checkJob)try{await checkJob}catch(_){}let off=0;const magic=new TextDecoder().decode(await readSlice(file,off,8));off+=8;if(magic!=='BQREF001'&&magic!=='BQREF002')fail('نوع الحزمة غير صالح');const gzip=magic==='BQREF002';if(gzip&&typeof w.DecompressionStream!=='function')fail('لا يدعم الجهاز هذه الحزمة؛ استخدم النسخة العادية');
- const n=await u32(file,off);off+=4;if(!int(n,2,MAX))fail('حجم الفهرس غير صالح');const raw=await readSlice(file,off,n);off+=n;const incoming=await verify(raw),prior=await cached();
+ const n=await u32(file,off);off+=4;if(!int(n,2,MAX))fail('حجم الفهرس غير صالح');const raw=await readSlice(file,off,n);off+=n;const incoming=await verify(raw),prior=await cached();if(expected&&incoming.digest!==expected.digest)fail('فهرس الحزمة لا يطابق التحديث المعتمد');
  if(prior&&(incoming.revision<prior.revision||incoming.revision===prior.revision&&incoming.digest!==prior.digest))fail('الفهرس أقدم أو متعارض؛ استخدم الحزمة الأحدث');
  const count=await u32(file,off);off+=4;if(!int(count,114,Object.keys(refs).length*114)||count%114!==0)fail('عدد الحزم غير صالح');
  const records=[],seen=new Map();let bytes=0;
  for(let k=0;k<count;k++){let h=new DataView(await readSlice(file,off,gzip?12:8));off+=gzip?12:8;let bi=h.getUint16(0,true),s=h.getUint16(2,true),len=h.getUint32(4,true),stored=gzip?h.getUint32(8,true):len,book=incoming.books[bi];if(!book||!int(s,1,114))fail('مصدر أو سورة غير معتمدة');let x=book.surahs[s-1],set=seen.get(bi)||new Set();if(set.has(s)||len!==x.size||!int(stored,1,MAX)||off+stored>file.size)fail('حزمة مكررة أو غير مطابقة');set.add(s);seen.set(bi,set);records.push({book,x,off,stored,gzip});bytes+=len;off+=stored}
- if(off!==file.size||Array.from(seen.values()).some(x=>x.size!==114))fail('ملف غير كامل أو يحتوي بيانات زائدة');
- let checked=0;for(const rec of records){await validatePack(rec.book,rec.x,await inflateBounded(file,rec));checked+=rec.x.size;try{progress?.({phase:'verify',done:checked,total:bytes,doneSurahs:0,totalSurahs:count})}catch(_){}}
+ if(off!==file.size||Array.from(seen.values()).some(x=>x.size!==114))fail('ملف غير كامل أو يحتوي بيانات زائدة');if(expected&&(seen.size!==1||incoming.books[[...seen.keys()][0]]?.type!==expected.type))fail('الحزمة لا تخص التفسير المحدد');
+ let checked=0;for(const rec of records){if(expected?.job?.paused)return null;await validatePack(rec.book,rec.x,await inflateBounded(file,rec));checked+=rec.x.size;try{progress?.({phase:'verify',done:checked,total:bytes,doneSurahs:0,totalSurahs:count})}catch(_){}}
  // Recheck runtime state after validation (no downloads can begin while locked).
  const current=await cached();if(current&&(incoming.revision<current.revision||incoming.revision===current.revision&&incoming.digest!==current.digest))fail('الفهرس تغير أثناء الفحص؛ أعد المحاولة');
  if(!current||current.digest!==incoming.digest){if(current){await archiveCatalog(current);history=null}await putCatalog(incoming.raw);local=incoming;emit('catalog-changed',{revision:incoming.revision})}
- let done=0,imported=0,duplicate=0;for(const rec of records){let row=await getRow(rec.book.type,rec.x.s);if(await validRow(rec.book,rec.x,row)){duplicate++}else{const pack=await validatePack(rec.book,rec.x,await inflateBounded(file,rec));await savePack(rec.book,rec.x,pack);imported++}done+=rec.x.size;try{progress?.({phase:'save',done,total:bytes,doneSurahs:imported+duplicate,totalSurahs:count})}catch(_){}}
+ let done=0,imported=0,duplicate=0;for(const rec of records){if(expected?.job?.paused)return null;let row=await getRow(rec.book.type,rec.x.s);if(await validRow(rec.book,rec.x,row)){duplicate++}else{const pack=await validatePack(rec.book,rec.x,await inflateBounded(file,rec));await savePack(rec.book,rec.x,pack);imported++}done+=rec.x.size;try{progress?.({phase:'save',done,total:bytes,doneSurahs:imported+duplicate,totalSurahs:count})}catch(_){}}
  return {imported,duplicate,books:seen.size,bytes}
  }finally{writeBusy=false}}
+function importBundle(file,progress){return importComplete(file,progress)}
 w.__BASAIR_REFERENCE_CONTENT__=Object.freeze({status,download,pause,check,sources,getAyah,importBundle});
 })(window)
