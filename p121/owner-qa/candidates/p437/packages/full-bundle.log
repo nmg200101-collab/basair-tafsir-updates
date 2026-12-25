@@ -1,0 +1,17 @@
+PASS complete genuine package first install {
+  verifiedSurahs: 114,
+  verifiedAyahs: 6236,
+  legacySurahs: 0,
+  legacyAyahs: 0,
+  totalSurahs: 114,
+  totalAyahs: 6236,
+  totalBytes: 2548274,
+  verifiedBytes: 2548274,
+  running: false,
+  importing: false,
+  paused: false,
+  failed: 0,
+  current: 0,
+  percent: 100
+}
+PASS restart full bundle exact stored coverage 114

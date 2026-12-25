@@ -1,6 +1,6 @@
 const fs=require('fs'),path=require('path'),http=require('http'),crypto=require('crypto'),assert=require('assert/strict');
 const {chromium}=require('/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
-const common=process.env.P437_COMMON||'/workspace/shared/p437-common',root=common+'/fixture/assets/www',ota=common+'/ota296',R=__dirname,O=R+'/candidate',D=R+'/data',concise=process.env.P437_CONCISE||'/workspace/scratch/86497fd55a7f/attachments/e7258a01-03fe-4f2d-87c8-6a26b75b4603/basair-tafsir-v1.basairtafsir.bin',sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+const common=process.env.P437_COMMON||'/workspace/shared/p437-common',root=common+'/fixture/assets/www',ota=common+'/ota296',R=__dirname,O=R+'/candidate',D=R+'/data',concise=process.env.P437_CONCISE||R+'/data/basair-tafsir-v1.basairtafsir',sha=b=>crypto.createHash('sha256').update(b).digest('hex');
 const release=JSON.parse(Buffer.from(JSON.parse(fs.readFileSync(ota+'/release.json')).payload,'base64'));
 assert.equal(release.sequence,296);for(const m of release.modules)for(const a of m.assets){const b=fs.readFileSync(ota+'/'+a.path);assert.equal(b.length,a.size);assert.equal(sha(b),a.sha256)}
 assert.equal(sha(fs.readFileSync(concise)),'4e9d4b34fa398a2399c160f476dea121c46818441bdd8af3f504f2aa329bbba4');
@@ -40,6 +40,14 @@ async function nativeBack(){await p.evaluate(()=>bqNativeBack());await p.waitFor
  assert.equal(await p.locator('#p437Packages .p437PkgCard').count(),3);assert.equal(await p.locator('#p437Packages .p437PkgReferences [data-source]').count(),7);assert.equal(await p.locator('#v194T107LibraryScroll > :not(#p437Packages):visible').count(),0);
  await p.screenshot({path:R+'/packages-light.png'});
  pass('signed_OTA296_real_index_entry_and_10_sources',await st());
+ if(process.env.P437_FINAL_SMOKE==='1'){
+ const q=await st();assert.equal(q.muyassar.verifiedSurahs,114);assert(q.conciseInstalled);
+ const details=p.locator('#p437Packages .p437PkgReferences');const summary=details.locator('button.p437PkgToggle');if((await summary.getAttribute('aria-expanded'))!=='true')await summary.click();
+ console.log('REFERENCE_DETAIL',await summary.getAttribute('aria-expanded'));
+ assert.equal(await summary.getAttribute('aria-expanded'),'true');await p.locator('#p437PkgRef-saadi').waitFor({state:'visible',timeout:10000});
+ const bad=await pick({name:'unapproved.bqtafx',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({schema:'basair-expanded-pack-v1',source:'basair-expanded'}))});assert(bad.messageError);assert.equal(bad.muyassar.verifiedSurahs,114);assert(bad.message.includes('١'));pass('final_candidate_reference_details_and_precise_rejection',bad);
+ await nativeBack();assert.equal(errs.length,0);console.log('FINAL_SMOKE_PASS',errs);return
+ }
  let q=await pick(concise);console.log('IMPORT_DEBUG',JSON.stringify(q),await p.evaluate(()=>({i:__BASAIR_P323_IMPORT__.status(),el:!!document.getElementById('p323ImportInput'),k:__BASAIR_P323_KNOWLEDGE__.status()})));assert(q.conciseInstalled);assert(!q.messageError);pass('authentic_concise_direct_import_actual_P323',q);
  q=await pick(concise);assert(!q.messageError);assert(q.message.includes('١'));pass('duplicate_concise',q);
  q=await pick(D+'/surahs/001.json');assert.equal(q.muyassar.verifiedSurahs,1);assert.equal(q.muyassar.verifiedBytes,3924);pass('authentic_muyassar_direct_JSON',q);
@@ -53,5 +61,5 @@ async function nativeBack(){await p.evaluate(()=>bqNativeBack());await p.waitFor
  failSurahs.clear();calls=[];await p.locator('#p437PkgMuyDownload').click();await p.waitForFunction(()=>__BASAIR_P437_PACKAGES__.status().muyassar.verifiedSurahs===114&&!__BASAIR_P437_PACKAGES__.status().muyassar.running,null,{timeout:30000});q=await st();assert.deepEqual(calls,[114]);assert.equal(q.muyassar.verifiedBytes,2548274);assert.equal(q.muyassar.verifiedAyahs,6236);pass('retry_one_missing_114_verified',q);
  q=await pick(D+'/muyassar-v1.basairmuyassar');assert(!q.messageError);assert.equal(q.muyassar.verifiedSurahs,114);assert(q.message.includes('١١٤'));pass('full_authentic_bundle_duplicate',q);
  const badBundle=Buffer.from(fs.readFileSync(D+'/muyassar-v1.basairmuyassar'));badBundle[badBundle.length-5]^=1;q=await pick({name:'bad.basairmuyassar',mimeType:'application/octet-stream',buffer:badBundle});assert(q.messageError);assert.equal(q.muyassar.verifiedSurahs,114);pass('tampered_full_bundle_no_corruption',q);
- await p.locator('#p437Packages .p437PkgReferences summary').click();await p.screenshot({path:R+'/packages-complete.png'});await nativeBack();pass('actual_native_back_to_index',await p.evaluate(()=>document.querySelector('.view.active')?.id));assert.equal(errs.length,0);console.log('MATRIX',results.length,'JS_ERRORS',errs);
+ await p.locator('#p437Packages .p437PkgReferences button.p437PkgToggle').click();await p.screenshot({path:R+'/packages-complete.png'});await nativeBack();pass('actual_native_back_to_index',await p.evaluate(()=>document.querySelector('.view.active')?.id));assert.equal(errs.length,0);console.log('MATRIX',results.length,'JS_ERRORS',errs);
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(async()=>{if(ctx)await ctx.close();server.close()});

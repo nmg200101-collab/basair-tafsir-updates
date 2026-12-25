@@ -1,0 +1,4 @@
+PASS signed_OTA296_real_index_entry_and_10_sources {"busy":false,"conciseInstalled":true,"muyassar":{"verifiedSurahs":114,"verifiedAyahs":6236,"legacySurahs":0,"legacyAyahs":0,"totalSurahs":114,"totalAyahs":6236,"totalBytes":2548274,"verifiedBytes":2548274,"running":false,"importing":false,"paused":false,"failed":0,"current":0,"percent":100},"expanded":"pending","message":"","messageError":false}
+REFERENCE_DETAIL true
+PASS final_candidate_reference_details_and_precise_rejection {"busy":false,"conciseInstalled":true,"muyassar":{"verifiedSurahs":114,"verifiedAyahs":6236,"legacySurahs":0,"legacyAyahs":0,"totalSurahs":114,"totalAyahs":6236,"totalBytes":2548274,"verifiedBytes":2548274,"running":false,"importing":false,"paused":false,"failed":0,"current":0,"percent":100},"expanded":"pending","message":"تم حفظ ٠ · موجودة مسبقًا ٠ · غير مطابقة أو لم تكتمل ١","messageError":true}
+FINAL_SMOKE_PASS []
