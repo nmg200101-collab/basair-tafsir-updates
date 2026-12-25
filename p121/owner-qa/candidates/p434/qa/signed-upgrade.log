@@ -1,0 +1,54 @@
+REAL_TAFSIR_INDEX_NARRATOR_BACK_PASS
+TILAWA_LANDSCAPE_AFTER_TAFSIR {
+  enabled: true,
+  visible: true,
+  shown: 1,
+  pending: '',
+  queued: 0,
+  edition: 'digital:uthmani',
+  fit: {
+    ok: true,
+    width: 686,
+    height: 386,
+    zoom: 1,
+    leaves: [ [Object], [Object] ]
+  },
+  zoom: 1,
+  inspectionFit: false,
+  effectiveZoom: 1,
+  gestureActive: false,
+  pinching: false,
+  pinchCommits: 0,
+  panMoves: 0,
+  anchor: null,
+  pan: [ 0, 0 ],
+  warm: [ { key: '3|digital:uthmani', ready: false } ],
+  retryAt: 0,
+  performance: {
+    firstReadyMs: 771,
+    lastReadyMs: 771,
+    lastReadyPage: 1,
+    lastReadyWarm: true,
+    fitRuns: 2,
+    fitReuses: 2,
+    retainedHits: 0,
+    obsoleteRenders: 0,
+    warming: true
+  }
+}
+TILAWA_PREP_BACK_FIRST { reader: true, prep: false, view: 'mushafReader', spread: false }
+TILAWA_BACK_SECOND { reader: false, prep: false, view: 'tilawaIndex', spread: false }
+HOME_PREP_BACK_AFTER_TAFSIR_PASS { reader: false, prep: false, view: 'home', spread: false }
+CHECK 294 [ [ 'tilawa', 410, 96 ], [ 'tafsir', 52, 31 ] ] 458505
+TRANSFER 35 458505 [ 'tilawa', 'tafsir' ]
+FRESH_BOTH_SECTIONS {
+  appVersion: 719,
+  sequence: 294,
+  modules: [
+    { id: 'tilawa', version: 410, label: 'التلاوة' },
+    { id: 'tafsir', version: 52, label: 'التفسير' }
+  ],
+  pending: false
+}
+REAL_TAFSIR_INDEX_NARRATOR_BACK_PASS
+JS_ERRORS []
