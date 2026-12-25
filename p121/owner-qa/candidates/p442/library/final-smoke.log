@@ -1,0 +1,3 @@
+PASS metadata_only_mock_accurate_no_transfer true
+PASS installed_count_contract_mock_and_immutable_protected_assets true
+PASS_MATRIX 2 JS_ERRORS []

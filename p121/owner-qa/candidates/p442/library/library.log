@@ -1,0 +1,9 @@
+PASS genuine_signed_299_300_baseline true
+PASS compact_real_empty_concise_and_verified_expanded_notice {"original":{"height":708,"scrollWidth":390,"clientWidth":390},"layout":{"height":561,"scrollWidth":390,"clientWidth":390},"concise":"لا توجد دفعة مختصر معتمدة جديدة.","expanded":"تحديث الموسّع متاح · ٢ سورة · ٧٤٫٠٩ ك.ب · ٦ حزمة"}
+PASS night_mode_actual {"height":561,"scrollWidth":390,"clientWidth":390}
+PASS unverified_reference_no_download true
+PASS reference_adapter_mock_only_real_action_binding true
+PASS future_concise_UI_adapter_mock_only_separate_batch_progress true
+PASS genuine_signed_expanded_feed_six_packages_two_surahs_complete_progress {"status":"اكتمل تحديث الموسّع · ٢ سورة · ٦ حزمة.","batch":"٢ من ٢ سورة · حُفظ ٧٤٫٠٩ ك.ب من ٧٤٫٠٩ ك.ب · ١٠٠٪","installed":11}
+PASS offline_immutable_content_and_protected_modules true
+PASS_MATRIX 8 JS_ERRORS []
