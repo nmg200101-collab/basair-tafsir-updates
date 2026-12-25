@@ -16,7 +16,7 @@
  function show(q,r){if(identity()?.key!==q.key||!content||lookup?.key!==q.key){stats.stale++;return}if(ready()){stats.retained++;return}const text=String(r?.text||'').trim();if(!text||r.missing||r.quran_word_position!==q.p||!Number.isInteger(r.pack_word_position)||r.pack_word_position<1)return;
   const p=d.createElement('p');p.className='b239TafsirMeaningText';p.textContent=text;
   const source=d.createElement('small');source.className='b238TafsirWordSourcePlain';source.textContent='المصدر: السراج في بيان غريب القرآن · حزمة المعاني المثبتة';
-  content.setAttribute('data-p434-seraj-key',q.key);content.replaceChildren(p,source);stats.shown++;
+  content.setAttribute('data-p434-seraj-key',q.key);content.setAttribute('data-b239-expanded','1');content.replaceChildren(p,source);stats.shown++;
  }
  async function resolve(q,token){const api=w.__BASAIR_MEANINGS_V209__;try{if(!api||!await api.installed()){stats.absent++;return}const r=await api.resolve(q.s,q.a,q.word,q.p);if(token!==gen||identity()?.key!==q.key){stats.stale++;return}if(r?.missing||r.quran_word_position!==q.p||!r.text)return;lookup.result=r;show(q,r)}catch(_){stats.errors++}}
  function sync(){queued=false;const q=identity();if(!q){if(lookup){gen++;lookup=null}return}if(lookup?.key!==q.key){gen++;lookup={key:q.key,result:null};content?.removeAttribute('data-p434-seraj-key');if(ready()){stats.retained++;return}stats.lookups++;void resolve(q,gen)}else if(lookup.result&&!ready())show(q,lookup.result)}
