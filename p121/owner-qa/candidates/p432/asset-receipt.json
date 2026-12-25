@@ -1,0 +1,61 @@
+{
+  "sequence": 292,
+  "module": 409,
+  "minAppVersion": 717,
+  "assetCount": 95,
+  "bytesFrom291": 228121,
+  "manifestSHA256": "8f5d436705e801f463c7f622030fb4234e908012722ebf4a93b831fe1a7c8d10",
+  "expiresAt": "2026-12-31T11:32:55Z",
+  "originalRSAAndEd25519Verified": true,
+  "changes": [
+    {
+      "old": "modules/tilawa/p430/p273-offline-storage.js",
+      "path": "modules/tilawa/p432/p273-offline-storage.js",
+      "kind": "js",
+      "size": 42411,
+      "sha256": "2dc2397e9d76f6dc2a7ebc872a8575b616b95534bc5ee41400ebb36f7abe4869"
+    },
+    {
+      "old": "modules/tilawa/p427/p310-local-page-worker.js",
+      "path": "modules/tilawa/p432/p310-local-page-worker.js",
+      "kind": "js",
+      "size": 26029,
+      "sha256": "7a2398e8f9a0ccadd4ef18e6d7032129080da4ee54c4172ba6c11032d870906b"
+    },
+    {
+      "old": "modules/tilawa/p427/p423-page-layout.js",
+      "path": "modules/tilawa/p432/p423-page-layout.js",
+      "kind": "js",
+      "size": 37196,
+      "sha256": "a758a33c4109e4f6e8e0382158f212dcfe7510174c3dc055e04c6dd9ec44e403"
+    },
+    {
+      "old": "modules/tilawa/p431/p423-display-tools.js",
+      "path": "modules/tilawa/p432/p423-display-tools.js",
+      "kind": "js",
+      "size": 22330,
+      "sha256": "22aadcf4f09a4b0676ac0a21830120c4e6328b0ea1e225150e3b4f42097132dc"
+    },
+    {
+      "old": "modules/tilawa/p429/reader/p412-landscape-spread.js",
+      "path": "modules/tilawa/p432/p412-landscape-spread.js",
+      "kind": "js",
+      "size": 62062,
+      "sha256": "605ced779ff437422b6d5b5170b7ab7c4f4b92cb68de70806d805b8d3735841b"
+    },
+    {
+      "old": "modules/tilawa/p424/p415-landscape-follow.js",
+      "path": "modules/tilawa/p432/p415-landscape-follow.js",
+      "kind": "js",
+      "size": 19870,
+      "sha256": "c87512194342741e75e8b00c5465ac56ef05cd99b7454399a1aed8b836d815ad"
+    },
+    {
+      "old": "modules/tilawa/p429/reader/p425-orientation.js",
+      "path": "modules/tilawa/p432/p425-orientation.js",
+      "kind": "js",
+      "size": 18223,
+      "sha256": "205696c608c05b9a290c0ee8fe999a4be14ff10d2189ca2c81c28071feb10698"
+    }
+  ]
+}
