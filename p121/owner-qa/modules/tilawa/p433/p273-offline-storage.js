@@ -271,7 +271,20 @@
   const job=transaction('pages','readonly',s=>s.get(page)).then(async b=>{
    if(b instanceof Blob)return b;
    // Native verified package bytes already exist on disk; use directly.
-   if(w.basairNativePackStatus?.().available&&typeof w.basairNativePage==='function')return new Promise((resolve,reject)=>{const timer=w.setTimeout(()=>reject(Error('native-page-timeout')),12000);Promise.resolve().then(()=>w.basairNativePage(page)).then(resolve,reject).finally(()=>w.clearTimeout(timer))});
+   if(w.basairNativePackStatus?.().available&&Number.isInteger(page)&&page>=1&&page<=604){
+    // V719's basairNativePage is private to index.html. The public native
+    // status plus the exact Android-intercepted offline endpoint is the
+    // supported path; never fall back to internet page downloads here.
+    const controller=typeof w.AbortController==='function'?new w.AbortController():null;
+    return new Promise((resolve,reject)=>{
+     const timer=w.setTimeout(()=>{controller?.abort();reject(Error('native-page-timeout'))},12000);
+     Promise.resolve().then(async()=>{
+      if(typeof w.basairNativePage==='function')return w.basairNativePage(page);
+      const response=await w.fetch('https://basair-offline.invalid/mushaf/'+page,{cache:'no-store',...(controller?{signal:controller.signal}:{})});
+      if(!response.ok)return null;const blob=await response.blob();return blob instanceof Blob&&blob.size>0?blob:null
+     }).then(resolve,reject).finally(()=>w.clearTimeout(timer))
+    })
+   }
    return null
   }).finally(()=>{if(nativeReads.get(page)===job)nativeReads.delete(page)});
   nativeReads.set(page,job);return job
