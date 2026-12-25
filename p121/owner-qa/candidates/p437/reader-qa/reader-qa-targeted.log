@@ -1,0 +1,9 @@
+EXACT BASE 296 96 39
+SCROLL 1152 1047
+FAIL explicit-next-and-grammar-context-stack AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(Math.abs(afterScroll-before)<8)
+
+PASS slow-source-lookahead-real-pinned-text {"positions":[[1,1,"muyassar",5],[1,2,"muyassar",5]],"prefetchedAyah2":1,"canonicalHash":"4c5b9df0cc43ce168dfee74d1fce862b0d6202c6cc2177a6ab831645a20370d6"}
+PASS p06-history-route-grammar {"opens":2,"reads":8,"appended":8,"discarded":0,"errors":0,"back":6,"open":false,"origin":"","view":"index","overlay":"","depth":0,"current":null,"last":{"s":2,"a":255},"saved":0,"mode":"center"}
+MATRIX {"results":[["explicit-next-and-grammar-context-stack","FAIL"],["slow-source-lookahead-real-pinned-text","PASS"],["p06-history-route-grammar","PASS"]],"errs":[]}

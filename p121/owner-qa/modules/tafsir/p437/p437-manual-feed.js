@@ -561,7 +561,7 @@
     return row
   }
   function syncManualSentinel(){
-    var sentinel=E('v194T5Sentinel');if(!sentinel)return;
+    var sentinel=E('v194T5Sentinel');if(!sentinel||window.__BASAIR_P436_GRAMMAR__?.isOpen?.())return; // Preserve the covered reader's layout and scroll range.
     var disabled=manualDisabled(),last=validatedTail(),p=last&&nextLocation(last.location);
     sentinel.classList.toggle('p129-manual-sentinel',!disabled);
     var btn=sentinel.querySelector('[data-p126-next]');
@@ -600,7 +600,7 @@
   // Browser scroll anchoring may already compensate; correct only residual delta.
   function maintainReadingStrip(){
     var host=E('tafsirAyahs'),f=api(),st=f&&f.status&&f.status();
-    if(!host||!inTafsir()||(st&&st.running))return;
+    if(!host||!inTafsir()||window.__BASAIR_P436_GRAMMAR__?.isOpen?.()||(st&&st.running))return;
     var root=document.scrollingElement||document.documentElement;
     var anchor=art(),h=E('tafsirReader')&&E('tafsirReader').querySelector('.readerHead');
     var edge=h?Math.max(0,h.getBoundingClientRect().bottom):0;
@@ -627,7 +627,7 @@
     if(valid(p)&&lastObserved!==p.s+':'+p.a+':'+p.type)remember(p,position());
   }
   function scheduleFeed(){
-    if(feedScheduled)return;
+    if(feedScheduled||window.__BASAIR_P436_GRAMMAR__?.isOpen?.())return;
     feedScheduled=true;
     requestAnimationFrame(function(){feedScheduled=false;maintainReadingStrip();syncManualSentinel();requestManualNext(false)});
   }
@@ -667,6 +667,7 @@
     reader.addEventListener('wheel',function(){markManualGesture();synchronizeReaderMode();scheduleFeed();},{passive:true});
     document.addEventListener('keydown',function(ev){if(!manualDisabled()&&['PageDown','ArrowDown','End'].includes(ev.key)&&!ev.target?.closest?.('input,select,textarea,button')){markManualGesture();scheduleFeed()}},true);
     reader.addEventListener('scroll',scheduleFeed,{passive:true});
+    window.addEventListener('basair:p436-grammar-change',function(){if(inTafsir()&&!window.__BASAIR_P436_GRAMMAR__?.isOpen?.()){syncManualSentinel();scheduleDecorate()}});
     window.addEventListener('scroll',function(){if(inTafsir())scheduleFeed()},{passive:true});
     reader.addEventListener('click',function(ev){
       var retry=ev.target?.closest?.('[data-p437-retry]');if(retry){var row=retry.closest('.v194T2Ayah'),p=manualLocation(row);if(row&&p&&!manualDisabled()){ev.preventDefault();ev.stopImmediatePropagation();manualStat.retries++;renderLater(row,p,true)}return}

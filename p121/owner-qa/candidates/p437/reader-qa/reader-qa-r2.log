@@ -1,0 +1,11 @@
+EXACT BASE 296 96 39
+PASS basair-continuity-and-canonical {"positions":[[1,1,5],[1,2,5],[1,3,0]],"status":{"intended":false,"tries":0,"saved":{"s":1,"a":2,"type":"basair","at":1798217812639,"scroll":452},"lastObserved":"1:2:basair","manualStopAt":0,"exportBusy":false,"feedBusy":false,"manualScrollAt":1798217813232,"mode":"manual","cleanupCount":0,"cursor":"1:3:basair","pending":false,"gestures":2,"completed":2,"faulted":0,"manualStat":{"prefetches":0,"appends":2,"retries":0,"stale":0,"unavailable":0}}}
+FAIL explicit-next-and-grammar-context-stack TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.p436GIndexButton').first() to be visible[22m
+
+PASS standalone-native-sequential-rapid-duplicate {"opens":2,"reads":4,"appended":4,"discarded":0,"errors":0,"back":2,"open":false,"origin":"","view":"index","overlay":"","depth":0,"current":null,"last":{"s":2,"a":255},"saved":0,"mode":"center"}
+PASS external-unavailable-next-and-retry-exact {"requests":["https://quranenc.com/api/v1/translation/aya/arabic_moyassar/1/1","https://quranenc.com/api/v1/translation/aya/arabic_moyassar/1/2","https://quranenc.com/api/v1/translation/aya/arabic_moyassar/1/3","https://quranenc.com/api/v1/translation/aya/arabic_moyassar/1/2"],"positions":[[1,1,"muyassar"],[1,2,"muyassar"]],"stats":{"intended":false,"tries":0,"saved":{"s":1,"a":2,"type":"basair","at":1798217820199,"scroll":1152},"lastObserved":"1:2:basair","manualStopAt":0,"exportBusy":false,"feedBusy":false,"manualScrollAt":1798217843916,"mode":"manual","cleanupCount":0,"cursor":"1:2:muyassar","pending":false,"gestures":4,"completed":1,"faulted":0,"manualStat":{"prefetches":3,"appends":4,"retries":1,"stale":0,"unavailable":2}}}
+PASS sourced-switch-and-end [[114,6,"basair"]]
+PASS source-switch-no-wrong-rows {"before":[[1,1,"tahrir"],[1,2,"tahrir"]],"after":[[1,2,"basair"]]}
+MATRIX {"results":[["basair-continuity-and-canonical","PASS"],["explicit-next-and-grammar-context-stack","FAIL"],["standalone-native-sequential-rapid-duplicate","PASS"],["external-unavailable-next-and-retry-exact","PASS"],["sourced-switch-and-end","PASS"],["source-switch-no-wrong-rows","PASS"]],"errs":[]}

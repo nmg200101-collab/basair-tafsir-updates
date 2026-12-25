@@ -1,0 +1,4 @@
+EXACT BASE 296 96 39
+SCROLL_ANCHOR 1152 1152 [ -254.8125, -254.8125 ] [ 1952, 1952, 800, 89 ]
+PASS explicit-next-and-grammar-context-stack {"before":1152,"after":1152,"anchors":[-254.8125,-254.8125],"grammar":{"opens":1,"reads":7,"appended":7,"discarded":0,"errors":0,"back":4,"open":false,"origin":"","view":"index","overlay":"","depth":0,"current":{"s":1,"a":2},"last":{"s":1,"a":2},"saved":0,"mode":"center"}}
+MATRIX {"results":[["explicit-next-and-grammar-context-stack","PASS"]],"errs":[]}
