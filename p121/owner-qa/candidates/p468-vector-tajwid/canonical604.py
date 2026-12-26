@@ -4,7 +4,16 @@ from collections import defaultdict
 import json,re,hashlib,zipfile,unicodedata
 import prepare604 as p
 def normalize(t):
- t=unicodedata.normalize('NFC',t);t=re.sub(r'ـ[\u064b-\u0652\u0670]*[\u0654\u0655]','ء',t).replace('ـ','');return re.sub(r'[^ء-يٱ]','',t).replace('ٱ','ا')
+ # Ignore graphical carrier elongations and vowel marks only for text-equivalence screening.
+ # Preserve a hamza associated with a tatweel, regardless of combining mark order.
+ t=unicodedata.normalize('NFC',t);out=[];i=0
+ while i<len(t):
+  if t[i]!='ـ':out.append(t[i]);i+=1;continue
+  j=i+1
+  while j<len(t) and unicodedata.category(t[j]).startswith('M'):j+=1
+  if any(x in t[i+1:j] for x in ['ٔ','ٕ']):out.append('ء')
+  i=j
+ return re.sub(r'[^ء-يٱ]','',''.join(out)).replace('ٱ','ا')
 def main():
  apk=p.ROOT/'V721.apk';assert p.sha(apk.read_bytes())==p.prepare.APK_SHA
  with zipfile.ZipFile(apk) as z:
