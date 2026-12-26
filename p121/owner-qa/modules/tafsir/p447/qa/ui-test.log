@@ -1,0 +1,12 @@
+PASS 1 compact 360px {"scroll":360,"width":360,"heights":[119,119],"visibleBars":[1,1],"collapsed":true}
+PASS 2 compact 390px {"scroll":390,"width":390,"heights":[119,119],"visibleBars":[1,1],"collapsed":true}
+PASS 3 explicit concise details
+PASS 4 one active update bar
+PASS 5 coverage bar restored
+PASS 6 independent updates
+PASS 7 active phase and pause
+PASS 8 transfer/raw size distinction
+PASS 9 pause/resume state
+PASS 10 night width
+PASS 11 no JS errors []
+UI_PASS 11
