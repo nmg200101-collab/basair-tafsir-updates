@@ -1,0 +1,2 @@
+# Portable reference tafsir bundles (P446)
+Staging only. BQREF002 gzip records are verified against the signed reference catalog and exact raw surah hashes. Seven classical tafsirs from Quranpedia.net, dump version 2026-12-25. Source: https://quranpedia.net ; license https://api.quranpedia.net/dumps/LICENSE.md . Full author, edition, source details and corrections date carried in each signed catalog envelope. Not a human scholarly re-review. Zubdat al-tafsir (al-Ashqar) excluded pending rights clearance.

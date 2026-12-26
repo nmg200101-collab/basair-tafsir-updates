@@ -55,9 +55,7 @@ async function download(type,progress){if(!Object.hasOwn(refs,type)||writeBusy||
  const job={running:true,paused:false,failed:0,controller:new AbortController()};run.set(type,job);let q=baseStatus(book);
  try{q=await scan(book);progress?.(progressState(q,job));if(q.verifiedSurahs===114)return true;
  if(bookRef(book)?.provider==='Quranpedia'&&typeof w.DecompressionStream==='function'){
-  let portable;
-  try{portable=await fetchPortable(ROOT+'bundles/'+type+'-'+book.version+'.bqref002',Math.min(MAXBUNDLE,q.totalBytes+10*1024*1024),job.controller.signal,(done,total)=>progress?.({...progressState(q,job),phase:'transfer',transferBytes:done,transferTotal:total}))}
-  catch(e){if(e?.httpStatus!==404||job.paused)throw e}
+  const portable=await fetchPortableWithSplit(ROOT+'bundles/'+type+'-'+book.version+'.bqref002',Math.min(MAXBUNDLE,q.totalBytes+10*1024*1024),job.controller.signal,(done,total)=>progress?.({...progressState(q,job),phase:'transfer',transferBytes:done,transferTotal:total}));
   if(portable){
    if(job.paused)return false;
    const r=await importComplete(portable,u=>{const verified=u.phase==='save';try{progress?.({...progressState(q,job),phase:u.phase,phaseDone:u.done,phaseTotal:u.total,phaseSurahs:u.doneSurahs,phaseTotalSurahs:u.totalSurahs,...(verified?{verifiedSurahs:u.doneSurahs,verifiedBytes:u.done}:{} )})}catch(_){}},{type,digest:j.digest,job});
@@ -76,15 +74,43 @@ function pause(type){let job=run.get(type);if(!job?.running)return false;job.pau
    is validated before any catalog or book write. File slices bound memory to a
    single surah. Completed shard checkpoints survive reload; reimport skips them. */
 const MAXBUNDLE=1024*1024*1024;
-async function fetchPortable(url,max,signal,onProgress){
+async function fetchPortable(url,max,signal,onProgress,min=16){
  const control=new AbortController(),abort=()=>control.abort(),chunks=[];let timer,n=0;
  const arm=()=>{clearTimeout(timer);timer=setTimeout(abort,45000)};signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted)abort();arm();
  try{const r=await w.fetch(url,{cache:'no-store',credentials:'omit',redirect:'error',signal:control.signal});if(!r.ok){const e=Error('تعذر وصول الحزمة ('+r.status+')');e.httpStatus=r.status;throw e}
   const h=r.headers.get('content-length'),enc=r.headers.get('content-encoding'),total=h!==null&&(!enc||enc==='identity')&&int(Number(h),1,max)?Number(h):null;if(h!==null&&Number(h)>max)fail('حجم الحزمة غير صالح');
   if(!r.body?.getReader)fail('تنزيل الحزمة المتكاملة يحتاج دعم تدفق الملفات');
   const reader=r.body.getReader();try{for(;;){const {done,value}=await reader.read();if(done)break;arm();n+=value.byteLength;if(n>max){await reader.cancel();fail('تجاوز حجم الحزمة المسموح')}chunks.push(value);try{onProgress?.(n,total)}catch(_){}}}finally{reader.releaseLock()}
-  if(n<16||total!==null&&total!==n)fail('الحزمة لم تكتمل');return new Blob(chunks,{type:'application/octet-stream'})
+  if(n<min||total!==null&&total!==n)fail('الحزمة لم تكتمل');return new Blob(chunks,{type:'application/octet-stream'})
  }finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}
+}
+/* P446R1: transport-only manifest for bounded fixed-name binary pieces of
+   BQREF002; no identity/license trust from the unsigned transport metadata.
+   Only full + manifest HTTP 404 permits the existing per-surah route. Every
+   assembled container still passes the signed exact selected-book importer. */
+async function fetchPortableWithSplit(url,max,signal,onProgress){
+ try{return await fetchPortable(url,max,signal,onProgress)}
+ catch(e){if(e?.httpStatus!==404||signal?.aborted)throw e}
+ let meta;
+ try{meta=parse(await fetchBytes(url+'.parts.json',16384,undefined,signal))}
+ catch(e){if(e?.httpStatus===404&&!signal?.aborted)return null;throw e}
+ const PART_MAX=2*1024*1024;
+ if(!keys(meta,['schema','count','size','sha256','parts'])||meta.schema!=='basair-reference-bundle-parts-v1'||!int(meta.count,1,12)||!int(meta.size,16,Math.min(max,12*PART_MAX))||!hash(meta.sha256)||!Array.isArray(meta.parts)||meta.parts.length!==meta.count)fail('بيانات أجزاء الحزمة غير صالحة');
+ let sum=0;for(const part of meta.parts){if(!keys(part,['size','sha256'])||!int(part.size,1,PART_MAX)||!hash(part.sha256))fail('جزء حزمة غير صالح');sum+=part.size}
+ if(sum!==meta.size)fail('حجم أجزاء الحزمة غير مطابق');
+ let done=0,chunks=[];
+ for(let i=0;i<meta.count;i++){
+  if(signal?.aborted)throw new DOMException('Download aborted','AbortError');
+  const x=meta.parts[i],offset=done;
+  const blob=await fetchPortable(url+'.part'+(i+1),x.size,signal,n=>onProgress?.(offset+n,meta.size),1);
+  if(blob.size!==x.size||await sha(await blob.arrayBuffer())!==x.sha256)fail('رفض بصمة جزء الحزمة');
+  chunks.push(blob);done+=blob.size;
+ }
+ if(signal?.aborted)throw new DOMException('Download aborted','AbortError');
+ const complete=new Blob(chunks,{type:'application/octet-stream'});
+ if(complete.size!==meta.size||await sha(await complete.arrayBuffer())!==meta.sha256)fail('رفض بصمة الحزمة المجمعة');
+ try{onProgress?.(complete.size,complete.size)}catch(_){}
+ return complete
 }
 async function fetchApprovedShard(book,x,signal){
  if(bookRef(book)?.provider==='Quranpedia'&&typeof w.DecompressionStream==='function'){
