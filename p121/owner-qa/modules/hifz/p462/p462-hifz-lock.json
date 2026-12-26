@@ -125,7 +125,7 @@
   },
   "layout_audit": {
     "repair": "pre-mount while hidden, early scoped legacy paint gate; same-page selected tabs and no repeated root DOM creation; reassert readiness classes on each active transition because locked show(id) resets view.className; explicitly suppress H120 legacy card with higher specificity because V721 injects a late active-card display rule; H120 card inert and aria-hidden with tabindex -1 and 1x1 clip; inline display is legacy-owned, not a visual frame",
-    "readingBack": "delegate to stable P79.back after P89 modal/selected-recitation guard, not dynamic P89 wrapper captured again by its periodic reinstaller; reopen Hifz only after native reader return in launched theoretical sessions",
+    "readingBack": "delegate to stable P79.back after P89 modal/selected-recitation guard, not dynamic P89 wrapper captured again by its periodic reinstaller; reopen Hifz only after native reader return in launched theoretical sessions; consume P460 custom H120 sheet directly when no unrelated layer is on top because P79 layer list does not include H120",
     "audio": "indicator follows actual HTMLMediaElement playing/pause/waiting/ended/error events scoped to listening; no recognition proof altered"
   }
 }

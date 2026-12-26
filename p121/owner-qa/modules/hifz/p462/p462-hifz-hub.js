@@ -199,6 +199,10 @@ function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMo
  if(typeof nativeBack==='function')w.bqNativeBack=function(...args){
   const isReading=readingOrigin&&E('mushafReader')?.classList.contains('active')&&T()?.status?.().ordinary&&T()?.status?.().mode===readingOrigin;
   const scope=w.__BASAIR_NAV_P79__?.gestureScope?.();
+  const ownSheet=E('h120Sheet'),own=screen&&ownSheet?.classList.contains('p460Custom')&&ownSheet.classList.contains('show');
+  // H120's original sheet is not in P79's known layer list. Consume our own
+  // setup/quiz/history modal before the generic hub-to-Home fallback.
+  if(own&&(!scope?.startsWith('sheet:')||scope==='sheet:h120Sheet')){back();return false}
   if(!isReading||scope?.startsWith('sheet:')||readingBackPending)return ownerBack(this,args);
   readingBackPending=true;const res=ownerBack(this,args);let n=0;
   const check=()=>{const view=d.querySelector('.view.active')?.id;
