@@ -44,7 +44,7 @@ function mount(){
  const classes=['p460HubReady','p461HubReady','p462HubReady'];
  if(/Android/i.test(w.navigator?.userAgent||'')||w.BasairApp||w.BasairSpeech)classes.push('p461Native');
  for(const cls of classes)if(!hub.classList.contains(cls))hub.classList.add(cls);
- const legacy=E('h120SmartCard');if(legacy){legacy.setAttribute('aria-hidden','true');E('h120Open')?.setAttribute('tabindex','-1')}refreshHistory();
+ const legacy=E('h120SmartCard');if(legacy){legacy.setAttribute('aria-hidden','true');if(!legacy.hasAttribute('inert'))legacy.setAttribute('inert','');E('h120Open')?.setAttribute('tabindex','-1')}refreshHistory();
 }
 function menuGroup(title,subtitle,rows){const g=node('section','','p461MenuGroup');g.append(node('h3','','',title),node('p','','p461MenuSub',subtitle));const list=node('div','','p461RouteGrid');list.append(...rows);g.append(list);return g}
 function selectTab(kind){
@@ -187,11 +187,20 @@ function bindAudio(){const a=E('tilawaAudio');if(a&&!a.dataset.p462Bound){a.data
 function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMount);hubObserver.observe(E('h24Hub'),{attributes:true,attributeFilter:['class']});queueMount()}
  for(const ev of ['basair-hifz-open','basair-hifz-state','basair-hifz-close','basair-hifz-hub'])d.addEventListener(ev,bindAudio);
  bindAudio();
- const nativeBack=w.bqNativeBack;if(typeof nativeBack==='function')w.bqNativeBack=function(...args){
+ // P89 periodically reinstalls its wrapper and captures the current delegate.
+ // Never delegate back into that same wrapper after it has captured us.
+ const nativeBack=w.bqNativeBack;
+ function ownerBack(self,args){
+  const follow=w.__BASAIR_P89_FOLLOW__,panel=E('bqp89Follow'),selected=w.__BASAIR_R109_SELECTED__;
+  if(follow?.back&&((panel&&!panel.hidden)||selected?.active?.()))return follow.back.apply(self,args);
+  const nav=w.__BASAIR_NAV_P79__;if(nav?.back)return nav.back('android-hardware');
+  return typeof w.basairBack==='function'?w.basairBack():false
+ }
+ if(typeof nativeBack==='function')w.bqNativeBack=function(...args){
   const isReading=readingOrigin&&E('mushafReader')?.classList.contains('active')&&T()?.status?.().ordinary&&T()?.status?.().mode===readingOrigin;
   const scope=w.__BASAIR_NAV_P79__?.gestureScope?.();
-  if(!isReading||scope?.startsWith('sheet:')||readingBackPending)return nativeBack.apply(this,args);
-  readingBackPending=true;const res=nativeBack.apply(this,args);let n=0;
+  if(!isReading||scope?.startsWith('sheet:')||readingBackPending)return ownerBack(this,args);
+  readingBackPending=true;const res=ownerBack(this,args);let n=0;
   const check=()=>{const view=d.querySelector('.view.active')?.id;
    if(view==='home'||view==='tilawaIndex'){setReadingOrigin('');readingBackPending=false;selectedTab='memorize';sessionPut(tabKey,selectedTab);w.openHifz?.();return}
    if(view==='h24Hub'){setReadingOrigin('');readingBackPending=false;return}
