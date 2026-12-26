@@ -88,6 +88,14 @@ function layout(l){
  color(l,colored);if(JSON.stringify(l.base.geometry.bounds)!==JSON.stringify(geometry(l).bounds))throw Error('colour changed word geometry');
  draw(l);
 }
+function markPixels(l){
+ const ctx=l.c.getContext('2d'),dd=l.dpr,v=l.view, marks=l.page.ayahMarksView(),W=l.c.width,H=l.c.height;
+ return marks.map(m=>{const cx=(m.cx*v.scale+v.offsetX)*dd,cy=(m.cy*v.scale+v.offsetY)*dd,r=Math.max(1,m.r*v.scale*dd);
+  const x=Math.max(0,Math.floor(cx-r)),y=Math.max(0,Math.floor(cy-r)),x1=Math.min(W,Math.ceil(cx+r)),y1=Math.min(H,Math.ceil(cy+r));
+  let ink=0;if(x1>x&&y1>y){const pix=ctx.getImageData(x,y,x1-x,y1-y).data;for(let j=0;j<pix.length;j+=4)if(pix[j+3]>20&&(pix[j]+pix[j+1]+pix[j+2])<675)ink++}
+  return {ayah:m.surah+':'+m.ayah,visible:x1>x&&y1>y,ink}
+ });
+}
 function verifyToggle(l){
  color(l,false);l.page.tick(performance.now());const restored=JSON.stringify(l.base.draw)===JSON.stringify(Array.from(l.page.layoutDrawList()))&&JSON.stringify(l.base.colors)===JSON.stringify(Array.from(l.page.colors()));
  color(l,colored);draw(l);return restored;
@@ -186,4 +194,4 @@ async function open(n=nativePage()){
 }
 function mount(){if(!w.__BASAIR_P468_LOCAL_QA__||!active()||d.getElementById('p468Entry'))return;const b=button('معاينة التجويد المتجهي (تجريبي)',()=>void open());b.id='p468Entry';get().append(b)}
 if(w.__BASAIR_P468_LOCAL_QA__){const observer=new MutationObserver(mount);observer.observe(d.body,{subtree:true,attributes:true,attributeFilter:['class']});mount()}
-w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),state:()=>({open:!!panel,current,colored,ownedFollow,lastError,leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:verifyToggle(l),view:l.view,highlightBoxes:l.page.highlightBoxesView().length}))})});
+w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),state:()=>({open:!!panel,current,colored,ownedFollow,lastError,leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:verifyToggle(l),view:l.view,highlightBoxes:l.page.highlightBoxesView().length,marks:markPixels(l)}))})});
