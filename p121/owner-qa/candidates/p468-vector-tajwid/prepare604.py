@@ -39,7 +39,7 @@ def main():
   r=files[name];exact(DATA/name,QVP+name,r['sha256'],r['bytes']);return name
  def aggregate():
   b=exact(OUT/'hafs-kfgqpc.tar.br',QVP+'hafs-kfgqpc.tar.br',SHA_BUNDLE,28714229)
-  raw=subprocess.run(['node','-e',"process.stdin.on('data',()=>{});const z=require('zlib');process.stdin.pipe(z.createBrotliDecompress()).pipe(process.stdout)"],input=b,stdout=subprocess.PIPE,check=True).stdout
+  raw=subprocess.run(['node','-e',"const z=require('zlib');process.stdin.pipe(z.createBrotliDecompress()).pipe(process.stdout)"],input=b,stdout=subprocess.PIPE,check=True).stdout
   assert len(raw)==101365760 and sha(raw)==SHA_TAR
   got=set()
   with tarfile.open(fileobj=io.BytesIO(raw)) as arc:
@@ -51,8 +51,8 @@ def main():
   return got
  # Fetch separate QVL concurrently with bundle; only verify/retain exact official bytes.
  with ThreadPoolExecutor(max_workers=6) as pool:
-  jobs={pool.submit(download,n):n for n in sorted(required) if n.endswith('.qvl')}
   ag=pool.submit(aggregate)
+  jobs={pool.submit(download,n):n for n in sorted(required) if n.endswith('.qvl')}
   for i,f in enumerate(as_completed(jobs),1):
    try:f.result()
    except Exception as ex: print('QVL pending',jobs[f],str(ex),flush=True)
@@ -63,17 +63,11 @@ def main():
   for f in as_completed(checks):f.result()
  notice=files['NOTICE.txt'];exact(DATA/'NOTICE.txt',QVP+'NOTICE.txt',notice['sha256'],notice['bytes'])
  r=rules['dar-al-maarifa.qtd'];exact(DATA/r['name'],QTD+r['name'],r['sha256'],r['bytes'])
- # V721 is the immutable canonical identity; one local sidecar per page, not an all-page runtime blob.
- canonical={};apk=ROOT/'V721.apk';assert sha(apk.read_bytes())==prepare.APK_SHA
- with zipfile.ZipFile(apk) as z:
-  for n in range(1,605):
-   raw=z.read(f'assets/www/exact-layout-604/pages/page-{n:03}.js');q=json.loads(raw[raw.index(b'{'):raw.rindex(b'}')+1])
-   words={}
-   for l in q['lines']:
-    for w in l.get('words',[]):words[w['location']]=re.sub(r'\\s+[٠-٩]+$','',w['word'])
-   assert words
-   b=json.dumps({'sourceSha256':sha(raw),'words':words},ensure_ascii=False,separators=(',',':')).encode()
-   name=f'{n:03}.canonical.json';(DATA/name).write_bytes(b);canonical[name]=sha(b)
+ # Use canonical entire Quran identity from immutable V721, independent of legacy page layout.
+ from canonical604 import main as canonical_main
+ canonical_main()
+ canonical={f'{n:03}.canonical.json':sha((DATA/f'{n:03}.canonical.json').read_bytes()) for n in range(1,605)}
+ canonical['ayah-page-index.json']=sha((DATA/'ayah-page-index.json').read_bytes())
  pins={n:files[n]['sha256'] for n in required|{'NOTICE.txt'}}|canonical|{r['name']:r['sha256']}
  for name,pin in pins.items():assert sha((DATA/name).read_bytes())==pin,name
  (OUT/'pins.json').write_text(json.dumps(pins,sort_keys=True,separators=(',',':')))
