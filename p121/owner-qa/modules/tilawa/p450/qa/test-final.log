@@ -1,0 +1,22 @@
+PASS 1 144 actual OTA304 asset hashes/lengths match
+PASS 2 OTA304 original RSA signature validated against V720 key
+PASS 3 actual V720 factory300 boot committed
+PASS 4 signed OTA304 accepted by actual update loader
+PASS 5 genuine OTA304 active
+PASS 6 legacy checkpoint migrated only into normal Tilawa
+PASS 7 compact side-by-side existing recording card + three session choices: {"sameRow":true,"children":2,"clip":false,"widths":[192.015625,166.96875],"options":["","tilawa","review","memorize"]}
+PASS 8 existing selected-recordings open and native Back preserved
+PASS 9 normal legacy exact ayah resume without playing
+PASS 10 review begins independently; normal progress unchanged
+PASS 11 three independent checkpoints through actual reader index/back routes
+PASS 12 review and new memorization are still ordinary Tilawa; isolated Hifz sentinel unchanged
+PASS 13 three Tilawa cards in existing P89 dialog; other four original entries retained
+PASS 14 Home explicit review resume closes existing dialog, no autoplay; natural media policy preserved
+PASS 15 existing silent follow starts in reviewed session without changing identity
+PASS 16 same identity after protected follow stop
+PASS 17 viewport landscape/portrait transition retains review position (native force-orientation not simulated)
+PASS 18 all records survive offline cold reload
+PASS 19 font, print and selected natural audio rate stay shared across sessions/restart
+PASS 20 existing direct Continue resumes the last actual identity
+PASS 21 zero JS page errors
+RESULT 21 PASS [{"path":"modules/tilawa/p450/p450-session.css","size":4028,"sha256":"a19b23854584a5efb6f20853382bd2b450e2f2f03e882a20e4c79ed825196058"},{"path":"modules/tilawa/p450/p450-session.js","size":16680,"sha256":"f4d8892d2db9662b396264a82851f9f6102c563dd425ed9e76ad8014417c31a5"}]
