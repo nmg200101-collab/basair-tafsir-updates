@@ -1,0 +1,137 @@
+{
+  "schema": "basair-hifz-preservation-v1",
+  "status": "P461 source-candidate-awaiting-owner-signed-publication",
+  "approved_change": "Hifz landing two-entry layout, child menus, scoped safe top; P460 functional engines unchanged",
+  "base_app": {
+    "version": 721,
+    "apkSha256": "d03b1bd3ba3409947c7020060ac2936b42e52d541a20aed95bbd0c0985ae647e",
+    "otaSequence": 311,
+    "otaCommit": "9f7350a49e0021f9ecddb005b5247b21e5ec2feb",
+    "releasePayloadSha256": "3518d3a645bb9c2a9932e1497f79168a6e65e17c86d70dcb1aa442e0f7bcee13"
+  },
+  "critical_scripts_unchanged_actual_V721": {
+    "v194-hifz-step2-js": "fa0a1b1637a0389f8c6ffc88e8065620c7cc35831d4ad0065f6b3eb01b418bc7",
+    "basair-hifz-step46-js": "a1d720589fd7d6358aa0069fbdc789b5f46fc694285af0ee416139c04b275f5a",
+    "basair-hifz-step55-tasmee-js": "e1cff0323cec3740e49c43b3b80a6d9a563cf53523d5ea899d67065b293350dd",
+    "basair-hifz-step57-context-engine-js": "e4990064dea94e89d5505acb5419cf73b1528da87a6c86648f23b6058bec8ca0",
+    "basair-hifz-step67-js": "d0cb8d4da6cf47761a0a9e884887cb72da240794fdc4067b8a923f1ab2c6389a",
+    "basair-smart-hifz-follow-v1-js": "d0f31adf8e10f6abad06b1e7a8134ea3cc25fe64d0c84bf4761e37826ef8079b",
+    "basair-hifz-final-protection-lock": "c382c00d284857f8de063abd5412bcbcefc2b0e6753c2e3101d6b3f8a218c644"
+  },
+  "historical_manifest_sha256": "ce9f11bf5ea96cb535c0047f8d818a85f2463ec07e9e6cbb479ef7c6ede364a4",
+  "historical_discrepancies_existing_in_V721": {
+    "v194-hifz-step2-js": {
+      "historical": "059e3dbf1187c960f7eb0ab19e17b41be150543285de2a4b4d524ea4df73d968",
+      "actualV721": "fa0a1b1637a0389f8c6ffc88e8065620c7cc35831d4ad0065f6b3eb01b418bc7"
+    },
+    "basair-hifz-step67-js": {
+      "historical": "70bc67a3b95831e5da04039f6e0bdb0105ed50127b389fee34ad24fa0df578df",
+      "actualV721": "d0cb8d4da6cf47761a0a9e884887cb72da240794fdc4067b8a923f1ab2c6389a"
+    }
+  },
+  "mushaf_sha256": "dc2b22fe3925a08ecf9ee2c32392a681362219b7339c627b8cc500190ef64650",
+  "hifz_isolated_files_actual_V721": {
+    "hifz-isolated/hifz-audio-seek-vc484.js": "cd6badb21890a80c1ae570702ee1c74a5bae4d73e3c36739c8403aeb0b241576",
+    "hifz-isolated/hifz-continuity-vc498.css": "8b4813332f3eb2b1759353ed17e3aaf999240f88c53b182c1c853cd087610f47",
+    "hifz-isolated/hifz-continuity-vc498.js": "c1874ea545d5f432a343994b7a29028247c15da316f302d21090181237754fff",
+    "hifz-isolated/hifz-digital-only-vc495.css": "6d81ab3d03fa0678989e20a0243b1a420f0f33ff937ed2cc438511bd828a07b1",
+    "hifz-isolated/hifz-digital-only-vc495.js": "8aeb140a13880f060a3ee7f49cc514de87f1475fb630aef0a50f1f906cf01e03",
+    "hifz-isolated/hifz-match-vc497.css": "ccd6e531a70e521e61dc08058cd60770ea2faf5ed0ced62c79da007a7459f697",
+    "hifz-isolated/hifz-match-vc497.js": "face2189c8f3ccbeb026fec7472b5ed715d693e950aaadcf9d954b49bc634717",
+    "hifz-isolated/hifz-no-flash-vc496.css": "a286e1171d03748653c60edf65187cb38fed0694c646cec7e90d5e5fdfe87ae8",
+    "hifz-isolated/hifz-no-flash-vc496.js": "029452f65c46e457e9b67c0802afe53308b4a9acaf41bad560187235861c4c1f",
+    "hifz-isolated/hifz-page-bridge-r118.css": "b1b71040773db9edde5da664526fc22b3373b2d6b607321b189cc8a1101ef41f",
+    "hifz-isolated/hifz-page-bridge-r118.js": "77ca3831c6a62c35ca4ff308ec8da70349e354b7496cd6d0db5aba6293349af7",
+    "hifz-isolated/hifz-paint-commit.css": "e7b632bdedf6ad8144ce0888486484b423e7996f61582e81add956dd6c425560",
+    "hifz-isolated/hifz-paint-commit.js": "587e288bc6c20885ede04f61cc8a33198f1721ea437209b03b758624fad8ab0f",
+    "hifz-isolated/hifz-print-zoom-vc470.css": "fceb87caf2bbb93577151e82b1f7c2a851253cf656757024b48e3e4cd996a95f",
+    "hifz-isolated/hifz-print-zoom-vc470.js": "12ff89dad8189e3f0fc0d1c2e55c7d9585899b2a28aa53512274c04c036fa799",
+    "hifz-isolated/hifz-safe-zoom-vc471.css": "15be369a685bce7cc5e8194cdf62346563de3b4a804025c52ec85c98377806f2",
+    "hifz-isolated/hifz-safe-zoom-vc471.js": "94ba3c65425261685c0ff543983842c24b27d6a0c29bc4f70274205f3a54c80a",
+    "hifz-isolated/hifz-session-isolation-vc493.js": "1f8144b79bde00ba383c50081eb7ff5dea9e1ef7f127210c70078f18ec4cb722",
+    "hifz-isolated/hifz-smart-correction-vc500.css": "e7d0634ce0878888aa29742fa8006b042193b92e692fd5ed47b8bbb79d44563a",
+    "hifz-isolated/hifz-smart-correction-vc500.js": "1be472e5bb7e6f812c582c454ed4f48a283a45b78a49443b8b141d254a4aedc1",
+    "hifz-isolated/hifz-stability-vc477.css": "169e920620a8cba493d5d259c19bc543fe7c77bc05d317b22decdfe9f7989120",
+    "hifz-isolated/hifz-stability-vc477.js": "9556aa770104d3bad1cc6a0f702322b297190db07228520d08c8024339b9d67d",
+    "hifz-isolated/hifz-stability-vc499.css": "9bd6b8c9d38434a4494d71af20f25ab15855cf916ac231579f6a6f7fb7289951",
+    "hifz-isolated/hifz-stability-vc499.js": "634868568b010c38199af401b1117f31740659dddf0df2e020100670857c8ec8",
+    "hifz-isolated/hifz-touch-routing-vc476.js": "bfdde1a7d166c157a1bacd513b250efaae8330af75662c929d85883c55d7784d",
+    "hifz-isolated/hifz-vc502.css": "9f526609cf07128b477d2ee62a49b4edbaf8dbac6a7c7896b29aa5a4e8f679fe",
+    "hifz-isolated/hifz-vc502.js": "5565f8bfce8fa21927c75e308e4fb720da8c5d25c09c10723d071eea1589752f",
+    "hifz-isolated/hifz-zoom-viewport-vc472.css": "8549fdb7da4ecf55b6a24cabe2a5050e852c34a9185916192394fc92ba296a07",
+    "hifz-isolated/hifz-zoom-viewport-vc472.js": "68ccc8d1cf36b5bacbc69221b823799e7e2aa49f20be70bedd04fdf110e73bdb"
+  },
+  "preserved_ota_modules": {
+    "tilawa": {
+      "version": 415,
+      "assetCount": 100,
+      "assetDescriptorsSha256": "ba9f0b2119db43babd904878d28286d1ccc21c8d8749043d32335cd0cafadc7b"
+    },
+    "tafsir": {
+      "version": 68,
+      "assetCount": 43,
+      "assetDescriptorsSha256": "7e858613dc9f1da16738f4ba2c3c1e68f24461dce509df79e8374c780c070f6e"
+    },
+    "shared": {
+      "version": 1,
+      "assetCount": 2,
+      "assetDescriptorsSha256": "430ead8499df2a79e322925a26561aad1f7882aa532a459d813cb648d3967f83"
+    },
+    "navigation": {
+      "version": 1,
+      "assetCount": 1,
+      "assetDescriptorsSha256": "0b080c9a4c99391f1d8d29d64ca9ed63039127e3bb8e737708e5ece00151ad47"
+    },
+    "updates": {
+      "version": 2,
+      "assetCount": 4,
+      "assetDescriptorsSha256": "711f54d575e918f6df9e0a2d169b41cef5160edddbf8f1000bd7d6bc8fe461b8"
+    }
+  },
+  "new_module_files": {
+    "modules/hifz/p461/p461-hifz-hub.css": {
+      "size": 13370,
+      "sha256": "27e4f113dbd8a08425d615f54880f47deaf8d0c648aa8e7d64b21aafb7724bb6"
+    },
+    "modules/hifz/p461/p461-hifz-hub.js": {
+      "size": 31025,
+      "sha256": "a56ec5dacce391a16588afd6cb98e71c5fae580476eeb7b4e00c5b7ed07604fb"
+    }
+  },
+  "policy": "Separate hifz executable module requires independent ownerApproval.scopeProof; original bundled V721 locks and P460 self-assessment/native recording keys are preserved. All other modules stay exact. Future Hifz changes require explicit approval and updated lock.",
+  "superseded_hifz_v1": {
+    "id": "hifz",
+    "version": 1,
+    "assets": [
+      {
+        "path": "modules/hifz/p460/p460-hifz-hub.css",
+        "kind": "css",
+        "size": 6922,
+        "sha256": "fe3f4681df797f68eb8ab1fcbb748f2f250a1e793effb738f9f95679c8267862"
+      },
+      {
+        "path": "modules/hifz/p460/p460-hifz-hub.js",
+        "kind": "js",
+        "size": 27437,
+        "sha256": "9f4108bb75141a64a8e3e4072ccb16f52302fb1fa4bcf4a6cadc189c6f886b3a"
+      },
+      {
+        "path": "modules/hifz/p460/p460-hifz-lock.json",
+        "kind": "json",
+        "size": 6885,
+        "sha256": "50b1adf3a8a552ddb6fc28bd5e3b2883d756d6a77eba676762311fdc4063cb18"
+      }
+    ]
+  },
+  "layout_audit": {
+    "handsetViewportReproduced": [
+      360,
+      673
+    ],
+    "oldLandingWidth": 163.5,
+    "oldParentGrid": "163.5px 163.5px (locked V14 two columns !important and max-width370 breakpoint)",
+    "repair": "force scoped Hifz parent full-width block + spanning root; two entry choices and H120 child menus",
+    "spinner": "not reproduced in actual WebView DOM; left edge hit only h24HubBody and ancestors, no visible small edge candidates. Cannot identify external Android overlay from application fixture. No global spinner rule changed.",
+    "safeTop": "only native Hifz landing P26 header; reserve max(18px, env(safe-area-inset-top))"
+  }
+}
