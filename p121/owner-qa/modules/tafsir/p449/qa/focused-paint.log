@@ -1,0 +1,10 @@
+Done ms 9093 ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠
+PASS 1 real multiple file chooser and raw BQREF001 + compressed BQREF002 fresh install {"nasafi":114,"ibn_atiyya":114,"baghawi":0,"tabari":0,"muyassar":0}
+Done ms 6839 ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠
+PASS 2 real aggregate BQTALL01 dispatches BQREF002 and BQMUY001 to real engines {"nasafi":114,"ibn_atiyya":114,"baghawi":114,"tabari":0,"muyassar":114}
+Done ms 2835 ملفات حُفظت: ٠ · مكررة: ١ · لم تكتمل: ٠ · وحدات محتوى جديدة ٠، موجودة ١١٤
+PASS 3 duplicate summary and whole source retained
+Done ms 10567 ملفات حُفظت: ١ · مكررة: ٠ · لم تكتمل: ١ · وحدات محتوى جديدة ١١٤، موجودة ٠
+PASS 4 malformed + good mixed batch isolates failure and installs correct next book {"nasafi":114,"ibn_atiyya":114,"baghawi":114,"tabari":114,"muyassar":114}
+PASS 5 exact four source keys and verse coordinates independent
+FOCUSED_IMPORT_RESULT 5 ERRORS []
