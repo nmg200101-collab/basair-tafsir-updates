@@ -14,14 +14,14 @@ const text=(id,t)=>{const n=E(id);if(n&&n.textContent!==t)n.textContent=t};
 const tabKey='basair:p462:active-tab',originKey='basair:p462:reader-origin';
 function sessionGet(k){try{return sessionStorage.getItem(k)||''}catch(_){return ''}}
 function sessionPut(k,v){try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(_){}}
-let selectedTab=sessionGet(tabKey)==='tasmee'?'tasmee':'memorize',readingOrigin=['memorize','review'].includes(sessionGet(originKey))?sessionGet(originKey):'',readingBackPending=false,hubHistorySignature='',screen='',returnScreen='quizSetup',menuParent='',draft=null,form={s:1,from:1,to:7,type:'next',order:'ordered'},voiceForm={s:1,from:1,to:5,minutes:0,show:false},voice=null,voiceTimer=0,voiceTick=0,playerUrl='',playGen=0,activeUri='',hubObserver=null,mountTimer=0,voiceStatus='',lastVoiceRecord='',manualObserver=null,visibilityObserver=null,exitPending=null;
+let selectedTab=sessionGet(tabKey)==='tasmee'?'tasmee':'memorize',readingOrigin=['memorize','review'].includes(sessionGet(originKey))?sessionGet(originKey):'',readingBackPending=false,centralTrace=null,centralView='',centralObserver=null,hubHistorySignature='',screen='',returnScreen='quizSetup',menuParent='',draft=null,form={s:1,from:1,to:7,type:'next',order:'ordered'},voiceForm={s:1,from:1,to:5,minutes:0,show:false},voice=null,voiceTimer=0,voiceTick=0,playerUrl='',playGen=0,activeUri='',hubObserver=null,mountTimer=0,voiceStatus='',lastVoiceRecord='',manualObserver=null,visibilityObserver=null,exitPending=null;
 const state=()=>{const z=read(key,{v:1,history:[],draft:null});return z?.v===1&&Array.isArray(z.history)?z:{v:1,history:[],draft:null}};
 function validDraft(x){return !!(x&&typeof x.id==='string'&&validRange(x.s,x.from,x.to)&&Object.hasOwn(labels,x.type)&&['ordered','random'].includes(x.order)&&Array.isArray(x.targets)&&x.targets.length>0&&x.targets.length<=286&&new Set(x.targets).size===x.targets.length&&x.targets.every(n=>int(n,x.from,x.to)&&(x.type!=='next'||n>x.from)&&(x.type!=='previous'||n<x.to))&&int(x.i,0,x.targets.length-1)&&x.ratings&&typeof x.ratings==='object'&&Object.entries(x.ratings).every(([a,g])=>x.targets.includes(+a)&&Object.hasOwn(grades,g)))}
 function loadDraft(){const x=state().draft;return validDraft(x)?x:null}
 function keepDraft(){const z=state();z.draft=draft;return save(key,z)}
 function tell(s){try{w.toast?.(s)}catch(_){}}
 function sessionLabel(k){return k==='memorize'?'حفظ جديد':'مراجعة الحفظ'}
-function setReadingOrigin(k){readingOrigin=k;sessionPut(originKey,k)}
+function setReadingOrigin(k){readingOrigin=k;sessionPut(originKey,k);centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null}
 function resumeReading(k){const t=T();if(!t?.status?.().ready){tell('تعذر فتح جلسة القراءة الآن؛ حاول من قسم التلاوة.');return}setReadingOrigin(k);if(!t.resume(k)){setReadingOrigin('');tell('تعذر فتح جلسة القراءة الآن؛ حاول من قسم التلاوة.')}}
 function clickLegacy(id){const b=E(id);if(!b){tell('هذا المسار لم يتهيأ بعد.');return}b.click()}
 // Original owner routes remain unchanged. This landing only exposes two choices.
@@ -184,11 +184,28 @@ function audioStatus(reason){
  const head=E('h25Head');if(head){let n=E('p462NowPlaying');if(!n){n=node('span','p462NowPlaying','p462NowPlaying');n.setAttribute('role','status');head.append(n)}let label=audioActive?'▶ '+name(st.s)+' · '+num(st.a):st?.audio?'جار تشغيل القارئ…':'';n.hidden=!label;if(n.textContent!==label)n.textContent=label}
 }
 function bindAudio(){const a=E('tilawaAudio');if(a&&!a.dataset.p462Bound){a.dataset.p462Bound='1';for(const reason of ['playing','pause','waiting','stalled','ended','error','emptied','seeking'])a.addEventListener(reason,()=>audioStatus(reason));}audioStatus('state')}
+// P439's protected native accessor deliberately ignores replacement wrappers.
+ // Observe only active reader exit, and distinguish a genuine Back via its
+ // published trace from manual index/open navigation. Mutation observers run
+ // before the browser paints the intermediate section.
+function centralReturn(){
+ const v=d.querySelector('.view.active')?.id||'',prev=centralView;if(v===prev)return;centralView=v;
+ if(!readingOrigin)return;
+ const api=w.__BASAIR_P439_BACK__;if(!api)return;
+ const last=api.status?.().trace?.at(-1)||null;
+ if(v==='mushafReader'){centralTrace=last;return}
+ if(prev==='mushafReader'&&(v==='home'||v==='tilawaIndex')&&last&&last!==centralTrace&&last.view==='mushafReader'&&last.target==='p79-section'&&['android-hardware','keyboard'].includes(last.source)){
+  setReadingOrigin('');selectedTab='memorize';sessionPut(tabKey,selectedTab);w.openHifz?.()
+ }
+}
 function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMount);hubObserver.observe(E('h24Hub'),{attributes:true,attributeFilter:['class']});queueMount()}
  for(const ev of ['basair-hifz-open','basair-hifz-state','basair-hifz-close','basair-hifz-hub'])d.addEventListener(ev,bindAudio);
  bindAudio();
  // P89 periodically reinstalls its wrapper and captures the current delegate.
  // Never delegate back into that same wrapper after it has captured us.
+ centralView=d.querySelector('.view.active')?.id||'';
+ centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null;
+ if(w.__BASAIR_P439_BACK__){centralObserver=new MutationObserver(centralReturn);for(const id of ['home','tilawaIndex','mushafReader','h24Hub']){const v=E(id);if(v)centralObserver.observe(v,{attributes:true,attributeFilter:['class']})}}
  const nativeBack=w.bqNativeBack;
  function ownerBack(self,args){
   const follow=w.__BASAIR_P89_FOLLOW__,panel=E('bqp89Follow'),selected=w.__BASAIR_R109_SELECTED__;
@@ -196,7 +213,7 @@ function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMo
   const nav=w.__BASAIR_NAV_P79__;if(nav?.back)return nav.back('android-hardware');
   return typeof w.basairBack==='function'?w.basairBack():false
  }
- if(typeof nativeBack==='function')w.bqNativeBack=function(...args){
+ if(!w.__BASAIR_P439_BACK__&&typeof nativeBack==='function')w.bqNativeBack=function(...args){
   const isReading=readingOrigin&&E('mushafReader')?.classList.contains('active')&&T()?.status?.().ordinary&&T()?.status?.().mode===readingOrigin;
   const scope=w.__BASAIR_NAV_P79__?.gestureScope?.();
   const ownSheet=E('h120Sheet'),own=screen&&ownSheet?.classList.contains('p460Custom')&&ownSheet.classList.contains('show');
