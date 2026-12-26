@@ -1,0 +1,13 @@
+/* P468 QA-only, no existing stylesheet modification. */
+#p468Entry{position:absolute;top:4px;left:12px;z-index:82;font:600 11px system-ui,sans-serif;background:#f9f6eb;color:#335b48;border:1px solid #b6c0a7;border-radius:8px;padding:5px 8px;max-width:55%}
+.p468Panel{position:fixed;inset:0;z-index:2147483000;background:#f7f1e5;color:#244b39;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;direction:rtl;padding:env(safe-area-inset-top) 8px env(safe-area-inset-bottom);font:500 13px system-ui,sans-serif;box-sizing:border-box;touch-action:none}
+.p468Panel button{min-height:34px;border:1px solid #adc6ae;border-radius:8px;background:#fffdf5;color:#264b39;font:600 12px system-ui,sans-serif;padding:4px 8px}
+.p468Header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #b7c4aa;padding:6px 4px}
+.p468Stage{display:flex;min-height:0;gap:4px;align-items:stretch;justify-content:center;padding:4px 0}
+.p468Leaf{flex:1 1 0;min-width:0;min-height:0;background:#fffdf5;border:1px solid #bea874;border-radius:5px;box-shadow:inset 0 0 0 3px #e9ddc1;display:grid;grid-template-rows:minmax(0,1fr) 18px;overflow:hidden}
+.p468Leaf canvas{display:block;width:100%;height:100%;min-width:0;min-height:0;touch-action:none}
+.p468LeafNumber{text-align:center;font-size:10px;color:#607865}
+.p468Tools{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;padding:4px 0}
+.p468Meta{text-align:center;min-height:18px;color:#355742;font-size:12px;white-space:normal}
+.p468Attribution{text-align:center;font-size:9px;line-height:1.4;color:#657965;margin:2px}
+@media (orientation:landscape){.p468Panel{grid-template-rows:auto minmax(0,1fr) auto auto auto}.p468Header{padding:2px 4px}.p468Tools{padding:2px 0}.p468Panel button{min-height:28px}.p468Meta,.p468Attribution{font-size:9px;min-height:10px}}
