@@ -1,0 +1,141 @@
+CLASS Lapp/basair/quran/MainActivity$MicChromeClient; METHOD onShowFileChooser (Landroid/webkit/WebView; Landroid/webkit/ValueCallback; Landroid/webkit/WebChromeClient$FileChooserParams;)Z
+iget-object v0, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+invoke-static v0, v7, Lapp/basair/quran/MainActivity;->access$9(Lapp/basair/quran/MainActivity; Landroid/webkit/WebView;)Z
+move-result v7
+const/4 v0, 0
+if-eqz v7, +07dh
+if-eqz v9, +07bh
+if-eqz v8, +079h
+invoke-virtual v9, Landroid/webkit/WebChromeClient$FileChooserParams;->getMode()I
+move-result v7
+if-nez v7, +073h
+invoke-virtual v9, Landroid/webkit/WebChromeClient$FileChooserParams;->isCaptureEnabled()Z
+move-result v7
+if-eqz v7, +003h
+goto +6bh
+nop 
+invoke-virtual v9, Landroid/webkit/WebChromeClient$FileChooserParams;->getAcceptTypes()[Ljava/lang/String;
+move-result-object v7
+array-length v9, v7
+move v1, v0
+move v2, v1
+const/4 v3, 1
+if-lt v1, v9, +04bh
+if-nez v2, +003h
+return v0
+iget-object v7, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+invoke-static v7, Lapp/basair/quran/MainActivity;->access$14(Lapp/basair/quran/MainActivity;)Landroid/webkit/ValueCallback;
+move-result-object v7
+const/4 v9, 0
+if-eqz v7, +006h
+invoke-interface v8, v9, Landroid/webkit/ValueCallback;->onReceiveValue(Ljava/lang/Object;)V
+return v3
+iget-object v7, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+invoke-static v7, v8, Lapp/basair/quran/MainActivity;->access$18(Lapp/basair/quran/MainActivity; Landroid/webkit/ValueCallback;)V
+iget-object v7, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+iget-object v8, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+invoke-static v8, Lapp/basair/quran/MainActivity;->access$19(Lapp/basair/quran/MainActivity;)J
+move-result-wide v0
+invoke-static v7, v0, v1, Lapp/basair/quran/MainActivity;->access$20(Lapp/basair/quran/MainActivity; J)V
+new-instance v7, Landroid/content/Intent;
+const-string v8, "android.intent.action.OPEN_DOCUMENT"
+invoke-direct v7, v8, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+const-string v8, "android.intent.category.OPENABLE"
+invoke-virtual v7, v8, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+move-result-object v7
+const-string v8, "*/*"
+invoke-virtual v7, v8, Landroid/content/Intent;->setType(Ljava/lang/String;)Landroid/content/Intent;
+move-result-object v7
+invoke-virtual v7, v3, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+move-result-object v7
+nop 
+iget-object v8, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+const/16 v0, 7302
+invoke-virtual v8, v7, v0, Lapp/basair/quran/MainActivity;->startActivityForResult(Landroid/content/Intent; I)V
+goto +9h
+move-exception v7
+goto +2h
+move-exception v7
+iget-object v7, v6, Lapp/basair/quran/MainActivity$MicChromeClient;->this$0 Lapp/basair/quran/MainActivity;
+invoke-static v7, v9, Lapp/basair/quran/MainActivity;->access$21(Lapp/basair/quran/MainActivity; Landroid/net/Uri;)V
+return v3
+aget-object v4, v7, v1
+const-string v5, ".basair"
+invoke-virtual v5, v4, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+move-result v5
+if-nez v5, +00ah
+const-string v5, "application/vnd.basair.offline-package"
+invoke-virtual v5, v4, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+move-result v4
+if-eqz v4, +003h
+move v2, v3
+add-int/lit8 v1, v1, 1
+goto -61h
+return v0
+CLASS Lapp/basair/quran/MainActivity$NativeMushafBridge; METHOD chooseMushaf ()V
+iget-object v0, v2, Lapp/basair/quran/MainActivity$NativeMushafBridge;->this$0 Lapp/basair/quran/MainActivity;
+new-instance v1, Lapp/basair/quran/MainActivity$NativeMushafBridge$$ExternalSyntheticLambda1;
+invoke-direct v1, v2, Lapp/basair/quran/MainActivity$NativeMushafBridge$$ExternalSyntheticLambda1;-><init>(Lapp/basair/quran/MainActivity$NativeMushafBridge;)V
+invoke-virtual v0, v1, Lapp/basair/quran/MainActivity;->runOnUiThread(Ljava/lang/Runnable;)V
+return-void 
+CLASS Lapp/basair/quran/MainActivity; METHOD onActivityResult (I I Landroid/content/Intent;)V
+invoke-super v3, v4, v5, v6, Landroid/app/Activity;->onActivityResult(I I Landroid/content/Intent;)V
+const/16 v0, 7391
+const/4 v1, -1
+const/4 v2, 0
+if-ne v4, v0, +031h
+const/4 v4, 0
+iput-boolean v4, v3, Lapp/basair/quran/MainActivity;->backgroundMushafPicker Z
+if-ne v5, v1, +016h
+if-eqz v6, +014h
+invoke-virtual v6, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
+move-result-object v4
+if-nez v4, +00eh
+iget-object v4, v3, Lapp/basair/quran/MainActivity;->webView Landroid/webkit/WebView;
+invoke-direct v3, v4, Lapp/basair/quran/MainActivity;->isBundledReader(Landroid/webkit/WebView;)Z
+move-result v4
+if-eqz v4, +006h
+invoke-virtual v6, Landroid/content/Intent;->getData()Landroid/net/Uri;
+move-result-object v2
+if-eqz v2, +015h
+invoke-direct v3, v2, Lapp/basair/quran/MainActivity;->allowedBasairDocument(Landroid/net/Uri;)Z
+move-result v4
+if-eqz v4, +00bh
+invoke-static v3, v2, Lapp/basair/quran/MushafImportJob;->enqueue(Landroid/content/Context; Landroid/net/Uri;)Z
+move-result v4
+if-eqz v4, +005h
+const-string v4, ""
+goto +3h
+const-string v4, "choose_again"
+iput-object v4, v3, Lapp/basair/quran/MainActivity;->pickerMessage Ljava/lang/String;
+return-void 
+const/16 v0, 7302
+if-ne v4, v0, +033h
+iget-object v4, v3, Lapp/basair/quran/MainActivity;->basairDocumentCallback Landroid/webkit/ValueCallback;
+if-nez v4, +003h
+goto +2dh
+if-ne v5, v1, +01fh
+if-eqz v6, +01dh
+invoke-virtual v6, Landroid/content/Intent;->getClipData()Landroid/content/ClipData;
+move-result-object v4
+if-nez v4, +017h
+iget-wide v4, v3, Lapp/basair/quran/MainActivity;->basairPickerEpoch J
+iget-wide v0, v3, Lapp/basair/quran/MainActivity;->documentEpoch J
+cmp-long v4, v4, v0
+if-nez v4, +00fh
+iget-object v4, v3, Lapp/basair/quran/MainActivity;->webView Landroid/webkit/WebView;
+invoke-direct v3, v4, Lapp/basair/quran/MainActivity;->isBundledReader(Landroid/webkit/WebView;)Z
+move-result v4
+if-eqz v4, +007h
+invoke-virtual v6, Landroid/content/Intent;->getData()Landroid/net/Uri;
+move-result-object v4
+goto +2h
+move-object v4, v2
+nop 
+invoke-direct v3, v4, Lapp/basair/quran/MainActivity;->allowedBasairDocument(Landroid/net/Uri;)Z
+move-result v5
+if-eqz v5, +003h
+move-object v2, v4
+invoke-direct v3, v2, Lapp/basair/quran/MainActivity;->finishBasairDocument(Landroid/net/Uri;)V
+return-void 
+return-void 
