@@ -69,10 +69,11 @@ async function makeLeaf(n){
   c.setAttribute('role','img');c.setAttribute('aria-label','صفحة '+n+'، رسم متجهي للمصحف برواية حفص');
   const sr=el('div','p468LeafNumber','الصفحة '+n);wrap.append(c,sr);
   const leaf={n,page,map,wrap,c,renderer:new CanvasRenderer(c),view:null,L:null,colorHandle:null,highlight:null,zoom:1,base:null,markProof:null,drag:null,pointers:new Map()};
-  bindGesture(leaf);return leaf;
+  leaf.renderer.inkBudget=12<<20;bindGesture(leaf);return leaf;
  }catch(e){page.free();throw e}
 }
 const round=x=>Math.round(x*1000)/1000;
+function releaseLeaf(l){l.page.free();l.c.width=0;l.c.height=0;l.renderer.base.width=0;l.renderer.base.height=0;if(l.renderer.ornamentLayer){l.renderer.ornamentLayer.width=0;l.renderer.ornamentLayer.height=0}}
 function geometry(l){
  const m=l.page.ayahMarks(), list=l.page.layoutDrawList(),set=new Set();
  for(let i=0;i<list.length;i+=2)set.add(list[i]);
@@ -112,7 +113,7 @@ function layout(l){
  // Prove uncoloured original and coloured layer use exactly the same word boxes.
  color(l,false);l.base={geometry:geometry(l),draw:Array.from(l.page.layoutDrawList()),colors:Array.from(l.page.colors())};
  color(l,colored);if(JSON.stringify(l.base.geometry.bounds)!==JSON.stringify(geometry(l).bounds))throw Error('colour changed word geometry');
- draw(l);
+ draw(l);l.restorationOK=verifyToggle(l);
 }
 function markPixels(l){
  const ctx=l.c.getContext('2d'),dd=l.dpr,v=l.view, marks=l.page.ayahMarksView(),W=l.c.width,H=l.c.height;
@@ -162,11 +163,11 @@ async function show(n){
  if(!SAMPLE.includes(n))throw Error('sample page not bundled');
  const began=performance.now(),token=++generation,old=leaves;label.textContent='جارٍ تجهيز عينة الصفحة '+n;
  const made=[];try{await startEngine();for(const m of pair(n))made.push(await makeLeaf(m));
-  if(token!==generation||!panel){made.forEach(x=>x.page.free());return false}
+  if(token!==generation||!panel){made.forEach(releaseLeaf);return false}
   stage.replaceChildren(...made.map(x=>x.wrap));leaves=made;current=n;stage.dataset.count=String(made.length);
-  old.forEach(x=>x.page.free());made.forEach(layout);label.textContent=made.length===2?'الصفحتان '+n+'، '+(n+1):'الصفحة '+n;
+  old.forEach(releaseLeaf);made.forEach(layout);label.textContent=made.length===2?'الصفحتان '+n+'، '+(n+1):'الصفحة '+n;
   meta.textContent='عينة محلية موثقة · دار المعرفة (الألوان الأصلية)';perf.readyMs.push(round(performance.now()-began));if(perf.readyMs.length>20)perf.readyMs.shift();prewarm(n);return true;
- }catch(e){made.forEach(x=>{if(!leaves.includes(x))x.page.free()});lastError=String(e);label.textContent='تعذر عرض العينة الموثقة';meta.textContent='لم يُعرض بديل غير مطابق';return false}
+ }catch(e){made.forEach(x=>{if(!leaves.includes(x))releaseLeaf(x)});lastError=String(e);label.textContent='تعذر عرض العينة الموثقة';meta.textContent='لم يُعرض بديل غير مطابق';return false}
 }
 function nativeTarget(){
  const core=w.__BASAIR_P213_FOLLOW__?.status?.();if(!core||core.paused)return null;
@@ -195,7 +196,7 @@ function stopOwned(){if(ownedFollow){w.__BASAIR_P213_FOLLOW__?.stop('p468-close'
 function button(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
 function close(){
  ++generation;stopOwned();clearInterval(monitor);monitor=0;resize?.disconnect();resize=null;
- leaves.forEach(l=>l.page.free());leaves=[];pageBytes.clear();panel?.remove();panel=null;
+ leaves.forEach(releaseLeaf);leaves=[];pageBytes.clear();panel?.remove();panel=null;
  if(get()){get().inert=origInert;if(origAria===null)get().removeAttribute('aria-hidden');else get().setAttribute('aria-hidden',origAria)}
  
  if(engine){engine.free();engine=null;scheme=null;initJob=null}current=0;
@@ -219,4 +220,5 @@ async function open(n=nativePage()){
 }
 function mount(){if(!w.__BASAIR_P468_LOCAL_QA__||!active()||d.getElementById('p468Entry'))return;const b=button('معاينة التجويد المتجهي (تجريبي)',()=>void open());b.id='p468Entry';get().append(b)}
 if(w.__BASAIR_P468_LOCAL_QA__){const observer=new MutationObserver(mount);observer.observe(d.body,{subtree:true,attributes:true,attributeFilter:['class']});mount()}
-w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),state:()=>({open:!!panel,current,colored,ownedFollow,lastError,perf:{...perf,readyMs:[...perf.readyMs],cachedPages:[...pageBytes.keys()]},leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:verifyToggle(l),view:l.view,openingInkFit:l.inkFit||null,highlightBoxes:l.page.highlightBoxesView().length,marks:markPixels(l)}))})});
+const status=()=>({open:!!panel,current,colored,ownedFollow,lastError,perf:{...perf,readyMs:[...perf.readyMs],cachedPages:[...pageBytes.keys()]},leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,view:l.view,highlightBoxes:l.page.highlightBoxesView().length,inkBudget:l.renderer.inkBudget,drawStats:{...l.renderer.stats}}))});
+w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),status,state:()=>({...status(),leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:l.restorationOK,view:l.view,openingInkFit:l.inkFit||null,highlightBoxes:l.page.highlightBoxesView().length,marks:markPixels(l),inkBudget:l.renderer.inkBudget}))})});

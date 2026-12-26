@@ -32,7 +32,7 @@ with sync_playwright() as pw:
  # loader asset verification. No production or signature/key modification.
  patched=[]
  p.on('console',lambda e:patched.append(e.text) if e.text=='P468_NAV_QA_ONE_LAYER' else None)
- p.add_init_script("""(()=>{const old=Node.prototype.appendChild;Node.prototype.appendChild=function(el){
+ p.add_init_script(r"""(()=>{const old=Node.prototype.appendChild;Node.prototype.appendChild=function(el){
   if(el?.dataset?.basairP121==='navigation'&&el.tagName==='SCRIPT'&&el.textContent.includes('P439 one stable Android Back bridge')){
    const mark="L('basairUniversalP121Dialog'";if(el.textContent.includes(mark)){el.textContent=el.textContent.replace(mark,"L('p468VectorPreview','hidden',fn('__BASAIR_P468_VIEW__','close'));\n"+mark);console.log('P468_NAV_QA_ONE_LAYER')}
   }return old.call(this,el)}})()""")
