@@ -42,6 +42,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify({type:selected,...po
 function node(tag,id,txt){const n=d.createElement(tag);if(id)n.id=id;if(txt!==undefined)n.textContent=txt;return n}
 function button(id,txt,fn){const b=node('button',id,txt);b.type='button';b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();fn()});return b}
 function options(select){const wanted=Object.keys(NAMES);if(select.options.length!==wanted.length||wanted.some((k,i)=>select.options[i]?.value!==k||select.options[i]?.textContent!==optionLabel(k)||select.options[i]?.disabled===selectable(k))){select.replaceChildren(...wanted.map(k=>{const o=node('option',null,optionLabel(k));o.value=k;o.disabled=!selectable(k);return o}))}select.value=Object.hasOwn(NAMES,selected)?selected:B}
+function attr(el,name,value){if(el?.getAttribute(name)!==String(value))el?.setAttribute(name,String(value))}
 function labelNative(select){const o=select?.querySelector('option[value="basair"]');if(o&&o.textContent!==NAMES.basair)o.textContent=NAMES.basair}
 function current(){let q=state();const s=Number(q.s||q.surah),a=Number(q.a||q.ayah);return valid(s,a)?{s,a}:valid(position.s,position.a)?{s:position.s,a:position.a}:{s:1,a:1}}
 function stopSpeech(){try{w.__BASAIR_TAFSIR_NATIQ_P132__?.stop?.('source-change',true);w.__BASAIR_P435_NARRATOR__?.stop?.()}catch(_){}}
@@ -65,7 +66,7 @@ let primedIndex='';
 function mountIndex(){
  void refreshRefs(); if(selected===X&&primedIndex!==position.s+':'+position.a){primedIndex=position.s+':'+position.a;prime(position.s,position.a)}
  const native=E('bqTf117Type'),card=native?.closest('.bq-tf117-type');if(!card)return;
- labelNative(native);card.setAttribute('data-p436-source-card','1');native.setAttribute('aria-hidden','true');native.tabIndex=-1;
+ labelNative(native);attr(card,'data-p436-source-card','1');attr(native,'aria-hidden','true');if(native.tabIndex!==-1)native.tabIndex=-1;
  let x=E('p436IndexType');if(!x||x.parentElement!==card){x?.remove();x=selector('p436IndexType','index');card.append(x)}
  let visual=E('p436IndexVisual');if(!visual||visual.parentElement!==card){visual?.remove();E('p436IndexTypeLabel')?.remove();visual=node('span','p436IndexVisual');visual.setAttribute('aria-hidden','true');visual.append(node('span','p436IndexTypeCaption','نوع التفسير'),node('span','p436IndexTypeLabel'));card.append(visual)}
  // Native labels/mirrors remain mounted for their controllers, but must not
@@ -74,18 +75,18 @@ function mountIndex(){
  const mirror=E('p436IndexTypeLabel'),shown=(selected===B||selected===X)?label(selected).replace('بصائر القرآن ','بصائر القرآن\n'):optionLabel(selected);options(x);if(mirror.textContent!==shown)mirror.textContent=shown;
 }
 function mountReader(){
- const native=E('v194T2ReaderType');if(!native)return;labelNative(native);native.setAttribute('aria-hidden','true');native.tabIndex=-1;
- const host=native.closest('label')||native.parentElement;if(!host)return;host.setAttribute('data-p436-reader-source','1');
+ const native=E('v194T2ReaderType');if(!native)return;labelNative(native);attr(native,'aria-hidden','true');if(native.tabIndex!==-1)native.tabIndex=-1;
+ const host=native.closest('label')||native.parentElement;if(!host)return;attr(host,'data-p436-reader-source','1');
  let x=E('p436ReaderType');if(!x||x.parentElement!==host){x?.remove();x=selector('p436ReaderType','reader');host.append(x)}options(x);
  // Keep the existing concise three tabs and their genuine STEP104 routes.
- const tabs=E('basairTafsirPrimaryTabs');if(tabs){const type=expanded?managedType:known(state()?.type)?state().type:selected;tabs.setAttribute('data-p436-source',type);if(type!==B&&type!==X&&w.__BASAIR_TAFSIR_UI_REORG_V2__?.status?.().tab!=='tafsir')w.__BASAIR_TAFSIR_UI_REORG_V2__?.tab?.('tafsir',false);for(const [k,title] of [['tafsir',TABS.ayah],['intro',TABS.surah_intro],['thread',TABS.surah_thread]]){const b=tabs.querySelector('[data-basair-main-tab="'+k+'"]');if(b&&b.textContent.trim()!==title)b.textContent=title}}
+ const tabs=E('basairTafsirPrimaryTabs');if(tabs){const type=expanded?managedType:known(state()?.type)?state().type:selected;attr(tabs,'data-p436-source',type);if(type!==B&&type!==X&&w.__BASAIR_TAFSIR_UI_REORG_V2__?.status?.().tab!=='tafsir')w.__BASAIR_TAFSIR_UI_REORG_V2__?.tab?.('tafsir',false);for(const [k,title] of [['tafsir',TABS.ayah],['intro',TABS.surah_intro],['thread',TABS.surah_thread]]){const b=tabs.querySelector('[data-basair-main-tab="'+k+'"]');if(b&&b.textContent.trim()!==title)b.textContent=title}}
 }
-function syncIdentity(){if(d.body?.dataset.p436Grammar==='1')return;const h=E('basairTafsirB231Identity'),b=h?.querySelector('b'),small=h?.querySelector('small');if(!h||!b)return;const name=scope()?NAMES[selected]||NAMES[B]:'تفسير بصائر القرآن';if(b.textContent!==name)b.textContent=name;h.setAttribute('aria-label',name);if(small){const sub=scope()&&expanded?'سورة '+(Q()[position.s-1]?.name||position.s):'بصائر القرآن';if(small.textContent!==sub)small.textContent=sub}}
+function syncIdentity(){if(d.body?.dataset.p436Grammar==='1')return;const h=E('basairTafsirB231Identity'),b=h?.querySelector('b'),small=h?.querySelector('small');if(!h||!b)return;const name=scope()?NAMES[selected]||NAMES[B]:'تفسير بصائر القرآن';if(b.textContent!==name)b.textContent=name;attr(h,'aria-label',name);if(small){const sub=scope()&&expanded?'سورة '+(Q()[position.s-1]?.name||position.s):'بصائر القرآن';if(small.textContent!==sub)small.textContent=sub}}
 function syncPickers(){
  if(!scope()||d.body?.dataset.p436Grammar==='1')return;
  // Known legacy state remains authoritative unless explicit expanded is active/selected.
  if(!expanded&&LEGACY.has(selected)&&!managed(selected)){const t=state()?.type;if(LEGACY.has(t)&&t!==selected){selected=t;save()}}
- if(idx())mountIndex();if(reader())mountReader();syncIdentity();
+ if(idx())mountIndex();if(reader()&&!expanded)mountReader();if(!expanded)syncIdentity();
 }
 function scrollTop(){try{w.scrollTo(0,0);E('p436ExpandedReader')?.scrollTo(0,0)}catch(_){}}
 function showNative(id){const c=C();if(typeof c?.show==='function'){c.setMode?.(id);c.show(id);return true}if(id==='tafsirIndex'&&typeof w.openTafsirIndex==='function'){w.openTafsirIndex();return true}return false}
@@ -205,9 +206,9 @@ function patchNative(){
 function primaryTabs(){
  const r=E('tafsirReader'),tabs=E('basairTafsirPrimaryTabs');if(!r||!tabs)return;
  const k=position.section==='ayah'?'tafsir':position.section==='surah_intro'?'intro':'thread';
- if(k!=='tafsir'||!['p128-follow','p129-manual'].includes(r.dataset.basairMainTab))r.dataset.basairMainTab=k;
- tabs.dataset.p436Source=managedType;
- for(const b of tabs.querySelectorAll('[data-basair-main-tab]')){const on=b.dataset.basairMainTab===k;b.classList.toggle('on',on);b.classList.toggle('active',on);b.setAttribute('aria-selected',String(on))}
+ if((k!=='tafsir'||!['p128-follow','p129-manual'].includes(r.dataset.basairMainTab))&&r.dataset.basairMainTab!==k)r.dataset.basairMainTab=k;
+ attr(tabs,'data-p436-source',managedType);
+ for(const b of tabs.querySelectorAll('[data-basair-main-tab]')){const on=b.dataset.basairMainTab===k;b.classList.toggle('on',on);b.classList.toggle('active',on);attr(b,'aria-selected',String(on))}
 }
 function syncPositionControls(){
  if(!expanded||!reader())return;mountReader();primaryTabs();
@@ -285,12 +286,14 @@ async function openSource(s,a,type){
 }
 function renderExpanded(seam=false){
  if(!expanded||!reader())return;const host=E('tafsirAyahs'),r=E('tafsirReader');if(!host)return;const stamp=++token,{s,a,section,revision}=position;sectionRecord=null;
- const ui=w.__BASAIR_TAFSIR_UI_REORG_V2__;ui?.tab?.(section==='ayah'?'tafsir':section==='surah_intro'?'intro':'thread',false);syncPositionControls();if(!seam)host.replaceChildren();else{for(const n of [...host.children])if(!n.matches('.b118CarryArticle'))n.remove()}
+ const ui=w.__BASAIR_TAFSIR_UI_REORG_V2__,tab=section==='ayah'?'tafsir':section==='surah_intro'?'intro':'thread';
+ if(tab!=='tafsir'||ui?.status?.().tab!==tab||host.style.display==='none')ui?.tab?.(tab,false);
+ syncPositionControls();if(seam){for(const n of [...host.children])if(!n.matches('.b118CarryArticle'))n.remove()}else if(section!=='ayah')host.replaceChildren();
  // Keep the existing reader shell, and ask its canonical manual-feed builder
  // to create the identical Qur'an row, word spans and per-ayah control anchor.
  if(section==='ayah'){
-  const type=managedType,row=feed()?.buildArticle?.({s,a,type});if(!row)return;row.classList.remove('v194T5Generated');row.dataset.t2ayah=a;host.append(row);
-  const sentinel=node('div','v194T5Sentinel');sentinel.className='v194T5Sentinel';host.append(sentinel);if(type===X)renderRow(row,{s,a,type},revision);else renderReferenceRow(row,{s,a,type},null);feed()?.refreshSentinel?.();return
+  const type=managedType,row=feed()?.buildArticle?.({s,a,type});if(!row){host.replaceChildren();return;}row.classList.remove('v194T5Generated');row.dataset.t2ayah=a;
+  const sentinel=node('div','v194T5Sentinel');sentinel.className='v194T5Sentinel';if(seam)host.append(row,sentinel);else host.replaceChildren(row,sentinel);if(type===X)renderRow(row,{s,a,type},revision);else renderReferenceRow(row,{s,a,type},null);feed()?.refreshSentinel?.();return
  }
  const panel=E('basairTafsirInlinePanel');if(!panel)return;
  Promise.resolve(section==='surah_intro'?api()?.getIntro(s,revision??undefined):api()?.getThread(s,a,revision??undefined)).then(x=>{

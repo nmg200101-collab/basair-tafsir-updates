@@ -1,0 +1,17 @@
+boot info {'appVersion': 721, 'sequence': 314, 'highestSequence': 314, 'activeSequence': 314, 'trialStatus': None, 'trialSequence': None, 'lastActivation': {'sequence': 314, 'result': 'committed', 'reason': '', 'at': 1798313892567}, 'modules': [{'id': 'tilawa', 'version': 416, 'label': 'التلاوة'}, {'id': 'tafsir', 'version': 68, 'label': 'التفسير'}, {'id': 'shared', 'version': 1, 'label': 'الوظائف المشتركة'}, {'id': 'navigation', 'version': 1, 'label': 'التنقل'}, {'id': 'updates', 'version': 2, 'label': 'التحديثات'}, {'id': 'hifz', 'version': 3, 'label': 'الحفظ والتسميع'}], 'pending': False}
+actual signed 314 active, substitutions: []
+boot info {'appVersion': 721, 'sequence': 314, 'highestSequence': 314, 'activeSequence': 314, 'trialStatus': None, 'trialSequence': None, 'lastActivation': {'sequence': 314, 'result': 'committed', 'reason': '', 'at': 1798313892567}, 'modules': [{'id': 'tilawa', 'version': 416, 'label': 'التلاوة'}, {'id': 'tafsir', 'version': 68, 'label': 'التفسير'}, {'id': 'shared', 'version': 1, 'label': 'الوظائف المشتركة'}, {'id': 'navigation', 'version': 1, 'label': 'التنقل'}, {'id': 'updates', 'version': 2, 'label': 'التحديثات'}, {'id': 'hifz', 'version': 3, 'label': 'الحفظ والتسميع'}], 'pending': False}
+reboot
+reference direct benchmark {'init': 394.80000000004657, 'vals': [[585.8, 10207], [434.3, 16234], [606.1, 7059], [508.9, 3440], [488.4, 3750], [491.4, 9768], [386.1, 7494], [482.1, 7494]], 'reads': {'rowReads': 8, 'hashBytes': 53287656, 'hashCalls': 8}}
+initial {'state': {'s': 1, 'a': 2, 'type': 'basair'}, 'src': {'selected': 'basair', 'expanded': False, 'managed': False, 'managedType': None, 'position': {'s': 1, 'a': 1, 'section': 'ayah', 'revision': None}}, 'rows': [['basair', None]]}
+switch ['basair-expanded', 3509.9]
+switch ['ibn_kathir', 2001.8]
+switch ['zubda', 2087.1]
+switch ['basair-expanded', 1523.5]
+switch ['ibn_kathir', 2022.7]
+switch ['basair', 2738.2]
+switch timings [['basair-expanded', 3509.9], ['ibn_kathir', 2001.8], ['zubda', 2087.1], ['basair-expanded', 1523.5], ['ibn_kathir', 2022.7], ['basair', 2738.2]]
+next True
+scroll rows [['1', '2', 'basair-expanded', 'verified-source'], ['1', '3', 'basair-expanded', 'verified-source']]
+back passed
+requests ['content/basair-concise/feed.json', 'release.json', 'content/basair-expanded/feed.json', 'release.json', 'content/basair-concise/feed.json', 'content/basair-expanded/feed.json', 'release.json', 'content/tafsir-references/feed.json'] errors []
