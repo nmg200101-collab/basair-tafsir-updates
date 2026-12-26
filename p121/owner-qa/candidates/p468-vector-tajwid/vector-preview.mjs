@@ -8,7 +8,8 @@ const get=()=>d.getElementById('mushafReader');
 const active=()=>get()?.classList.contains('active');
 const nativePage=()=>Number(d.getElementById('readerPageInput')?.value)||0;
 const sameOrigin=path=>new URL(path,import.meta.url);
-let pins, canonical, engine, scheme, initJob, panel, stage, label, meta, bColor, bFollow, oldBack, origInert, origAria, current=0, colored=true, generation=0, ownedFollow=false, monitor=0, resize, leaves=[], highlightKey='', frame=0, lastError='';
+const pageBytes=new Map(), perf={loads:0,hits:0,readyMs:[]};
+let pins, canonical, engine, scheme, initJob, panel, stage, label, meta, bColor, bFollow, origInert, origAria, current=0, colored=true, generation=0, ownedFollow=false, monitor=0, resize, leaves=[], highlightKey='', frame=0, lastError='';
 async function local(path){
  const u=sameOrigin(path);if(u.origin!==location.origin)throw Error('nonlocal asset refused');
  const r=await fetch(u,{cache:'no-store',credentials:'same-origin'});if(!r.ok)throw Error('missing local asset '+path);
@@ -49,8 +50,17 @@ export function projectFollow(bridge,target){
  if(index===undefined||ay(target.word)!==target.ayah)return {kind:'ayah',target:target.ayah};
  return {kind:'word',target:bridge.map.get(index).vectorKey,index};
 }
+function readPage(n){
+ if(pageBytes.has(n)){const hit=pageBytes.get(n);pageBytes.delete(n);pageBytes.set(n,hit);perf.hits++;return hit}
+ const prefix='data/'+String(n).padStart(3,'0');perf.loads++;
+ const job=Promise.all(['.qvp','.qvl','.words.json'].map(x=>local(prefix+x))).catch(e=>{if(pageBytes.get(n)===job)pageBytes.delete(n);throw e});
+ pageBytes.set(n,job);while(pageBytes.size>3)pageBytes.delete(pageBytes.keys().next().value);return job;
+}
+function prewarm(n){const token=generation,run=()=>{if(!panel||token!==generation)return;for(const x of [n+1,n-1])if(SAMPLE.includes(x)&&!pageBytes.has(x))void readPage(x).catch(()=>{})};
+ if(w.requestIdleCallback)w.requestIdleCallback(run,{timeout:1000});else w.setTimeout(run,150);
+}
 async function makeLeaf(n){
- const prefix='data/'+String(n).padStart(3,'0'),files=await Promise.all(['.qvp','.qvl','.words.json'].map(x=>local(prefix+x)));
+ const files=await readPage(n);
  const page=engine.loadPage(new Uint8Array(files[0]));if(!page||page.page!==n)throw Error('wrong page');
  try{
   if(!page.attachLetters(new Uint8Array(files[1])))throw Error('letter layer refused');
@@ -78,11 +88,27 @@ function draw(l){
  if(!l.L||!l.wrap.isConnected)return;
  l.page.tick(performance.now());l.renderer.draw(l.page,l.view,l.dpr);
 }
+function openingView(l,W,H){
+ // The opening vector pages include large intentional blank margins. Fit the
+ // union of ALL authentic word and decoration bounds uniformly; never crop
+ // or render a partial SVG. Every original draw path is retained.
+ const L=l.L,boxes=l.page.words.map(x=>l.page.wordBoundsView(x.index));
+ for(const x of l.page.decorations){
+  const dy=L.lineDy?.[x.line]||0;boxes.push({x0:L.offsetX+L.scale*x.x0,y0:L.offsetY+L.scale*x.y0+dy,x1:L.offsetX+L.scale*x.x1,y1:L.offsetY+L.scale*x.y1+dy});
+ }
+ for(const m of l.page.ayahMarksView())boxes.push({x0:m.cx-m.r,y0:m.cy-m.r,x1:m.cx+m.r,y1:m.cy+m.r});
+ const x0=Math.min(...boxes.map(x=>x.x0)),y0=Math.min(...boxes.map(x=>x.y0)),x1=Math.max(...boxes.map(x=>x.x1)),y1=Math.max(...boxes.map(x=>x.y1));
+ if(![x0,y0,x1,y1].every(Number.isFinite)||x1<=x0||y1<=y0)throw Error('invalid opening ink geometry');
+ const pad=12,scale=Math.min((W-2*pad)/(x1-x0),(H-2*pad)/(y1-y0),2.0);
+ const view={scale,offsetX:(W-scale*(x1-x0))/2-scale*x0,offsetY:(H-scale*(y1-y0))/2-scale*y0};
+ if(boxes.some(b=>b.x0*scale+view.offsetX<pad-1||b.x1*scale+view.offsetX>W-pad+1||b.y0*scale+view.offsetY<pad-1||b.y1*scale+view.offsetY>H-pad+1))throw Error('opening ink would clip');
+ l.inkFit={bounds:[x0,y0,x1,y1],scale,boxes:boxes.length,allInside:true};return view;
+}
 function layout(l){
  const b=l.c.getBoundingClientRect(),W=Math.max(1,b.width),H=Math.max(1,b.height);
  l.dpr=Math.min(w.devicePixelRatio||1,2);l.c.width=Math.round(W*l.dpr);l.c.height=Math.round(H*l.dpr);
  l.L=l.page.layout({viewportW:W,viewportH:H,padTop:8,padBottom:8,padLeft:8,padRight:8,fillHeight:false,lineSpacing:1});
- l.view={scale:l.L.fitScale,offsetX:l.L.fitX,offsetY:l.L.fitY};l.zoom=1;
+ l.view=l.n<=2?openingView(l,W,H):{scale:l.L.fitScale,offsetX:l.L.fitX,offsetY:l.L.fitY};l.baseView={...l.view};l.zoom=1;
  // Prove uncoloured original and coloured layer use exactly the same word boxes.
  color(l,false);l.base={geometry:geometry(l),draw:Array.from(l.page.layoutDrawList()),colors:Array.from(l.page.colors())};
  color(l,colored);if(JSON.stringify(l.base.geometry.bounds)!==JSON.stringify(geometry(l).bounds))throw Error('colour changed word geometry');
@@ -106,7 +132,7 @@ function frameView(l,scale,fx,fy,dx=0,dy=0){
  l.view=engine.viewClamp(engine.viewPan(v,dx,dy),l.L.contentW,l.L.contentH,b.width,b.height);draw(l);
 }
 function zoomBy(l,f,x,y){
- const next=Math.max(1,Math.min(3,l.zoom*f));frameView(l,next/l.zoom,x,y);l.zoom=next;
+ const next=Math.max(1,Math.min(3,l.zoom*f));if(next===1){l.view={...l.baseView};l.zoom=1;draw(l);return}frameView(l,next/l.zoom,x,y);l.zoom=next;
 }
 function point(l,e){const b=l.c.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
 function select(l,x,y){
@@ -134,12 +160,12 @@ function bindGesture(l){
 function pair(n){return w.matchMedia('(orientation: landscape)').matches&&SAMPLE.includes(n+1)?[n,n+1]:[n]}
 async function show(n){
  if(!SAMPLE.includes(n))throw Error('sample page not bundled');
- const token=++generation,old=leaves;label.textContent='جارٍ تجهيز عينة الصفحة '+n;
+ const began=performance.now(),token=++generation,old=leaves;label.textContent='جارٍ تجهيز عينة الصفحة '+n;
  const made=[];try{await startEngine();for(const m of pair(n))made.push(await makeLeaf(m));
   if(token!==generation||!panel){made.forEach(x=>x.page.free());return false}
   stage.replaceChildren(...made.map(x=>x.wrap));leaves=made;current=n;stage.dataset.count=String(made.length);
   old.forEach(x=>x.page.free());made.forEach(layout);label.textContent=made.length===2?'الصفحتان '+n+'، '+(n+1):'الصفحة '+n;
-  meta.textContent='عينة محلية موثقة · دار المعرفة (الألوان الأصلية)';return true;
+  meta.textContent='عينة محلية موثقة · دار المعرفة (الألوان الأصلية)';perf.readyMs.push(round(performance.now()-began));if(perf.readyMs.length>20)perf.readyMs.shift();prewarm(n);return true;
  }catch(e){made.forEach(x=>{if(!leaves.includes(x))x.page.free()});lastError=String(e);label.textContent='تعذر عرض العينة الموثقة';meta.textContent='لم يُعرض بديل غير مطابق';return false}
 }
 function nativeTarget(){
@@ -169,12 +195,11 @@ function stopOwned(){if(ownedFollow){w.__BASAIR_P213_FOLLOW__?.stop('p468-close'
 function button(text,fn){const b=el('button','',text);b.type='button';b.onclick=fn;return b}
 function close(){
  ++generation;stopOwned();clearInterval(monitor);monitor=0;resize?.disconnect();resize=null;
- leaves.forEach(l=>l.page.free());leaves=[];panel?.remove();panel=null;
+ leaves.forEach(l=>l.page.free());leaves=[];pageBytes.clear();panel?.remove();panel=null;
  if(get()){get().inert=origInert;if(origAria===null)get().removeAttribute('aria-hidden');else get().setAttribute('aria-hidden',origAria)}
- if(oldBack&&w.bqNativeBack===backWrapper)w.bqNativeBack=oldBack;oldBack=null;
+ 
  if(engine){engine.free();engine=null;scheme=null;initJob=null}current=0;
 }
-function backWrapper(...args){if(panel){close();return true}return oldBack?.apply(this,args)}
 async function open(n=nativePage()){
  if(!w.__BASAIR_P468_LOCAL_QA__||!active())return false;
  if(panel)return show(SAMPLE.includes(n)?n:current);
@@ -186,7 +211,7 @@ async function open(n=nativePage()){
  bFollow=button('متابعة صامتة',startSilent);tools.append(button('السابق',()=>{const i=SAMPLE.indexOf(current);if(i>0){stopOwned();void show(SAMPLE[i-1])}}),button('التالي',()=>{const i=SAMPLE.indexOf(current);if(i<SAMPLE.length-1){stopOwned();void show(SAMPLE[i+1])}}),bColor,button('تكبير +',()=>leaves.forEach(l=>{const b=l.c.getBoundingClientRect();zoomBy(l,1.25,b.width/2,b.height/2)})),button('تصغير −',()=>leaves.forEach(l=>{const b=l.c.getBoundingClientRect();zoomBy(l,.8,b.width/2,b.height/2)})),bFollow,button('إيقاف',()=>{stopOwned();leaves.forEach(l=>applyTarget(l,null))}));
  const info=el('small','p468Attribution','عينة فنية فقط · صفحات 1، 2، 3، 262، 604 · Quran.ws / KFGQPC / DigitalKhatt · ألوان دار المعرفة');
  panel.append(head,stage,tools,meta,info);d.body.append(panel);
- get().inert=true;get().setAttribute('aria-hidden','true');oldBack=w.bqNativeBack;if(typeof oldBack==='function')w.bqNativeBack=backWrapper;
+ get().inert=true;get().setAttribute('aria-hidden','true');
  let orientation=w.matchMedia('(orientation: landscape)').matches;
  resize=new ResizeObserver(()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{if(!panel||!leaves.length)return;const next=w.matchMedia('(orientation: landscape)').matches;if(next!==orientation){orientation=next;void show(current)}else leaves.forEach(layout)})});resize.observe(stage);
  monitor=setInterval(()=>{if(!active()){close();return}void mirror()},160);
@@ -194,4 +219,4 @@ async function open(n=nativePage()){
 }
 function mount(){if(!w.__BASAIR_P468_LOCAL_QA__||!active()||d.getElementById('p468Entry'))return;const b=button('معاينة التجويد المتجهي (تجريبي)',()=>void open());b.id='p468Entry';get().append(b)}
 if(w.__BASAIR_P468_LOCAL_QA__){const observer=new MutationObserver(mount);observer.observe(d.body,{subtree:true,attributes:true,attributeFilter:['class']});mount()}
-w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),state:()=>({open:!!panel,current,colored,ownedFollow,lastError,leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:verifyToggle(l),view:l.view,highlightBoxes:l.page.highlightBoxesView().length,marks:markPixels(l)}))})});
+w.__BASAIR_P468_VIEW__=Object.freeze({open,close,show,projectFollow,select:(n,x,y)=>select(leaves.find(l=>l.n===n),x,y),state:()=>({open:!!panel,current,colored,ownedFollow,lastError,perf:{...perf,readyMs:[...perf.readyMs],cachedPages:[...pageBytes.keys()]},leaves:leaves.map(l=>({n:l.n,zoom:l.zoom,geometry:geometry(l),restored:verifyToggle(l),view:l.view,openingInkFit:l.inkFit||null,highlightBoxes:l.page.highlightBoxesView().length,marks:markPixels(l)}))})});
