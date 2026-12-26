@@ -37,9 +37,13 @@ function mount(){
   for(const [kind,id,title,glyph] of [['memorize','p461MemorizeMenu','الحفظ','book'],['tasmee','p461TasmeeMenu','التسميع','mic']]){const b=btn(id,'',()=>selectTab(kind),'p462Tab');b.setAttribute('role','tab');b.setAttribute('aria-controls','p462Panel');b.append(icon(glyph),node('span','','',title));tabs.append(b)}
   const panel=node('div','p462Panel','p462Panel');panel.setAttribute('role','tabpanel');
   const history=node('section','p460History','p460History p461History');const hh=node('div','','p461HistoryHead');hh.append(node('b','','','آخر جلسة'),btn('p460HistoryOpen','السجل',()=>open('history'),'p460Link p461HistoryLink'));history.append(hh,node('div','p460Recent','p460Recent'));
-  root.append(tabs,panel,history);body.prepend(root);hub.classList.add('p460HubReady','p461HubReady','p462HubReady');selectTab(selectedTab);
-  if(/Android/i.test(w.navigator?.userAgent||'')||w.BasairApp||w.BasairSpeech)hub.classList.add('p461Native');
+  root.append(tabs,panel,history);body.prepend(root);selectTab(selectedTab);
  }
+ // The locked show(id) resets view.className on every transition. Reassert readiness
+ // synchronously from the class observer, without rebuilding the already mounted root.
+ const classes=['p460HubReady','p461HubReady','p462HubReady'];
+ if(/Android/i.test(w.navigator?.userAgent||'')||w.BasairApp||w.BasairSpeech)classes.push('p461Native');
+ for(const cls of classes)if(!hub.classList.contains(cls))hub.classList.add(cls);
  const legacy=E('h120SmartCard');if(legacy){legacy.setAttribute('aria-hidden','true');E('h120Open')?.setAttribute('tabindex','-1')}refreshHistory();
 }
 function menuGroup(title,subtitle,rows){const g=node('section','','p461MenuGroup');g.append(node('h3','','',title),node('p','','p461MenuSub',subtitle));const list=node('div','','p461RouteGrid');list.append(...rows);g.append(list);return g}
