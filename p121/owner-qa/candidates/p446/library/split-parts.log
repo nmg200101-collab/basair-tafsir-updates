@@ -1,0 +1,15 @@
+PASS genuine signed catalog 2
+PASS missing rejected with no writes or shard fallback "Error: تعذر وصول الحزمة (404)"
+PASS corrupt rejected with no writes or shard fallback "Error: رفض بصمة جزء الحزمة"
+PASS badaggregate rejected with no writes or shard fallback "Error: رفض بصمة الحزمة المجمعة"
+PASS count13 rejected with no writes or shard fallback "Error: بيانات أجزاء الحزمة غير صالحة"
+PASS pathInjection rejected with no writes or shard fallback "Error: جزء حزمة غير صالح"
+PASS wrong rejected with no writes or shard fallback "Error: الحزمة لا تخص التفسير المحدد"
+PASS full500 rejected with no writes or shard fallback "Error: تعذر وصول الحزمة (500)"
+PASS pause aborts split transfer no false installation true
+PASS genuine Nasafi 3-part download and exact 114/6236 verified {"schema":"basair-reference-bundle-parts-v1","count":3,"size":2157980,"sha256":"404043e4a46a525a3bf1f970c812a7666a777868bbb4f2677e21d1d5c19eff6d","parts":[{"size":750000,"sha256":"0e45e2fb75ae2ca22847494f3424cc3f942101425e65f037b69d4bc0844c775e"},{"size":750000,"sha256":"5d7facf95f977e011d2d06bd1443f01bf7f6875adf15c5444d1377094e3e9cd4"},{"size":657980,"sha256":"288906259fc4acbbb9f8f091cbfe3b5901a67c03ed02c61a1cc3fd2b28f3bfa8"}]}
+PASS actual Qurtubi 7-part exact SHA recombination and all signed shards saved {"schema":"basair-reference-bundle-parts-v1","count":7,"size":13345494,"sha256":"f2771c637b04177847961902e2b502f792b88bbac341208a56f4381a2cadfcb6","parts":[{"size":2097152,"sha256":"e515a586748a6512d8bfbfe0c85f850bcfdc39bd6b24990a2bbddcc2dd261178"},{"size":2097152,"sha256":"6992eac6fd8c16350f2bd5c14b0282a50c4cefa625bbd51976f13c040942ee6c"},{"size":2097152,"sha256":"fba5c27479d575629bc2082f28b3633ab7ced8aa60ce32b8d7761f2019e06ae8"},{"size":2097152,"sha256":"d7af44c6b4865fa1cafa699c7cfd821ab07c7fe34a670d54e8719639cf56e918"},{"size":2097152,"sha256":"1f55c6e026a53bc60fd6031da11cdea90b3094a0610cc025d6040b9a81068643"},{"size":2097152,"sha256":"8a509b0a87d6b360e18ec97e5c7727954cfe8b93c2ff9daf570240741322c1c5"},{"size":762582,"sha256":"7bedd25b165f4ec584e5df9a148b0b6408dd0d861a74415a8123c8eb3383d4e3"}]}
+PASS existing whole portable path preferred true
+PASS full+metadata 404 only restores genuine shard fallback 114
+PASS exact persisted data after reload true
+PASS_MATRIX 14 JS_ERRORS []
