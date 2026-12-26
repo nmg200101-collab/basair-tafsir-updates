@@ -1,0 +1,29 @@
+PASS 1 304 exact asset SHA/length 144
+PASS 2 signed 304 verified V720 key
+PASS 3 305 exact asset SHA/length 146
+PASS 4 signed 305 verified V720 key
+PASS 5 factory300 genuine commit clean scenario
+PASS 6 signed 304 offered
+PASS 7 genuine signed 304 staged
+PASS 8 OTA304 actual activation
+PASS 9 signed 305 offered
+PASS 10 genuine signed 305 staged
+PASS 11 clean actual signed305 commits both intended versions
+PASS 12 new session script evaluated
+PASS 13 six exact new bytes from actual active stores
+PASS 14 actual Tilawa entry shows new selector
+PASS 15 clean305 survives cold reload
+PASS 16 zero page/module errors clean
+PASS 17 factory300 genuine commit interrupt scenario
+PASS 18 signed 304 offered
+PASS 19 genuine signed 304 staged
+PASS 20 OTA304 actual activation
+PASS 21 signed 305 offered
+PASS 22 genuine signed 305 staged
+BEFORE_INTERRUPT {"highest":305,"trial":{"status":"running","seq":305},"active":{"tilawa":413,"tafsir":63,"shared":1,"navigation":1},"previous":{"tilawa":412,"tafsir":62,"shared":1,"navigation":1}}
+PASS 23 REPRODUCED old modules + highest305 after interrupted boot
+PASS 24 same signed update falsely not offered despite both newer versions
+PASS 25 new sessions absent while UI says305
+ROLLBACK {"highest":305,"trial":null,"active":{"tilawa":412,"tafsir":62,"shared":1,"navigation":1},"previous":{}}
+PASS 26 zero page/module errors interrupt
+RESULT 26 PASS
