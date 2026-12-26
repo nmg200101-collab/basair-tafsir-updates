@@ -124,7 +124,7 @@
     ]
   },
   "layout_audit": {
-    "repair": "pre-mount while hidden, early scoped legacy paint gate; same-page selected tabs and no repeated root DOM creation; reassert readiness classes on each active transition because locked show(id) resets view.className",
+    "repair": "pre-mount while hidden, early scoped legacy paint gate; same-page selected tabs and no repeated root DOM creation; reassert readiness classes on each active transition because locked show(id) resets view.className; explicitly suppress H120 legacy card with higher specificity because V721 injects a late active-card display rule",
     "readingBack": "owner native Back then reopen Hifz only in launched theoretical sessions, normal overlay back remains owner controlled",
     "audio": "indicator follows actual HTMLMediaElement playing/pause/waiting/ended/error events scoped to listening; no recognition proof altered"
   }
