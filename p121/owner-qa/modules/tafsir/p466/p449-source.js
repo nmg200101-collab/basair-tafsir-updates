@@ -49,6 +49,12 @@ function stopSpeech(){try{w.__BASAIR_TAFSIR_NATIQ_P132__?.stop?.('source-change'
 function choose(type,from){
  ++sourceIntent;
  if(!Object.hasOwn(NAMES,type)||!selectable(type)){syncPickers();return unavailableToast(type)}
+ // A direct reader/resume can precede the local signed catalogue index. A
+ // legacy-named source may actually be a locally installed reference book:
+ // resolve metadata before committing its old network-only route.
+ if(reader()&&!refReady&&type!==B&&type!==X&&type!==Z&&F()?.sources){
+  const at=current();void openSource(at.s,at.a,type);return true;
+ }
  if(managed(type)){
   const at=current();if(reader())return openManaged(at.s,at.a,type,type===X&&managedType===X?position.section:'ayah');
   selected=type;save();syncPickers();if(type===X)prime(position.s,position.a);else void referenceAyah(type,position.s,position.a);return true;
@@ -75,6 +81,7 @@ function mountIndex(){
  const mirror=E('p436IndexTypeLabel'),shown=(selected===B||selected===X)?label(selected).replace('بصائر القرآن ','بصائر القرآن\n'):optionLabel(selected);options(x);if(mirror.textContent!==shown)mirror.textContent=shown;
 }
 function mountReader(){
+ void refreshRefs(); // local verified catalogue first, also for direct/resume entry
  const native=E('v194T2ReaderType');if(!native)return;labelNative(native);attr(native,'aria-hidden','true');if(native.tabIndex!==-1)native.tabIndex=-1;
  const host=native.closest('label')||native.parentElement;if(!host)return;attr(host,'data-p436-reader-source','1');
  let x=E('p436ReaderType');if(!x||x.parentElement!==host){x?.remove();x=selector('p436ReaderType','reader');host.append(x)}options(x);

@@ -832,8 +832,8 @@
         {
           "path": "modules/tafsir/p466/p449-source.js",
           "kind": "js",
-          "size": 53514,
-          "sha256": "38f863f50dbc1bc4553718ed4d32fb3dfc4f9db021e0fd9bfba5b4a13fb560c7"
+          "size": 53956,
+          "sha256": "9b01491406c5c64e9ba200cc013579b947b2b07b331e4814547597be36d57568"
         },
         {
           "path": "modules/tafsir/p466/p447-source-exact.js",
