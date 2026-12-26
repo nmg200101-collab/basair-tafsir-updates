@@ -202,7 +202,11 @@ function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMo
   const ownSheet=E('h120Sheet'),own=screen&&ownSheet?.classList.contains('p460Custom')&&ownSheet.classList.contains('show');
   // H120's original sheet is not in P79's known layer list. Consume our own
   // setup/quiz/history modal before the generic hub-to-Home fallback.
-  if(own&&(!scope?.startsWith('sheet:')||scope==='sheet:h120Sheet')){back();return false}
+  const otherSheet=scope?.startsWith('sheet:')&&!['sheet:h120Sheet','sheet:h100Setup','sheet:h100Summary'].includes(scope);
+  if(own&&!otherSheet){back();return false}
+  if(!screen&&ownSheet?.classList.contains('show')&&!otherSheet){S()?.close?.();return false}
+  const teacher=w.__BASAIR_HIFZ_STEP100__,teacherLayer=E('h100Setup')?.classList.contains('show')||E('h100Summary')?.classList.contains('show');
+  if(teacherLayer&&!otherSheet&&typeof teacher?.back==='function'){teacher.back();return false}
   if(!isReading||scope?.startsWith('sheet:')||readingBackPending)return ownerBack(this,args);
   readingBackPending=true;const res=ownerBack(this,args);let n=0;
   const check=()=>{const view=d.querySelector('.view.active')?.id;
