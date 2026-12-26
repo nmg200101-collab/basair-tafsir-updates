@@ -23,8 +23,23 @@ async function classify(f){
  }
  return 'legacy'; // P323's actual registered handlers decide, including unknown rejection.
 }
+function openTafsirLibrary(){
+ const api=w.__BASAIR_P437_PACKAGES__;
+ if(api?.open){V()?.close();if(typeof w.openTafsirIndex==='function')w.openTafsirIndex();if(!api.open()){V()?.open();note='تعذّر فتح مكتبة التفسير الآن.';update()}}
+}
 function update(){
  const card=E('p323OfflineImport'),q=Q()?.status?.(),l=L()?.status?.();if(!card)return;
+ const main=card.querySelector('.p323ImportMain');
+ if(E('p459SmartPick')){
+  set(main?.querySelector('b'),'استيراد ذكي للحزم');
+  set(main?.querySelector('small'),'يُعرف نوع الحزمة من محتواها ويُحفظ في القسم الصحيح. '+(nativeSingle?'اختر حزمة واحدة أو ملفًا مجمّعًا.':'يمكن اختيار ملف أو عدة ملفات.'));
+ }
+ const go=E('p456GeneralLibrary');if(go&&go.dataset.p459Routed!=='1'){go.dataset.p459Routed='1';go.onclick=openTafsirLibrary;go.addEventListener('click',e=>{e.stopImmediatePropagation();e.preventDefault();openTafsirLibrary()},{capture:true});go.onclick=null}
+ if(q?.phase==='complete'){
+   const count=new Intl.NumberFormat('ar-u-nu-arab').format(q.verifiedUnits||0);
+   set(E('p456GeneralState'),'اكتمل الاستيراد · '+count+' وحدة موثقة');
+   const progress=E('p456GeneralProgress');if(progress)progress.hidden=true;
+ }
  const smart=E('p459SmartPick');if(smart)smart.disabled=processing||!!l?.busy||l?.phase==='paused'||!!q?.busy||pending(q)&&q.phase!=='copying';
  set(E('p459SmartState'),note);if(E('p459LegacyPick'))E('p459LegacyPick').hidden=!legacyFallback;
  if(E('p459SmartState'))E('p459SmartState').hidden=!note;
@@ -71,7 +86,7 @@ function mount(){
   // Keep the stock controls parented by their original mounts: V211.sync and native status remain authoritative.
   const reading=group(root,'p459Reading','التلاوة والمصحف','صفحات المصحف والحزم الأصلية');
   const tafsir=group(root,'p459Tafsir','التفسير','بصائر القرآن والتفاسير الأخرى');
-  const tb=E('p459TafsirBody'),lib=el('button','p459TafsirLibrary','p459Link','فتح مكتبة التفسير والتنزيلات ‹');lib.type='button';lib.onclick=()=>{const api=w.__BASAIR_P437_PACKAGES__;if(api?.open){V()?.close();/* The legacy library is below the standalone home layer: enter its real reader scope first. */if(typeof w.openTafsirIndex==='function')w.openTafsirIndex();if(!api.open()){V()?.open();note='تعذّر فتح مكتبة التفسير الآن.';update()}}};tb.append(lib);
+  const tb=E('p459TafsirBody'),lib=el('button','p459TafsirLibrary','p459Link','فتح مكتبة التفسير والتنزيلات ‹');lib.type='button';lib.onclick=openTafsirLibrary;tb.append(lib);
   group(root,'p459Meanings','المعاني والإعراب','معاني الكلمات ومحتوى الإعراب');
   group(root,'p459Audio','التلاوات الصوتية','حزم أصوات القراء');
   const pb=E('p459ReadingBody'),native=E('nativeImportMushaf');if(native)native.title='الاستيراد الأصلي للمصحف في خلفية أندرويد';
