@@ -1,0 +1,194 @@
+BASE {
+  appVersion: 720,
+  sequence: 300,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 58, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS 1 signed OTA304 manifest accepted by V720
+PASS 2 genuine OTA304 committed through actual module loader
+PASS 3 candidate modules loaded ordered as actual OTA304 with Tilawa untouched [{"name":"modules/tafsir/p449/p449-tafsir-packages.js","sha256":"41fb7e3992c938aa7e61b68a5384c509bbaa90012730607ea0dce464812a7cd7"},{"name":"modules/tafsir/p449/p449-tafsir-packages.css","sha256":"b81daf2d5c327aacd764d8f626e166b01d4056554586ec334e8745d8700d0a3f"},{"name":"modules/tafsir/p449/p449-source.js","sha256":"75a210c232fcce9fbb500480ed43a3f2579febe694a070357955f646dc460444"}]
+PASS 4 actual signed reference catalog 7 approved books
+PASS 5 actual picker DOM matches V720 native mode/accept guard {"multiple":false,"accept":"application/vnd.basair.offline-package,.basair","hidden":false,"width":186.171875,"height":37,"mode":"android-single"}
+PASS 6 direct trusted browser filechooser single; WebView-mode simulation only
+PASS 7 cancel acknowledged; picker can reopen
+IMPORT { message: 'جارٍ التحقق…', phase: '', busy: true }
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٥٠٫٤٩٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٨٨٫٧٤٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٩٨٫٩٥٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٣٥٫٦٦٪ · ١٠ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٦٦٫١١٪ · ٢٩ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٨٤٫١٪ · ٤٨ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩١٫٧١٪ · ٦٦ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٧٫٠٣٪ · ٨٥ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٩٫١٩٪ · ١٠١ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٩٫٩٣٪ · ١١٣ من ١١٤ سورة',
+  busy: true
+}
+PASS 8 native single proprietary filename recognized and exact Nasafi installed {"shawkani":0,"baghawi":0,"nasafi":114,"ibn_atiyya":0,"tabari":0,"muyassar":0} ملفات حُفظت: ١ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ١١٤، موجودة ٠ · يمكنك اختيار حزمة أخرى.
+IMPORT { message: 'جارٍ التحقق…', phase: '', busy: true }
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٤٠٫٢٥٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٧٨٫٢٩٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٩٤٫٢٩٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٠٫٩٩٪ · ١ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٤٥٫٠٥٪ · ١٧ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٦٧٫٠٣٪ · ٣٥ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٨٠٫٩٪ · ٥٢ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٨٩٫٠٢٪ · ٦٨ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩١٫٦١٪ · ٧٤ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٣٫٤١٪ · ٧٨ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٧٫٢٪ · ٩٠ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٨٫٨١٪ · ١٠١ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ١٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ١٩ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٢٨ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٣٦ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٤٣ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٥٢ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٦٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٦٩ / ١١٤ سورة',
+  busy: true
+}
+Error: import timeout
+    at waitImport (/workspace/scratch/86497fd55a7f/p449-import/qa/import-test.cjs:41:399)
+    at async /workspace/scratch/86497fd55a7f/p449-import/qa/import-test.cjs:50:14
