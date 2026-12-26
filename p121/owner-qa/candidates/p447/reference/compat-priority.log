@@ -1,0 +1,10 @@
+PASS official signed live catalog and all 7 verified indexes {"revision":2,"nativeDS":false}
+EXPECTED wrongraw Error: page.evaluate: Error: رفض بصمة الملف
+    at fail (http://127.0.0.1:36729/engine.js:14:380)
+    at validatePack (http://127.0.0.1:3672
+PASS wrongraw rejected no writes or alternate shard true
+PASS different source priority safely pauses earlier job and reports paused 1
+PASS legacy missing index uses original portable transport and commits only requested verified surah true
+PASS manual strict BQREF002 import with DS disabled, actual 114/6236 {"imported":114,"duplicate":0,"books":1,"bytes":6558167}
+PASS offline exact priority, old index route and local import retained true
+PASS_MATRIX 6 JS_ERRORS []

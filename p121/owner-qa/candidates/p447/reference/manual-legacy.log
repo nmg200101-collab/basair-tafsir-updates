@@ -1,0 +1,8 @@
+PASS official signed live catalog and all 7 verified indexes {"revision":2,"nativeDS":false}
+EXPECTED late malformed manual Error: page.evaluate: Error: حزمة gzip غير صالحة
+    at fail (http://127.0.0.1:39539/engine.js:14:380)
+    at inflateLegacy (http://127.0.0.1:39539/en
+PASS strict manual all-before-write: bad LAST shard no earlier writes with DS disabled true
+PASS valid genuine full manual Nasafi BQREF002 with DS disabled {"imported":114,"duplicate":0,"books":1,"bytes":6558167}
+PASS manual exact persisted offline true
+PASS_MATRIX 4 JS_ERRORS []

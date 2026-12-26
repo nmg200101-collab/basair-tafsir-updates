@@ -1,0 +1,39 @@
+PASS official signed live catalog and all 7 verified indexes {"revision":2,"nativeDS":false}
+PASS direct Shawkani late surah exact before whole package {"ms":416,"parts":["bundles/shawkani-quranpedia-2026-12-25.bqref002.part7"],"transferBytes":33957,"verified":1,"wholeBytes":9471141}
+PASS live full job current-surah priority and safe pause {"ms":470,"saved":2,"scope":"book"}
+PASS truthful live progress counters and source identity 9
+PASS Shawkani full resume after offline restart {"verified":114,"rawBytes":64043052,"partRequests":7}
+EXPECTED badindex Error: page.evaluate: Error: موضع سورة غير مطابق
+    at fail (http://127.0.0.1:33205/engine.js:14:380)
+    at fetchIndex (http://127.0.0.1:3
+PASS badindex rejected no writes or alternate shard true
+EXPECTED badmeta Error: page.evaluate: Error: أجزاء الحزمة غير مطابقة للفهرس
+    at fail (http://127.0.0.1:33205/engine.js:14:380)
+    at verifyPartsMeta (ht
+PASS badmeta rejected no writes or alternate shard true
+EXPECTED missing Error: page.evaluate: Error: تعذر وصول الحزمة (404)
+    at fetchPortable (http://127.0.0.1:33205/engine.js:136:128)
+    at async ensurePart 
+PASS missing rejected no writes or alternate shard true
+EXPECTED corrupt Error: page.evaluate: Error: رفض بصمة جزء الحزمة
+    at fail (http://127.0.0.1:33205/engine.js:14:380)
+    at ensurePart (http://127.0.0.1:3
+PASS corrupt rejected no writes or alternate shard true
+EXPECTED bomb Error: page.evaluate: Error: رفض تضخم الحزمة المضغوطة
+    at fail (http://127.0.0.1:33205/engine.js:14:380)
+    at infl.onData (http://127.0
+PASS bomb rejected no writes or alternate shard true
+EXPECTED invalidgzip Error: page.evaluate: Error: حزمة gzip غير صالحة
+    at fail (http://127.0.0.1:33205/engine.js:14:380)
+    at inflateLegacy (http://127.0.0.
+PASS invalidgzip rejected no writes or alternate shard true
+PASS corrupt later part rejects, earlier signed checkpoints retained 1
+PASS actual indexed full source tabari {"ms":6443,"firstParts":2,"verifiedAyahs":6236,"rawBytes":59462583}
+PASS actual indexed full source ibn_atiyya {"ms":4354,"firstParts":1,"verifiedAyahs":6236,"rawBytes":47243261}
+PASS actual indexed full source nasafi {"ms":1741,"firstParts":0,"verifiedAyahs":6236,"rawBytes":6558167}
+PASS actual indexed full source baghawi {"ms":4085,"firstParts":1,"verifiedAyahs":6236,"rawBytes":39089706}
+PASS actual indexed full source qurtubi {"ms":8321,"firstParts":1,"verifiedAyahs":6236,"rawBytes":86137983}
+PASS actual indexed full source ibn_kathir {"ms":8591,"firstParts":1,"verifiedAyahs":6236,"rawBytes":93340601}
+PASS all seven real live books 798/43652 395875353
+PASS cold offline exact source across all seven, zero pageerrors true
+PASS_MATRIX 20 JS_ERRORS []
