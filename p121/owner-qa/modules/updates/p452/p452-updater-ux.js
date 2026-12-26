@@ -157,7 +157,7 @@ function mountNotices(){
  for(const bell of d.querySelectorAll(BELL)){let s=bell.querySelector('.p452BellDot');if(!s){s=el('span',null,'p452BellDot','!');s.hidden=true;s.setAttribute('aria-hidden','true');bell.append(s);bell.classList.add('p452Bell')}}
  for(const [sheet,sel] of [['v110NoticeSheet','.v110SheetPanel'],['bqNoticesSheet','.bq-dialog-body']]){
   const panel=E(sheet)?.querySelector(sel);if(!panel)continue;
-  if(!panel.querySelector('.p452NoticeItem')){const wrap=el('article',null,'p452NoticeItem');wrap.hidden=true;wrap.append(el('b',null,'p452NoticeTitle'),el('small',null,'p452NoticeDetail'),button('', 'فتح التحديثات الشاملة',openCenter));const list=panel.querySelector('#v110NoticeList,.bq-live-notices');if(list?.parentElement===panel)panel.insertBefore(wrap,list);else panel.append(wrap)}
+  if(!panel.querySelector('.p452NoticeItem')){const wrap=el('article',null,'p452NoticeItem');wrap.hidden=true;const action=sheet==='bqNoticesSheet'&&w.__BASAIR_HOME_CLEAN_V1__?el('button',null,'p452Button','فتح التحديثات الشاملة'):button('', 'فتح التحديثات الشاملة',openCenter);if(sheet==='bqNoticesSheet'&&w.__BASAIR_HOME_CLEAN_V1__){action.type='button';action.dataset.bq='updates-open'}wrap.append(el('b',null,'p452NoticeTitle'),el('small',null,'p452NoticeDetail'),action);const list=panel.querySelector('#v110NoticeList,.bq-live-notices');if(list?.parentElement===panel)panel.insertBefore(wrap,list);else panel.append(wrap)}
  }
 }
 function mountBanner(){
