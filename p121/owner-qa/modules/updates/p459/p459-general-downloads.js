@@ -71,7 +71,7 @@ function mount(){
   // Keep the stock controls parented by their original mounts: V211.sync and native status remain authoritative.
   const reading=group(root,'p459Reading','التلاوة والمصحف','صفحات المصحف والحزم الأصلية');
   const tafsir=group(root,'p459Tafsir','التفسير','بصائر القرآن والتفاسير الأخرى');
-  const tb=E('p459TafsirBody'),lib=el('button','p459TafsirLibrary','p459Link','فتح مكتبة التفسير والتنزيلات ‹');lib.type='button';lib.onclick=()=>{const api=w.__BASAIR_P437_PACKAGES__;if(api?.open){V()?.close();if(!api.open()){V()?.open();note='تعذّر فتح مكتبة التفسير الآن.';update()}}};tb.append(lib);
+  const tb=E('p459TafsirBody'),lib=el('button','p459TafsirLibrary','p459Link','فتح مكتبة التفسير والتنزيلات ‹');lib.type='button';lib.onclick=()=>{const api=w.__BASAIR_P437_PACKAGES__;if(api?.open){V()?.close();/* The legacy library is below the standalone home layer: enter its real reader scope first. */if(typeof w.openTafsirIndex==='function')w.openTafsirIndex();if(!api.open()){V()?.open();note='تعذّر فتح مكتبة التفسير الآن.';update()}}};tb.append(lib);
   group(root,'p459Meanings','المعاني والإعراب','معاني الكلمات ومحتوى الإعراب');
   group(root,'p459Audio','التلاوات الصوتية','حزم أصوات القراء');
   const pb=E('p459ReadingBody'),native=E('nativeImportMushaf');if(native)native.title='الاستيراد الأصلي للمصحف في خلفية أندرويد';
