@@ -27,3 +27,8 @@ Actual browser multiple selection fresh BQREF001 Nasafi + BQREF002 Ibn Atiyya, 2
 - freshness-ui.log SHA256 e1c2293408538c15bd24ff2403d26361dda987806ce8e2ec061d53bfdbdd221a
 - import-test-r5.log (actual single PASS, aggregate partial bound) SHA256 d75aeb90ef355dfcd388198f1c434181279e66174561988c170dcd2f722737e3
 - V720-native-picker-bytecode.log SHA256 8443d3255d53d9eaab188cb38bc212bf9b3c58860b885c759330d62bc49e46ba
+
+## Subsequent R7 actual final aggregate: 7/7 PASS, ERRORS []
+At the parent's request the one remaining actual full-shell aggregate test was repeated only once with 600s bound and the exact final three source hashes listed above. Signed V720 factory300→OTA304 accepted and activated through real loader, then actual single chooser in simulated Android WebView UA selected one BQTALL01 real aggregate. Fully verified and stored Baghawi BQREF002 114/114 plus full pinned Muyassar BQMUY001 114/114, exactly 228 new units, UI 2 files saved / 0 duplicate / 0 failed, all unrelated source counts 0. Actual local duration including final refresh 311671ms; not a phone speed guarantee. Cold app reload with all remote requests aborted preserved both full books; verified Baghawi Quranpedia tafsir-book-2 verse 1:1 exact identity/text and Muyassar pinned verse text. This closes the earlier R5 aggregate test-bound limitation; physical Android and native multi-select remain untested/unsupported as documented. No additional regression tests performed or publication.
+- actual-aggregate-r7.log SHA256 124268deafaf1a6f053ae67045ecaa49c8b608f066e602b937ad72c803c05482
+- Actual visual success SHA256 64e7080cb9bdbeb34051b3ef68364289c53c9957d3114872f965511b5f91b2c2
