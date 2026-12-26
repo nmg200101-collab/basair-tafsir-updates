@@ -1,0 +1,47 @@
+[
+  {
+    "id": "basair-expanded-s037-ayah-r16",
+    "version": "expanded-saffat-v1",
+    "revision": 16,
+    "section": "ayah",
+    "surah": 37,
+    "from": 1,
+    "to": 182,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "مقابلة الآيات والشواهد مع نص حفص، والتحقق الانتقائي من أقوال المفسرين والأحاديث؛ لم تخضع لتدقيق شرعي بشري شامل.",
+    "date": "2026-12-27",
+    "size": 805644,
+    "sha256": "7f2a24edc935cd4ec0b4e75418cf6a2c7b49b93590d42c147ea0aac1136f8476",
+    "assetPath": "modules/tafsir/expanded/expanded-saffat-v1/basair-expanded-s037-ayah-r16.json"
+  },
+  {
+    "id": "basair-expanded-s037-surah_intro-r16",
+    "version": "expanded-saffat-v1",
+    "revision": 16,
+    "section": "surah_intro",
+    "surah": 37,
+    "from": 1,
+    "to": 182,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "مقابلة الآيات والشواهد مع نص حفص، والتحقق الانتقائي من أقوال المفسرين والأحاديث؛ لم تخضع لتدقيق شرعي بشري شامل.",
+    "date": "2026-12-27",
+    "size": 4344,
+    "sha256": "4dd98d5a89dd23cc4ec747d11b7b1207a83d7217fb2b0f812cf27e47813fb888",
+    "assetPath": "modules/tafsir/expanded/expanded-saffat-v1/basair-expanded-s037-surah_intro-r16.json"
+  },
+  {
+    "id": "basair-expanded-s037-surah_thread-r16",
+    "version": "expanded-saffat-v1",
+    "revision": 16,
+    "section": "surah_thread",
+    "surah": 37,
+    "from": 1,
+    "to": 182,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "مقابلة الآيات والشواهد مع نص حفص، والتحقق الانتقائي من أقوال المفسرين والأحاديث؛ لم تخضع لتدقيق شرعي بشري شامل.",
+    "date": "2026-12-27",
+    "size": 4475,
+    "sha256": "90173f6b667fdac5280478c3ceb7981c3be1978e084e36ef022b4a707a8b1505",
+    "assetPath": "modules/tafsir/expanded/expanded-saffat-v1/basair-expanded-s037-surah_thread-r16.json"
+  }
+]
