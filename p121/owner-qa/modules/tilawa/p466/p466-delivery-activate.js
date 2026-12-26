@@ -101,10 +101,14 @@
  function reflect(){
   const r=E('mushafReader'),on=state.phase==='active'&&selected&&active()&&nativeOriginal();
   const localFallback=w.navigator.onLine===false&&['network-error','native-fallback'].includes(state.phase);
+  // The committed choice outlives native reader/page replacement. Do not
+  // use the transient data-p233-edition/active class as an anti-flash guard.
+  if(r){if(selected&&!localFallback&&nativeOriginal())setAttr(r,'data-p466-selected','1');else r.removeAttribute('data-p466-selected')}
+
   if(r){if(on)setAttr(r,'data-p228-skin',palette);else if(r.hasAttribute('data-p228-skin'))r.removeAttribute('data-p228-skin');
    if(!localFallback&&inReader()&&selected&&active()&&nativeOriginal())setAttr(r,'data-p233-edition','1');else if(r.hasAttribute('data-p233-edition'))r.removeAttribute('data-p233-edition');
   }
-  priorDuringPreparation(r,readerImage(),!!r?.hasAttribute('data-p233-edition'));
+  priorDuringPreparation(r,readerImage(),!!r?.hasAttribute('data-p466-selected'));
   coverPrior(r,!!r?.hasAttribute('data-p233-edition'));
   if(r){
    const filter=palette==='blue'?'hue-rotate(55deg) saturate(.9)':palette==='brown'?'hue-rotate(-125deg) saturate(.78)':'none';

@@ -18,7 +18,7 @@
 }
 /* Original image continues decoding and measuring, but must never flash
    through as the new edition's artwork. Hit layers stay owned by P427. */
-html body.reader-active #mushafReader[data-p233-edition] :is(img[data-mushaf-page],.r33PrintShell[data-print-edition="original"] img.r33PrintImage){
+html body:not(.stableDigital,.h25-hifz,.h90-review,.h100-teacher) #mushafReader:is([data-p233-edition],[data-p466-selected]) :is(img[data-mushaf-page],.r33PrintShell[data-print-edition="original"] img.r33PrintImage){
  visibility:hidden!important;opacity:0!important;
 }
 #mushafReader[data-p233-edition] .p466PendingPage{
