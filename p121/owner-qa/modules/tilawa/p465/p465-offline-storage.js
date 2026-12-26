@@ -672,9 +672,10 @@ function render(){
  // Do not replace an active button under a finger; status updates in-place.
  if(!pane.firstChild){
   const title=el('h3','تهيئة التطبيق');const progress=el('p');progress.id='p433PrepOverallDetail';const body=el('div');body.id='p429PrepareRows';
-  pane.append(title,progress,body,action('استئناف / إعادة المحاولة',()=>{enabled=true;localStorage.setItem(LS,'on');retryAll();render()}),action('إيقاف / تشغيل التهيئة',toggle),action('العودة',closePanel));
+  const fonts=el('small');fonts.id='p465PrepFonts';pane.append(title,progress,fonts,body,action('استئناف / إعادة المحاولة',()=>{enabled=true;localStorage.setItem(LS,'on');retryAll();render()}),action('إيقاف / تشغيل التهيئة',toggle),action('العودة',closePanel));
  }
- const container=E('p429PrepareRows');if(!container)return;const detail=E('p433PrepOverallDetail');if(detail)detail.textContent='المحتوى المثبت: '+overall.prepared+'/'+overall.total+' ('+overall.percent+'%)';
+ const container=E('p429PrepareRows');if(!container)return;
+  const fontLine=E('p465PrepFonts'),fontStatus=w.__BASAIR_P465_FONTS__?.status?.();if(fontLine&&fontStatus){fontLine.textContent='الخطوط المحلية: '+fontStatus.ready+'/'+fontStatus.total+' · العثماني المتصل ليس مضمّنًا؛ النسخ بديل محلي عند عدم توفره.';}const detail=E('p433PrepOverallDetail');if(detail)detail.textContent='المحتوى المثبت: '+overall.prepared+'/'+overall.total+' ('+overall.percent+'%)';
  if(!container.firstChild){for(const m of modes){const row=el('p'),t=el('span');t.dataset.mode=m;row.append(t,action('تهيئة',()=>{selected=m;localStorage.setItem('basair:p454:prep-priority',m);mode=m;enabled=true;localStorage.setItem(LS,'on');resetPass(key(m));render()}));container.append(row)}container.append(el('small'))}
  for(const m of modes){const q=editionStatus(m),word=q.state==='complete'?'تم التهيئة':q.state==='paused'?'متوقفة':q.state==='missing'?'غير مكتملة':q.state==='storage'?'التخزين منخفض':q.state==='retry'?'تعذر الوصول مؤقتًا':q.state==='preparing'?'جاري التهيئة':'بانتظار التهيئة';const node=container.querySelector('[data-mode="'+m+'"]'),txt=label[m]+' — '+word+' '+q.prepared+'/'+N+' ('+q.percent+'%) '+(m!=='digital'&&q.available!==null&&q.available<N?' · المتاح '+q.available+'/'+N:'')+(m==='new-original'?' · جاهزية المصدر والإطار، صور مجهزة '+q.warmed:'')+' ';if(node.textContent!==txt)node.textContent=txt}
  container.lastChild.textContent=sourceKnown&&!sourceNative&&!sourcePages.size?'الخطوط الآلية مدمجة؛ ثبّت حزمة المصحف لتهيئة الطبعتين الأصلية والجديدة. النسبة العامة للمحتوى المثبت فقط.':overall.state==='storage'?'مساحة التخزين منخفضة؛ استأنف بعد إخلاء مساحة.':s.editions.some(q=>q.state==='retry')?'تعذر الوصول لبعض الصفحات مؤقتًا. ستعاد المحاولة تلقائيًا.':overall.state==='missing'?'بعض الصفحات غير متوفرة؛ استورد حزمة المصحف ثم أعد المحاولة.':overall.state==='paused'?'التهيئة متوقفة مؤقتًا.':'تستمر التهيئة في الخلفية عند سماح أندرويد؛ وتستأنف تلقائيًا عند فتح التطبيق. لا تكرار للحزم.';
@@ -685,13 +686,14 @@ d.addEventListener('visibilitychange',()=>{if(d.hidden)flushCheckpoint();if(!d.h
 w.addEventListener('pageshow',()=>schedule(50));
 w.addEventListener('pagehide',()=>{flushCheckpoint();clearTimeout(timer)});
 w.addEventListener('basair-p429-evict',e=>{const q=preparedKeys.get(e.detail);if(q){preparedKeys.delete(e.detail);render()}});
-w.addEventListener('online',retryAll);
+w.addEventListener('online',retryAll);w.addEventListener('basair-p465-fonts',render);
 w.addEventListener('basair-package-import-committed',()=>{
  // Locate and verify new source bytes, not a stale prior import checkpoint.
  // The digital layout and user data remain untouched.
- for(const k of [...rows.keys()])if(k!=='digital'){rows.delete(k);delete hints[k];passed.delete(k);errors(k).clear()}
+ for(const k of new Set([...rows.keys(),...Object.keys(hints)]))if(k!=='digital'){rows.delete(k);delete hints[k];passed.delete(k);errors(k).clear()}
  preparedKeys.clear();warmAttempts.clear();sourceFingerprint='';hydratedPalette='';sourceKnown=false;sourceNative=false;sourcePages.clear();flushCheckpoint();retryAll()
  });
 function start(){ensureDigitalIdentity().then(()=>{hydrateDigital();render()});render();schedule(250);let poll=0,prior=active(),native=!!w.basairNativePackStatus?.().available;w.setInterval(()=>{if(d.hidden)return;mount();if(!enabled&&(!inventoryDone||hydratedPalette!==palette())&&!inflight&&!hydrating&&w.__BASAIR_P244_OFFLINE__&&w.__BASAIR_P230_RESOURCES__){ensureInventory()}const a=active(),n=!!w.basairNativePackStatus?.().available;if(a!==prior){prior=a;render();if(!inflight)schedule(30)}if(hydratedPalette&&hydratedPalette!==palette()&&!inflight&&!hydrating){inventoryDone=false;passed.delete(key('new-original'));render();schedule(30)}if(n!==native){retryAll()}native=n;if(++poll%3===0&&panelOpen)render();if(poll%15===0&&enabled&&sourceKnown&&!sourceNative&&sourcePages.size<N&&!inflight){w.__BASAIR_P244_OFFLINE__?.preparedInventory?.().then(q=>{if(q.native?.available||q.source.length!==sourcePages.size||q.source.some(n=>!sourcePages.has(n)))retryAll()}).catch(()=>{})}},800)}
 if(d.body)start();else d.addEventListener('DOMContentLoaded',start,{once:true});
 })(window,document);
+

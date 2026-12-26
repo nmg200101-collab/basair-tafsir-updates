@@ -1,0 +1,32 @@
+[
+  {
+    "key": "amiri",
+    "family": "Amiri Quran",
+    "source": "https://github.com/google/fonts/tree/main/ofl/amiriquran",
+    "ttfSha256": "e2a47644762d16bdfb6d33e0d8db8c6ff30beae84150ef5a705316bbd829455c",
+    "woff2Sha256": "9cc0358023b2f691a72c12b9cf54267cfcc2e239529a7cceb4a0904607752823",
+    "size": 62308,
+    "license": "OFL-1.1",
+    "coverageMarks": 24
+  },
+  {
+    "key": "ruqaa",
+    "family": "Aref Ruqaa",
+    "source": "https://github.com/google/fonts/tree/main/ofl/arefruqaa",
+    "ttfSha256": "ceb786d83ba92f35e96efcd8623c2858d288e0c543c8761ba35b1020989464f9",
+    "woff2Sha256": "40c7d814a40d20600efc6f5eb1c8bc37270c606752c17dde44a13ee33cbc1404",
+    "size": 53548,
+    "license": "OFL-1.1",
+    "coverageMarks": 1
+  },
+  {
+    "key": "kufi",
+    "family": "Noto Kufi Arabic",
+    "source": "https://github.com/google/fonts/tree/main/ofl/notokufiarabic",
+    "ttfSha256": "494f6b61469d7a02a2d63f0fc4930bb007388d8cfe551de5eb98354e100889f3",
+    "woff2Sha256": "ae6e01a2b7849051a3f4616b3039755c9a54b949480f3445c2edf7a9978d49fe",
+    "size": 168156,
+    "license": "OFL-1.1",
+    "coverageMarks": 24
+  }
+]
