@@ -1,0 +1,29 @@
+# P449 — Tafsir local document import / V720 native single chooser
+
+Source-only candidate. No release, signing, paid CI, physical Android assertion, or changes to Tilawa. Exact V720 signed APK SHA256 63d08e49e09b2a63e586a47c22882ae5cd3b7a02f3223e70641568b4b7099e60. Original factory OTA300 committed, genuine signed OTA304 committed through the actual app loader; 46/46 non-Tilawa asset bytes independently matched manifest. Test-only candidate substitution in local IndexedDB.
+
+## Definitive native root cause (actual V720 classes.dex)
+MainActivity$MicChromeClient.onShowFileChooser explicitly requires bundled reader URL/context, getMode()==0, no capture, and accept type .basair or application/vnd.basair.offline-package. Released P447 input had multiple=true and lacked both accepted tokens. Native then uses ACTION_OPEN_DOCUMENT, CATEGORY_OPENABLE, "*/*", read-grant flag and request 7302. MainActivity.onActivityResult rejects ClipData, stale document epoch, incorrect reader URL and nonapproved document URI; finishBasairDocument passes a singleton Uri array or null. allowedBasairDocument requires external content document URI and URI read grant. Therefore real Android multi-selection cannot be implemented by OTA alone; future signed native APK is required to explicitly permit multiple mode and validate each bounded URI, preserve epoch/read grant and cancellation, leaving separate Mushaf 7391 path untouched. Native source not found on known default/previous V720 branch paths; do not rebuild blindly.
+
+## Final replacements (immutable paths, same manifest ordering)
+- modules/tafsir/p447/p447-tafsir-packages.js -> modules/tafsir/p449/p449-tafsir-packages.js SHA256 5aae4cbe5fa95e9dda6f0f60e3aa361cb5f6fb23d4dae2e6327a3e540eae3d43
+- modules/tafsir/p447/p447-tafsir-packages.css -> modules/tafsir/p449/p449-tafsir-packages.css SHA256 b81daf2d5c327aacd764d8f626e166b01d4056554586ec334e8745d8700d0a3f
+- modules/tafsir/p447/p447-source.js -> modules/tafsir/p449/p449-source.js SHA256 75a210c232fcce9fbb500480ed43a3f2579febe694a070357955f646dc460444
+
+Native mode chooses one actual input (multiple false + proprietary accept marker), trusted synchronous showPicker when available with older direct default fallback. Ordinary browser retains actual multiple selections. Android user can reselect another file or choose a single BQTALL01 aggregate. Recognize magic/content rather than filenames; bounded sequential queue, reject nested aggregates and malformed, retain verified checkpoints, duplicate-aware summary and source-specific state. Do not auto-open chooser without user gesture. Small <=16MiB reference documents staged in one bounded memory read, larger remain sliced. No signed validation removed. Library/reader redundant status rescans are gated during import while cache invalidation remains. Visible progress paints coalesced to at most once per 1.2s (phase changes/final immediate). Expanded receipt freshnessConfirmed=false shows saved verified packages and requests recheck; not latest claim.
+
+## Final actual full app R6 profile: 8/8 PASS, ERRORS []
+V720 signed304 load and final three replacement hashes exact; verified seven-book catalog. Actual input in simulated Android Chrome WebView UA mode: multiple false, required accept tokens, actual direct trusted Chromium filechooser event (not physical Android). Cancel/reopen successful. Genuine selected Nasafi BQREF002 fully imported and stored 114/114, other source counts 0; actual summary one file saved, zero duplicate/failed, 114 new units. Instrumented elapsed 168559ms, previous uninstrumented same book approx 130s. Top observer callback measured 4899 calls / 814ms; other callbacks ~5–7k calls but much lower measured callback duration. This does NOT demonstrate a speed improvement or establish a sole CPU root cause; do not guarantee phone import speed. R5 full-shell aggregate attempt reached complete Baghawi first child and 69/114 pinned Muyassar second child before 240s local test bound, with no integrity rejection. It did NOT finish the full aggregate in that actual shell test.
+
+## Final focused exact engines + real P449 chooser (minimal UI shell): 5/5, ERRORS []
+Actual browser multiple selection fresh BQREF001 Nasafi + BQREF002 Ibn Atiyya, 228 verified new units. Actual aggregate BQTALL01 Baghawi BQREF002 + full Muyassar BQMUY001, both 114/114, 228 verified new units. Duplicate Nasafi retained 114 with no rewritten content; malformed + valid Tabari mixed file batch correctly isolates one failure and installs Tabari 114. Exact independent 4 source keys and ayah coordinates verified, no content substitution. Actual cryptographic engines and genuine signed reference/Muyassar bytes, no fake content. Minimal shell is not the full V720 Android app; browser multi route is not physical Android. Prior existing concise/expanded routes retained, additional native Android picker for all documents requires new signed APK and physical testing.
+
+## Expanded freshness focused UI: 5/5
+360/390 compact cards one active bar, collapsed detail. Simulated returned freshnessConfirmed=false correctly shows «اكتمل تنزيل الحزم المتحققة؛ أعد الفحص للتأكد من أحدث محتوى.» and إعادة الفحص without changing concise update route. Zero JS errors, simulated receipt test only, not a server freshness claim.
+
+## Proof
+- profile-paint.log (R6 actual final) SHA256 0328733422f37e8d8f043a1e41d33f704ba502e369a91feaca60e3a76743a30b
+- focused-paint.log SHA256 1295331a8ff22ca1d55ecf139b881b0ed685bbf894efa2f1eb3843c188e52965
+- freshness-ui.log SHA256 e1c2293408538c15bd24ff2403d26361dda987806ce8e2ec061d53bfdbdd221a
+- import-test-r5.log (actual single PASS, aggregate partial bound) SHA256 d75aeb90ef355dfcd388198f1c434181279e66174561988c170dcd2f722737e3
+- V720-native-picker-bytecode.log SHA256 8443d3255d53d9eaab188cb38bc212bf9b3c58860b885c759330d62bc49e46ba
