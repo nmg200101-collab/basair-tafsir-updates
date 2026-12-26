@@ -1,0 +1,24 @@
+BASE {
+  appVersion: 720,
+  sequence: 300,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 58, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS 1 signed OTA303 manifest accepted by V720
+PASS 2 genuine OTA303 committed through actual module loader
+PASS 3 candidate modules loaded ordered as actual OTA303 with Tilawa untouched [{"name":"modules/tafsir/p447/p447-source.js","sha256":"cbc4c031e149124b9562b590b27c9c72d3772f86ab43459a58bf9ba21a85025e"},{"name":"modules/tafsir/p447/p447-tafsir-packages.js","sha256":"df42ae8c36560a10b8c85daeb3ac103922716b660bbc743df4833d73a3dd0555"},{"name":"modules/tafsir/p447/p447-tafsir-packages.css","sha256":"dd10240724e42e8cebcd66ee8cd46d672213edb3bdcdb96f08230673ae925eb5"},{"name":"modules/tafsir/p447/p447-reference-content.js","sha256":"214a1b78f95a7b4bdb37b7ea553d1636097b2ebe59192653d64cb4b656190c2b"}]
+PASS 4 actual signed reference catalog 7 approved books
+PASS 5 actual 360px 1 {"width":360,"scroll":360,"libraryWidth":331,"libraryScroll":331,"rect":{"x":22,"r":353},"heights":[119,133],"bars":[1,1],"details":true}
+PASS 6 actual 360px 1.25 {"width":360,"scroll":360,"libraryWidth":331,"libraryScroll":331,"rect":{"x":22,"r":353},"heights":[133,150],"bars":[1,1],"details":true}
+PASS 7 actual 390px 1 {"width":390,"scroll":390,"libraryWidth":361,"libraryScroll":361,"rect":{"x":22,"r":383},"heights":[119,133],"bars":[1,1],"details":true}
+PASS 8 actual 390px 1.25 {"width":390,"scroll":390,"libraryWidth":361,"libraryScroll":361,"rect":{"x":22,"r":383},"heights":[133,150],"bars":[1,1],"details":true}
+PASS 9 library browse does not download reference bundles
+PASS 10 Zubda honest source-only reader
+PASS 11 actual requested distant surah exact and immediate verified read {"type":"shawkani","key":"tafsir-book-343","s":114,"ayah":1,"verified":1,"transport":["shawkani-quranpedia-2026-12-25.bqref002.index.json","shawkani-quranpedia-2026-12-25.bqref002.parts.json","shawkani-quranpedia-2026-12-25.bqref002.part7"]}
+PASS 12 real pinned Muyassar first surah download/pause and compact state
+RESULT 12 ERRORS []

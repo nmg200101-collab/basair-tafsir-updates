@@ -1,0 +1,19 @@
+BASE {
+  appVersion: 720,
+  sequence: 300,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 58, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS 1 signed OTA303 manifest accepted by V720
+PASS 2 genuine OTA303 committed through actual module loader
+PASS 3 candidate modules loaded ordered as actual OTA303 with Tilawa untouched [{"name":"modules/tafsir/p447/p447-source.js","sha256":"cbc4c031e149124b9562b590b27c9c72d3772f86ab43459a58bf9ba21a85025e"},{"name":"modules/tafsir/p447/p447-tafsir-packages.js","sha256":"df42ae8c36560a10b8c85daeb3ac103922716b660bbc743df4833d73a3dd0555"},{"name":"modules/tafsir/p447/p447-tafsir-packages.css","sha256":"dd10240724e42e8cebcd66ee8cd46d672213edb3bdcdb96f08230673ae925eb5"},{"name":"modules/tafsir/p447/p447-reference-content.js","sha256":"214a1b78f95a7b4bdb37b7ea553d1636097b2ebe59192653d64cb4b656190c2b"},{"name":"modules/tafsir/p447/p447-source-exact.js","sha256":"b4262bc8d8be176e54499953404b5b006daface74d88849eb8360d623d5f37d1"}]
+PASS 4 actual signed reference catalog 7 approved books
+PASS 5 official Saadi 1:1 rendered source-specific
+PASS 6 official Saadi next ayah distinct
+PASS 7 rapid source switch does not display stale Saadi
+RESULT 7 ERRORS []
