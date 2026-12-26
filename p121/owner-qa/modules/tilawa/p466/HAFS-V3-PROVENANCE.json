@@ -1,0 +1,10 @@
+{
+  "source": "https://qurancomplex.gov.sa/fonts/hafs",
+  "download": "https://qurancomplex.gov.sa/files/fonts/hafs-3.0.zip",
+  "officialZipSha256": "db6329e457b912e012160ec1eaa5cf15bd2116f47ea0f466a6c8951ea5f95c29",
+  "fontSha256": "c9dd7e71a454565b13d89e5e6f2663a918acb0a20a23eea31eccb32a3aeec47a",
+  "fontBytes": 301356,
+  "family": "KFGQPC Hafs V3",
+  "license": "Original embedded EULA permits free use/copy/distribution and prohibits sale/modification; exact binary included unchanged in data URI.",
+  "notQuranFoundationFont": true
+}
