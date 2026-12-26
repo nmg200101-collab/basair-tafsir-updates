@@ -323,3 +323,5 @@ body:is(.dark,.night,[data-theme="dark"]) #p437Packages #p439BasairGroup>.p437Pk
 #p437Packages .p442RefCopy>b[role=button]{cursor:pointer}
 #p437Packages .p442RefRow #p439MuyBadge{font-size:.65rem!important}
 #p437Packages .p457ListControls #p446BatchAvailability{white-space:normal}
+
+#p437Packages #p457AutoDownload{flex:0 0 auto;min-width:64px!important;min-height:31px!important;padding:4px 7px!important;border-radius:18px!important;font-size:.72rem!important}#p437Packages #p457AutoDownload[data-enabled=true]{background:var(--p437-pkg-green)!important;color:var(--p437-pkg-paper)!important}
