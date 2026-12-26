@@ -25,7 +25,7 @@ class Local(SimpleHTTPRequestHandler):
 srv=ThreadingHTTPServer(('127.0.0.1',8609),Local);threading.Thread(target=srv.serve_forever,daemon=True).start()
 errs=[];blocked=[];fetches=[];warnings=[]
 with sync_playwright() as pw:
- c=pw.chromium.launch_persistent_context(str(root/'qa-profile'),executable_path=str(root/'chromium-package/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'],viewport={'width':390,'height':760},device_scale_factor=1,timeout=30000)
+ c=pw.chromium.launch_persistent_context(str(root/'qa-profile-r3'),executable_path=str(root/'chromium143/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'],viewport={'width':390,'height':760},device_scale_factor=1,timeout=30000)
  p=c.pages[0] if c.pages else c.new_page();c.new_cdp_session(p).send('Network.setUserAgentOverride',{'userAgent':'Mozilla/5.0 (Linux; Android 14; SM-A536E; wv) AppleWebKit/537.36 Chrome/120.0.6099.43 Mobile Safari/537.36'})
  p.on('pageerror',lambda e:errs.append(str(e)))
  def route(r):
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
   if u.startswith(('https://','http://')) and not u.startswith('http://127.0.0.1:8609/'):blocked.append(u.split('?')[0]);r.abort()
   else:r.continue_()
  p.route('**/*',route)
- p.goto('http://127.0.0.1:8609/index.html',wait_until='domcontentloaded',timeout=90000);p.wait_for_function("window.BasairUniversalOTA?.ready",timeout=60000);p.evaluate('async()=>{await window.__BASAIR_FACTORY_START__}')
+ p.goto('http://127.0.0.1:8609/index.html',wait_until='domcontentloaded',timeout=90000);p.wait_for_function("window.BasairUniversalOTA?.ready && window.__BASAIR_FACTORY_START__",timeout=60000);p.evaluate('async()=>{await window.__BASAIR_FACTORY_START__}')
  def waitseq(n):
   end=time.monotonic()+180
   while time.monotonic()<end:
@@ -44,7 +44,9 @@ with sync_playwright() as pw:
    if i['activeSequence']==n and not i['pending']:return i
    p.wait_for_timeout(500)
   raise RuntimeError(i)
- info=p.evaluate('BasairUniversalOTA.info()');print('factory',info,flush=True)
+ info=p.evaluate('BasairUniversalOTA.info()');print('factory',info,'errors',errs,flush=True)
+ if info.get('pending') and info.get('trialSequence')==307:info=waitseq(307)
+ if not info.get('activeSequence'):raise RuntimeError(('factory unavailable',info,errs))
  if info['activeSequence']<315:
   q=p.evaluate('async()=>{const x=await BasairUniversalOTA.check();return {sequence:x.manifest.sequence,bytes:x.downloadBytes}}');print('verified local OTA offer',q,flush=True);assert q['sequence']==315
   assert p.evaluate('async()=>await BasairUniversalOTA.install(await BasairUniversalOTA.check(),"manual")');p.reload(wait_until='domcontentloaded',timeout=90000)
