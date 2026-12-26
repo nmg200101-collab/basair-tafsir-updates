@@ -476,7 +476,7 @@ function drawDurableImport(q=Q()?.status?.()){
  refreshControls()
 }
 Q().configure(durableImportOne,auditDurableItem);
-let inventoryRetryAt=0;function tickImport(){if(!openNow()){w.clearInterval(jobTicker);jobTicker=0;return}if(queuePending()||Q()?.status?.()?.phase==='complete')drawDurableImport();else drawLegacyImport();if(!queueActive()&&!refreshing&&(!latest||REF.some(([key])=>!refStates.has(key)))&&Date.now()-inventoryRetryAt>3000){inventoryRetryAt=Date.now();void refresh()}}
+let inventoryRetryAt=0;function tickImport(){if(!openNow()){w.clearInterval(jobTicker);jobTicker=0;return}if(queuePending()||Q()?.status?.()?.phase==='complete')drawDurableImport();else drawLegacyImport();if(!queueActive()&&!refreshing&&(!latest||REF.some(([key])=>E('p437PkgRef-'+key)?.textContent==='جارٍ التحقق…'))&&Date.now()-inventoryRetryAt>3000){inventoryRetryAt=Date.now();void refresh()}}
 function mount(){
  const sc=E('v194T107LibraryScroll');if(!sc||!openNow())return false;if(E('p437Packages'))return true;
  const lib=E('v194T107LibraryCenter');if(lib){lib.dataset.p439PackageOwner='1';const h=lib.querySelector('#v194T107LibraryHead>div');if(h&&!E('p439PkgHeaderSub'))h.append(field('small','p439PkgHeaderSub','','الحزم المثبتة تعمل دون اتصال'))}
