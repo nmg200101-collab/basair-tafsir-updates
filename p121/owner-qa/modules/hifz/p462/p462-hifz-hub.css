@@ -1,0 +1,156 @@
+/* New Hifz hub only; leave the direct legacy cards in the DOM for the locked
+ * owners and their event bindings. The legacy smart card is visually clipped
+ * (its owner repeatedly asserts inline display/visibility). */
+#h24Hub.p460HubReady .h24HubBody{max-width:680px;margin:0 auto;padding:10px 12px 84px!important;position:relative}
+#h24Hub.p460HubReady .h24HubBody>#h24EnterListen,#h24Hub.p460HubReady .h24HubBody>#h100Card,#h24Hub.p460HubReady .h24HubBody>.h24TasmeeCard:not(#h120SmartCard){display:none!important}
+#h24Hub.p460HubReady .h24HubBody>#h120SmartCard{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important;border:0!important}
+.p460Hub{display:grid;gap:10px;direction:rtl}
+.p460Card{padding:12px;border-radius:16px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dfdfd3);box-shadow:0 3px 12px #20432a0a}
+.p460Card h2{font-size:1rem;line-height:1.5;margin:0;color:var(--green,#2a6348)}
+.p460Sub,.p460Note{font-size:.75rem;line-height:1.65;color:var(--muted,#69776e);margin:4px 0 10px}
+.p460Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.p460Tile,.p460Btn,.p460Primary,.p460RecentRow,.p460Link{border:1px solid var(--line,#dae5de);background:var(--soft,#f0f7f1);color:var(--ink,#254b38);border-radius:10px;min-height:44px;padding:9px;text-align:center;font:inherit;font-size:.79rem;font-weight:800;cursor:pointer;line-height:1.4}
+.p460Tile{display:flex;flex-direction:column;align-items:start;text-align:right;min-height:68px;justify-content:center;padding:9px}
+.p460Tile small{display:block;line-height:1.4;font-size:.63rem;font-weight:500;color:var(--muted,#65756b);margin-top:3px}
+.p460Btn:disabled,.p460Primary:disabled{opacity:.48;cursor:default}
+.p460Primary{background:#28694b;color:#fff;border-color:#28694b;width:100%;font-weight:850}
+.p460Link{padding:6px;min-height:36px;white-space:nowrap;background:transparent}
+.p460History{margin-top:12px;padding-top:9px;border-top:1px solid var(--line,#dce4df);display:grid;gap:6px}
+.p460History>b{font-size:.79rem;color:var(--ink,#254b38)}
+.p460Recent{display:grid;gap:4px}
+.p460RecentRow{background:transparent;text-align:right;min-height:42px;padding:8px;font-size:.72rem}
+.p460Recent small{font-size:.68rem;color:var(--muted,#65756b)}
+#h120Sheet.p460Custom>.h120Box{display:none!important}
+#p460Sheet{display:none;max-height:94dvh;overflow:auto;width:min(620px,100%);border-radius:19px 19px 0 0;background:var(--paper,#fffdf8);color:var(--ink,#243e30);padding:12px;direction:rtl;box-sizing:border-box;gap:10px;overscroll-behavior:contain}
+#h120Sheet.p460Custom>#p460Sheet{display:grid}
+.p460Head{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.p460Head h2{font-size:1.02rem;line-height:1.4;margin:0}
+.p460Field{display:grid;gap:4px;font-size:.75rem;font-weight:800;min-width:0}
+.p460Field select{width:100%;max-width:100%;min-height:44px;border:1px solid var(--line,#dae5de);border-radius:9px;background:var(--paper,#fffdf8);color:var(--ink,#254b38);font:inherit;padding:7px}
+.p460Ayah{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:1.45rem;line-height:2;text-align:center;border:1px solid var(--line,#dce5df);border-radius:12px;padding:13px;margin:0;background:var(--soft,#f3f8f2);white-space:normal;overflow-wrap:anywhere}
+.p460Answer{border-color:#428363}
+.p460Grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p460Grades [aria-pressed=true]{color:#fff;background:#28694b;border-color:#28694b}
+#p460Progress{width:100%;accent-color:#28694b;height:8px}
+.p460Result{background:var(--soft,#f2f7f1);padding:14px;border-radius:12px;font-size:.9rem;font-weight:800;line-height:1.8}
+#p460Player,#p460VoiceTimer,#p460VoiceManual{display:none!important}
+body.p460VoiceSelf.h90-review #h90CorrectionBtn{display:none!important}
+body.p460VoiceSelf.h90-review #p460VoiceManual{display:flex!important;align-items:center;justify-content:center}
+body.p460VoiceSelf.h90-review #p460VoiceTimer{display:block!important;position:fixed;z-index:265;bottom:calc(62px + env(safe-area-inset-bottom));left:6px;right:6px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dce5df);border-radius:10px;padding:6px;text-align:center;font-size:.65rem;margin:0}
+body.p460VoiceSelf.h90-review.p460ManualPlayer #p460Player:not([hidden]){display:grid!important;position:fixed;z-index:265;bottom:calc(96px + env(safe-area-inset-bottom));left:6px;right:6px;padding:7px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dce5df);border-radius:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#p460Player audio,#p460Player p{grid-column:1/-1;width:100%;margin:0}
+#p460Player .p460Btn{font-size:.63rem;min-height:34px;padding:4px}
+body.p460VoiceSelf.h90-review #pageReading{height:calc(100dvh - 142px)!important;max-height:calc(100dvh - 142px)!important}
+body.p460VoiceSelf.h90-review.p460ManualPlayer #pageReading{height:calc(100dvh - 255px)!important;max-height:calc(100dvh - 255px)!important}
+body.dark #h24Hub.p460HubReady .p460Card,body.night #h24Hub.p460HubReady .p460Card,body.dark #p460Sheet,body.night #p460Sheet,body.dark #p460Player,body.night #p460Player,body.dark #p460VoiceTimer,body.night #p460VoiceTimer{background:#192a21;color:#f1f8f3;border-color:#3f5648}
+body.dark .p460Tile,body.night .p460Tile,body.dark .p460Btn,body.night .p460Btn,body.dark .p460Ayah,body.night .p460Ayah,body.dark .p460Field select,body.night .p460Field select{background:#243b2e;color:#f1f8f3;border-color:#486555}
+body.dark .p460Card h2,body.night .p460Card h2,body.dark .p460History>b,body.night .p460History>b,body.dark .p460Link,body.night .p460Link,body.dark .p460RecentRow,body.night .p460RecentRow{color:#e4f3e7}
+body.dark .p460Sub,body.night .p460Sub,body.dark .p460Note,body.night .p460Note,body.dark .p460Tile small,body.night .p460Tile small{color:#bcd2c2}
+@media(orientation:landscape){.p460Hub{grid-template-columns:repeat(2,minmax(0,1fr))}.p460Grades{grid-template-columns:repeat(3,minmax(0,1fr))}body.p460VoiceSelf.h90-review.p460ManualPlayer #p460Player:not([hidden]){max-width:350px;left:8px;right:auto;bottom:65px}body.p460VoiceSelf.h90-review.p460ManualPlayer #pageReading{height:calc(100dvh - 142px)!important;max-height:calc(100dvh - 142px)!important;margin-inline-end:350px!important}}
+
+/* A modal owns focus above passive P452 update banners, but below the real updater dialog. */
+#h120Sheet.p460Custom{z-index:2147483490!important}
+
+/* The manual player uses the existing H90 Back layer, with a transparent backdrop; the Quran page remains visible. */
+#h90Sheet.p460ManualLayer.show{display:block!important;background:transparent!important;pointer-events:none!important;z-index:2147483490!important}
+#h90Sheet.p460ManualLayer>.h90Box{display:none!important}
+#h90Sheet.p460ManualLayer>#p460Player{pointer-events:auto!important}
+
+/* P461 landing-only fix: the locked V14 stylesheet declares the parent
+ * 2-column grid with !important, including its narrow-width breakpoint.
+ * Our root is a single full-width component, not one grid item among cards. */
+#h24Hub.p460HubReady.p461HubReady .h24HubBody{
+ display:block!important;grid-template-columns:none!important;grid-auto-columns:auto!important;
+ max-width:620px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ margin:0 auto!important;padding:14px 13px 82px!important;position:relative;
+}
+#h24Hub.p461HubReady #p460Hub{
+ display:grid!important;grid-column:1/-1!important;grid-template-columns:minmax(0,1fr)!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;gap:12px;direction:rtl;
+}
+.p461Intro{font:600 .79rem/1.4 system-ui,'Noto Naskh Arabic',sans-serif;color:var(--muted,#6b786f);margin:3px 2px 0;text-align:right}
+.p461Entry,.p461Route{
+ width:100%;min-width:0;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;
+ align-items:center;gap:11px;direction:rtl;text-align:right;box-sizing:border-box;
+ font-family:inherit;border:1px solid var(--line,#d9d8cb);color:var(--ink,#173b2e);cursor:pointer;
+ background:var(--paper,#fffdf8);border-radius:16px;padding:12px;min-height:98px;
+ box-shadow:0 3px 12px #2449360c;touch-action:manipulation;
+}
+.p461EntryLearn{border-color:#d6e3d7;background:linear-gradient(135deg,var(--paper,#fffdf8) 20%,var(--soft,#edf5ee))}
+.p461EntryTest{border-color:#dfd9c9;background:linear-gradient(135deg,var(--paper,#fffdf8) 20%,var(--paper2,#f5f2e8))}
+.p461Badge{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#dfece3;color:#28694b;border:1px solid #c9ddcd;flex:none}
+.p461EntryTest .p461Badge{background:#eee5ca;color:#796023;border-color:#e3d6b2}
+.p461Icon{width:29px;height:29px;display:block;flex:none}
+.p461Arrow{width:20px;height:20px;color:var(--muted,#69776e);justify-self:end}
+.p461Copy{min-width:0;display:grid;gap:3px;align-content:center}
+.p461Copy strong{display:block;color:inherit;font-size:1.3rem;line-height:1.4;font-weight:850;overflow-wrap:normal;word-break:normal}
+.p461Copy small{font-size:.75rem;line-height:1.6;color:var(--muted,#65756b);font-weight:550;overflow-wrap:normal;word-break:normal}
+.p461Entry:focus-visible,.p461Route:focus-visible,.p461HistoryLink:focus-visible{outline:2px solid var(--green,#28694b);outline-offset:2px}
+.p461Entry:active,.p461Route:active{transform:translateY(1px)}
+.p461History{margin:0!important;padding:12px!important;border:1px solid var(--line,#dce4df);border-radius:12px;background:var(--paper,#fffdf8);gap:4px}
+.p461HistoryHead{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--ink,#254b38)}
+.p461HistoryHead>b{font-size:.77rem}
+.p461HistoryLink{border-color:transparent!important;min-height:34px!important;color:var(--green,#28694b);padding:5px 9px}
+.p461History .p460RecentRow{width:100%;font-size:.74rem;min-height:36px;border:0;background:var(--soft,#f3f6f2);text-align:right}
+.p461MenuSheet{gap:10px!important;padding:15px!important}
+.p461MenuSheet .p460Head{position:sticky;top:-15px;z-index:2;padding:4px 0 9px;background:var(--paper,#fffdf8);border-bottom:1px solid var(--line,#dce4df)}
+.p461MenuIntro{color:var(--muted,#69776e);font-size:.77rem;line-height:1.5;margin:0}
+.p461MenuGroup{border:1px solid var(--line,#dce4df);padding:10px;border-radius:13px;background:var(--paper,#fffdf8)}
+.p461MenuGroup h3{margin:0;color:var(--green,#28694b);font-size:.95rem;line-height:1.5}
+.p461MenuSub{font-size:.68rem;color:var(--muted,#69776e);margin:2px 0 8px;line-height:1.5}
+.p461RouteGrid{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+.p461Route{min-height:58px;padding:8px;gap:8px;grid-template-columns:39px minmax(0,1fr) 17px;border-radius:10px;background:var(--soft,#f1f6f1);box-shadow:none}
+.p461Route .p461Badge{width:39px;height:39px;border-radius:10px}
+.p461Route .p461Icon{width:23px;height:23px}
+.p461Route .p461Copy strong{font-size:.9rem;line-height:1.4}
+.p461Route .p461Copy small{font-size:.68rem;line-height:1.4}
+.p461Route .p461Arrow{width:17px;height:17px}
+.p461TasmeeRoutes .p461Route:nth-child(2n) .p461Badge{background:#eee5ca;color:#796023;border-color:#e3d6b2}
+body:is(.dark,.night,[data-theme=dark]) #h24Hub.p461HubReady .p461Entry,body:is(.dark,.night,[data-theme=dark]) #h24Hub.p461HubReady .p461History,body:is(.dark,.night,[data-theme=dark]) .p461MenuGroup,body:is(.dark,.night,[data-theme=dark]) .p461MenuSheet .p460Head{background:#192a21;color:#f1f8f3;border-color:#3f5648}
+body:is(.dark,.night,[data-theme=dark]) #h24Hub.p461HubReady .p461EntryLearn{background:linear-gradient(135deg,#192a21,#214235)}
+body:is(.dark,.night,[data-theme=dark]) #h24Hub.p461HubReady .p461EntryTest{background:linear-gradient(135deg,#1d2d25,#38362a)}
+body:is(.dark,.night,[data-theme=dark]) .p461Route{background:#243b2e;color:#f1f8f3;border-color:#486555}
+body:is(.dark,.night,[data-theme=dark]) .p461Badge{background:#2e5340;color:#d9f3e0;border-color:#486555}
+body:is(.dark,.night,[data-theme=dark]) .p461EntryTest .p461Badge,body:is(.dark,.night,[data-theme=dark]) .p461TasmeeRoutes .p461Route:nth-child(2n) .p461Badge{background:#52462f;color:#f2e1a9;border-color:#796b43}
+body:is(.dark,.night,[data-theme=dark]) .p461Intro,body:is(.dark,.night,[data-theme=dark]) .p461Copy small,body:is(.dark,.night,[data-theme=dark]) .p461MenuIntro,body:is(.dark,.night,[data-theme=dark]) .p461MenuSub{color:#bcd2c2}
+/* Scoped safe top reserve for Android WebView's Hifz landing header only.
+ * Some Android edge-to-edge status bars report a zero CSS safe inset. The
+ * fallback 18px keeps the text and logo beneath the observed clipped band. */
+body:has(> .app > main > #h24Hub.active.p461Native)>.app>#bqUnifiedSectionHeaderP26{
+ height:calc(54px + max(18px,env(safe-area-inset-top,0px)))!important;
+ min-height:calc(54px + max(18px,env(safe-area-inset-top,0px)))!important;
+ padding-block-start:calc(5px + max(18px,env(safe-area-inset-top,0px)))!important;
+ padding-block-end:5px!important
+}
+@media(min-width:540px) and (orientation:landscape){
+ #h24Hub.p461HubReady #p460Hub{max-width:620px!important}
+ .p461RouteGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:350px){.p461Entry{grid-template-columns:47px minmax(0,1fr) 17px;gap:8px;padding:10px}.p461Badge{width:47px;height:47px}.p461Copy strong{font-size:1.14rem}.p461Copy small{font-size:.7rem}}
+
+/* P462: gates legacy paint before the first frame; hidden routes remain callable. */
+#h24Hub .h24HubBody>:not(#p460Hub){display:none!important}
+#h24Hub:not(.p462HubReady) .h24HubBody{visibility:hidden!important}
+#h24Hub.p462HubReady .h24HubBody{visibility:visible!important;display:block!important;padding-top:9px!important}
+#h24Hub.p462HubReady #p460Hub{gap:9px!important;padding:0!important;max-width:620px!important}
+.p462Tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:4px;background:var(--paper2,#edf3ee);border:1px solid var(--line,#dbe6de);border-radius:15px}
+.p462Tab{min-height:45px;border:1px solid transparent;border-radius:11px;color:var(--muted,#53635a);background:transparent;display:flex;align-items:center;justify-content:center;gap:7px;font-size:.92rem;font-weight:800}
+.p462Tab .p461Icon{width:23px;height:23px}
+.p462Tab.p462Selected{color:#fff;background:#23674f;border-color:#23674f}
+.p462Panel{display:grid;gap:9px;min-width:0}
+.p462Panel .p461MenuGroup{padding:8px!important;margin:0!important}
+.p462Panel .p461MenuGroup h3{font-size:.85rem;margin:0 0 6px}
+.p462Panel .p461MenuSub:empty{display:none}
+.p462Panel .p461RouteGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.p462Panel .p461Route{min-height:77px!important;padding:8px!important;display:flex!important;align-items:center;gap:6px;text-align:right}
+.p462Panel .p461Route .p461Badge{width:31px;height:31px;flex:0 0 31px}
+.p462Panel .p461Route strong{font-size:.78rem;line-height:1.45}
+.p462Panel .p461Route small{font-size:.64rem;line-height:1.42}
+.p462Panel .p461Route .p461Arrow{display:none}
+.p462Panel .p461TasmeeRoutes{gap:8px}
+#h24Hub.p462HubReady .p461History{margin:0!important;padding:7px 9px!important}
+body:is(.dark,.night,[data-theme=dark]) .p462Tab.p462Selected{background:#397e64;border-color:#75c1a8;color:#fff}
+@media(max-width:340px){.p462Panel .p461Route{min-height:90px!important;flex-direction:column;align-items:flex-start}.p462Panel .p461Route small{font-size:.67rem}}
+body.h25-hifz #mushafReader .p462AudioAyah{background-color:#78ba8d44!important;border-radius:3px!important}
+body.h25-hifz #h25Head .p462NowPlaying{font-size:.62rem;line-height:1.3;color:var(--green,#23674f);text-align:center;grid-column:1/-1;white-space:nowrap}
+#p462NowPlaying[hidden]{display:none!important}
