@@ -1,0 +1,18 @@
+PASS 1 144 actual OTA304 asset hashes/lengths match
+PASS 2 OTA304 original RSA signature validated against V720 key
+PASS 3 actual V720 factory300 boot committed
+PASS 4 signed OTA304 accepted by actual update loader
+PASS 5 genuine OTA304 active
+PASS 6 legacy checkpoint migrated only into normal Tilawa
+PASS 7 compact side-by-side existing recording card + three session choices: {"sameRow":true,"children":2,"clip":false,"widths":[192.015625,166.96875],"options":["","tilawa","review","memorize"]}
+PASS 8 existing selected-recordings open and native Back preserved
+PASS 9 normal legacy exact ayah resume without playing
+PASS 10 review begins independently; normal progress unchanged
+PASS 11 three independent checkpoints through actual reader index/back routes
+PASS 12 review and new memorization are still ordinary Tilawa; isolated Hifz sentinel unchanged
+FAIL page.waitForSelector: Timeout 20000ms exceeded.
+Call log:
+[2m  - waiting for locator('#home.active') to be visible[22m
+[2m    41 × locator resolved to hidden <section id="home" class="view active">…</section>[22m
+
+    at /workspace/scratch/86497fd55a7f/p450-session/qa/qa-test.cjs:65:79
