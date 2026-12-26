@@ -189,7 +189,7 @@ async function expandedUpdateAction(){
  expandedUpdateState('جارٍ تنزيل حزم التفسير والتحقق منها…','جارٍ التحديث',true);
  batchProgress('p442ExpandedBatch',0,offered.downloadBytes,0,offered.surahs);
  const r=await X().installContentUpdate(offered.digest,(done,total,doneSurahs,totalSurahs)=>{batchProgress('p442ExpandedBatch',done,total,doneSurahs,totalSurahs);expandedUpdateState('جارٍ حفظ الحزم المعتمدة والتحقق منها…','جارٍ التحديث',true)});
- expandedCandidate=null;clearBatchProgress('p442ExpandedBatch');expandedUpdateState('اكتمل تحديث الموسّع · '+(exactCount(r.surahs,114)?num(r.surahs)+' سورة · ':'')+num(r.installed)+' حزمة.','فحص التحديث');await refresh()
+ expandedCandidate=null;clearBatchProgress('p442ExpandedBatch');if(r?.freshnessConfirmed===false)expandedUpdateState('اكتمل تنزيل الحزم المتحققة؛ أعد الفحص للتأكد من أحدث محتوى.','إعادة الفحص');else expandedUpdateState('اكتمل تحديث الموسّع · '+(exactCount(r.surahs,114)?num(r.surahs)+' سورة · ':'')+num(r.installed)+' حزمة.','فحص التحديث');await refresh()
  }catch(e){expandedCandidate=null;clearBatchProgress('p442ExpandedBatch');expandedUpdateState('تعذر إكمال التنزيل: '+(e?.message||'أعد المحاولة')+'؛ الحزم المكتملة محفوظة.','إعادة الفحص');await refresh()}})();
  try{await expandedApplyJob}finally{expandedApplyJob=null}
 }
@@ -303,8 +303,8 @@ async function aggregateFiles(file){
 async function importOne(f){
  if(!f||f.size<=0||f.size>MAXBUNDLE)throw Error('size');const head=new TextDecoder().decode(await f.slice(0,8).arrayBuffer());
  if(head==='BQREF001'||head==='BQREF002'){
-   if(typeof R()?.importBundle!=='function')throw Error('reference adapter unavailable');const pr=E('p437PkgImportProgress');if(pr)pr.hidden=false;
-   try{let selected=f;if(f.size<=MAX){text('p437PkgImportState','جارٍ قراءة الحزمة من الجهاز…');const bytes=await f.arrayBuffer();if(bytes.byteLength!==f.size)throw Error('قراءة ناقصة');selected=new Blob([bytes],{type:'application/octet-stream'})}let r=await R().importBundle(selected,q=>{const phase=q.phase==='save'?'جارٍ حفظ السور':'جارٍ التحقق من سلامة الملف';setProgress('p437PkgImportProgress',q.done,q.total);text('p437PkgImportState',phase+' · '+num(q.total?q.done/q.total*100:0)+'٪'+(q.phase==='save'?' · '+num(q.doneSurahs)+' من '+num(q.totalSurahs)+' سورة':''))});return {good:r.imported,duplicate:r.duplicate}}
+   if(typeof R()?.importBundle!=='function')throw Error('reference adapter unavailable');const pr=E('p437PkgImportProgress');if(pr)pr.hidden=false;let lastPaint=0,lastPhase='';
+   try{let selected=f;if(f.size<=MAX){text('p437PkgImportState','جارٍ قراءة الحزمة من الجهاز…');const bytes=await f.arrayBuffer();if(bytes.byteLength!==f.size)throw Error('قراءة ناقصة');selected=new Blob([bytes],{type:'application/octet-stream'})}let r=await R().importBundle(selected,q=>{const now=performance.now();if(q.phase===lastPhase&&q.done<q.total&&now-lastPaint<1200)return;lastPhase=q.phase;lastPaint=now;const phase=q.phase==='save'?'جارٍ حفظ السور':'جارٍ التحقق من سلامة الملف';setProgress('p437PkgImportProgress',q.done,q.total);text('p437PkgImportState',phase+' · '+num(q.total?q.done/q.total*100:0)+'٪'+(q.phase==='save'?' · '+num(q.doneSurahs)+' من '+num(q.totalSurahs)+' سورة':''))});return {good:r.imported,duplicate:r.duplicate}}
    finally{if(pr)pr.hidden=true}
  }
  if(f.size>MAX||head==='BQTALL01')throw Error('format');
@@ -387,7 +387,7 @@ function open(){if(!L()?.library?.())return false;observe();if(mount()&&!opened)
 w.addEventListener('basair:p447-reference-progress',e=>{if(openNow()&&e.detail?.type)referenceState(e.detail.type,{...refStates.get(e.detail.type),...e.detail})});
 w.addEventListener('basair:p446-reference-catalog-changed',()=>{if(openNow()&&!referenceImporting&&!busy)void refreshReferences()});
 w.addEventListener('basair:p446-reference-book-changed',e=>{if(openNow()&&!referenceImporting&&!busy&&e.detail?.type&&!refStates.get(e.detail.type)?.running)void refreshReference(e.detail.type)});
-w.addEventListener('basair:p434-tafsir-progress',e=>{if(openNow()){drawMuy(e.detail);if(referenceImporting&&e.detail?.importing){const q=e.detail,p=E('p437PkgImportProgress');if(p){p.hidden=false;setProgress(p.id,q.verifiedSurahs,114)}text('p437PkgImportState','جارٍ التحقق من حزمة الميسر وحفظها · '+num(q.verifiedSurahs||0)+' / '+num(114)+' سورة')}}});
+let muyPaintAt=0,muyImportShown=false;w.addEventListener('basair:p434-tafsir-progress',e=>{if(openNow()){const q=e.detail;if(referenceImporting&&q?.importing){const now=performance.now();if(muyImportShown&&q.verifiedSurahs<114&&now-muyPaintAt<1200)return;muyImportShown=true;muyPaintAt=now;drawMuy(q);const p=E('p437PkgImportProgress');if(p){p.hidden=false;setProgress(p.id,q.verifiedSurahs,114)}text('p437PkgImportState','جارٍ التحقق من حزمة الميسر وحفظها · '+num(q.verifiedSurahs||0)+' / '+num(114)+' سورة')}else{muyImportShown=false;drawMuy(q)}}});
 w.addEventListener('basair-package-import-committed',()=>{if(openNow())void refresh()});
 if(!observe()&&d.body){bodyObserver=new MutationObserver(()=>{if(observe())bodyObserver.disconnect()});bodyObserver.observe(d.body,{childList:true})}
 w.__BASAIR_P437_PACKAGES__=Object.freeze({open,refresh,status:()=>({busy,pickerMode:nativeSingle?'android-single':'browser-multiple',conciseInstalled,muyassar:latest?.muyassar||null,expanded:expanded?.availability||'',expandedBatch:expandedCandidate?{surahs:expandedCandidate.surahs,bytes:expandedCandidate.downloadBytes}:null,conciseBatch:conciseCandidate?{surahs:conciseCandidate.surahs,bytes:conciseCandidate.downloadBytes}:null,message,messageError})});
