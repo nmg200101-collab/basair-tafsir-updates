@@ -1,0 +1,997 @@
+{
+  "schema": "basair-universal-ota-v1",
+  "channel": "owner-qa",
+  "applicationId": "app.basair.qurv2",
+  "minAppVersion": 721,
+  "deliveryMode": "notify",
+  "restartRequired": true,
+  "sequence": 315,
+  "id": "P466-V721-TILAWA-TAFSIR",
+  "title": "تحسين عرض المصحف والخطوط وسرعة التفسير",
+  "modules": [
+    {
+      "id": "tilawa",
+      "version": 417,
+      "assets": [
+        {
+          "path": "modules/tilawa/p398/p398-reading-line.js",
+          "kind": "js",
+          "size": 2564,
+          "sha256": "36a3375aa9503204f665d93ba98607f657a364374585428d131fc15c10121a3c"
+        },
+        {
+          "path": "modules/tilawa/p407/p400-digital-margin.js",
+          "kind": "js",
+          "size": 4328,
+          "sha256": "8da93e3436f186a8ad7d342fdec3ad82c7c27c2e9158c9f58f1186e96f2c093c"
+        },
+        {
+          "path": "modules/tilawa/p400/p400-alafasy-clock.js",
+          "kind": "js",
+          "size": 57465,
+          "sha256": "05079eb7276a39e79baf733e648c88827b3f50718303773b1be43f0de9622407"
+        },
+        {
+          "path": "modules/tilawa/p310-resume.js",
+          "kind": "js",
+          "size": 148653,
+          "sha256": "05eb8c4381bae177553c115bfc3ef938d7efd7b7a262469c637d54ef851f6175"
+        },
+        {
+          "path": "modules/tilawa/p178-salman-selected-follow.css",
+          "kind": "css",
+          "size": 894,
+          "sha256": "010cc08506cb4b67bc5279a01771df0ff3977344e579ad69650f3578bf4ce477"
+        },
+        {
+          "path": "modules/tilawa/p178-salman-selected-follow.js",
+          "kind": "js",
+          "size": 10846,
+          "sha256": "999970c6cd36ca722e36c12bfad038540d0665c9c53a97105f3fb051941a45eb"
+        },
+        {
+          "path": "modules/tilawa/p179-salman-native-card.css",
+          "kind": "css",
+          "size": 1293,
+          "sha256": "6e7d5039b1dfca356954d55a01e9208ad58eeda179a2ac7a427277bbccc7e51d"
+        },
+        {
+          "path": "modules/tilawa/p179-salman-native-card.js",
+          "kind": "js",
+          "size": 5598,
+          "sha256": "a98837d669607e0f67215efc82a165b02948dd1ae6cdb928824b6618d6c0ad62"
+        },
+        {
+          "path": "modules/tilawa/p180-page-index.css",
+          "kind": "css",
+          "size": 3813,
+          "sha256": "5de53be58df22abdf0215f3067ea003237ad2114380a2e612efe1a6e8ef63ae4"
+        },
+        {
+          "path": "modules/tilawa/p430/p262-page-index.js",
+          "kind": "js",
+          "size": 8866,
+          "sha256": "466a15d0f62f977a36986a10051475effe5904678173b9c0b31db089bd241ee1"
+        },
+        {
+          "path": "modules/tilawa/p187-stable-page-size.css",
+          "kind": "css",
+          "size": 1050,
+          "sha256": "29a3fbd48f3254aaf611f6ef21b6d623a54718ebf639d1595819a4f8614dfd27"
+        },
+        {
+          "path": "modules/tilawa/p187-stable-page-size.js",
+          "kind": "js",
+          "size": 1886,
+          "sha256": "8565a6a53d5d18956d7e771f3c846029bec7b052e75d2f36c83b64c2f9afc7e5"
+        },
+        {
+          "path": "modules/tilawa/p188-stable-size-direct-print.css",
+          "kind": "css",
+          "size": 591,
+          "sha256": "717802d142380837224029fce1b763cd462cd9e9de571ce5ce2fa8230e1eedf1"
+        },
+        {
+          "path": "modules/tilawa/p424/p189-size-shortcut-native-tools.js",
+          "kind": "js",
+          "size": 30541,
+          "sha256": "54256ed7c56a6b21bd7cc91aece5c1091b51349e3df1f5920b0e4b7ce6ed5181"
+        },
+        {
+          "path": "modules/tilawa/p402/p205-original-print-parity.js",
+          "kind": "js",
+          "size": 13134,
+          "sha256": "147c2db4a066cdee18f358118f11dc9b64666bf83aca06b8bc66ca1e989bab52"
+        },
+        {
+          "path": "modules/tilawa/p259-stop-guard.js",
+          "kind": "js",
+          "size": 8002,
+          "sha256": "2f06ce99285eab21d1a4d127460f1a6732111c9fe09f75468833c0d8d4dc2f3b"
+        },
+        {
+          "path": "modules/tilawa/p421/p252-tajwid-routes.js",
+          "kind": "js",
+          "size": 23844,
+          "sha256": "5ca2f7ea96e845e9a51efedd4b0f6441e27ec48660de70e385c3f4ebc9b84926"
+        },
+        {
+          "path": "modules/tilawa/p213-unified-follow-core.js",
+          "kind": "js",
+          "size": 5672,
+          "sha256": "eb96bbd00f265ec4251db71b8113b001e3379e1e18fca0432e6edb16ffa2c6bb"
+        },
+        {
+          "path": "modules/tilawa/p252-follow-route-adapters.js",
+          "kind": "js",
+          "size": 11949,
+          "sha256": "b78aa96eb4de7fbb112ca3a8b51c5503ddd527f943a3b90dba945c24ee2c27db"
+        },
+        {
+          "path": "modules/tilawa/p213-owner-control-bridge.js",
+          "kind": "js",
+          "size": 5293,
+          "sha256": "d3e4bfa92044cc97c3662c32146b00316c51e3ba155f776b7ab7416adcd4fd2b"
+        },
+        {
+          "path": "modules/tilawa/p213-signed-ota-bootstrap.js",
+          "kind": "js",
+          "size": 3727,
+          "sha256": "fb31b5e2dc8665f77f53b1da7c0115bd03fc8758a5f5720c7e71198275be4d51"
+        },
+        {
+          "path": "modules/tilawa/p215-digital-follow-shadow.css",
+          "kind": "css",
+          "size": 1277,
+          "sha256": "68be0ff626034a140685af01cdc98881b93b4a7acd278a7e6f7032b9a61c61e0"
+        },
+        {
+          "path": "modules/tilawa/p215-digital-follow-shadow.js",
+          "kind": "js",
+          "size": 6541,
+          "sha256": "6891a4bd7a40c9508e6e0e4b213608d0aa53ec1fa740a56cf69a7d9ccf3d4b72"
+        },
+        {
+          "path": "modules/tilawa/p219-native-single-shadow-owner.js",
+          "kind": "js",
+          "size": 3743,
+          "sha256": "ff9861774d7c963e421a4c493a2d0ca6f7409706c3a4abd719f047fc727cc401"
+        },
+        {
+          "path": "modules/tilawa/p228-exact-native-words.js",
+          "kind": "js",
+          "size": 7196,
+          "sha256": "8d3f2bf8082bb65ce7371f23b69f15b3c8509fd312952cdce156706c65e26023"
+        },
+        {
+          "path": "modules/tilawa/p228-exact-native-ayahs.js",
+          "kind": "js",
+          "size": 3498,
+          "sha256": "d8daa065f7ac96b105fdb6fb3da9e801954266e9f42cbc1e26c2d9650b812891"
+        },
+        {
+          "path": "modules/tilawa/p228-source-native-route.js",
+          "kind": "js",
+          "size": 3890,
+          "sha256": "b8c3a11cc04469337ffb598187233b9e2760778e0a443292f0bbdef41cf6862b"
+        },
+        {
+          "path": "modules/tilawa/p427/p228-native-skin.css",
+          "kind": "css",
+          "size": 5486,
+          "sha256": "02b1d69556a9938f37ff8d7a99ba01026e20a1b7a99f548c61016a77f24fd8eb"
+        },
+        {
+          "path": "modules/tilawa/p252-print-raster-metric.js",
+          "kind": "js",
+          "size": 2473,
+          "sha256": "2b05bf2aa757f625e03afe4be15a0d784cc8cdb0709bf95a919b373971657002"
+        },
+        {
+          "path": "modules/tilawa/p427/p273-native-surface.js",
+          "kind": "js",
+          "size": 23391,
+          "sha256": "a23b055229766fd49fbe78285728f279dfa907608ba729fb2c92442acd4f0c04"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-offline-storage.js",
+          "kind": "js",
+          "size": 57085,
+          "sha256": "72b5c76835d1b1b183a323e6ef0f4efea6c50005ba15952400189742481bce6b"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-native-lifecycle.js",
+          "kind": "js",
+          "size": 147285,
+          "sha256": "232e088f4a868d0ebea007482bd676d9b03d20893c7fe16c45c86f1707c007f4"
+        },
+        {
+          "path": "modules/tilawa/p261-marker-data-01.js",
+          "kind": "js",
+          "size": 447985,
+          "sha256": "4a93f23b5e890c9e040059a2109020cefb897e39096b65ece095fa6ac5028d28"
+        },
+        {
+          "path": "modules/tilawa/p261-marker-data-02.js",
+          "kind": "js",
+          "size": 338124,
+          "sha256": "769e133de2d31aea18d3b4329023adefbe4a49cf2e8db5e039d739713185c2e8"
+        },
+        {
+          "path": "modules/tilawa/p267-marker-data-extension.js",
+          "kind": "js",
+          "size": 396429,
+          "sha256": "0f2421c03360e20ab3ebdde8f759e49b81bad8feccf8d436e618c4fa83cff9d5"
+        },
+        {
+          "path": "modules/tilawa/p272-p228-v4-composer.js",
+          "kind": "js",
+          "size": 656033,
+          "sha256": "da7632ad57ba11d789c18a4879e57e6c53ee76d01106903b41639783b4f29088"
+        },
+        {
+          "path": "modules/tilawa/p228-complete-edition-bootstrap.js",
+          "kind": "js",
+          "size": 2361,
+          "sha256": "fc749078e5278841ba4bb071fe1e2b9c04e8c4d90ea216a36f52d6038804bf2f"
+        },
+        {
+          "path": "modules/tilawa/p442/p442-resource-loader.js",
+          "kind": "js",
+          "size": 43756,
+          "sha256": "6920060950230a6ccbbc304250987820929c14586de3d7a225d17cab7a1779c1"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-delivery-activate.js",
+          "kind": "js",
+          "size": 26536,
+          "sha256": "490e2561d151917e6008b81bd4f59e0aa1b478f721de009be22bf17e3ada9689"
+        },
+        {
+          "path": "modules/tilawa/p229-native-migration.js",
+          "kind": "js",
+          "size": 4135,
+          "sha256": "73f93622d6eb94a338b34fab91f1eadedba239ffe60e6488d11ea6e44aad8601"
+        },
+        {
+          "path": "modules/tilawa/p427/p237-static-fit.js",
+          "kind": "js",
+          "size": 6322,
+          "sha256": "4d0619a9c13753e17da951c680322f663915299990f6673045d66393466c3218"
+        },
+        {
+          "path": "modules/tilawa/p243-frame-palette.js",
+          "kind": "js",
+          "size": 10414,
+          "sha256": "af55392b55a973714d25e31e695545f6693f801844e75a8e10d02cfd58743c3a"
+        },
+        {
+          "path": "modules/tilawa/p262-local-catalog.json",
+          "kind": "json",
+          "size": 3188700,
+          "sha256": "9a8937ec4a25c856906278ab00590a06d0b7cdc2b4eec26e72363b0a8084e59a"
+        },
+        {
+          "path": "modules/tilawa/p262-local-bundle.json",
+          "kind": "json",
+          "size": 858099,
+          "sha256": "c4211f8c21c4c083333a3951c9679a7d6959be2da2e0e826857eddb02b9bd056"
+        },
+        {
+          "path": "modules/tilawa/p262-local-opening-1.json",
+          "kind": "json",
+          "size": 1507711,
+          "sha256": "cda3068880bab7903bab9adde1d0a9fc9422b4e9d908b3221e06d9f858287d02"
+        },
+        {
+          "path": "modules/tilawa/p262-local-opening-2.json",
+          "kind": "json",
+          "size": 1562503,
+          "sha256": "f6751ab5b0b691dfc3aee6507640cc95f4eb51a646b2e121b895e268a1652527"
+        },
+        {
+          "path": "modules/tilawa/p262-local-ordinary.json",
+          "kind": "json",
+          "size": 225316,
+          "sha256": "e7a8d1d4d97ab3184be2855fe86e760a7cd7f90eb558ebf2719f1308a0e9c73a"
+        },
+        {
+          "path": "modules/tilawa/p454/p454-local-page-worker.js",
+          "kind": "js",
+          "size": 26140,
+          "sha256": "529f919510f5c3c9281de92a8b497293603fffc19db6f3ae5855c7bc3bcef5f8"
+        },
+        {
+          "path": "modules/tilawa/p427/p312-static-print-fit.js",
+          "kind": "js",
+          "size": 5891,
+          "sha256": "a11b516915c641cd9e657df5013f47a4f6b7a5d4c890f8d7cb587943f02561e2"
+        },
+        {
+          "path": "modules/tilawa/p312-local-opening-1-blue.json",
+          "kind": "json",
+          "size": 1494782,
+          "sha256": "e32a1c8a399901e9ee3c135e5d82b929911810e56ae0d4a99e4144b1a4a1def1"
+        },
+        {
+          "path": "modules/tilawa/p312-local-opening-1-brown.json",
+          "kind": "json",
+          "size": 1491631,
+          "sha256": "58c0039a760e396c68256f4b8494866d2a27887fb4bc653f0677aca6f5f9c65b"
+        },
+        {
+          "path": "modules/tilawa/p312-local-opening-2-blue.json",
+          "kind": "json",
+          "size": 1549254,
+          "sha256": "23e628fe98970f06943c016a0f5db3fd80f7ce06c1a0a9402944fd1378fc04cc"
+        },
+        {
+          "path": "modules/tilawa/p312-local-opening-2-brown.json",
+          "kind": "json",
+          "size": 1546127,
+          "sha256": "8fc91eae046ec9520a9a2fa2476d99d925e91297ed305ab5fd8b259b88387a32"
+        },
+        {
+          "path": "modules/tilawa/p313-silent-anchor.js",
+          "kind": "js",
+          "size": 9762,
+          "sha256": "fbf042dcaa5ed1fa18fe871cfa2413d9fd03726dd5389e11412f524abb1def66"
+        },
+        {
+          "path": "modules/tilawa/p314-reader-index.css",
+          "kind": "css",
+          "size": 1058,
+          "sha256": "bc27830e34c04bae993912eb0ab9079d9f8cea887faa4f6cea54fe9c7d7e0770"
+        },
+        {
+          "path": "modules/tilawa/p314-edition.js",
+          "kind": "js",
+          "size": 1751,
+          "sha256": "0c2d6d058154d42ec460d1ef91cba3a83bac562e854709fb62e391b4b599af29"
+        },
+        {
+          "path": "modules/tilawa/p314-edition.css",
+          "kind": "css",
+          "size": 4992,
+          "sha256": "d4f265b7a8ff7010b556d91193e99ac458f302f182b58d84db3c9130395948ed"
+        },
+        {
+          "path": "modules/tilawa/p314-external-index.js",
+          "kind": "js",
+          "size": 5531,
+          "sha256": "1921ddfae9daaf563fc61fdfd49217bd0c27e07dd21d46cbe7c094429bc743a2"
+        },
+        {
+          "path": "modules/tilawa/p315-zoom-follow.js",
+          "kind": "js",
+          "size": 4111,
+          "sha256": "f035346a1198312c548e03370951433b36268fb8197a81e1ae675e83925c4829"
+        },
+        {
+          "path": "modules/tilawa/p408/p316-follow-shade.js",
+          "kind": "js",
+          "size": 19111,
+          "sha256": "19a3193d4d5d64735b00993c54ada2142dab9fae5fb3ab1145748c259a282555"
+        },
+        {
+          "path": "modules/tilawa/p318-colored-ayah.js",
+          "kind": "js",
+          "size": 4230,
+          "sha256": "1eced281d04e4bb47395d7e9babcc411f7ba344c5d69a0be48e05b6ff3de7546"
+        },
+        {
+          "path": "modules/tilawa/p319-ayah-replay.js",
+          "kind": "js",
+          "size": 2136,
+          "sha256": "fe6ffee85b0f85aaede28e0ab6d45d546160540153ad51de496f68d5c59a5e85"
+        },
+        {
+          "path": "modules/tilawa/p319-repeat-guard.js",
+          "kind": "js",
+          "size": 3073,
+          "sha256": "a91e69e09551f7a980e84de1865da6d965cabceae98f375e7557942e16c79f10"
+        },
+        {
+          "path": "modules/tilawa/p320-special-target.js",
+          "kind": "js",
+          "size": 3568,
+          "sha256": "15e9eeea8b650e99409e44f016337bf8d16186a4b9c4ebbf5e2b9aec1c34c590"
+        },
+        {
+          "path": "modules/tilawa/p320-silent-motion.js",
+          "kind": "js",
+          "size": 4118,
+          "sha256": "d12cd232b66397ef2a12f4ddc294767772daf21917b14be9c09e33d78496fef2"
+        },
+        {
+          "path": "modules/tilawa/p429/p321-sheet-handoff.js",
+          "kind": "js",
+          "size": 11367,
+          "sha256": "b4c0aae48c1a62cdf9f851eb3c465665f26f0a4b43cafb8b0bb5a0aa0b9410ec"
+        },
+        {
+          "path": "modules/tilawa/p322-zoom-ayah-tap.js",
+          "kind": "js",
+          "size": 4781,
+          "sha256": "98f0ec2eec6a80e369a838ee8ad5c599e9bb72a49bf51247f523b3308349efba"
+        },
+        {
+          "path": "modules/tilawa/p340-follow-type.js",
+          "kind": "js",
+          "size": 4236,
+          "sha256": "08dd93b93c443ca57bbcb919f907e38cc5e45fce4b94dc1d88f0f1815cb1af2f"
+        },
+        {
+          "path": "modules/tilawa/p406/p350-verified-first-word.js",
+          "kind": "js",
+          "size": 18323,
+          "sha256": "0dcbb1b8e5ffe388a67ccb3a071ea403236a38c6c8dde5befc85be934e71ba98"
+        },
+        {
+          "path": "modules/tilawa/p353-index-follow.js",
+          "kind": "js",
+          "size": 5228,
+          "sha256": "f0677a9e97707fa3f10e9a3e45cb94ad946d00869ca74ca6d5bb4298afcf810c"
+        },
+        {
+          "path": "modules/tilawa/p353-sleep.js",
+          "kind": "js",
+          "size": 7473,
+          "sha256": "311018398df1226d0b75556fbea851a58c806184875fb6be9d3b05c761950849"
+        },
+        {
+          "path": "modules/tilawa/p353-reciter-transaction.js",
+          "kind": "js",
+          "size": 8532,
+          "sha256": "87387f4d97f4473ef4c90d8912635aa0758ff1f176a2831245e043c6001afeb0"
+        },
+        {
+          "path": "modules/tilawa/p354-reader-landscape.css",
+          "kind": "css",
+          "size": 5018,
+          "sha256": "017b8c4c99a1162727fec588931976c838eff7d4700fd9eb2320bd5ba4d2ef32"
+        },
+        {
+          "path": "modules/tilawa/p401/p359-start-face.js",
+          "kind": "js",
+          "size": 13295,
+          "sha256": "b07e28d050d8cf5acc2f04d063384d17c44680841d85187dffc82a82d81130a7"
+        },
+        {
+          "path": "modules/tilawa/p401/p360-new-print-highlight.js",
+          "kind": "js",
+          "size": 11383,
+          "sha256": "954b684815172627f15b05fe6e59a6cf400c1e2164e025f3222577fdf02b5c45"
+        },
+        {
+          "path": "modules/tilawa/p369-print-frame-isolation.js",
+          "kind": "js",
+          "size": 6239,
+          "sha256": "ffe489f7c1af1837511893503c3738656f7979f95ad0f43227936f544d5101fe"
+        },
+        {
+          "path": "modules/tilawa/p408/p370-silent-page-time.js",
+          "kind": "js",
+          "size": 4427,
+          "sha256": "f84747391ae2179ce6513582d66248b6dfa999bbe869a2e7ea9fb7b74f165d5a"
+        },
+        {
+          "path": "modules/tilawa/p398/p398-follow-input.js",
+          "kind": "js",
+          "size": 2414,
+          "sha256": "3c06db308fe5886ece08ac474677ffcb2859acd0b2f9f842f67a4ab55e7a9b70"
+        },
+        {
+          "path": "modules/tilawa/p400/p398-stock-seek-rail.js",
+          "kind": "js",
+          "size": 3695,
+          "sha256": "0336072c74e8d8d1af442f2b33d75c45244bf3e984b9d622aa4ca5c55bf003ce"
+        },
+        {
+          "path": "modules/tilawa/p399/p380-follow-duration.js",
+          "kind": "js",
+          "size": 8479,
+          "sha256": "a966c36cd9716c8ef526a495408fbe7bb87ecc6c4a1e5a071a57960cf85d18ec"
+        },
+        {
+          "path": "modules/tilawa/p423/p399-digital-visible-ink.js",
+          "kind": "js",
+          "size": 13417,
+          "sha256": "fc11c87c3c01615cf3caf02399a4e96b6250a151a202e3528572bf84951bcd29"
+        },
+        {
+          "path": "modules/tilawa/p424/p371-audio-page-time.js",
+          "kind": "js",
+          "size": 10420,
+          "sha256": "046e22348a57dc90ffe5bb1914d2210707d23398d1e48e20a000f9ad8aa49390"
+        },
+        {
+          "path": "modules/tilawa/p431/p371-follow-settings.js",
+          "kind": "js",
+          "size": 21090,
+          "sha256": "3eddb81b10043a1afdf3478f03f08b40d0946ec7fdbd91f6e8f8ae393217c496"
+        },
+        {
+          "path": "modules/tilawa/p410/p402-print-rail.js",
+          "kind": "js",
+          "size": 19357,
+          "sha256": "add321fce6f6dc8f7e959048a1cec24df4cd02163738b9d779c9f5df69c4018d"
+        },
+        {
+          "kind": "js",
+          "path": "modules/tilawa/p409/p375-print-start-page.js",
+          "size": 2533,
+          "sha256": "2ed183df4ab5f690ef30f1e47072edbf88e399d7e707b618a9765c156360d0eb"
+        },
+        {
+          "path": "modules/tilawa/p428/p413-landscape-editions.js",
+          "kind": "js",
+          "size": 4199,
+          "sha256": "b70e6b205029d241045e2074f5592b78240b1f0244cee5a17efe61e8ce1e1705"
+        },
+        {
+          "path": "modules/tilawa/p423/p423-offline-naskh.css",
+          "kind": "css",
+          "size": 88694,
+          "sha256": "079f6fce167473aada501dd7262d58c302199c10b010afa41e9bec3dc670f978"
+        },
+        {
+          "path": "modules/tilawa/p465/p465-font-registry.css",
+          "kind": "css",
+          "size": 316896,
+          "sha256": "0417784eb0b07ef193ff8b095ac3c9a8cbda4df49370e8845cff7660ebb4147a"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-hafs-v3.css",
+          "kind": "css",
+          "size": 404006,
+          "sha256": "1405c1b1fa0ed043cc0b36cba6474c83a1d858cc9d0ddcbb124faea416ecc187"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-font-registry.js",
+          "kind": "js",
+          "size": 2384,
+          "sha256": "7e720214a2b16814a877adb2b388e42581c819000c85f6c4ec3ab1373ac05e7b"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-page-layout.js",
+          "kind": "js",
+          "size": 37587,
+          "sha256": "64b39dbf84a94637537c84a2adab9b45309916e1c9312cf865d9ca246d5da8bc"
+        },
+        {
+          "path": "modules/tilawa/p433/p423-display-tools.js",
+          "kind": "js",
+          "size": 22033,
+          "sha256": "9a5e43784a2f2f173636edab7231901e3181c46ac9f47f970a7aa3db416f8f44"
+        },
+        {
+          "path": "modules/tilawa/p432/p412-landscape-spread.js",
+          "kind": "js",
+          "size": 62062,
+          "sha256": "605ced779ff437422b6d5b5170b7ab7c4f4b92cb68de70806d805b8d3735841b"
+        },
+        {
+          "path": "modules/tilawa/p428/p414-landscape-fold.js",
+          "kind": "js",
+          "size": 13250,
+          "sha256": "c8014f17a6c4ae77fe498a904b93f6346b35123fc92ffdf7aeb268e1eb8b4c13"
+        },
+        {
+          "path": "modules/tilawa/p417/p416-verified-spread-ink.js",
+          "kind": "js",
+          "size": 6734,
+          "sha256": "5eda0e3c20aada01f4754124b274453fff0a377b4405e39c48e2edfca9675e2b"
+        },
+        {
+          "path": "modules/tilawa/p432/p415-landscape-follow.js",
+          "kind": "js",
+          "size": 19870,
+          "sha256": "c87512194342741e75e8b00c5465ac56ef05cd99b7454399a1aed8b836d815ad"
+        },
+        {
+          "path": "modules/tilawa/p432/p425-orientation.js",
+          "kind": "js",
+          "size": 18223,
+          "sha256": "205696c608c05b9a290c0ee8fe999a4be14ff10d2189ca2c81c28071feb10698"
+        },
+        {
+          "path": "modules/tilawa/p426/p425-landscape-insights.js",
+          "kind": "js",
+          "size": 18192,
+          "sha256": "6bca102a19f61bb79894d15e33126043d5a39c608dbd35c4c8800739660e3a55"
+        },
+        {
+          "path": "modules/tilawa/p439/p439-prep-native-back.js",
+          "kind": "js",
+          "size": 6511,
+          "sha256": "7e30fd170d642cb0373d1c3662806c60926267e66e0c5498174d4d6f1c33cc2d"
+        },
+        {
+          "path": "modules/tilawa/p442/p442-local-ordinary-blue.json",
+          "kind": "json",
+          "size": 225263,
+          "sha256": "fe1c7f6dd7dde2e371e7c8108cfca6faecd64b4b5ed39ba784e355b9f09da708"
+        },
+        {
+          "path": "modules/tilawa/p442/p442-local-ordinary-brown.json",
+          "kind": "json",
+          "size": 224344,
+          "sha256": "0d8dc2dc79157770fb4e951b352fa05b43ae64d754bff2d1c2f6f041a60d91a3"
+        },
+        {
+          "path": "modules/tilawa/p450/p450-session.css",
+          "kind": "css",
+          "size": 4028,
+          "sha256": "a19b23854584a5efb6f20853382bd2b450e2f2f03e882a20e4c79ed825196058"
+        },
+        {
+          "path": "modules/tilawa/p450/p450-session.js",
+          "kind": "js",
+          "size": 16680,
+          "sha256": "f4d8892d2db9662b396264a82851f9f6102c563dd425ed9e76ad8014417c31a5"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-opening-matte.css",
+          "kind": "css",
+          "size": 2063,
+          "sha256": "f57e62927f9af2244e4774f05bc884e957a5bb55acab798c5ff15490fc8aafc7"
+        },
+        {
+          "path": "modules/tilawa/p466/p466-opening-matte.js",
+          "kind": "js",
+          "size": 2446,
+          "sha256": "d053e60f75209a4b1f40d830b9dbab3408e0620b19c0b98720f7ed61cc47e2e5"
+        }
+      ]
+    },
+    {
+      "id": "tafsir",
+      "version": 69,
+      "assets": [
+        {
+          "path": "modules/tafsir/p130-verse-tools.css",
+          "kind": "css",
+          "size": 5717,
+          "sha256": "a41e96fb1b9c079e6aa6e4b962b49bbed76162c99fa5fb3fb1101fff5b8dce77"
+        },
+        {
+          "path": "modules/tafsir/p144-natiq.css",
+          "kind": "css",
+          "size": 35547,
+          "sha256": "c23a89096b23172f18614b600e83404abc0f528a1c4de1dda950e7931e2bbf3b"
+        },
+        {
+          "path": "modules/tafsir/p157-native-saved-stability.css",
+          "kind": "css",
+          "size": 2461,
+          "sha256": "4c9bfd8d8e5a67a63b77cad89387e3d0632ac4a9e5a2300f1db83ef27af1cf24"
+        },
+        {
+          "path": "modules/tafsir/p163-tafsir-note-fixed-bottom.css",
+          "kind": "css",
+          "size": 4371,
+          "sha256": "935c4e330c4b05c6bf4a7d7c3af93960efee3f7381383faa1ec3ea48691c47c3"
+        },
+        {
+          "path": "modules/tafsir/p166-tafsir-single-control-owner.css",
+          "kind": "css",
+          "size": 4385,
+          "sha256": "b6596ab75c8ee86afa25106cf58327964f070e1511ba0513233cfeaf10669886"
+        },
+        {
+          "path": "modules/tafsir/p169-tafsir-top-status-notes-back.css",
+          "kind": "css",
+          "size": 3047,
+          "sha256": "41d9015ca8b5c246fbf23db32b8d2c883a215f8172fcabfdf6eb24ccb2f4c6c2"
+        },
+        {
+          "path": "modules/tafsir/p170-tafsir-index-saved-type-stable.css",
+          "kind": "css",
+          "size": 5905,
+          "sha256": "62a868ed7d52d781bd8766d09161bda5d4d9bace3f9056d7abafc2225f08f2cb"
+        },
+        {
+          "path": "modules/tafsir/p445/p445-ayah-reciter-bridge.js",
+          "kind": "js",
+          "size": 6870,
+          "sha256": "37118976bbb093d7aa5aab28c2f1a7d931ab23879efbc73c57107fbcdd2fa505"
+        },
+        {
+          "path": "modules/tafsir/p445/p445-narrator-layout.js",
+          "kind": "js",
+          "size": 73413,
+          "sha256": "d7822cbbc1c3c193c4e899e39510d49a283b1d5364d24e3158b1b950767ff144"
+        },
+        {
+          "path": "modules/tafsir/p446/p446-manual-feed.js",
+          "kind": "js",
+          "size": 56172,
+          "sha256": "c9ff3fd74064f70c4416c5990382b3849f149b22b6de1282de0f72d94be9fdbe"
+        },
+        {
+          "path": "modules/tafsir/p157-native-saved-stability.js",
+          "kind": "js",
+          "size": 4995,
+          "sha256": "4cfc680ce96a58d58e735f22bdd894c812f4b497b44c19699057d58c3e22f91c"
+        },
+        {
+          "path": "modules/tafsir/p163-tafsir-note-fixed-bottom.js",
+          "kind": "js",
+          "size": 5395,
+          "sha256": "3ed85194b16acba2b0df36365b9b2b8fca7093e81666db1535c41448cf04ecb0"
+        },
+        {
+          "path": "modules/tafsir/p168-tafsir-no-duplicate-follow-adapter.js",
+          "kind": "js",
+          "size": 8333,
+          "sha256": "08a8bf0b008ec354acea4e2233b2bc7e1ef5a0b9075fbc684219cde07816e5fb"
+        },
+        {
+          "path": "modules/tafsir/p169-tafsir-top-status-notes-back.js",
+          "kind": "js",
+          "size": 6115,
+          "sha256": "359c1f4fb30aa43453d246e1e8f43ee2907d9e57f753f98a132677b2b89c3a92"
+        },
+        {
+          "path": "modules/tafsir/p170-tafsir-index-saved-type-stable.js",
+          "kind": "js",
+          "size": 3714,
+          "sha256": "fb90948f456293e3c25eabb90e6f62860b2edf00c91fabd026785e6e4f27d18e"
+        },
+        {
+          "path": "modules/tafsir/p171-tafsir-index-native-saved-recovery.css",
+          "kind": "css",
+          "size": 4373,
+          "sha256": "83e679b1e768de7eba604555bf42c055500aff5b95a45e42a7dfc833a6fb22a0"
+        },
+        {
+          "path": "modules/tafsir/p171-tafsir-index-native-saved-recovery.js",
+          "kind": "js",
+          "size": 7649,
+          "sha256": "62b9708b363adc917b2858bcc6f338049ee74048a5b1118815532f64fa373106"
+        },
+        {
+          "path": "modules/tafsir/p173-tafsir-index-rebuild-guard.css",
+          "kind": "css",
+          "size": 4528,
+          "sha256": "9a6eed8ab9d3a3099ef23d77cbbbb1d994c629f9b2e563e893c3dc7514a957aa"
+        },
+        {
+          "path": "modules/tafsir/p173-tafsir-index-rebuild-guard.js",
+          "kind": "js",
+          "size": 8982,
+          "sha256": "5fcbbf6b96c5c47ecc175b3e694c4a438784fb92b83552e0eca9e1435e461bc0"
+        },
+        {
+          "path": "modules/tafsir/p174-tafsir-index-native-final.css",
+          "kind": "css",
+          "size": 7654,
+          "sha256": "0f803def62e87a91644ffab7c4cd3eb7db19fe9d4804e3b52e618931542ebf8f"
+        },
+        {
+          "path": "modules/tafsir/p174-tafsir-index-native-final.js",
+          "kind": "js",
+          "size": 5535,
+          "sha256": "5af20c483e4aec3f4f60f72c42a2fdbbfa033918059af30a9ac6e2ba3f4ad40b"
+        },
+        {
+          "path": "modules/tafsir/p175-tafsir-index-single-owner.css",
+          "kind": "css",
+          "size": 8907,
+          "sha256": "1b3b00a53a5e20544091b068cbaea49cd80ccc6986ad040155accd568ca863ec"
+        },
+        {
+          "path": "modules/tafsir/p175-tafsir-index-single-owner.js",
+          "kind": "js",
+          "size": 14971,
+          "sha256": "ae242dd8680f50c9240824746c2ad1a67ca174707119b982eb5435725504a7f2"
+        },
+        {
+          "path": "modules/tafsir/p176-tafsir-two-row-index.css",
+          "kind": "css",
+          "size": 7225,
+          "sha256": "69c12e4f7856276798ea9a6992a06cc4228fab3039a7d0d49672c8aa8d5da949"
+        },
+        {
+          "path": "modules/tafsir/p176-saved-return-context.js",
+          "kind": "js",
+          "size": 4748,
+          "sha256": "7dee584e3b7fb4661ef00b7c587b02c6e1a989c8e7a9ad8b94ee0eb3e601b982"
+        },
+        {
+          "path": "modules/tafsir/p177-tafsir-reader-final.css",
+          "kind": "css",
+          "size": 4540,
+          "sha256": "a1524bc4763933f2e14adbf4074862fcc5acb2712834ee4f996959e1407a6fad"
+        },
+        {
+          "path": "modules/tafsir/p439/p439-reader-layout.js",
+          "kind": "js",
+          "size": 11456,
+          "sha256": "1a3390536e2d3e1e784f8e11a0852312363858646c92e2009b024260519b1cd6"
+        },
+        {
+          "path": "modules/tafsir/p178/p178-tafsir-reader-compat.css",
+          "kind": "css",
+          "size": 581,
+          "sha256": "85d0b2363210ed4b637aa02a41834c11e1839793b7553b8ee49e7519f5d47435"
+        },
+        {
+          "path": "modules/tafsir/p434/p434-tafsir-seraj-word.js",
+          "kind": "js",
+          "size": 4248,
+          "sha256": "97d424b948719bd31149eea51140d2f2d8f2bc583baacee7a7a52fe9db44ea02"
+        },
+        {
+          "path": "modules/tafsir/p457/p457-tafsir-offline.js",
+          "kind": "js",
+          "size": 45458,
+          "sha256": "f2500c5a963b4c19f34e269559e6670c99bfa883c639402daefc94540b82744a"
+        },
+        {
+          "path": "modules/tafsir/p466/p449-source.js",
+          "kind": "js",
+          "size": 53956,
+          "sha256": "9b01491406c5c64e9ba200cc013579b947b2b07b331e4814547597be36d57568"
+        },
+        {
+          "path": "modules/tafsir/p466/p447-source-exact.js",
+          "kind": "js",
+          "size": 22932,
+          "sha256": "c898adb5eaa7dde23e28b784cd36523d0198f08df290f2420dade5d965f75586"
+        },
+        {
+          "path": "modules/tafsir/p445/p445-narrator.css",
+          "kind": "css",
+          "size": 5713,
+          "sha256": "146684bd0a871db7a22aedc096549cdfe99995895a7415936340cabf52cf44e7"
+        },
+        {
+          "path": "modules/tafsir/p435/expanded-catalog.json",
+          "kind": "json",
+          "size": 3874,
+          "sha256": "0bcb5a76cc7476eb1165791b934fb7c6ac3d09b2977fd9813cbf2b69bca5f93f"
+        },
+        {
+          "path": "modules/tafsir/p449/p445-expanded.js",
+          "kind": "js",
+          "size": 28814,
+          "sha256": "6b23403a1fe7b3321613de8282ed5618ac6e0ec03df1d19eeb400dd486eed91f"
+        },
+        {
+          "path": "modules/tafsir/p436/p436-grammar.css",
+          "kind": "css",
+          "size": 5685,
+          "sha256": "71ebad9b6fab7fbeecdd4eaf20c576778a2582c1505bc5cb06c9fba3774e00b8"
+        },
+        {
+          "path": "modules/tafsir/p437/p437-grammar.js",
+          "kind": "js",
+          "size": 16845,
+          "sha256": "5de772c343d2d711429dc16260ee89d95393bbfef6b2d2a4f08a7bcc5ca1e975"
+        },
+        {
+          "path": "modules/tafsir/p439/p439-tafsir-ui.css",
+          "kind": "css",
+          "size": 18707,
+          "sha256": "5d34f8ecd133a888799a783f6119028fc0bf001a832f6a8a5a5ac943fabcc089"
+        },
+        {
+          "path": "modules/tafsir/p466/p439-tafsir-ui.js",
+          "kind": "js",
+          "size": 15691,
+          "sha256": "5a18713d9fe4f4312bc1dddc8b5307fb1dcfd6f58204fc747548ee9eb5582a16"
+        },
+        {
+          "path": "modules/tafsir/p458/p458-tafsir-packages.css",
+          "kind": "css",
+          "size": 35423,
+          "sha256": "77d99877ca0dbab10b77b639ecc8a26abdf27c0d86c2f4c2c988f580bb7007f9"
+        },
+        {
+          "path": "modules/tafsir/p442/p442-concise-content.js",
+          "kind": "js",
+          "size": 10534,
+          "sha256": "530e7a6fc1a4e4c1ab6106e9f5cbe17ba106f7eed7fda46b13c4f6e37bc979a2"
+        },
+        {
+          "path": "modules/tafsir/p466/p457-reference-content.js",
+          "kind": "js",
+          "size": 339645,
+          "sha256": "942a8b8498c638e2dd17792988f6803b4dd14867fc27c1a2bb77520e1f94d94b"
+        },
+        {
+          "path": "modules/tafsir/p458/p458-tafsir-packages.js",
+          "kind": "js",
+          "size": 84732,
+          "sha256": "507511d5bd6c9cedeae2a73bd36392e2ed9fd3b5f613398b8cd213296c468e9d"
+        }
+      ]
+    },
+    {
+      "id": "shared",
+      "version": 1,
+      "assets": [
+        {
+          "path": "modules/shared/p439/p439-appearance.css",
+          "kind": "css",
+          "size": 990,
+          "sha256": "786b15746abf8c918839e22b818f0c34ad1daba2cdbaace4abbae0b1b84a03c0"
+        },
+        {
+          "path": "modules/shared/p439/p439-appearance.js",
+          "kind": "js",
+          "size": 7323,
+          "sha256": "7018416d08a324525a63cf9923d8c0bf07f7690d7b83a53c9eeb3120be45fe05"
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "version": 1,
+      "assets": [
+        {
+          "path": "modules/navigation/p439/p439-native-back.js",
+          "kind": "js",
+          "size": 6934,
+          "sha256": "8a13b6543d2f3814674a5aeb6e65cb1fea6dfc0a03889bdafa29cbe933f20a4e"
+        }
+      ]
+    },
+    {
+      "id": "updates",
+      "version": 2,
+      "assets": [
+        {
+          "path": "modules/updates/p452/p452-updater-ux.css",
+          "kind": "css",
+          "size": 3771,
+          "sha256": "5d47a65aaff6913d6f832f58c227112b65607fc7f8256fd0ace3100910636b45"
+        },
+        {
+          "path": "modules/updates/p452/p452-updater-ux.js",
+          "kind": "js",
+          "size": 20915,
+          "sha256": "64f73758f05b7b7cbea5cc439520c6b7b1ad26fb62d421f7d5216077d7ba29f8"
+        },
+        {
+          "path": "modules/updates/p459/p459-general-downloads.css",
+          "kind": "css",
+          "size": 2037,
+          "sha256": "b4af3409dab89ff030f7a0adf99771bbd95e0c5cfd6c52896e983584a5b8c50f"
+        },
+        {
+          "path": "modules/updates/p459/p459-general-downloads.js",
+          "kind": "js",
+          "size": 12201,
+          "sha256": "1fa14cf0fd6419c7c96f2d0ab47df095d5686f6c972d54fedcc5e40a04a2ccd3"
+        }
+      ]
+    },
+    {
+      "id": "hifz",
+      "version": 3,
+      "assets": [
+        {
+          "path": "modules/hifz/p462/p462-hifz-hub.css",
+          "kind": "css",
+          "size": 15963,
+          "sha256": "67737c4dafd8926538e46194fcd8f0c0b44f57c108dd9528d5ca9d5f26f65030"
+        },
+        {
+          "path": "modules/hifz/p462/p462-hifz-hub.js",
+          "kind": "js",
+          "size": 39246,
+          "sha256": "3e509c784f7698277ae75f276e4857472efc547655a39e0b38725f62998bb9a1"
+        },
+        {
+          "path": "modules/hifz/p462/p462-hifz-lock.json",
+          "kind": "json",
+          "size": 9031,
+          "sha256": "55a10c3a031e099242d9b7c427bba6fcfd0eda5dc53809bb4acaaba7eeb78218"
+        }
+      ]
+    }
+  ]
+}

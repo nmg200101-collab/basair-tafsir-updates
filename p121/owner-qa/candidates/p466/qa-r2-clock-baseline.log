@@ -1,0 +1,12 @@
+boot info {'appVersion': 721, 'sequence': 314, 'highestSequence': 314, 'activeSequence': 314, 'trialStatus': None, 'trialSequence': None, 'lastActivation': {'sequence': 314, 'result': 'committed', 'reason': '', 'at': 1798313892567}, 'modules': [{'id': 'tilawa', 'version': 416, 'label': 'التلاوة'}, {'id': 'tafsir', 'version': 68, 'label': 'التفسير'}, {'id': 'shared', 'version': 1, 'label': 'الوظائف المشتركة'}, {'id': 'navigation', 'version': 1, 'label': 'التنقل'}, {'id': 'updates', 'version': 2, 'label': 'التحديثات'}, {'id': 'hifz', 'version': 3, 'label': 'الحفظ والتسميع'}], 'pending': False}
+actual signed 314 active, substitutions: []
+signed expanded [12, 7]
+index local-ready ms {'sync': 5.5, 'ready': 4113.099999999977}
+JS switch {'type': 'ibn_kathir', 'sync': 437.5999999999767, 'identity': 437.79999999993015, 'ready': 11135.5, 'wrong': 0, 'sections': 1, 'source': 'ibn_kathir'}
+JS switch {'type': 'zubda', 'sync': 204.29999999993015, 'identity': 204.29999999993015, 'ready': 1175.1, 'wrong': 0, 'sections': 1, 'source': 'zubda'}
+JS switch {'type': 'ibn_kathir', 'sync': 387.70000000006985, 'identity': 387.70000000006985, 'ready': 387.8, 'wrong': 0, 'sections': 1, 'source': 'ibn_kathir'}
+Traceback (most recent call last):
+  File "/workspace/scratch/86497fd55a7f/p466-nav/qa-clock.py", line 91, in <module>
+    q=p.evaluate(js,{'type':t,'expect':rrows[1]['ayahs'][1] if t=='ibn_kathir' else None});assert q['wrong']==0;q['ready']=round(q['ready'],1);times.append(q);print('JS switch',q,flush=True)
+                                                                                                  ^^^^^^^^^^^^^
+AssertionError
