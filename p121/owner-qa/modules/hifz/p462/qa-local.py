@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Local QA only; never publishes or uses production signing keys.
+Requires original V721.apk in working folder and Python cryptography/playwright.
+Fetches official release + exact descriptors via raw GitHub at immutable refs."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from cryptography.hazmat.primitives.asymmetric import rsa,ed25519,padding
+from cryptography.hazmat.primitives import hashes,serialization
+from datetime import datetime,timezone,timedelta
+from concurrent.futures import ThreadPoolExecutor
+import hashlib,json,base64,time,re,copy,urllib.request,zipfile,subprocess,io,wave,sys
+root=Path(__file__).resolve().parent; apk=root/'V721.apk'; sha=lambda b:hashlib.sha256(b).hexdigest()
+assert sha(apk.read_bytes())=='d03b1bd3ba3409947c7020060ac2936b42e52d541a20aed95bbd0c0985ae647e'
+www=root/'actual/assets/www'
+if not www.exists():
+ with zipfile.ZipFile(apk) as z:
+  for n in z.namelist():
+   if n.startswith('assets/www/'):z.extract(n,root/'actual')
+loaderRaw=(www/'p121/universal-updates.js').read_bytes()
+assert sha(loaderRaw)=='998478619145c6fb96d760200f68671a6855d11c688f60c6843432a3f0f8195b'
+baseURL='https://raw.githubusercontent.com/nmg200101-collab/basair-tafsir-updates/'
+baseRef='470cf55292966c27e8d25dc7933a2be807fe525a';candRef='9d9de5b312cd10c3e2b904bc62d372bb3bcaa37a'
+def get(ref,path):
+ p=root/'remote'/ref/path
+ if not p.exists():
+  p.parent.mkdir(parents=True,exist_ok=True)
+  for k in range(3):
+   try:
+    with urllib.request.urlopen(baseURL+ref+'/p121/owner-qa/'+path,timeout=40) as f: b=f.read()
+    p.write_bytes(b);break
+   except Exception:
+    if k==2:raise
+    time.sleep(1)
+ return p.read_bytes()
+official=get(baseRef,'release.json');assert sha(official)=='9c57d944f5a8adb2b8ab2237d1a8b965f99eae835288b8a9ec9c2e2e41505b89'
+m=json.loads(base64.b64decode(json.loads(official)['payload']));assert m['sequence']==312
+def fetch(a):
+ b=get(baseRef,a['path']);assert len(b)==a['size'] and sha(b)==a['sha256'];return a['path'],b
+with ThreadPoolExecutor(max_workers=8) as pool: old=dict(pool.map(fetch,[a for mod in m['modules'] for a in mod['assets']]))
+print('official assets verified',len(old),flush=True)
+assets={p:get(candRef,p) for p in ('modules/hifz/p462/p462-hifz-hub.css','modules/hifz/p462/p462-hifz-hub.js','modules/hifz/p462/p462-hifz-lock.json')}
+assert list(map(sha,assets.values()))==['3b01c8a3f8c6d9f6961d394b54842f73c6d87c08d9b94901c8c9f144ec21eb10','d89f7119f11337951f07bd52b79ed7a168acd3e93eeb898175672141f088fa50','ad5d65ceaada1aee194599b398afe989035da1c89ee78bf17629427cb01b0ad1']
+candidate=copy.deepcopy(m);candidate['sequence']=313;candidate['id']='P462-LOCAL-QA-ONLY';candidate['title']='LOCAL QA ONLY';now=datetime.now(timezone.utc);exp=(now+timedelta(days=1)).isoformat().replace('+00:00','Z');candidate['issuedAt']=now.isoformat().replace('+00:00','Z');candidate['expiresAt']=exp
+candidate['modules']=[{'id':'hifz','version':3,'assets':[{'path':k,'kind':k.rsplit('.',1)[1],'size':len(v),'sha256':sha(v)} for k,v in assets.items()]} if x['id']=='hifz' else x for x in candidate['modules']]
+# TEST ONLY: ephemeral keys; original APK and real loader source untouched.
+rk=rsa.generate_private_key(public_exponent=65537,key_size=3072);ok=ed25519.Ed25519PrivateKey.generate()
+b64=lambda b:base64.b64encode(b).decode();compact=lambda o:json.dumps(o,ensure_ascii=False,separators=(',',':')).encode()
+def proof(rows):
+ digest=sha(compact(rows));msg=f'basair-universal-protected-v1\napp.basair.qurv2\n313\n{digest}\n{exp}'.encode()
+ return {'schema':1,'algorithm':'Ed25519','sequence':313,'expiresAt':exp,'modulesSha256':digest,'signature':b64(ok.sign(msg))}
+legacy={'tilawa','shared','navigation','reciters','updates'};protected={'tilawa','tafsir','shared','navigation','reciters','updates'}
+candidate['ownerApproval']=proof([x for x in candidate['modules'] if x['id'] in legacy]);candidate['ownerApproval']['scopeProof']=proof([x for x in candidate['modules'] if x['id'] in protected or any(a['kind'] in ('js','css','html','svg') for a in x['assets'])])
+def envelope(doc):
+ raw=compact(doc);return compact({'payload':b64(raw),'signature':b64(rk.sign(raw,padding.PKCS1v15(),hashes.SHA256()))})
+valid=envelope(candidate);bad=copy.deepcopy(candidate);bad['ownerApproval']['scopeProof']=proof([x for x in candidate['modules'] if x['id']!='hifz' and (x['id'] in protected or any(a['kind'] in ('js','css','html','svg') for a in x['assets']))]);invalid=envelope(bad)
+loader=loaderRaw.decode();loader=re.sub(r"var PUB = '[^']+';",f"var PUB = '{b64(rk.public_key().public_bytes(serialization.Encoding.DER,serialization.PublicFormat.SubjectPublicKeyInfo))}';",loader,count=1);loader=re.sub(r"var OWNER_ED25519 = '[^']+';",f"var OWNER_ED25519 = '{b64(ok.public_key().public_bytes(serialization.Encoding.Raw,serialization.PublicFormat.Raw))}';",loader,count=1)
+buf=io.BytesIO()
+with wave.open(buf,'wb') as a:a.setnchannels(1);a.setsampwidth(2);a.setframerate(8000);a.writeframes(bytes(8000*2))
+clip=buf.getvalue();allow_media=True;media_requests=[];errs=[];downloads=[];feed=official;testkeys=False
+server=subprocess.Popen([sys.executable,'-m','http.server','8601','--directory',str(www)],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+time.sleep(1)
+try:
+ with sync_playwright() as w:
+  c=w.chromium.launch_persistent_context(user_data_dir=str(root/'qa-profile'),executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'],viewport={'width':360,'height':673},device_scale_factor=1,user_agent='Mozilla/5.0 (Linux; Android 14; SM-A536E Build/UP1A; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.43 Mobile Safari/537.36')
+  p=c.new_page();p.on('pageerror',lambda e:errs.append(str(e)))
+  def route(r):
+   u=r.request.url.replace('/refs/heads/main/','/main/')
+   if testkeys and u=='http://127.0.0.1:8601/p121/universal-updates.js':r.fulfill(status=200,body=loader,content_type='application/javascript');return
+   prefix='https://raw.githubusercontent.com/nmg200101-collab/basair-tafsir-updates/main/p121/owner-qa/'
+   if u.startswith(prefix):
+    rel=u[len(prefix):].split('?')[0]
+    if rel=='release.json':r.fulfill(status=200,body=feed,headers={'Access-Control-Allow-Origin':'*','Content-Type':'application/json'});return
+    if rel in assets or rel in old:downloads.append(rel);r.fulfill(status=200,body=(assets if rel in assets else old)[rel],headers={'Access-Control-Allow-Origin':'*','Content-Type':'application/octet-stream'});return
+   if '/data/' in u and u.endswith('.mp3') and 'everyayah.com' in u:
+    if allow_media:media_requests.append(u);r.fulfill(status=200,body=clip,headers={'Content-Type':'audio/wav','Access-Control-Allow-Origin':'*'});return
+    r.abort();return
+   if u.startswith('https://'):r.abort()
+   else:r.continue_()
+  p.route('**/*',route)
+  def boot():
+   p.goto('http://127.0.0.1:8601/index.html',wait_until='domcontentloaded',timeout=90000)
+   p.wait_for_function('window.BasairUniversalOTA?.ready',timeout=60000);p.evaluate('async()=>{await window.__BASAIR_FACTORY_START__}')
+  def waitseq(n):
+   end=time.monotonic()+120
+   while time.monotonic()<end:
+    i=p.evaluate('window.BasairUniversalOTA?.info?.()')
+    if i and i.get('activeSequence')==n and not i.get('pending'):return i
+    p.wait_for_timeout(500)
+   raise RuntimeError(('trial timeout',i))
+  boot()
+  if p.evaluate('BasairUniversalOTA.info()')['activeSequence']!=312:
+   assert p.evaluate('async()=>await BasairUniversalOTA.install(await BasairUniversalOTA.check(),"manual")')
+   p.reload(wait_until='domcontentloaded',timeout=90000);print('official activated',waitseq(312),flush=True)
+  testkeys=True;feed=invalid;p.reload(wait_until='domcontentloaded',timeout=90000);waitseq(312)
+  fail=p.evaluate("async()=>{try{await BasairUniversalOTA.check();return ''}catch(e){return e.message}}");assert 'موافقة المالك' in fail
+  feed=valid;downloads.clear();offer=p.evaluate('async()=>{const c=await BasairUniversalOTA.check();return {seq:c.manifest.sequence,changes:c.changes.map(x=>x.id),bytes:c.downloadBytes}}');print('candidate offer',offer,flush=True);assert offer=={'seq':313,'changes':['hifz'],'bytes':59137}
+  assert p.evaluate('async()=>await BasairUniversalOTA.install(await BasairUniversalOTA.check(),"manual")');p.reload(wait_until='domcontentloaded',timeout=90000);print('candidate active',waitseq(313),flush=True);assert downloads==list(assets)
+  for mod in candidate['modules']:
+   res=p.evaluate("async(z)=>{const out=[];for(const a of z.assets){const b=await BasairUniversalOTA.readAsset(z.id,a.path);out.push([b?.byteLength,Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('')])}return out}",mod);assert res==[[a['size'],a['sha256']] for a in mod['assets']]
+  print('153 exact assets, 150 preserved',flush=True)
+  def hub():
+   p.evaluate("if(document.querySelector('.view.active')?.id!=='home')window.openHome?.()")
+   p.locator('#bqStandaloneHome .bq-card-target[data-bq=hifz]').click();p.wait_for_selector('#p460Hub',state='visible',timeout=40000)
+  def back():
+   p.wait_for_timeout(450);p.evaluate('window.bqNativeBack()');p.wait_for_timeout(400)
+  p.evaluate("""()=>{window.p462Frames=[];let n=0;function frame(){let h=document.getElementById('h24Hub'),b=h?.querySelector('.h24HubBody'),r=document.getElementById('p460Hub');if(h?.classList.contains('active'))p462Frames.push({root:!!r,visible:r&&r.getBoundingClientRect().width>0,old:[...b.children].filter(x=>x.id!=='p460Hub'&&getComputedStyle(x).display!=='none'&&getComputedStyle(x).visibility!=='hidden').length});if(++n<180)requestAnimationFrame(frame)}requestAnimationFrame(frame)}""")
+  hub()
+  def lay(width,height):
+   p.set_viewport_size({'width':width,'height':height});p.wait_for_timeout(200)
+   z=p.evaluate("""()=>{let r=document.getElementById('p460Hub'),b=document.querySelector('#h24Hub .h24HubBody'),t=[...document.querySelectorAll('.p462Tab')].map(x=>[x.getAttribute('aria-selected'),x.getBoundingClientRect().y,x.getBoundingClientRect().width]);return {width:r.getBoundingClientRect().width,body:b.clientWidth,scroll:document.documentElement.scrollWidth,tabs:t,routes:document.querySelectorAll('#p462Panel .p461Route').length,sheet:document.getElementById('h120Sheet')?.classList.contains('show')}}""")
+   print('layout',width,height,z,flush=True);assert z['width']>=min(width,620)-28 and z['scroll']<=width and z['tabs'][0][1]==z['tabs'][1][1] and z['routes']==4 and not z['sheet']
+  lay(320,620);lay(360,673);lay(393,735);lay(735,393);lay(360,673)
+  frames=p.evaluate('p462Frames');print('first frames',len(frames),frames[:4],flush=True);assert frames and all(f['root'] and f['visible'] and f['old']==0 for f in frames)
+  p.locator('#p461TasmeeMenu').click();p.wait_for_selector('#p460QuizOpen');assert p.evaluate('__BASAIR_P462_HIFZ__.status().selectedTab')=='tasmee';assert not p.locator('#h120Sheet').is_visible()
+  p.locator('#p460QuizOpen').click();p.wait_for_selector('#p460StartQuiz');back();assert p.locator('#p460QuizOpen').is_visible() and not p.locator('#h120Sheet').is_visible()
+  p.locator('#p460VoiceOpen').click();p.wait_for_selector('#p460VoiceStart');back();assert p.locator('#p460VoiceOpen').is_visible()
+  p.evaluate("document.body.classList.add('dark')");lay(360,673);p.evaluate("document.body.classList.remove('dark')")
+  back();p.wait_for_selector('#bqStandaloneHome',state='visible');hub();assert p.locator('#p460QuizOpen').is_visible();p.locator('#p461MemorizeMenu').click()
+  for kind,control in [('memorize','p460Memorize'),('review','p460Review')]:
+   p.locator('#'+control).click();p.wait_for_function("k=>window.__BASAIR_P450_TILAWA_SESSIONS__?.status().ordinary&&window.__BASAIR_P450_TILAWA_SESSIONS__?.status().mode===k",arg=kind,timeout=70000);back();p.wait_for_selector('#p460Hub',state='visible',timeout=30000);assert p.locator('#p460Memorize').is_visible();print(kind,'back PASS',flush=True)
+  p.locator('#p460Listen').click();p.wait_for_function("window.__BASAIR_HIFZ_STEP25_UI__?.state().active&&window.__BASAIR_HIFZ_STEP25_UI__?.state().mode==='listen'",timeout=90000)
+  p.locator('#h25Settings').click();p.wait_for_selector('#h25SessionSheet',state='visible');back();p.wait_for_selector('#h25SessionSheet',state='hidden')
+  p.evaluate("""()=>{localStorage.setItem('h24:repeat','2');localStorage.setItem('h24:waqf','continue');localStorage.setItem('h24:speed','1');localStorage.setItem('h24:reciter','minshawy_children');window.audTrace=[];let a=document.getElementById('tilawaAudio');for(let e of ['playing','ended','error','waiting','pause'])a.addEventListener(e,()=>{let h=__BASAIR_HIFZ_READER_CORE__.state();audTrace.push({e,s:h.s,a:h.a,rate:a.playbackRate,proof:__BASAIR_P462_HIFZ__.status().audioActive})})}""")
+  initial=p.evaluate('__BASAIR_HIFZ_READER_CORE__.state()')
+  p.locator('#h25Main').click();p.wait_for_function("audTrace.filter(x=>x.e==='playing').length>=3",timeout=20000)
+  tr=p.evaluate('audTrace');print('controlled playback',tr,flush=True);plays=[x for x in tr if x['e']=='playing'];assert plays[0]['s']==plays[1]['s']==initial['s'] and plays[0]['a']==plays[1]['a']==initial['a'];assert (plays[2]['s'],plays[2]['a'])!=(plays[1]['s'],plays[1]['a']);assert all(x['rate']==1 for x in plays);assert any(x['proof'] for x in plays)
+  p.evaluate('__BASAIR_HIFZ_READER_CORE__.stopAudio()');p.wait_for_function("!__BASAIR_P462_HIFZ__.status().audioActive")
+  allow_media=False;p.locator('#h25Main').click();p.wait_for_function("!__BASAIR_HIFZ_READER_CORE__.state().audio",timeout=20000);assert not p.evaluate('__BASAIR_P462_HIFZ__.status().audioActive')
+  print('controlled repeat / advance / real playing state and offline failure PASS',flush=True)
+  back();p.wait_for_selector('#p460Hub',state='visible',timeout=30000)
+  p.locator('#p460Talqeen').click();p.wait_for_selector('#h100Setup',state='visible');back();p.wait_for_selector('#h100Setup',state='hidden')
+  p.locator('#p461TasmeeMenu').click()
+  for mode,control in [('tasmee','p460General'),('strong','p460Tajweed')]:
+   p.locator('#'+control).click();p.wait_for_function("k=>window.__BASAIR_HIFZ_STEP25_UI__?.state().active&&window.__BASAIR_HIFZ_STEP25_UI__?.state().mode===k",arg=mode,timeout=40000);back();p.wait_for_selector('#p460Hub',state='visible',timeout=40000)
+  print('all legacy routes PASS, page errors',errs,flush=True);assert not errs;c.close()
+finally:
+ server.terminate()
