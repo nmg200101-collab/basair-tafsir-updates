@@ -1,0 +1,57 @@
+/* New Hifz hub only; leave the direct legacy cards in the DOM for the locked
+ * owners and their event bindings. The legacy smart card is visually clipped
+ * (its owner repeatedly asserts inline display/visibility). */
+#h24Hub.p460HubReady .h24HubBody{max-width:680px;margin:0 auto;padding:10px 12px 84px!important;position:relative}
+#h24Hub.p460HubReady .h24HubBody>#h24EnterListen,#h24Hub.p460HubReady .h24HubBody>#h100Card,#h24Hub.p460HubReady .h24HubBody>.h24TasmeeCard:not(#h120SmartCard){display:none!important}
+#h24Hub.p460HubReady .h24HubBody>#h120SmartCard{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:0!important;overflow:hidden!important;clip-path:inset(50%)!important;pointer-events:none!important;border:0!important}
+.p460Hub{display:grid;gap:10px;direction:rtl}
+.p460Card{padding:12px;border-radius:16px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dfdfd3);box-shadow:0 3px 12px #20432a0a}
+.p460Card h2{font-size:1rem;line-height:1.5;margin:0;color:var(--green,#2a6348)}
+.p460Sub,.p460Note{font-size:.75rem;line-height:1.65;color:var(--muted,#69776e);margin:4px 0 10px}
+.p460Grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.p460Tile,.p460Btn,.p460Primary,.p460RecentRow,.p460Link{border:1px solid var(--line,#dae5de);background:var(--soft,#f0f7f1);color:var(--ink,#254b38);border-radius:10px;min-height:44px;padding:9px;text-align:center;font:inherit;font-size:.79rem;font-weight:800;cursor:pointer;line-height:1.4}
+.p460Tile{display:flex;flex-direction:column;align-items:start;text-align:right;min-height:68px;justify-content:center;padding:9px}
+.p460Tile small{display:block;line-height:1.4;font-size:.63rem;font-weight:500;color:var(--muted,#65756b);margin-top:3px}
+.p460Btn:disabled,.p460Primary:disabled{opacity:.48;cursor:default}
+.p460Primary{background:#28694b;color:#fff;border-color:#28694b;width:100%;font-weight:850}
+.p460Link{padding:6px;min-height:36px;white-space:nowrap;background:transparent}
+.p460History{margin-top:12px;padding-top:9px;border-top:1px solid var(--line,#dce4df);display:grid;gap:6px}
+.p460History>b{font-size:.79rem;color:var(--ink,#254b38)}
+.p460Recent{display:grid;gap:4px}
+.p460RecentRow{background:transparent;text-align:right;min-height:42px;padding:8px;font-size:.72rem}
+.p460Recent small{font-size:.68rem;color:var(--muted,#65756b)}
+#h120Sheet.p460Custom>.h120Box{display:none!important}
+#p460Sheet{display:none;max-height:94dvh;overflow:auto;width:min(620px,100%);border-radius:19px 19px 0 0;background:var(--paper,#fffdf8);color:var(--ink,#243e30);padding:12px;direction:rtl;box-sizing:border-box;gap:10px;overscroll-behavior:contain}
+#h120Sheet.p460Custom>#p460Sheet{display:grid}
+.p460Head{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.p460Head h2{font-size:1.02rem;line-height:1.4;margin:0}
+.p460Field{display:grid;gap:4px;font-size:.75rem;font-weight:800;min-width:0}
+.p460Field select{width:100%;max-width:100%;min-height:44px;border:1px solid var(--line,#dae5de);border-radius:9px;background:var(--paper,#fffdf8);color:var(--ink,#254b38);font:inherit;padding:7px}
+.p460Ayah{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:1.45rem;line-height:2;text-align:center;border:1px solid var(--line,#dce5df);border-radius:12px;padding:13px;margin:0;background:var(--soft,#f3f8f2);white-space:normal;overflow-wrap:anywhere}
+.p460Answer{border-color:#428363}
+.p460Grades{grid-template-columns:repeat(3,minmax(0,1fr))}
+.p460Grades [aria-pressed=true]{color:#fff;background:#28694b;border-color:#28694b}
+#p460Progress{width:100%;accent-color:#28694b;height:8px}
+.p460Result{background:var(--soft,#f2f7f1);padding:14px;border-radius:12px;font-size:.9rem;font-weight:800;line-height:1.8}
+#p460Player,#p460VoiceTimer,#p460VoiceManual{display:none!important}
+body.p460VoiceSelf.h90-review #h90CorrectionBtn{display:none!important}
+body.p460VoiceSelf.h90-review #p460VoiceManual{display:flex!important;align-items:center;justify-content:center}
+body.p460VoiceSelf.h90-review #p460VoiceTimer{display:block!important;position:fixed;z-index:265;bottom:calc(62px + env(safe-area-inset-bottom));left:6px;right:6px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dce5df);border-radius:10px;padding:6px;text-align:center;font-size:.65rem;margin:0}
+body.p460VoiceSelf.h90-review.p460ManualPlayer #p460Player:not([hidden]){display:grid!important;position:fixed;z-index:265;bottom:calc(96px + env(safe-area-inset-bottom));left:6px;right:6px;padding:7px;background:var(--paper,#fffdf8);border:1px solid var(--line,#dce5df);border-radius:12px;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#p460Player audio,#p460Player p{grid-column:1/-1;width:100%;margin:0}
+#p460Player .p460Btn{font-size:.63rem;min-height:34px;padding:4px}
+body.p460VoiceSelf.h90-review #pageReading{height:calc(100dvh - 142px)!important;max-height:calc(100dvh - 142px)!important}
+body.p460VoiceSelf.h90-review.p460ManualPlayer #pageReading{height:calc(100dvh - 255px)!important;max-height:calc(100dvh - 255px)!important}
+body.dark #h24Hub.p460HubReady .p460Card,body.night #h24Hub.p460HubReady .p460Card,body.dark #p460Sheet,body.night #p460Sheet,body.dark #p460Player,body.night #p460Player,body.dark #p460VoiceTimer,body.night #p460VoiceTimer{background:#192a21;color:#f1f8f3;border-color:#3f5648}
+body.dark .p460Tile,body.night .p460Tile,body.dark .p460Btn,body.night .p460Btn,body.dark .p460Ayah,body.night .p460Ayah,body.dark .p460Field select,body.night .p460Field select{background:#243b2e;color:#f1f8f3;border-color:#486555}
+body.dark .p460Card h2,body.night .p460Card h2,body.dark .p460History>b,body.night .p460History>b,body.dark .p460Link,body.night .p460Link,body.dark .p460RecentRow,body.night .p460RecentRow{color:#e4f3e7}
+body.dark .p460Sub,body.night .p460Sub,body.dark .p460Note,body.night .p460Note,body.dark .p460Tile small,body.night .p460Tile small{color:#bcd2c2}
+@media(orientation:landscape){.p460Hub{grid-template-columns:repeat(2,minmax(0,1fr))}.p460Grades{grid-template-columns:repeat(3,minmax(0,1fr))}body.p460VoiceSelf.h90-review.p460ManualPlayer #p460Player:not([hidden]){max-width:350px;left:8px;right:auto;bottom:65px}body.p460VoiceSelf.h90-review.p460ManualPlayer #pageReading{height:calc(100dvh - 142px)!important;max-height:calc(100dvh - 142px)!important;margin-inline-end:350px!important}}
+
+/* A modal owns focus above passive P452 update banners, but below the real updater dialog. */
+#h120Sheet.p460Custom{z-index:2147483490!important}
+
+/* The manual player uses the existing H90 Back layer, with a transparent backdrop; the Quran page remains visible. */
+#h90Sheet.p460ManualLayer.show{display:block!important;background:transparent!important;pointer-events:none!important;z-index:2147483490!important}
+#h90Sheet.p460ManualLayer>.h90Box{display:none!important}
+#h90Sheet.p460ManualLayer>#p460Player{pointer-events:auto!important}
