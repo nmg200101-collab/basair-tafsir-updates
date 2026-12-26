@@ -18,7 +18,7 @@
 .p452Bell{position:relative!important}
 .p452BellDot{position:absolute;top:-2px;inset-inline-end:-2px;border-radius:50%;min-width:14px;height:14px;display:grid;place-items:center;background:#a83828;color:white;font:800 10px/1 Arial,sans-serif;pointer-events:none;z-index:1}
 #p452UpdateBanner[hidden],.p452NoticeItem[hidden],.p452BellDot[hidden]{display:none!important}
-#p452UpdateBanner{position:fixed;z-index:2147483485;top:max(6px,env(safe-area-inset-top));inset-inline:10px;max-width:500px;margin:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fffdf6;border:1px solid #bbab7d;color:#213f33;box-shadow:0 3px 12px #0002;border-radius:10px;font:700 .76rem/1.4 system-ui,sans-serif}
+#p452UpdateBanner{position:fixed;z-index:2147483485;bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline:10px;max-width:500px;margin:auto;display:flex;align-items:center;gap:6px;padding:6px 8px;background:#fffdf6;border:1px solid #bbab7d;color:#213f33;box-shadow:0 3px 12px #0002;border-radius:10px;font:700 .76rem/1.4 system-ui,sans-serif}
 #p452UpdateBanner span{flex:1;min-width:0;overflow-wrap:anywhere}
 #p452UpdateBanner button{flex:none;min-height:28px;padding:4px 7px}
 .p452NoticeItem{display:grid;gap:5px;padding:9px;border:1px solid var(--line,#bfd3c7);border-radius:10px;background:var(--paper2,#f5faf6);color:var(--ink,#213f33);margin:5px 0;font-size:.85rem}
