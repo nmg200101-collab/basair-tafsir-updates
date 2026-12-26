@@ -46,7 +46,7 @@ function button(label,fn,id){const b=node('button','p437PkgButton',label);b.type
 function text(id,value){const x=E(id);if(x&&x.textContent!==value)x.textContent=value}
 function toggle(id,disabled){const x=E(id);if(x)x.disabled=!!disabled}
 function state(){const p=S()?.state?.()||{};return {s:Number(p.s)||1,a:Number(p.a)||1}}
-function openSource(type){if(busy)return;const p=state();L()?.closeLibrary?.();if(type==='basair-expanded')w.__BASAIR_P436_SOURCE__?.openExpanded?.(p.s,p.a,'ayah');else if(type!=='zubda'&&typeof w.__BASAIR_P436_SOURCE__?.openSource==='function')w.__BASAIR_P436_SOURCE__.openSource(p.s,p.a,type);else if(type!=='zubda')S()?.open?.(p.s,p.a,type)}
+function openSource(type){if(busy)return;const p=state();L()?.closeLibrary?.();if(type==='basair-expanded')w.__BASAIR_P436_SOURCE__?.openExpanded?.(p.s,p.a,'ayah');else if(typeof w.__BASAIR_P436_SOURCE__?.openSource==='function')w.__BASAIR_P436_SOURCE__.openSource(p.s,p.a,type);else if(type!=='zubda')S()?.open?.(p.s,p.a,type)}
 function card(title,sub,kind){
  const n=node('article','p437PkgCard');n.dataset.source=kind;const head=node('header','p437PkgCardHead');head.append(node('b','',title),node('small','p437PkgSub',sub));n.append(head);return n
 }
@@ -190,7 +190,7 @@ async function expandedUpdateAction(){
 
 function drawRefs(other){
  for(const [key] of REF){const q=other?.[key],rs=refStates.get(key);if(rs?.available===true)continue;
- text('p437PkgRef-'+key,key==='zubda'?'لا توجد حزمة مرخصة معتمدة حتى الآن':key==='muharrar'?'مرجع رسمي · تنزيل غير متاح':(q?.cachedAyahs?num(q.cachedAyahs)+' آية مخزنة · غير مدققة كحزمة':'مرجع عند الطلب · لا حزمة معتمدة'))}
+ text('p437PkgRef-'+key,key==='zubda'?'قراءة من المصدر · لا حزمة معتمدة':key==='muharrar'?'مرجع رسمي · تنزيل غير متاح':(q?.cachedAyahs?num(q.cachedAyahs)+' آية مخزنة · غير مدققة كحزمة':'مرجع عند الطلب · لا حزمة معتمدة'))}
 }
 function referenceState(key,q){
  const row=E('p442RefRow-'+key),btn=E('p442RefDownload-'+key),pause=E('p442RefPause-'+key),pr=E('p442RefProgress-'+key);if(!row)return;
@@ -198,19 +198,19 @@ function referenceState(key,q){
  if(!available){
   refStates.delete(key);if(btn)btn.hidden=false;text('p447RefInfo-'+key,'لا توجد حزمة موثقة للتنزيل');toggle(btn?.id,true);text(btn?.id,'غير متاح');if(pause)pause.hidden=true;if(pr)pr.hidden=true;
   const destination=E(key==='zubda'?'p446UnavailablePriority':'p437PkgReferenceRows');if(destination&&row.parentNode!==destination)destination.append(row);
-  drawRefs(latest?.other);if(key==='zubda'){const op=E('p446RefOpen-zubda');if(op)op.hidden=true}return
+  drawRefs(latest?.other);if(key==='zubda'){const op=E('p446RefOpen-zubda');if(op)op.hidden=false}return
  }
  refStates.set(key,q);const destination=E('p442AvailableRefs');if(destination&&row.parentNode!==destination)destination.append(row);
  let label=q.running?'جارٍ التنزيل':q.failed?'إعادة':q.paused?'استكمال':q.updateAvailable?'تحديث':q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0?'مثبتة':q.verifiedSurahs>0?'استكمال':'تنزيل';if(btn){btn.hidden=!!q.running;btn.setAttribute('aria-label',label+' '+(REF.find(x=>x[0]===key)?.[1]||''))}
  text(btn?.id,label);toggle(btn?.id,!!q.running||!!batchJob||busy||refJobs.has(key)||q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0&&!q.updateAvailable);if(pause){pause.hidden=!(q.running&&typeof R()?.pause==='function')}
- const knownSurahs=exactCount(q.verifiedSurahs,114)&&exactCount(q.totalSurahs,114)&&q.verifiedSurahs<=q.totalSurahs,knownAyahs=exactCount(q.verifiedAyahs,6236)&&exactCount(q.totalAyahs,6236)&&q.verifiedAyahs<=q.totalAyahs,knownBytes=exactCount(q.verifiedBytes,Number.MAX_SAFE_INTEGER)&&exactCount(q.totalBytes,Number.MAX_SAFE_INTEGER)&&q.totalBytes>0&&q.verifiedBytes<=q.totalBytes;
+ const knownSurahs=q.inventoryKnown!==false&&exactCount(q.verifiedSurahs,114)&&exactCount(q.totalSurahs,114)&&q.verifiedSurahs<=q.totalSurahs,knownAyahs=q.inventoryKnown!==false&&exactCount(q.verifiedAyahs,6236)&&exactCount(q.totalAyahs,6236)&&q.verifiedAyahs<=q.totalAyahs,knownBytes=q.inventoryKnown!==false&&exactCount(q.verifiedBytes,Number.MAX_SAFE_INTEGER)&&exactCount(q.totalBytes,Number.MAX_SAFE_INTEGER)&&q.totalBytes>0&&q.verifiedBytes<=q.totalBytes;
  const total=knownSurahs?num(q.verifiedSurahs)+' / '+num(q.totalSurahs)+' سورة':'السور غير محددة';
  const phase=q.phase==='verify'?'جارٍ التحقق':q.phase==='save'?'جارٍ الحفظ':q.phase==='prepare'?'جارٍ التجهيز':'جارٍ التنزيل';
  const current=Number.isInteger(q.currentSurah)&&q.currentSurah>0&&q.currentSurah<=114?' · سورة '+num(q.currentSurah):'';
- let status=q.running?phase+current+' · '+total:q.failed?'تعذر التنزيل · '+total:q.paused?'متوقف مؤقتًا · '+total:q.updateAvailable?'تحديث متاح · '+total:q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0?'مثبت بالكامل · '+total:total;
+ let status=q.inventoryKnown===false?'جارٍ فحص الموجود محليًا':q.running?phase+current+' · '+total:q.failed?'تعذر التنزيل · '+total:q.paused?'متوقف مؤقتًا · '+total:q.updateAvailable?'تحديث متاح · '+total:q.verifiedSurahs===q.totalSurahs&&q.totalSurahs>0?'مثبت بالكامل · '+total:total;
  const bytesKnown=Number.isSafeInteger(q.transferTotal)&&q.transferTotal>0;
- if(!q.running&&q.verifiedSurahs<q.totalSurahs&&Number.isSafeInteger(q.downloadBytes)&&q.downloadBytes>0)status+=' · '+size(q.downloadBytes)+' للتنزيل';
- const details=[knownAyahs?num(q.verifiedAyahs)+' / '+num(q.totalAyahs)+' آية':'',knownBytes?'حجم المحتوى: '+(q.verifiedBytes>0?size(q.verifiedBytes)+' محفوظة من ':'')+size(q.totalBytes):'',Number.isSafeInteger(q.downloadBytes)&&q.downloadBytes>0?'حجم التنزيل المعتمد: '+size(q.downloadBytes):'',bytesKnown&&q.running?'نقل الملف الحالي'+': '+(q.transferBytes>0?size(q.transferBytes)+' من ':'')+size(q.transferTotal):'',q.updateAvailable&&q.previousSurahs>0?num(q.previousSurahs)+' سورة من الإصدار السابق محفوظة':'',q.version?'الإصدار: '+q.version:'',q.license?'الرخصة: '+q.license:'',q.attribution||''].filter(Boolean).join(' · ');
+ if(!q.running&&q.verifiedSurahs<q.totalSurahs){if(Number.isSafeInteger(q.downloadBytes)&&q.downloadBytes>0)status+=' · '+size(q.downloadBytes)+' للتنزيل';else if(knownBytes)status+=' · محتوى '+size(q.totalBytes)}
+ const details=[knownAyahs?num(q.verifiedAyahs)+' / '+num(q.totalAyahs)+' آية':'',knownBytes?'حجم المحتوى: '+(q.verifiedBytes>0?size(q.verifiedBytes)+' محفوظة من ':'')+size(q.totalBytes):'',Number.isSafeInteger(q.downloadBytes)&&q.downloadBytes>0?'حجم التنزيل المعتمد: '+size(q.downloadBytes):'',bytesKnown&&q.running?'نقل الدفعة الحالية'+': '+(q.transferBytes>0?size(q.transferBytes)+' من ':'')+size(q.transferTotal):'',q.updateAvailable&&q.previousSurahs>0?num(q.previousSurahs)+' سورة من الإصدار السابق محفوظة':'',q.version?'الإصدار: '+q.version:'',q.license?'الرخصة: '+q.license:'',q.attribution||''].filter(Boolean).join(' · ');
  text('p447RefInfo-'+key,details||'تفاصيل الحزمة قيد التحقق');
  text('p437PkgRef-'+key,status);
  if(pr){pr.hidden=!knownSurahs;if(q.running&&q.phase==='transfer'&&bytesKnown)setProgress(pr.id,q.transferBytes,q.transferTotal);else if(q.running&&Number.isSafeInteger(q.phaseTotal)&&q.phaseTotal>0)setProgress(pr.id,q.phaseDone,q.phaseTotal);else if(knownSurahs)setProgress(pr.id,q.verifiedSurahs,q.totalSurahs)}
@@ -353,7 +353,7 @@ function mount(){
   const down=button('غير متاح',()=>downloadReference(key),'p442RefDownload-'+key);down.disabled=true;
   const pause=button('إيقاف',()=>pauseReference(key),'p442RefPause-'+key);pause.hidden=true;
   const pr=progress('p442RefProgress-'+key);pr.hidden=true;
-  const op=button('فتح',()=>openSource(key),'p446RefOpen-'+key);if(key==='zubda')op.hidden=true;row.append(copy,actions(down,pause,op,info.button),pr,info.contents);refRows.append(row)
+  const op=button('فتح',()=>openSource(key),'p446RefOpen-'+key);if(key==='zubda')op.textContent='المصدر';row.append(copy,actions(down,pause,op,info.button),pr,info.contents);refRows.append(row)
  }
  other.append(muy,downloadable,field('div','p446UnavailablePriority','p442RefList'),references);box.append(intro,basair,other);sc.prepend(box);sc.dataset.p437PackageOwner='1';
  refreshControls();return true
@@ -368,7 +368,7 @@ function observe(){
 function open(){if(!L()?.library?.())return false;observe();if(mount()&&!opened){opened=true;void refresh();void checkConciseUpdate();void checkExpandedUpdate()}return true}
 w.addEventListener('basair:p447-reference-progress',e=>{if(openNow()&&e.detail?.type)referenceState(e.detail.type,{...refStates.get(e.detail.type),...e.detail})});
 w.addEventListener('basair:p446-reference-catalog-changed',()=>{if(openNow())void refreshReferences()});
-w.addEventListener('basair:p446-reference-book-changed',e=>{if(openNow()&&e.detail?.type)void refreshReference(e.detail.type)});
+w.addEventListener('basair:p446-reference-book-changed',e=>{if(openNow()&&e.detail?.type&&!refStates.get(e.detail.type)?.running)void refreshReference(e.detail.type)});
 w.addEventListener('basair:p434-tafsir-progress',e=>{if(openNow())drawMuy(e.detail)});
 w.addEventListener('basair-package-import-committed',()=>{if(openNow())void refresh()});
 if(!observe()&&d.body){bodyObserver=new MutationObserver(()=>{if(observe())bodyObserver.disconnect()});bodyObserver.observe(d.body,{childList:true})}
