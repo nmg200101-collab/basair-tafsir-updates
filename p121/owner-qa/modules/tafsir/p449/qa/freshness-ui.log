@@ -1,0 +1,6 @@
+PASS 1 compact 360px {"scroll":360,"width":360,"heights":[119,119],"visibleBars":[1,1],"collapsed":true}
+PASS 2 compact 390px {"scroll":390,"width":390,"heights":[119,119],"visibleBars":[1,1],"collapsed":true}
+PASS 3 explicit concise details
+PASS 4 independent expanded result freshness false: asks recheck without latest claim
+PASS 5 zero UI errors []
+FRESHNESS_UI_PASS 5
