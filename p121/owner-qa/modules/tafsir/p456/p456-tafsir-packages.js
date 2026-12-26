@@ -192,7 +192,7 @@ function refreshControls(){
 }
 function drawMuy(q){
  if(!q)return;(latest||(latest={})).muyassar=q;
- const status=q.inventoryKnown===false?'محفوظة محليًا · قيد التحقق':q.importing?'جارٍ فحص وحفظ الملف':q.running?'جارٍ التنزيل':q.verifiedSurahs===114?'مثبتة بالكامل ومطابقة':q.paused?'متوقف مؤقتًا؛ استكمل من آخر سورة':q.failed?'تعذر '+num(q.failed)+' سورة؛ أعد المحاولة':q.verifiedSurahs?'محفوظة جزئيًا':'غير مثبتة';
+ const status=q.inventoryKnown===false?'محفوظة محليًا · قيد التحقق':q.verifiedSurahs===114&&q.verifiedAyahs===6236?'مثبتة بالكامل ومطابقة':q.importing?'جارٍ فحص وحفظ الملف':q.running?'جارٍ التنزيل':q.paused?'متوقف مؤقتًا؛ استكمل من آخر سورة':q.failed?'تعذر '+num(q.failed)+' سورة؛ أعد المحاولة':q.verifiedSurahs?'محفوظة جزئيًا':'غير مثبتة';
  paintBadge('p439MuyBadge',status,q.failed?'warn':q.verifiedSurahs===114?'ready':'muted');
  text('p437PkgMuyStatus',q.legacyAyahs?'ذاكرة سابقة غير مدققة: '+num(q.legacyAyahs)+' آية':'');
  text('p437PkgMuyCount',num(q.verifiedAyahs||0)+' من '+num(6236)+' آية');
@@ -296,6 +296,8 @@ function drawRefs(other){
  text('p437PkgRef-'+key,key==='zubda'?'قراءة من المصدر · لا حزمة معتمدة':key==='muharrar'?'مرجع رسمي · تنزيل غير متاح':(q?.cachedAyahs?num(q.cachedAyahs)+' آية مخزنة · غير مدققة كحزمة':'مرجع عند الطلب · لا حزمة معتمدة'))}
 }
 function referenceState(key,q){
+ // A source whose 114 surahs passed exact verification is complete, even while the shared import queue continues into another book.
+ if(q?.phase==='import'&&q.inventoryKnown!==false&&q.verifiedSurahs===114&&q.verifiedAyahs===6236)q={...q,running:false,currentSurah:null,phase:'verified'};
  const row=E('p442RefRow-'+key),btn=E('p442RefDownload-'+key),pause=E('p442RefPause-'+key),pr=E('p442RefProgress-'+key);if(!row)return;
  const available=q?.available===true&&(!q.type||q.type===key)&&typeof R()?.download==='function';
  if(!available){
