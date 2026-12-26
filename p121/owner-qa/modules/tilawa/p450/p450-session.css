@@ -1,0 +1,55 @@
+/* P450: compact session card next to existing R109, and the three Tilawa
+ * identities grouped inside the existing P89 Follow dialog. No reader layout
+ * or non-Tilawa visual changes. */
+#tilawaIndex #p450SessionRow{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+ gap:7px;align-items:stretch;margin:9px 12px 12px;padding:0;direction:rtl
+}
+#tilawaIndex #p450SessionRow #r108Entry{margin:0!important;min-width:0;width:auto!important;align-self:stretch}
+#tilawaIndex #p450SessionRow #r108EntryButton{
+ display:flex!important;height:100%;min-height:74px;width:100%;min-width:0;
+ align-items:center;gap:6px;padding:9px 7px!important;text-align:right
+}
+#tilawaIndex #p450SessionRow #r108EntryButton .r108EntryIcon{font-size:21px!important;line-height:1.2}
+#tilawaIndex #p450SessionRow #r108EntryButton .r108EntryDesc{gap:3px;min-width:0;flex:1}
+#tilawaIndex #p450SessionRow #r108EntryButton .r108EntryDesc b{font-size:clamp(11px,3.4vw,15px)!important;line-height:1.3;white-space:normal}
+#tilawaIndex #p450SessionRow #r108EntryButton .r108EntryDesc small{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.45;white-space:normal}
+#tilawaIndex #p450SessionRow #r108EntryButton .r108Chevron{font-size:17px!important;flex:0 0 auto}
+#tilawaIndex #p450SessionCard{
+ display:grid;grid-template-rows:auto minmax(32px,auto) auto;gap:3px;min-width:0;
+ align-content:center;border:1px solid var(--gold2,#d3bd87);border-radius:13px;
+ background:var(--paper,#fffdf5);color:var(--ink,#183b34);padding:6px 8px;text-align:right
+}
+#tilawaIndex #p450SessionCard .p450SessionTitle{display:flex;align-items:center;justify-content:flex-start;gap:5px;min-width:0;color:var(--green,#185a48);font-size:clamp(12px,3.4vw,15px);line-height:1.35}
+#tilawaIndex #p450SessionCard .p450SessionTitle span{font-size:15px}
+#tilawaIndex #p450SessionSelect{
+ width:100%;min-width:0;max-width:100%;height:auto;min-height:32px;box-sizing:border-box;direction:rtl;
+ color:var(--green,#185a48);background:var(--soft,#eef4ed);border:1px solid var(--line,#c9dacf);
+ padding:3px 5px;border-radius:8px;font-family:inherit;font-size:clamp(11px,3.1vw,13px);font-weight:650
+}
+#tilawaIndex #p450SessionHint{
+ color:var(--muted,#64786c);font-family:inherit;font-size:clamp(9px,2.7vw,11px);white-space:normal;line-height:1.4
+}
+#bqp89Follow #p450FollowSessions{
+ grid-column:1/-1;min-width:0;border:1px solid #d9e3d8;border-radius:14px;
+ background:#edf3eb;color:#1f5a44;padding:8px;display:grid;gap:7px
+}
+#bqp89Follow #p450FollowSessions>strong{font-size:.83rem;font-weight:800;line-height:1.3;padding-inline:2px}
+#bqp89Follow .p450FollowTriplet{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0
+}
+#bqp89Follow .p450FollowTriplet .p450FollowCard{
+ min-width:0;min-height:96px;padding:8px 6px;border-radius:11px;gap:4px;overflow:hidden;word-break:normal
+}
+#bqp89Follow .p450FollowTriplet .p450FollowCard b{font-size:clamp(.71rem,2.95vw,.87rem);line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+#bqp89Follow .p450FollowTriplet .p450FollowCard small{font-size:.67rem;line-height:1.45;overflow-wrap:anywhere}
+body.dark #tilawaIndex #p450SessionCard,body[data-theme="dark"] #tilawaIndex #p450SessionCard{background:var(--paper,#182620);border-color:var(--gold2,#4f6549)}
+body.dark #tilawaIndex #p450SessionSelect,body[data-theme="dark"] #tilawaIndex #p450SessionSelect{background:var(--soft,#25463a);color:var(--green,#c5ead6)}
+body.dark #bqp89Follow #p450FollowSessions,body[data-theme="dark"] #bqp89Follow #p450FollowSessions{background:#203e34;border-color:#3b6353;color:#c9e6d5}
+@media(max-width:340px){
+ #tilawaIndex #p450SessionRow{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-inline:8px;gap:5px}
+ #tilawaIndex #p450SessionRow #r108EntryButton{padding-inline:5px!important;gap:4px}
+ #tilawaIndex #p450SessionRow #r108EntryButton .r108Chevron{display:none!important}
+ #bqp89Follow .p450FollowTriplet{grid-template-columns:1fr}
+ #bqp89Follow .p450FollowTriplet .p450FollowCard{min-height:61px}
+}
