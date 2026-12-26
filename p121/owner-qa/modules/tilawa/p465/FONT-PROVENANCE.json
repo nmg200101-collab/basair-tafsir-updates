@@ -10,16 +10,6 @@
     "coverageMarks": 24
   },
   {
-    "key": "ruqaa",
-    "family": "Aref Ruqaa",
-    "source": "https://github.com/google/fonts/tree/main/ofl/arefruqaa",
-    "ttfSha256": "ceb786d83ba92f35e96efcd8623c2858d288e0c543c8761ba35b1020989464f9",
-    "woff2Sha256": "40c7d814a40d20600efc6f5eb1c8bc37270c606752c17dde44a13ee33cbc1404",
-    "size": 53548,
-    "license": "OFL-1.1",
-    "coverageMarks": 1
-  },
-  {
     "key": "kufi",
     "family": "Noto Kufi Arabic",
     "source": "https://github.com/google/fonts/tree/main/ofl/notokufiarabic",

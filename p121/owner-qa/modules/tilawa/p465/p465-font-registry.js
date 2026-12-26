@@ -5,13 +5,12 @@ if(d.currentScript?.dataset.basairP121!=='tilawa'||w.__BASAIR_P465_FONTS__)retur
 const defs=[
  {id:'digital',family:'Noto Naskh Arabic',label:'النسخ',coverage:'verified fallback'},
  {id:'amiri',family:'Amiri Quran',label:'الأميري القرآني',coverage:'quran marks'},
- {id:'ruqaa',family:'Aref Ruqaa',label:'الرقعة',coverage:'partial marks; verified Naskh fallback'},
  {id:'kufi',family:'Noto Kufi Arabic',label:'الكوفي',coverage:'quran marks'}
 ];
 const state=new Map(),jobs=new Map(),name=x=>String(x||'').replace(/^['"]|['"]$/g,'').toLowerCase();
 const localFont=(family)=>[...(d.fonts||[])].find(f=>name(f.family)===name(family));
 function announce(){w.dispatchEvent(new CustomEvent('basair-p465-fonts',{detail:status()}))}
-function status(){const rows=defs.map(x=>({...x,state:state.get(x.id)||'waiting'}));return {rows,ready:rows.filter(x=>x.state==='ready').length,total:rows.length,uthmaniBundled:false,traditionalBundled:false}}
+function status(){const rows=defs.map(x=>({...x,state:state.get(x.id)||'waiting'}));return {rows,ready:rows.filter(x=>x.state==='ready').length,total:rows.length,uthmaniBundled:false,traditionalBundled:false,ruqaaBundled:false}}
 function ensure(id){const def=defs.find(x=>x.id===id);if(!def)return Promise.resolve(false);if(jobs.has(id))return jobs.get(id);
  const face=localFont(def.family);if(!face){state.set(id,'missing');announce();return Promise.resolve(false)}
  state.set(id,'loading');const job=face.load().then(f=>{const ok=f.status==='loaded'&&name(f.family)===name(def.family);state.set(id,ok?'ready':'failed');announce();return ok},()=>{state.set(id,'failed');announce();return false});jobs.set(id,job);return job
