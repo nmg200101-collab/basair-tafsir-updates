@@ -14,14 +14,14 @@ const text=(id,t)=>{const n=E(id);if(n&&n.textContent!==t)n.textContent=t};
 const tabKey='basair:p462:active-tab',originKey='basair:p462:reader-origin';
 function sessionGet(k){try{return sessionStorage.getItem(k)||''}catch(_){return ''}}
 function sessionPut(k,v){try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(_){}}
-let selectedTab=sessionGet(tabKey)==='tasmee'?'tasmee':'memorize',readingOrigin=['memorize','review'].includes(sessionGet(originKey))?sessionGet(originKey):'',readingBackPending=false,centralTrace=null,centralView='',centralObserver=null,hubHistorySignature='',screen='',returnScreen='quizSetup',menuParent='',draft=null,form={s:1,from:1,to:7,type:'next',order:'ordered'},voiceForm={s:1,from:1,to:5,minutes:0,show:false},voice=null,voiceTimer=0,voiceTick=0,playerUrl='',playGen=0,activeUri='',hubObserver=null,mountTimer=0,voiceStatus='',lastVoiceRecord='',manualObserver=null,visibilityObserver=null,exitPending=null;
+let selectedTab=sessionGet(tabKey)==='tasmee'?'tasmee':'memorize',readingOrigin=['memorize','review'].includes(sessionGet(originKey))?sessionGet(originKey):'',readingBackPending=false,centralTrace=null,centralObserver=null,centralTimer=0,centralAttempts=0,hubHistorySignature='',screen='',returnScreen='quizSetup',menuParent='',draft=null,form={s:1,from:1,to:7,type:'next',order:'ordered'},voiceForm={s:1,from:1,to:5,minutes:0,show:false},voice=null,voiceTimer=0,voiceTick=0,playerUrl='',playGen=0,activeUri='',hubObserver=null,mountTimer=0,voiceStatus='',lastVoiceRecord='',manualObserver=null,visibilityObserver=null,exitPending=null;
 const state=()=>{const z=read(key,{v:1,history:[],draft:null});return z?.v===1&&Array.isArray(z.history)?z:{v:1,history:[],draft:null}};
 function validDraft(x){return !!(x&&typeof x.id==='string'&&validRange(x.s,x.from,x.to)&&Object.hasOwn(labels,x.type)&&['ordered','random'].includes(x.order)&&Array.isArray(x.targets)&&x.targets.length>0&&x.targets.length<=286&&new Set(x.targets).size===x.targets.length&&x.targets.every(n=>int(n,x.from,x.to)&&(x.type!=='next'||n>x.from)&&(x.type!=='previous'||n<x.to))&&int(x.i,0,x.targets.length-1)&&x.ratings&&typeof x.ratings==='object'&&Object.entries(x.ratings).every(([a,g])=>x.targets.includes(+a)&&Object.hasOwn(grades,g)))}
 function loadDraft(){const x=state().draft;return validDraft(x)?x:null}
 function keepDraft(){const z=state();z.draft=draft;return save(key,z)}
 function tell(s){try{w.toast?.(s)}catch(_){}}
 function sessionLabel(k){return k==='memorize'?'حفظ جديد':'مراجعة الحفظ'}
-function setReadingOrigin(k){readingOrigin=k;sessionPut(originKey,k);centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null}
+function setReadingOrigin(k){readingOrigin=k;sessionPut(originKey,k);centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null;if(k)bindCentral();else stopCentral()}
 function resumeReading(k){const t=T();if(!t?.status?.().ready){tell('تعذر فتح جلسة القراءة الآن؛ حاول من قسم التلاوة.');return}setReadingOrigin(k);if(!t.resume(k)){setReadingOrigin('');tell('تعذر فتح جلسة القراءة الآن؛ حاول من قسم التلاوة.')}}
 function clickLegacy(id){const b=E(id);if(!b){tell('هذا المسار لم يتهيأ بعد.');return}b.click()}
 // Original owner routes remain unchanged. This landing only exposes two choices.
@@ -188,24 +188,28 @@ function bindAudio(){const a=E('tilawaAudio');if(a&&!a.dataset.p462Bound){a.data
  // Observe only active reader exit, and distinguish a genuine Back via its
  // published trace from manual index/open navigation. Mutation observers run
  // before the browser paints the intermediate section.
+function stopCentral(){if(centralTimer)w.clearInterval(centralTimer);centralTimer=0;centralAttempts=0}
+function armCentral(){if(centralTimer||!readingOrigin||!w.__BASAIR_P439_BACK__)return;centralAttempts=0;centralTimer=w.setInterval(()=>{if(!readingOrigin){stopCentral();return}const v=d.querySelector('.view.active')?.id;if(v==='mushafReader'){centralAttempts=0;return}if(v==='home'||v==='tilawaIndex'){if(centralReturn())return;if(++centralAttempts>=8)stopCentral()}},60)}
 function centralReturn(){
- const v=d.querySelector('.view.active')?.id||'',prev=centralView;if(v===prev)return;centralView=v;
- if(!readingOrigin)return;
- const api=w.__BASAIR_P439_BACK__;if(!api)return;
+ if(!readingOrigin)return false;const api=w.__BASAIR_P439_BACK__;if(!api)return false;
+ const v=d.querySelector('.view.active')?.id||'';
+ if(v==='mushafReader'){armCentral();return false}
+ if(v!=='home'&&v!=='tilawaIndex')return false;
  const last=api.status?.().trace?.at(-1)||null;
- if(v==='mushafReader'){centralTrace=last;return}
- if(prev==='mushafReader'&&(v==='home'||v==='tilawaIndex')&&last&&last!==centralTrace&&last.view==='mushafReader'&&last.target==='p79-section'&&['android-hardware','keyboard'].includes(last.source)){
-  setReadingOrigin('');selectedTab='memorize';sessionPut(tabKey,selectedTab);w.openHifz?.()
- }
+ if(!last||last===centralTrace||last.view!=='mushafReader'||last.target!=='p79-section'||!['android-hardware','keyboard'].includes(last.source))return false;
+ setReadingOrigin('');selectedTab='memorize';sessionPut(tabKey,selectedTab);w.openHifz?.();return true
+}
+function bindCentral(){
+ if(!centralObserver)centralObserver=new MutationObserver(()=>{if(readingOrigin){armCentral();centralReturn()}});
+ for(const id of ['home','tilawaIndex','mushafReader','h24Hub']){const v=E(id);if(v)centralObserver.observe(v,{attributes:true,attributeFilter:['class']})}
+ armCentral()
 }
 function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMount);hubObserver.observe(E('h24Hub'),{attributes:true,attributeFilter:['class']});queueMount()}
  for(const ev of ['basair-hifz-open','basair-hifz-state','basair-hifz-close','basair-hifz-hub'])d.addEventListener(ev,bindAudio);
  bindAudio();
  // P89 periodically reinstalls its wrapper and captures the current delegate.
  // Never delegate back into that same wrapper after it has captured us.
- centralView=d.querySelector('.view.active')?.id||'';
- centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null;
- if(w.__BASAIR_P439_BACK__){centralObserver=new MutationObserver(centralReturn);for(const id of ['home','tilawaIndex','mushafReader','h24Hub']){const v=E(id);if(v)centralObserver.observe(v,{attributes:true,attributeFilter:['class']})}}
+ centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null;bindCentral();
  const nativeBack=w.bqNativeBack;
  function ownerBack(self,args){
   const follow=w.__BASAIR_P89_FOLLOW__,panel=E('bqp89Follow'),selected=w.__BASAIR_R109_SELECTED__;
@@ -232,8 +236,9 @@ function init(){if(E('h24Hub')){mount();hubObserver=new MutationObserver(queueMo
    if(++n<45)w.setTimeout(check,25);else readingBackPending=false;
   };check();return res
  };
+ d.addEventListener('pointerdown',()=>{if(readingOrigin&&E('mushafReader')?.classList.contains('active'))centralTrace=w.__BASAIR_P439_BACK__?.status?.().trace?.at(-1)||null},true);
  d.addEventListener('click',ev=>{if(!readingOrigin)return;const t=ev.target?.closest?.('[data-nav="home"],#bqStandaloneHome .bq-card-target');if(t)setReadingOrigin('')},true);
-d.addEventListener('basair-hifz-hub',()=>{leaveVoice();queueMount()});d.addEventListener('basair-h35-voice',e=>{if(!voice){const x=exitPending,uri=e.detail?.value;if(x&&Date.now()-x.at<15000&&e.detail?.type==='saved'&&uri&&!x.before?.has(uri)&&records().some(r=>r.uri===uri)){const all=read(metaKey,{}),p=x.scope;if(validRange(p.s,p.from,p.to)){all[uri]={...(all[uri]||{}),s:p.s,from:p.from,to:p.to,type:'hifz',ts:Date.now(),selfReview:true,selfMarks:all[uri]?.selfMarks||[]};save(metaKey,all)}exitPending=null}return}if(e.detail?.type==='error'){voice.started=0;voiceStatus='تعذر التسجيل؛ أعد المحاولة من المسجل الأصلي.'}w.setTimeout(voiceUpdate,80)});w.addEventListener('pagehide',()=>{clearInterval(voiceTick);clearPlayback()});if(getHandoff())resumeHandoff()}
-w.__BASAIR_P460_HIFZ__=w.__BASAIR_P461_HIFZ__=w.__BASAIR_P462_HIFZ__=Object.freeze({version:462,status:()=>({hub:!!E('p460Hub'),screen,selectedTab,readingOrigin,audioActive,audioRef,draft:loadDraft(),history:state().history.length,voice:!!voice,recordState:R()?.recordState?.()||'unavailable'}),open});
+d.addEventListener('basair-hifz-hub',()=>{leaveVoice();queueMount()});d.addEventListener('basair-h35-voice',e=>{if(!voice){const x=exitPending,uri=e.detail?.value;if(x&&Date.now()-x.at<15000&&e.detail?.type==='saved'&&uri&&!x.before?.has(uri)&&records().some(r=>r.uri===uri)){const all=read(metaKey,{}),p=x.scope;if(validRange(p.s,p.from,p.to)){all[uri]={...(all[uri]||{}),s:p.s,from:p.from,to:p.to,type:'hifz',ts:Date.now(),selfReview:true,selfMarks:all[uri]?.selfMarks||[]};save(metaKey,all)}exitPending=null}return}if(e.detail?.type==='error'){voice.started=0;voiceStatus='تعذر التسجيل؛ أعد المحاولة من المسجل الأصلي.'}w.setTimeout(voiceUpdate,80)});w.addEventListener('pagehide',()=>{stopCentral();clearInterval(voiceTick);clearPlayback()});if(getHandoff())resumeHandoff()}
+w.__BASAIR_P460_HIFZ__=w.__BASAIR_P461_HIFZ__=w.__BASAIR_P462_HIFZ__=Object.freeze({version:462,status:()=>({hub:!!E('p460Hub'),screen,selectedTab,readingOrigin,centralWatching:!!centralObserver,centralPolling:!!centralTimer,audioActive,audioRef,draft:loadDraft(),history:state().history.length,voice:!!voice,recordState:R()?.recordState?.()||'unavailable'}),open});
 init();
 })(window,document);
