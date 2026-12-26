@@ -1,0 +1,2 @@
+PASS actual interrupted full aggregate cold reload retains verified partial books, missing rows not fabricated [["shawkani",114,6],["tabari",114,6],["ibn_atiyya",80,1],["nasafi",114,6],["baghawi",114,6]]
+PASS_MATRIX 1 JS_ERRORS []
