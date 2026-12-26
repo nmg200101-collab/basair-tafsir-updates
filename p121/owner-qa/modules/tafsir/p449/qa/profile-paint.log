@@ -1,0 +1,93 @@
+BASE {
+  appVersion: 720,
+  sequence: 300,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 58, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS 1 signed OTA304 manifest accepted by V720
+PASS 2 genuine OTA304 committed through actual module loader
+PASS 3 candidate modules loaded ordered as actual OTA304 with Tilawa untouched [{"name":"modules/tafsir/p449/p449-tafsir-packages.js","sha256":"5aae4cbe5fa95e9dda6f0f60e3aa361cb5f6fb23d4dae2e6327a3e540eae3d43"},{"name":"modules/tafsir/p449/p449-tafsir-packages.css","sha256":"b81daf2d5c327aacd764d8f626e166b01d4056554586ec334e8745d8700d0a3f"},{"name":"modules/tafsir/p449/p449-source.js","sha256":"75a210c232fcce9fbb500480ed43a3f2579febe694a070357955f646dc460444"}]
+PASS 4 actual signed reference catalog 7 approved books
+PASS 5 actual picker DOM matches V720 native mode/accept guard {"multiple":false,"accept":"application/vnd.basair.offline-package,.basair","hidden":false,"width":186.171875,"height":37,"mode":"android-single"}
+PASS 6 direct trusted browser filechooser single; WebView-mode simulation only
+PASS 7 cancel acknowledged; picker can reopen
+IMPORT { message: 'جارٍ التحقق…', phase: '', busy: true }
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٥٣٫٧٢٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٨٤٫٧٧٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٩٦٫٤٧٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٠٫٣٢٪ · ١ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٤٩٫٠٨٪ · ١٨ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٧٠٫٩٪ · ٣٤ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٨٦٫٦١٪ · ٥٣ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٢٫٨٤٪ · ٦٩ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٦٫٨٥٪ · ٨٤ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٩٫١٪ · ٩٩ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ١ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ١١٤، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+PASS 8 native single proprietary filename recognized and exact Nasafi installed {"shawkani":0,"baghawi":0,"nasafi":114,"ibn_atiyya":0,"tabari":0,"muyassar":0} ملفات حُفظت: ١ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ١١٤، موجودة ٠ · يمكنك اختيار حزمة أخرى.
+ELAPSED_MS 168559
+OBSERVER_PROFILE [{"stack":"    at install (http://127.0.0.1:43741/:14109:108)","ms":814,"calls":4899,"records":7474},{"stack":"    at watch (<anonymous>:163:12)     at boot (<anonymous>:171:28)","ms":131,"calls":5721,"records":12562},{"stack":"    at mount (http://127.0.0.1:43741/p356-package-inventory.js:105:12)     at http://127.0.0.1:43741/p356-package-inventory.js:114:12","ms":108,"calls":5358,"records":8737},{"stack":"    at <anonymous>:169:11     at <anonymous>:176:3","ms":103,"calls":7252,"records":10727},{"stack":"    at http://127.0.0.1:43741/p356-wide.js:89:17     at http://127.0.0.1:43741/p356-wide.js:96:3","ms":100,"calls":5358,"records":8737},{"stack":"    at w.addEventListener.once (http://127.0.0.1:43741/p384-optional-print.js:69:52)","ms":88,"calls":4899,"records":7474},{"stack":"    at <anonymous>:77:2     at <anonymous>:89:3","ms":70,"calls":5721,"records":9900},{"stack":"    at Object.start (<anonymous>:567:12)     at Object.start (<anonymous>:31:12)","ms":59,"calls":5358,"records":8737},{"stack":"    at start (<anonymous>:276:76)     at <anonymous>:279:12","ms":53,"calls":5721,"records":12562},{"stack":"    at http://127.0.0.1:43741/:14357:10     at http://127.0.0.1:43741/:14359:3","ms":49,"calls":4899,"records":7474},{"stack":"    at HTMLDocument.mountUi (http://127.0.0.1:43741/p121/universal-updates.js:597:5)","ms":38,"calls":4899,"records":7474},{"stack":"    at start (<anonymous>:267:8)     at <anonymous>:273:92","ms":36,"calls":5721,"records":12562}]
+RESULT 8 ERRORS []
