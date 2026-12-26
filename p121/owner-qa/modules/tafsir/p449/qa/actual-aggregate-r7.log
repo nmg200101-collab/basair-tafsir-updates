@@ -1,0 +1,156 @@
+BASE {
+  appVersion: 720,
+  sequence: 300,
+  modules: [
+    { id: 'tilawa', version: 412, label: 'التلاوة' },
+    { id: 'tafsir', version: 58, label: 'التفسير' },
+    { id: 'shared', version: 1, label: 'الوظائف المشتركة' },
+    { id: 'navigation', version: 1, label: 'التنقل' }
+  ],
+  pending: false
+}
+PASS 1 signed OTA304 manifest accepted by V720
+PASS 2 genuine OTA304 committed through actual module loader
+PASS 3 candidate modules loaded ordered as actual OTA304 with Tilawa untouched [{"name":"modules/tafsir/p449/p449-tafsir-packages.js","sha256":"5aae4cbe5fa95e9dda6f0f60e3aa361cb5f6fb23d4dae2e6327a3e540eae3d43"},{"name":"modules/tafsir/p449/p449-tafsir-packages.css","sha256":"b81daf2d5c327aacd764d8f626e166b01d4056554586ec334e8745d8700d0a3f"},{"name":"modules/tafsir/p449/p449-source.js","sha256":"75a210c232fcce9fbb500480ed43a3f2579febe694a070357955f646dc460444"}]
+PASS 4 actual signed reference catalog 7 approved books
+PASS 5 native mode compatible, direct chooser aggregate only
+IMPORT { message: 'جارٍ التحقق…', phase: '', busy: true }
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ قراءة الحزمة من الجهاز…',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٢٢٫٥٦٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٧٥٫٨٩٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٩٠٫٣٦٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من سلامة الملف · ٩٨٫٦٧٪',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ١٥٫٤٩٪ · ٣ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٤٦٫٩٪ · ١٨ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٦٥٫٧٤٪ · ٣٣ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٨٠٫٣٢٪ · ٥١ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٠٫٠٨٪ · ٧٠ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٦٪ · ٨٦ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ حفظ السور · ٩٩٫١٧٪ · ١٠٥ من ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ١٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٢٣ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٤٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٥٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٦٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٧٠ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٨٢ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ٩٥ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'جارٍ التحقق…',
+  phase: 'جارٍ التحقق من حزمة الميسر وحفظها · ١٠٧ / ١١٤ سورة',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+IMPORT {
+  message: 'ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.',
+  phase: '',
+  busy: true
+}
+PASS 6 full actual signed app aggregate 228 units stored, no unrelated source {"shawkani":0,"baghawi":114,"nasafi":0,"ibn_atiyya":0,"tabari":0,"muyassar":114} ملفات حُفظت: ٢ · مكررة: ٠ · لم تكتمل: ٠ · وحدات محتوى جديدة ٢٢٨، موجودة ٠ · يمكنك اختيار حزمة أخرى.
+ELAPSED_MS 311671
+PASS 7 cold reopen with all remote requests aborted preserves exact verified both full books {"type":"baghawi","sourceKey":"tafsir-book-2","ayah":1,"surah":1,"body":true,"reference":114,"muyassar":114,"muyVerified":true,"hasMuy":true}
+ACTUAL_AGGREGATE_RESULT 7 ERRORS []
