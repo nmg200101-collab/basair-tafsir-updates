@@ -22,7 +22,8 @@
  const fonts=['original','digital','uthmani','amiri','ruqaa','kufi','traditional'],
        prints=['original','muallam','blue','tajwid'], scales=[100,110,120,130,150,175,200,225,250];
  const pref=(v,choices,f)=>choices.includes(v)?v:f;
- const page=()=>Number(E('readerPageInput')?.value);
+ const page=()=>{const s=w.__BASAIR_B345_SEQUENCE__?.state,p=Number(s?.page),n=Number(E('readerPageInput')?.value);
+  return s?.running&&isInt(p,1,604)?p:isInt(n,1,604)?n:Number(MAP()?.current?.().p)||0};
  function exact(s,a,p){
   return isInt(s,1,114)&&isInt(a,1,286)&&isInt(p,1,604)&&MAP()?.map(s,a)===p;
  }
@@ -41,7 +42,7 @@
    const record=old.sessions[k],x=sanitize(record?.checkpoint);
    if(x)sessions[k]={checkpoint:x,at:Number.isFinite(record.at)&&record.at>=0?record.at:0};
   }
-  return {v:1,last:validKind(old?.last)?old.last:'tilawa',sessions};
+  return {v:1,last:validKind(old?.last)&&sessions[old.last]?old.last:'tilawa',sessions};
  }
  function save(s){return put(KEY,JSON.stringify(s))}
  function canonical(){return sanitize(API()?.read?.())}
