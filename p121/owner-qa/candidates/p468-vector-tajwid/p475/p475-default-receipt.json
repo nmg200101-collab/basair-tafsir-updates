@@ -1,0 +1,17 @@
+{
+  "tests": [
+    "official unreviewed default is forbidden",
+    "verified complete release chooses colored first and default",
+    "previous user choice survives upgrade; colored still first",
+    "explicit colored choice survives and broken assets fall back",
+    "only explicit QA trial may simulate default before review",
+    "604 verified anchors in both directions, no numerical guessing",
+    "entry uses canonical target, not same numerical page",
+    "failed candidate immediately restores native",
+    "inactive reader never opens",
+    "superseded entry cannot close newer reader"
+  ],
+  "passed": 10,
+  "anchors": 1208,
+  "scope": "default routing decision, verified anchor mapping and rollback contract; no production activation or Android test"
+}
