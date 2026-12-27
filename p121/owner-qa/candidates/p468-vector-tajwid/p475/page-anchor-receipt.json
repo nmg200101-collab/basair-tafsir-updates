@@ -1,0 +1,14 @@
+{
+  "native": {
+    "word": 603,
+    "ayah": 1
+  },
+  "vector": {
+    "word": 603,
+    "ayah": 1
+  },
+  "nativePageDiff": 11,
+  "vectorPageDiff": 14,
+  "safeAyahs": 6230,
+  "sha256": "ebf463b62305d99ca47cd8e2bec000ecf45ebe289724a6140c727f857413d646"
+}
