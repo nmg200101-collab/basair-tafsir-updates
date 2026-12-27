@@ -1,0 +1,47 @@
+{
+  "schema": "basair-p482-qa-receipt-v1",
+  "publishable": false,
+  "archive": {
+    "bytes": 52385286,
+    "sha256": "7364ba0265f903042132c717eada861568910e94d111206f7dcef07a7ebc1b28",
+    "files": 2445
+  },
+  "manifestSha256": "cf513334bf33ed12b0148616cf6d6cb39867a2f1769f94f5e8e173dd3b2e3bd6",
+  "bundleSha256": "b77eacc6612a577d47f7ea9f99d3939df7e485824570ce483b52e0ea1950b817",
+  "originalAPK": "d03b1bd3ba3409947c7020060ac2936b42e52d541a20aed95bbd0c0985ae647e",
+  "officialOTA315": "d3536dec0971476a48597f23bb480a356405207b8e28afd8ed8be2a70b036325",
+  "overlays": {
+    "native/p323/offline-import.js": {
+      "originalSha256": "b03594eb06c3bad40738a2feacd357c586b292076dfcdac7bac383177b20bf06",
+      "candidateSha256": "866b2931e09e3284426a1aa3b761179d7a58dcdd3cdb503cb31b7ab1c44444ac"
+    },
+    "native/p327-resume.js": {
+      "originalSha256": "a03e8db73143e3b55e2901a7a687b7d462a317427ef9827c5ac0688c2fee0c41",
+      "candidateSha256": "8d3bfce0c30cd483044600bc8840fab4d765f685337cab23a11420ec19f146a2"
+    },
+    "native/tilawa-arkani-nav-header-final-lock-b255.js": {
+      "originalSha256": "74710c7a72c8270ea77b2016b5bbec206c8f76f4c3444a380c3ec1891912dbe5",
+      "candidateSha256": "3915e367cfa20beccc3ac7f16c72a886337ec714171de119fdb23bbfa601b627"
+    },
+    "ota/modules/tafsir/p458/p458-tafsir-packages.js": {
+      "originalSha256": "507511d5bd6c9cedeae2a73bd36392e2ed9fd3b5f613398b8cd213296c468e9d",
+      "candidateSha256": "2d16eaf46afc449ff99446134c3ba27636f9e77ead28332d3047150626f8f616"
+    },
+    "ota/modules/updates/p459/p459-general-downloads.js": {
+      "originalSha256": "1fa14cf0fd6419c7c96f2d0ab47df095d5686f6c972d54fedcc5e40a04a2ccd3",
+      "candidateSha256": "e5bb6588313a65d640838ad80487668e0ecba158c5d808f0bd980bc5f98261d0"
+    },
+    "ota/modules/tilawa/p450/p450-session.js": {
+      "originalSha256": "f4d8892d2db9662b396264a82851f9f6102c563dd425ed9e76ad8014417c31a5",
+      "candidateSha256": "415d94368145ef9eb2caceadb6841501b906bac968228ecbf3536fe168cce6ee"
+    },
+    "ota/modules/navigation/p439/p439-native-back.js": {
+      "originalSha256": "8a13b6543d2f3814674a5aeb6e65cb1fea6dfc0a03889bdafa29cbe933f20a4e",
+      "candidateSha256": "9c016261f75a0160fbf162195fbeebc551539e293947077cf32e792256d8a143"
+    }
+  },
+  "contractTestsPassed": 3,
+  "androidAcceptance": false,
+  "tajwidSpecialistAccepted": false,
+  "signedReleaseVerified": false
+}
