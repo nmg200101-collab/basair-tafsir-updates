@@ -1,0 +1,42 @@
+[
+  {
+    "surah": 1,
+    "size": 470665,
+    "sha256": "ce0ef6d3ca378b06944a7075b4b439cd2b8c76e52a47d72bf9bac778e4a45114",
+    "durationMs": 58802,
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chapter_1,_Al-Fatiha_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "originalSha256": "46fe21a5118957d52ac76f5a6a7fdd7e75d52e4a569619ae3e174a23ce5c82bc",
+    "sourceTimestamp": "2026-09-05T01:13:45Z"
+  },
+  {
+    "surah": 112,
+    "size": 204007,
+    "sha256": "b0146e8eb9e2150786969702f07fe59b42d530146eeab6c3ccf7a768dc0fea70",
+    "durationMs": 25469,
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chapter_112,_Al-Ikhlas_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "originalSha256": "9ad15357702fd585cfc9a4cb082c65a7d3930ff34ed1c720f14447a0fc60d361",
+    "sourceTimestamp": "2026-09-06T20:23:15Z"
+  },
+  {
+    "surah": 113,
+    "size": 310377,
+    "sha256": "763674bcbf8aeab5fdb8ae7559c19ea50f246aceca640fa170978110cb28c6e8",
+    "durationMs": 38766,
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chapter_113,_Al-Falaq_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "originalSha256": "2e01e8048cca4ff3a7419331e119241d15565e1e5a531fab85bd53d7283afcc9",
+    "sourceTimestamp": "2026-09-06T20:32:01Z"
+  },
+  {
+    "surah": 114,
+    "size": 401074,
+    "sha256": "83fcbc67fe2e5c140acf80c3c740add3777438725473de2130b01ec9aafbd524",
+    "durationMs": 50103,
+    "license": "CC0-1.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Chapter_114,_Al-Nas_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "originalSha256": "66f779b19197e40725d52a9335bf383e772d80ccce726d9cb01d4c1a9cdc9c7b",
+    "sourceTimestamp": "2025-12-14T20:18:50Z"
+  }
+]
