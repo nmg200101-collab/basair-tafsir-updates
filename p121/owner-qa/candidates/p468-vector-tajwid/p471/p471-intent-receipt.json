@@ -1,0 +1,17 @@
+{
+  "tests": [
+    "rotation during first load preserves requested page",
+    "rapid forward taps do not lose increments",
+    "back tap reverses pending intent rather than committed page",
+    "rotation during pending jump stays on jump target",
+    "failed page resets intent to last verified page",
+    "last page and first page boundaries are safe",
+    "close and reopen cannot revive stale intent"
+  ],
+  "passed": 7,
+  "created": 20,
+  "disposed": 20,
+  "highwater": 4,
+  "reports": 1,
+  "scope": "actual pinned QVP/QVL pages, navigation intent + lifecycle; no WebView or phone UI"
+}
