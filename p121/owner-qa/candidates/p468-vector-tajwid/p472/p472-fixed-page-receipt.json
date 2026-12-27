@@ -1,0 +1,34 @@
+{
+  "pages": 604,
+  "words": 77432,
+  "markers": 6236,
+  "views": 3020,
+  "dimensions": {
+    "345×550": 604
+  },
+  "screens": [
+    [
+      320,
+      570
+    ],
+    [
+      390,
+      720
+    ],
+    [
+      376,
+      300
+    ],
+    [
+      536,
+      420
+    ],
+    [
+      820,
+      1100
+    ]
+  ],
+  "errors": [],
+  "elapsedMs": 9878,
+  "scope": "WASM authored geometry, fixed uniform scaling, every word and ayah marker; no physical WebView or color-science certification"
+}
