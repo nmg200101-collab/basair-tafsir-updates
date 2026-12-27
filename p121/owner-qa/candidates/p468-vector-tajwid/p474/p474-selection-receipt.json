@@ -1,0 +1,14 @@
+{
+  "pages": 604,
+  "words": 77433,
+  "vectorWords": 77432,
+  "compounds": 1,
+  "markers": 6236,
+  "hitPages": 604,
+  "ambiguousCenters": 9,
+  "selectable": 77432,
+  "errors": [],
+  "routeContractTests": 4,
+  "elapsedMs": 5249,
+  "scope": "actual WASM and verified canonical sidecars; native source contract tested with doubles, not live WebView"
+}
