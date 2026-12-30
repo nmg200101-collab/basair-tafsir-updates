@@ -1,0 +1,116 @@
+.v211Panel.p459Panel{direction:rtl;padding:12px 14px;max-height:88dvh}
+.p459Panel .v211Build{display:none}
+.p459Panel #p323OfflineImport{padding:10px;margin:8px 0}
+.p459Panel #p323ImportButton[hidden],.p459Panel .v211Group[hidden],.p459Panel [hidden]{display:none!important}
+.p459Groups{display:grid;gap:8px;margin:10px 0}
+.p459Group{border:1px solid var(--line,#d7e1dc);border-radius:12px;background:var(--paper,#fbfaf5);overflow:hidden}
+.p459GroupSummary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:11px 12px;min-height:44px;cursor:pointer;list-style:none;width:100%;border:0;background:transparent;color:inherit;text-align:start;font:inherit}
+.p459GroupSummary::-webkit-details-marker{display:none}
+.p459GroupTitle{font-size:.85rem;font-weight:800;line-height:1.4}
+.p459GroupDesc{grid-row:2;grid-column:1;color:var(--muted,#718078);font-size:.65rem;line-height:1.5}
+.p459Chevron{grid-column:2;grid-row:1/3;align-self:center;font-size:1rem;line-height:1;color:var(--green,#176b55)}
+.p459Group.p459Expanded .p459Chevron{transform:rotate(180deg)}
+.p459GroupBody{padding:6px 9px;border-top:1px solid var(--line,#d7e1dc)}
+.p459GroupBody .v211Mount{margin:4px 0}
+.p459SmartPick,.p459Link,.p459LegacyPick{min-height:44px;flex:none;border:1px solid var(--line,#d7e1dc);border-radius:10px;background:var(--soft,#eaf5f0);color:var(--green,#176b55);padding:6px 10px;font:inherit;font-size:.68rem;font-weight:800}
+.p459Link{display:block;width:100%;margin:4px 0}
+.p459LegacyPick{min-height:36px;width:100%;margin:6px 0 0;font-size:.6rem;background:transparent;color:var(--ink,#172019)}
+.p459Hint{font-size:.65rem;line-height:1.55;margin:5px 0;padding:0;color:var(--muted,#718078)}
+.p459Quiet{display:none!important}
+.dark .p459Group,.dark .p459GroupBody{background:#10312a;border-color:#38564b}
+.dark .p459GroupDesc,.dark .p459Hint{color:#c0d6ce}
+.dark .p459SmartPick,.dark .p459Link{background:#21483d;color:#f2fff9;border-color:#38564b}
+.dark .p459LegacyPick{color:#e4f1ea;border-color:#38564b}
+
+/* Unified queue visibility: compact, non-blocking status; no duplicate primary picker. */
+.p459Panel #nativeImportMushaf,.p459Panel #p456GeneralTafsirImport{display:none!important}
+.p459Jobs{display:grid;gap:5px;list-style:none;margin:6px 0;padding:0;max-height:12rem;overflow:auto}
+.p459Job{display:grid;gap:3px;padding:6px 8px;border:1px solid var(--line,#d7e1dc);border-radius:8px;font-size:.65rem}
+.p459JobState{color:var(--muted,#718078)}.p459JobError{color:var(--ink,#433);overflow-wrap:anywhere}
+.p459Recovery{font-size:.65rem;margin:5px 0}.p459Recovery summary{cursor:pointer}
+#dockDownloads .p459DockState{font-size:.58rem;color:var(--green,#176b55);pointer-events:none;line-height:1}
+#dockDownloads .p459DockState[hidden]{display:none!important}
+
+[data-b265-tool="downloads"] .p459DockState{font-size:.44rem;color:var(--green,#176b55);pointer-events:none;line-height:1.1;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-b265-tool="downloads"] .p459DockState[hidden]{display:none!important}
+
+/* V731 import: always-visible ordered compact package rows, existing controls. */
+.v211Panel.p459Panel{padding:8px 10px;max-height:94dvh;overscroll-behavior:contain}
+.p459Panel .v211Head{padding:6px 0 8px!important;margin:0!important}
+.p459Panel #p323OfflineImport{padding:8px!important;margin:5px 0!important}
+.p459Panel .p323ImportMain{gap:7px;align-items:center}
+.p459Panel #p323OfflineImport .p323ImportMain small{font-size:.58rem;line-height:1.4}
+.p459Panel .p459SmartPick{max-width:42%;min-height:42px;font-size:.69rem}
+.p459Panel .p459Groups{margin:6px 0;gap:6px}
+.p459Panel .p459GroupSummary{min-height:0;padding:6px 9px;display:flex;gap:4px;flex-wrap:wrap;cursor:default}
+.p459Panel .p459GroupTitle{font-size:.8rem;line-height:1.4}
+.p459Panel .p459GroupDesc{font-size:.53rem;line-height:1.35}
+.p459Panel .p459GroupBody{padding:4px 6px;border-top:1px solid var(--line,#d7e1dc)}
+.p459Panel .p459GroupBody .v211Mount{margin:2px 0;border:0;box-shadow:none}
+.p459Panel #v211PagesMount>#packCard,.p459Panel #v211TafsirMount>#tafsirPackCard{padding:5px!important}
+.p459Panel #v211PagesMount #packCard .packHint{font-size:.51rem!important;line-height:1.35!important;margin:4px 0!important}
+.p459Panel #v211PagesMount .packActions,.p459Panel #v211MeaningsMount .v211Actions{display:flex!important;flex-wrap:wrap;align-items:stretch;gap:6px!important}
+.p459Panel #v211PagesMount #packDownload{flex:1 1 10rem;font-size:.67rem!important;min-width:0}
+.p459Panel .p731RowImport{min-width:64px;width:auto;display:inline-flex!important;align-items:center;justify-content:center;margin:3px 0;min-height:40px;font-size:.67rem}
+.p459Panel .p459Link{min-height:40px;margin:4px 0;font-size:.67rem}
+.p459Panel .p459Hint{font-size:.58rem;line-height:1.4;margin:3px 0}
+.p459Panel #b356OfflineInventory{margin:6px 0!important;padding:6px 9px!important}
+.p459Panel #p362SavedPackages:not([hidden]){display:block!important;font-size:.59rem!important;margin:3px 0!important}
+.p459Panel .p459Job{font-size:.59rem;padding:4px 6px}
+.p459Panel .p459Jobs[hidden],.p459Panel .p459JobError[hidden]{display:none!important}
+
+/* P731 picker R3: real file input is the full trusted tap target.
+ * Its label stays visible and the control is never display:none. */
+.p459Panel #p459SmartPick.p731DirectPicker{position:relative;display:inline-flex!important;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;box-sizing:border-box}
+.p459Panel #p459SmartPickText{pointer-events:none;text-align:center}
+.p459Panel #p459SmartInput{position:absolute!important;inset:0!important;box-sizing:border-box!important;width:100%!important;height:100%!important;min-width:0!important;min-height:100%!important;opacity:0;z-index:1;margin:0!important;padding:0!important;border:0!important;display:block!important;visibility:visible!important;pointer-events:auto!important;cursor:pointer}
+.p459Panel #p459SmartPick[aria-disabled="true"]{cursor:default;opacity:.64}
+.p459Panel #p459SmartPick:focus-within{outline:2px solid var(--green,#176b55);outline-offset:1px}
+
+/* SPMS compact unified library — scoped to the original download shell. */
+#v211DownloadSheet .v211Panel{--p812-green:#145846;--p812-gold:#ad9251;--p812-cream:#fffaf0;--p812-ink:#173f33;--p812-line:#d6c9a5;background:var(--p812-cream);color:var(--p812-ink);border:1px solid var(--p812-line);border-radius:20px 20px 0 0}
+body.dark #v211DownloadSheet .v211Panel{--p812-green:#205f4e;--p812-gold:#bcaa78;--p812-cream:#172a25;--p812-ink:#edf4e7;--p812-line:#4e6255;background:var(--p812-cream)}
+#v211DownloadSheet #p812Tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 2px 10px;direction:rtl;border-bottom:1px solid var(--p812-line)}
+#p812Tabs .p812Tab{flex:1 0 auto;min-height:44px;padding:5px 10px;white-space:nowrap;border:1px solid var(--p812-line);border-radius:11px;background:var(--p812-cream);color:var(--p812-ink);font:inherit;font-size:.86rem;font-weight:700}
+#p812Tabs .p812Tab.on{background:var(--p812-green);color:#fff;border-color:var(--p812-gold);box-shadow:inset 0 0 0 1px var(--p812-gold)}
+#v211DownloadSheet #p812Title{margin:7px 1px 1px;font-size:1rem;font-weight:800;color:var(--p812-ink)}
+#v211DownloadSheet #p459Groups{display:grid;gap:6px}
+#v211DownloadSheet #p459Groups>.p459Group[hidden]{display:none!important}
+#v211DownloadSheet .p459Group{margin:0;border-radius:12px;border:1px solid var(--p812-line);background:transparent}
+#v211DownloadSheet .p459GroupSummary{padding:8px 9px;min-height:0}
+#v211DownloadSheet .p459GroupBody{padding:4px 7px 7px}
+#v211DownloadSheet #p812Preview{display:flex;flex-wrap:wrap;align-items:center;gap:3px 9px;border:1px solid var(--p812-line);border-radius:11px;padding:7px 9px;margin:5px 0;background:var(--p812-cream)}
+#v211DownloadSheet #p812Preview[hidden]{display:none!important}
+#p812Preview b{flex-basis:100%;overflow-wrap:anywhere;font-size:.78rem}#p812Preview small{font-size:.72rem;color:var(--p812-ink)}
+#v211DownloadSheet .p812Row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 7px;align-items:center;padding:8px 5px;border-bottom:1px solid var(--p812-line)}
+#v211DownloadSheet .p812Row:last-child{border-bottom:0}
+#v211DownloadSheet .p812Copy{display:grid;gap:3px;min-width:0}
+#v211DownloadSheet .p812Copy b{font-size:.84rem;font-weight:700}#v211DownloadSheet .p812Copy small{font-size:.67rem;line-height:1.4;color:var(--p812-ink);opacity:.85}
+#v211DownloadSheet .p812State{font-size:.70rem;line-height:1.4;color:var(--p812-ink);border:1px solid var(--p812-line);border-radius:8px;padding:4px 6px;max-width:155px;overflow-wrap:anywhere}
+#v211DownloadSheet .p812Actions{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+#v211DownloadSheet .p812Action,#p812SettingsDownloads{font:inherit;font-size:.76rem;min-height:40px;border:1px solid var(--p812-line,#ad9251);border-radius:8px;padding:5px 10px;background:var(--p812-green,#145846);color:#fff}
+#v211DownloadSheet .p812Action:disabled{opacity:.55}
+#v211DownloadSheet #b356OfflineInventory{display:none!important} /* existing owner audit remains active; no second inventory UI */
+#v211DownloadSheet #p362SavedPackages{font-size:.70rem;line-height:1.5}
+#v211DownloadSheet #v211MeaningDelete{display:none!important}
+@media(min-width:620px){#v211DownloadSheet .p812Row{grid-template-columns:minmax(0,1fr) auto auto}#v211DownloadSheet .p812Actions{grid-column:auto}}
+
+/* C2: all five categories visible without horizontal clipping; use two compact rows on narrow phones. */
+#v211DownloadSheet #p812Tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;overflow:visible;padding:7px 0 9px}
+#p812Tabs .p812Tab{white-space:normal;min-width:0;min-height:46px;padding:5px 2px;font-size:.74rem;line-height:1.35;overflow-wrap:normal}
+@media(max-width:340px){#v211DownloadSheet #p812Tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#v211DownloadSheet .v211HeadText b{font-size:1.03rem}
+#v211DownloadSheet .v211HeadText small,#v211DownloadSheet .p459GroupDesc,#v211DownloadSheet .p459Hint,#v211DownloadSheet #p323OfflineImport .p323ImportMain small{font-size:.76rem!important;line-height:1.5!important}
+#v211DownloadSheet .p459GroupTitle{font-size:.91rem}
+#v211DownloadSheet #v211PagesMount #packCard .packHint{font-size:.72rem!important;line-height:1.5!important}
+#v211DownloadSheet .p459GroupBody #nativeImportMushaf{display:none!important} /* same native action through row/recovery, not two visible controls */
+#p460Hub .p812HifzDownloads{justify-self:end;border:1px solid var(--line,#d4dfd5);background:var(--soft,#eef5ef);color:var(--ink,#173f33);border-radius:9px;font:inherit;font-size:.78rem;font-weight:700;padding:6px 12px;min-height:40px}
+
+#v211DownloadSheet #p429ImportNative[hidden]{display:none!important}
+#v211DownloadSheet #p429ImportHelp,#v211DownloadSheet #p429ImportTypes span{font-size:.72rem!important;line-height:1.45!important}
+
+/* SPMS327: the owner screenshot shows a full-screen blurred underlay during
+ * a large import. Keep the modal blocking shade and dimming, but remove the
+ * expensive continuous backdrop sampling/blur only for this known owner. */
+#v211DownloadSheet,#v211DownloadSheet #v211Shade{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#v211DownloadSheet #v211Shade{background:rgba(10,24,20,.48)!important}
