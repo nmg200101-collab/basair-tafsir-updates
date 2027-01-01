@@ -1,0 +1,95 @@
+{
+  "schema": "basair-expanded-digital-editorial-gate-v1",
+  "surah": 51,
+  "name": "الذاريات",
+  "sourceRecoveryRef": "222a1a528fbf63fc8e4489ebbfe42a31eb5df1df",
+  "reviewedRef": "3aa81707c46e4bd6ef4fbe0c43174c0203702542",
+  "canonicalCorpusSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "intro": true,
+  "thread": true,
+  "threadRanges": "1–6,7–14,15–19,20–23,24–37,38–46,47–51,52–58,59–60",
+  "ayahs": 60,
+  "sections": 240,
+  "bodyOriginalQuoteGroups": 333,
+  "bodyCanonicalSpans": 350,
+  "headingsAllExact": true,
+  "allSpansLiteral": true,
+  "sourceFilesReadbackExact": true,
+  "files": [
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-01-08-with-intro-thread.md",
+      "sha": "5d87fded05d4d9bce0fbf8f20c22e62d6416aa36",
+      "chars": 22573,
+      "from": 1,
+      "to": 8,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-09-16.md",
+      "sha": "f1a2e8047aa74ca4daef9a0d44765ac454735b96",
+      "chars": 16308,
+      "from": 9,
+      "to": 16,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-17-24.md",
+      "sha": "5d113d6f1e48e8bdc5f7fdbaee8944aa7c361597",
+      "chars": 19766,
+      "from": 17,
+      "to": 24,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-25-32.md",
+      "sha": "4c243073166db493d3172c0a1caa62b88f7d7ac9",
+      "chars": 17278,
+      "from": 25,
+      "to": 32,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-33-40.md",
+      "sha": "cf08815627538d1a111f5e875b8669c2e84a8a7b",
+      "chars": 18126,
+      "from": 33,
+      "to": 40,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-41-48.md",
+      "sha": "22862a247174a84c22e39cfd4ac63b51ee5e3bc7",
+      "chars": 18230,
+      "from": 41,
+      "to": 48,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-49-56.md",
+      "sha": "50259d75b9616d4c5025cc5146a084ab6da0f1d7",
+      "chars": 19006,
+      "from": 49,
+      "to": 56,
+      "exactReadback": true
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-57-60.md",
+      "sha": "10c3f844d6781a70bd7de0260d45d4a8aa338688",
+      "chars": 10195,
+      "from": 57,
+      "to": 60,
+      "exactReadback": true
+    }
+  ],
+  "realCorrections": [
+    "Source 51:8 cites Anbiya21:5 incorrectly وقالوا; actual بل قالوا. Corrected.",
+    "Source 51:40 cites Araf7:136 nonliteral composite وأغرقنا الذين كذبوا بآياتنا وكانوا عنها غافلين; replaced with actual cited complete verse.",
+    "Source 51:38 witness Taha20:44 initial fa restored, 51:4 & 51:19 partial lexical word citations restored to whole actual word; multi-ayah groups split.",
+    "Reference 51:27 Nawawi precise chapter verified and corrected to Kitab al-Luqata, hospitality chapter; 51:46 syntax qualification revised (one parsing in Hafs). All original author messages remain immutable."
+  ],
+  "sourceReview": "Digitally verified source texts directly from named commentators and hadith sources; original narrative/interpretation and author applications retained, no wholesale reauthoring. Specific source claims verified in respective stage records, not comprehensive isnad research or critical edition collation. No scholarly human sign-off.",
+  "rawFooterNotes": "Original author batch summaries, metadata, temporary citation tokens, and resume records preserved intact in raw files only; final reviewed documents hold stable links and exact Unicode Quran witnesses.",
+  "next": "HOLD for owner/parent independent validation, structured conversion and any explicit release approval; no signing, publication or feed changes.",
+  "noSigning": true,
+  "noPublication": true
+}
