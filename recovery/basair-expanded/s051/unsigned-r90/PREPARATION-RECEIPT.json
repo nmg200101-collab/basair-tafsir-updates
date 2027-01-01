@@ -1,0 +1,108 @@
+{
+  "schema": "basair-expanded-unsigned-preparation-v1",
+  "surah": 51,
+  "provisionalRevision": 90,
+  "sourceReviewCommit": "cabed532a643190c4f75bb4696fde435c2fddbac",
+  "sourceRecoveryCommit": "222a1a528fbf63fc8e4489ebbfe42a31eb5df1df",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "sourceFiles": [
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-01-08-with-intro-thread.md",
+      "sha": "5d87fded05d4d9bce0fbf8f20c22e62d6416aa36"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-09-16.md",
+      "sha": "f1a2e8047aa74ca4daef9a0d44765ac454735b96"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-17-24.md",
+      "sha": "5d113d6f1e48e8bdc5f7fdbaee8944aa7c361597"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-25-32.md",
+      "sha": "4c243073166db493d3172c0a1caa62b88f7d7ac9"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-33-40.md",
+      "sha": "cf08815627538d1a111f5e875b8669c2e84a8a7b"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-41-48.md",
+      "sha": "22862a247174a84c22e39cfd4ac63b51ee5e3bc7"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-49-56.md",
+      "sha": "50259d75b9616d4c5025cc5146a084ab6da0f1d7"
+    },
+    {
+      "path": "recovery/basair-expanded/s051/reviewed-57-60.md",
+      "sha": "10c3f844d6781a70bd7de0260d45d4a8aa338688"
+    }
+  ],
+  "actualContract": {
+    "ref": "901920bc8a532f61c12d2e190d500f461c03e15f",
+    "path": "p121/owner-qa/modules/tafsir/p445/p445-expanded.js",
+    "reference": "signed R89 S018 actual 3-package schema",
+    "validate": "actual P445 validate() for every exact unsigned package",
+    "catalog": "actual verifyCatalog()/compareCatalog() accepted provisional appended catalog, old descriptors unchanged; no feed created"
+  },
+  "counts": {
+    "ayahs": 60,
+    "sections": 240,
+    "canonicalHeadings": 60,
+    "bodyCanonicalSpans": 350,
+    "intro": true,
+    "thread": true,
+    "threadRanges": "1–6,7–14,15–19,20–23,24–37,38–46,47–51,52–58,59–60"
+  },
+  "descriptors": [
+    {
+      "version": "expanded-dhariyat-v1",
+      "revision": 90,
+      "surah": 51,
+      "from": 1,
+      "to": 60,
+      "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+      "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+      "date": "2027-01-01",
+      "id": "basair-expanded-s051-ayah-r90",
+      "section": "ayah",
+      "size": 273164,
+      "sha256": "c60521e3c42bcf6d47f31f77bcebde3ca9d4c933f36a8ee5cac23cbde74a5c1b",
+      "assetPath": "modules/tafsir/expanded/expanded-dhariyat-v1/basair-expanded-s051-ayah-r90.json"
+    },
+    {
+      "version": "expanded-dhariyat-v1",
+      "revision": 90,
+      "surah": 51,
+      "from": 1,
+      "to": 60,
+      "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+      "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+      "date": "2027-01-01",
+      "id": "basair-expanded-s051-surah_intro-r90",
+      "section": "surah_intro",
+      "size": 6018,
+      "sha256": "292ea596b9b12b16b912912a7665e7510d20cbde74256ecc0b8eb665bd552665",
+      "assetPath": "modules/tafsir/expanded/expanded-dhariyat-v1/basair-expanded-s051-surah_intro-r90.json"
+    },
+    {
+      "version": "expanded-dhariyat-v1",
+      "revision": 90,
+      "surah": 51,
+      "from": 1,
+      "to": 60,
+      "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+      "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+      "date": "2027-01-01",
+      "id": "basair-expanded-s051-surah_thread-r90",
+      "section": "surah_thread",
+      "size": 4742,
+      "sha256": "0a4c29a02057bd876277c5c99cc6f672d06dbcfbb1ce571cc6ac7bd5655a7467",
+      "assetPath": "modules/tafsir/expanded/expanded-dhariyat-v1/basair-expanded-s051-surah_thread-r90.json"
+    }
+  ],
+  "conversion": "Only markdown display syntax removed, unescape rendered punctuation, preserve exact reviewed text/paragraphs, explicit source links and citations. Canonical headings verified separately against actual LOCAL_QURAN, not added to unsupported P445 row keys. Review notes/metadata are not content; source remains immutable.",
+  "testRuntime": "Exact P445 validator extracted from published source evaluated in V8; SHA implementation independently compared to all three actual R89 S018 descriptors, exact sizes and hashes match. Native Node reproduction script included for additional independent verification.",
+  "status": "UNSIGNED HOLD; no signed feed, no publish, no APK, no content installation. Digital review only, not human scholarly approval."
+}
