@@ -1,0 +1,801 @@
+{
+  "sourceRaw": "6b4340029c1fa5a07b5af8bb8df9fa36f9e9b19b",
+  "reviewedCommit": "fc5900e0ed0c3c302c6ecc9d1d6acbb0a9e0b479",
+  "reviewedBlob": "cf08815627538d1a111f5e875b8669c2e84a8a7b",
+  "status": "digital editorial review only",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "heads": 8,
+  "sections": 32,
+  "bodyGroups": 45,
+  "bodySpans": 47,
+  "readbackExact": true,
+  "literalSpansVerified": true,
+  "rows": [
+    {
+      "ayah": 33,
+      "group": 0,
+      "original": "لِنُرْسِلَ عَلَيْهِمْ حِجَارَةً مِنْ طِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          33,
+          "لِنُرْسِلَ عَلَيْهِمْ حِجَارَةً مِّن طِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 33,
+      "group": 1,
+      "original": "لِنُرْسِلَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          33,
+          "لِنُرْسِلَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 33,
+      "group": 2,
+      "original": "عَلَيْهِمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          33,
+          "عَلَيْهِمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 33,
+      "group": 3,
+      "original": "حِجَارَةً مِنْ طِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          33,
+          "حِجَارَةً مِّن طِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 33,
+      "group": 4,
+      "original": "فَلَمَّا جَاءَ أَمْرُنَا جَعَلْنَا عَالِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً مِنْ سِجِّيلٍ مَنْضُودٍ",
+      "reference": [
+        "هود",
+        "82"
+      ],
+      "canonical": [
+        [
+          11,
+          82,
+          "فَلَمَّا جَآءَ أَمْرُنَا جَعَلْنَا عَـٰلِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً مِّن سِجِّيلٍ مَّنضُودٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 33,
+      "group": 5,
+      "original": "وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ",
+      "reference": [
+        "المدثر",
+        "31"
+      ],
+      "canonical": [
+        [
+          74,
+          31,
+          "وَمَا يَعْلَمُ جُنُودَ رَبِّكَ إِلَّا هُوَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 0,
+      "original": "مُسَوَّمَةً عِنْدَ رَبِّكَ لِلْمُسْرِفِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          34,
+          "مُّسَوَّمَةً عِندَ رَبِّكَ لِلْمُسْرِفِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 1,
+      "original": "مُسَوَّمَةً",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          34,
+          "مُّسَوَّمَةً"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 2,
+      "original": "عِنْدَ رَبِّكَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          34,
+          "عِندَ رَبِّكَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 3,
+      "original": "لِلْمُسْرِفِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          34,
+          "لِلْمُسْرِفِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 4,
+      "original": "مُسَوَّمَةً عِنْدَ رَبِّكَ وَمَا هِيَ مِنَ الظَّالِمِينَ بِبَعِيدٍ",
+      "reference": [
+        "هود",
+        "83"
+      ],
+      "canonical": [
+        [
+          11,
+          83,
+          "مُّسَوَّمَةً عِندَ رَبِّكَ ۖ وَمَا هِىَ مِنَ ٱلظَّـٰلِمِينَ بِبَعِيدٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 34,
+      "group": 5,
+      "original": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+      "reference": [
+        "الزمر",
+        "53"
+      ],
+      "canonical": [
+        [
+          39,
+          53,
+          "قُلْ يَـٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 0,
+      "original": "فَأَخْرَجْنَا مَنْ كَانَ فِيهَا مِنَ الْمُؤْمِنِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          35,
+          "فَأَخْرَجْنَا مَن كَانَ فِيهَا مِنَ ٱلْمُؤْمِنِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 1,
+      "original": "فِيهَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          35,
+          "فِيهَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 2,
+      "original": "فَأَخْرَجْنَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          35,
+          "فَأَخْرَجْنَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 3,
+      "original": "مَنْ كَانَ فِيهَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          35,
+          "مَن كَانَ فِيهَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 4,
+      "original": "مِنَ الْمُؤْمِنِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          35,
+          "مِنَ ٱلْمُؤْمِنِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 5,
+      "original": "فَأَنْجَيْنَاهُ وَأَهْلَهُ إِلَّا امْرَأَتَهُ كَانَتْ مِنَ الْغَابِرِينَ",
+      "reference": [
+        "الأعراف",
+        "83"
+      ],
+      "canonical": [
+        [
+          7,
+          83,
+          "فَأَنجَيْنَـٰهُ وَأَهْلَهُۥٓ إِلَّا ٱمْرَأَتَهُۥ كَانَتْ مِنَ ٱلْغَـٰبِرِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 35,
+      "group": 6,
+      "original": "ثُمَّ نُنَجِّي رُسُلَنَا وَالَّذِينَ آمَنُوا كَذَٰلِكَ حَقًّا عَلَيْنَا نُنْجِ الْمُؤْمِنِينَ",
+      "reference": [
+        "يونس",
+        "103"
+      ],
+      "canonical": [
+        [
+          10,
+          103,
+          "ثُمَّ نُنَجِّى رُسُلَنَا وَٱلَّذِينَ ءَامَنُوا۟ ۚ كَذَٰلِكَ حَقًّا عَلَيْنَا نُنجِ ٱلْمُؤْمِنِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 0,
+      "original": "فَمَا وَجَدْنَا فِيهَا غَيْرَ بَيْتٍ مِنَ الْمُسْلِمِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          36,
+          "فَمَا وَجَدْنَا فِيهَا غَيْرَ بَيْتٍ مِّنَ ٱلْمُسْلِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 1,
+      "original": "فَمَا وَجَدْنَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          36,
+          "فَمَا وَجَدْنَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 2,
+      "original": "غَيْرَ بَيْتٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          36,
+          "غَيْرَ بَيْتٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 3,
+      "original": "مِنَ الْمُسْلِمِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          36,
+          "مِّنَ ٱلْمُسْلِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 4,
+      "original": "وَمَا آمَنَ مَعَهُ إِلَّا قَلِيلٌ",
+      "reference": [
+        "هود",
+        "40"
+      ],
+      "canonical": [
+        [
+          11,
+          40,
+          "وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 36,
+      "group": 5,
+      "original": "وَإِنْ تُطِعْ أَكْثَرَ مَنْ فِي الْأَرْضِ يُضِلُّوكَ عَنْ سَبِيلِ اللَّهِ",
+      "reference": [
+        "الأنعام",
+        "116"
+      ],
+      "canonical": [
+        [
+          6,
+          116,
+          "وَإِن تُطِعْ أَكْثَرَ مَن فِى ٱلْأَرْضِ يُضِلُّوكَ عَن سَبِيلِ ٱللَّهِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 0,
+      "original": "وَتَرَكْنَا فِيهَا آيَةً لِلَّذِينَ يَخَافُونَ الْعَذَابَ الْأَلِيمَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          37,
+          "وَتَرَكْنَا فِيهَآ ءَايَةً لِّلَّذِينَ يَخَافُونَ ٱلْعَذَابَ ٱلْأَلِيمَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 1,
+      "original": "وَتَرَكْنَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          37,
+          "وَتَرَكْنَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 2,
+      "original": "آيَةً",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          37,
+          "ءَايَةً"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 3,
+      "original": "لِلَّذِينَ يَخَافُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          37,
+          "لِّلَّذِينَ يَخَافُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 4,
+      "original": "الْعَذَابَ الْأَلِيمَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          37,
+          "ٱلْعَذَابَ ٱلْأَلِيمَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 5,
+      "original": "إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِلْمُتَوَسِّمِينَ ۝ وَإِنَّهَا لَبِسَبِيلٍ مُقِيمٍ",
+      "reference": [
+        "الحجر",
+        "75"
+      ],
+      "canonical": [
+        [
+          15,
+          75,
+          "إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّلْمُتَوَسِّمِينَ"
+        ],
+        [
+          15,
+          76,
+          "وَإِنَّهَا لَبِسَبِيلٍ مُّقِيمٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 37,
+      "group": 6,
+      "original": "أَفَلَمْ يَسِيرُوا فِي الْأَرْضِ فَيَنْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الَّذِينَ مِنْ قَبْلِهِمْ",
+      "reference": [
+        "محمد",
+        "10"
+      ],
+      "canonical": [
+        [
+          47,
+          10,
+          "أَفَلَمْ يَسِيرُوا۟ فِى ٱلْأَرْضِ فَيَنظُرُوا۟ كَيْفَ كَانَ عَـٰقِبَةُ ٱلَّذِينَ مِن قَبْلِهِمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 0,
+      "original": "وَفِي مُوسَىٰ إِذْ أَرْسَلْنَاهُ إِلَىٰ فِرْعَوْنَ بِسُلْطَانٍ مُبِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          38,
+          "وَفِى مُوسَىٰٓ إِذْ أَرْسَلْنَـٰهُ إِلَىٰ فِرْعَوْنَ بِسُلْطَـٰنٍ مُّبِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 1,
+      "original": "وَفِي مُوسَىٰ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          38,
+          "وَفِى مُوسَىٰٓ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 2,
+      "original": "إِذْ أَرْسَلْنَاهُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          38,
+          "إِذْ أَرْسَلْنَـٰهُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 3,
+      "original": "بِسُلْطَانٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          38,
+          "بِسُلْطَـٰنٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 4,
+      "original": "مُبِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          38,
+          "مُّبِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 5,
+      "original": "وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِآيَاتِنَا وَسُلْطَانٍ مُبِينٍ ۝ إِلَىٰ فِرْعَوْنَ وَمَلَئِهِ فَاتَّبَعُوا أَمْرَ فِرْعَوْنَ وَمَا أَمْرُ فِرْعَوْنَ بِرَشِيدٍ",
+      "reference": [
+        "هود",
+        "96"
+      ],
+      "canonical": [
+        [
+          11,
+          96,
+          "وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَـٰتِنَا وَسُلْطَـٰنٍ مُّبِينٍ"
+        ],
+        [
+          11,
+          97,
+          "إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَٱتَّبَعُوٓا۟ أَمْرَ فِرْعَوْنَ ۖ وَمَآ أَمْرُ فِرْعَوْنَ بِرَشِيدٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 38,
+      "group": 6,
+      "original": "قُولَا لَهُ قَوْلًا لَيِّنًا لَعَلَّهُ يَتَذَكَّرُ أَوْ يَخْشَىٰ",
+      "reference": [
+        "طه",
+        "44"
+      ],
+      "canonical": [
+        [
+          20,
+          44,
+          "فَقُولَا لَهُۥ قَوْلًا لَّيِّنًا لَّعَلَّهُۥ يَتَذَكَّرُ أَوْ يَخْشَىٰ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 0,
+      "original": "فَتَوَلَّىٰ بِرُكْنِهِ وَقَالَ سَاحِرٌ أَوْ مَجْنُونٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          39,
+          "فَتَوَلَّىٰ بِرُكْنِهِۦ وَقَالَ سَـٰحِرٌ أَوْ مَجْنُونٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 1,
+      "original": "بِرُكْنِهِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          39,
+          "بِرُكْنِهِۦ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 2,
+      "original": "فَتَوَلَّىٰ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          39,
+          "فَتَوَلَّىٰ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 3,
+      "original": "بِرُكْنِهِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          39,
+          "بِرُكْنِهِۦ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 4,
+      "original": "سَاحِرٌ أَوْ مَجْنُونٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          39,
+          "سَـٰحِرٌ أَوْ مَجْنُونٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 5,
+      "original": "وَجَحَدُوا بِهَا وَاسْتَيْقَنَتْهَا أَنْفُسُهُمْ ظُلْمًا وَعُلُوًّا فَانْظُرْ كَيْفَ كَانَ عَاقِبَةُ الْمُفْسِدِينَ",
+      "reference": [
+        "النمل",
+        "14"
+      ],
+      "canonical": [
+        [
+          27,
+          14,
+          "وَجَحَدُوا۟ بِهَا وَٱسْتَيْقَنَتْهَآ أَنفُسُهُمْ ظُلْمًا وَعُلُوًّا ۚ فَٱنظُرْ كَيْفَ كَانَ عَـٰقِبَةُ ٱلْمُفْسِدِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 39,
+      "group": 6,
+      "original": "لَقَدْ عَلِمْتَ مَا أَنْزَلَ هَٰؤُلَاءِ إِلَّا رَبُّ السَّمَاوَاتِ وَالْأَرْضِ بَصَائِرَ",
+      "reference": [
+        "الإسراء",
+        "102"
+      ],
+      "canonical": [
+        [
+          17,
+          102,
+          "لَقَدْ عَلِمْتَ مَآ أَنزَلَ هَـٰٓؤُلَآءِ إِلَّا رَبُّ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ بَصَآئِرَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 0,
+      "original": "فَأَخَذْنَاهُ وَجُنُودَهُ فَنَبَذْنَاهُمْ فِي الْيَمِّ وَهُوَ مُلِيمٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          40,
+          "فَأَخَذْنَـٰهُ وَجُنُودَهُۥ فَنَبَذْنَـٰهُمْ فِى ٱلْيَمِّ وَهُوَ مُلِيمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 1,
+      "original": "فَأَخَذْنَاهُ وَجُنُودَهُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          40,
+          "فَأَخَذْنَـٰهُ وَجُنُودَهُۥ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 2,
+      "original": "فَنَبَذْنَاهُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          40,
+          "فَنَبَذْنَـٰهُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 3,
+      "original": "فِي الْيَمِّ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          40,
+          "فِى ٱلْيَمِّ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 4,
+      "original": "وَهُوَ مُلِيمٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          40,
+          "وَهُوَ مُلِيمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 5,
+      "original": "فَأَخَذْنَاهُ وَجُنُودَهُ فَنَبَذْنَاهُمْ فِي الْيَمِّ فَانْظُرْ كَيْفَ كَانَ عَاقِبَةُ الظَّالِمِينَ",
+      "reference": [
+        "القصص",
+        "40"
+      ],
+      "canonical": [
+        [
+          28,
+          40,
+          "فَأَخَذْنَـٰهُ وَجُنُودَهُۥ فَنَبَذْنَـٰهُمْ فِى ٱلْيَمِّ ۖ فَٱنظُرْ كَيْفَ كَانَ عَـٰقِبَةُ ٱلظَّـٰلِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 40,
+      "group": 6,
+      "original": "وَأَغْرَقْنَا الَّذِينَ كَذَّبُوا بِآيَاتِنَا وَكَانُوا عَنْهَا غَافِلِينَ",
+      "reference": [
+        "الأعراف",
+        "136"
+      ],
+      "canonical": [
+        [
+          7,
+          136,
+          "فَٱنتَقَمْنَا مِنْهُمْ فَأَغْرَقْنَـٰهُمْ فِى ٱلْيَمِّ بِأَنَّهُمْ كَذَّبُوا۟ بِـَٔايَـٰتِنَا وَكَانُوا۟ عَنْهَا غَـٰفِلِينَ"
+        ]
+      ]
+    }
+  ],
+  "sourceLinks": {
+    "33": [
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya33.html",
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya33.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura11-aya82.html"
+    ],
+    "34": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya34.html",
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya33.html"
+    ],
+    "35": [
+      "https://qurantafseer.org/ar/surah/51/34?book=4",
+      "https://quranenc.com/ar/browse/arabic_saadi/51"
+    ],
+    "36": [
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya36.html",
+      "https://quranenc.com/ar/browse/arabic_saadi/51"
+    ],
+    "37": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya37.html",
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya37.html"
+    ],
+    "38": [
+      "https://saadi.islamenc.com/ar/browse/sura/51"
+    ],
+    "39": [
+      "https://quran-tafsir.net/tabary/sura51-aya39.html",
+      "https://saadi.islamenc.com/ar/browse/sura/51"
+    ],
+    "40": [
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya40.html"
+    ]
+  },
+  "notes": [
+    "Actual Quran wording corrected: 7:136 misquoted as وأغرقنا الذين كذبوا بآياتنا وكانوا عنها غافلين; replaced with actual full verse from corpus, same cited reference and interpretive context. 20:44 restored initial فَ in فَقُولَا (partial word at start cannot be bracketed as full Quran). Two cross-verse quotes split 15:75–76,11:96–97; matched exact explicit 47:10 rather than identical parallels.",
+    "33 Ibn Kathir on 11:82 confirms hardened clay; 34 Tabari reports specific marks, Saadi has particular marking view, original appropriately does not conclude details beyond revealed words. 35 Tabari includes village/household; 36 Ibn Kathir explicitly warns about universal synonymy of iman/islam. 37 Tabari site itself an ayah; preserved no modern archaeological claims. 38–40 Saadi confirms interpretation, Tabari 39 companions and strength. Divine punishments framed as historical specific; no human violence license. No new material.",
+    "No human specialist approval. Author batch editorial footer preserved in raw only."
+  ],
+  "next": 41
+}
