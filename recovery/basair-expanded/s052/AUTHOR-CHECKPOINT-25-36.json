@@ -1,0 +1,221 @@
+{
+  "schema": "basair-expanded-authoring-draft-checkpoint-v1",
+  "surah": 52,
+  "name": "الطور",
+  "pathway": "04",
+  "range": [
+    25,
+    36
+  ],
+  "previous": "cb6676d0d02a4a3e1518a70e9502570dc5eb5d57",
+  "canonicalCorpusSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "counts": {
+    "headings": 12,
+    "sections": 48,
+    "quotes": 26,
+    "bodyQuotes": 14,
+    "chars": 24936
+  },
+  "intro": "unchanged",
+  "thread": "unchanged",
+  "quotes": [
+    {
+      "ayah": 25,
+      "section": "heading",
+      "source": "52:25",
+      "text": "وَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍ يَتَسَآءَلُونَ"
+    },
+    {
+      "ayah": 25,
+      "section": "التدبر والمعرفة",
+      "source": "37:50",
+      "text": "فَأَقْبَلَ بَعْضُهُمْ عَلَىٰ بَعْضٍ يَتَسَآءَلُونَ"
+    },
+    {
+      "ayah": 26,
+      "section": "heading",
+      "source": "52:26",
+      "text": "قَالُوٓا۟ إِنَّا كُنَّا قَبْلُ فِىٓ أَهْلِنَا مُشْفِقِينَ"
+    },
+    {
+      "ayah": 26,
+      "section": "التدبر والمعرفة",
+      "source": "67:12",
+      "text": "إِنَّ ٱلَّذِينَ يَخْشَوْنَ رَبَّهُم بِٱلْغَيْبِ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ"
+    },
+    {
+      "ayah": 27,
+      "section": "heading",
+      "source": "52:27",
+      "text": "فَمَنَّ ٱللَّهُ عَلَيْنَا وَوَقَىٰنَا عَذَابَ ٱلسَّمُومِ"
+    },
+    {
+      "ayah": 27,
+      "section": "التدبر والمعرفة",
+      "source": "56:42",
+      "text": "فِى سَمُومٍ وَحَمِيمٍ"
+    },
+    {
+      "ayah": 28,
+      "section": "heading",
+      "source": "52:28",
+      "text": "إِنَّا كُنَّا مِن قَبْلُ نَدْعُوهُ ۖ إِنَّهُۥ هُوَ ٱلْبَرُّ ٱلرَّحِيمُ"
+    },
+    {
+      "ayah": 28,
+      "section": "التدبر والمعرفة",
+      "source": "40:60",
+      "text": "وَقَالَ رَبُّكُمُ ٱدْعُونِىٓ أَسْتَجِبْ لَكُمْ ۚ إِنَّ ٱلَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِى سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ"
+    },
+    {
+      "ayah": 29,
+      "section": "heading",
+      "source": "52:29",
+      "text": "فَذَكِّرْ فَمَآ أَنتَ بِنِعْمَتِ رَبِّكَ بِكَاهِنٍ وَلَا مَجْنُونٍ"
+    },
+    {
+      "ayah": 29,
+      "section": "التدبر والمعرفة",
+      "source": "68:2",
+      "text": "مَآ أَنتَ بِنِعْمَةِ رَبِّكَ بِمَجْنُونٍ"
+    },
+    {
+      "ayah": 30,
+      "section": "heading",
+      "source": "52:30",
+      "text": "أَمْ يَقُولُونَ شَاعِرٌ نَّتَرَبَّصُ بِهِۦ رَيْبَ ٱلْمَنُونِ"
+    },
+    {
+      "ayah": 30,
+      "section": "التدبر والمعرفة",
+      "source": "69:41",
+      "text": "وَمَا هُوَ بِقَوْلِ شَاعِرٍ ۚ قَلِيلًا مَّا تُؤْمِنُونَ"
+    },
+    {
+      "ayah": 30,
+      "section": "التدبر والمعرفة",
+      "source": "69:42",
+      "text": "وَلَا بِقَوْلِ كَاهِنٍ ۚ قَلِيلًا مَّا تَذَكَّرُونَ"
+    },
+    {
+      "ayah": 31,
+      "section": "heading",
+      "source": "52:31",
+      "text": "قُلْ تَرَبَّصُوا۟ فَإِنِّى مَعَكُم مِّنَ ٱلْمُتَرَبِّصِينَ"
+    },
+    {
+      "ayah": 31,
+      "section": "التدبر والمعرفة",
+      "source": "21:34",
+      "text": "وَمَا جَعَلْنَا لِبَشَرٍ مِّن قَبْلِكَ ٱلْخُلْدَ ۖ أَفَإِي۟ن مِّتَّ فَهُمُ ٱلْخَـٰلِدُونَ"
+    },
+    {
+      "ayah": 32,
+      "section": "heading",
+      "source": "52:32",
+      "text": "أَمْ تَأْمُرُهُمْ أَحْلَـٰمُهُم بِهَـٰذَآ ۚ أَمْ هُمْ قَوْمٌ طَاغُونَ"
+    },
+    {
+      "ayah": 32,
+      "section": "التدبر والمعرفة",
+      "source": "67:10",
+      "text": "وَقَالُوا۟ لَوْ كُنَّا نَسْمَعُ أَوْ نَعْقِلُ مَا كُنَّا فِىٓ أَصْحَـٰبِ ٱلسَّعِيرِ"
+    },
+    {
+      "ayah": 33,
+      "section": "heading",
+      "source": "52:33",
+      "text": "أَمْ يَقُولُونَ تَقَوَّلَهُۥ ۚ بَل لَّا يُؤْمِنُونَ"
+    },
+    {
+      "ayah": 33,
+      "section": "التدبر والمعرفة",
+      "source": "10:37",
+      "text": "وَمَا كَانَ هَـٰذَا ٱلْقُرْءَانُ أَن يُفْتَرَىٰ مِن دُونِ ٱللَّهِ وَلَـٰكِن تَصْدِيقَ ٱلَّذِى بَيْنَ يَدَيْهِ وَتَفْصِيلَ ٱلْكِتَـٰبِ لَا رَيْبَ فِيهِ مِن رَّبِّ ٱلْعَـٰلَمِينَ"
+    },
+    {
+      "ayah": 34,
+      "section": "heading",
+      "source": "52:34",
+      "text": "فَلْيَأْتُوا۟ بِحَدِيثٍ مِّثْلِهِۦٓ إِن كَانُوا۟ صَـٰدِقِينَ"
+    },
+    {
+      "ayah": 34,
+      "section": "التدبر والمعرفة",
+      "source": "17:88",
+      "text": "قُل لَّئِنِ ٱجْتَمَعَتِ ٱلْإِنسُ وَٱلْجِنُّ عَلَىٰٓ أَن يَأْتُوا۟ بِمِثْلِ هَـٰذَا ٱلْقُرْءَانِ لَا يَأْتُونَ بِمِثْلِهِۦ وَلَوْ كَانَ بَعْضُهُمْ لِبَعْضٍ ظَهِيرًا"
+    },
+    {
+      "ayah": 35,
+      "section": "heading",
+      "source": "52:35",
+      "text": "أَمْ خُلِقُوا۟ مِنْ غَيْرِ شَىْءٍ أَمْ هُمُ ٱلْخَـٰلِقُونَ"
+    },
+    {
+      "ayah": 35,
+      "section": "التدبر والمعرفة",
+      "source": "96:1",
+      "text": "ٱقْرَأْ بِٱسْمِ رَبِّكَ ٱلَّذِى خَلَقَ"
+    },
+    {
+      "ayah": 35,
+      "section": "التدبر والمعرفة",
+      "source": "96:2",
+      "text": "خَلَقَ ٱلْإِنسَـٰنَ مِنْ عَلَقٍ"
+    },
+    {
+      "ayah": 36,
+      "section": "heading",
+      "source": "52:36",
+      "text": "أَمْ خَلَقُوا۟ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۚ بَل لَّا يُوقِنُونَ"
+    },
+    {
+      "ayah": 36,
+      "section": "التدبر والمعرفة",
+      "source": "29:61",
+      "text": "وَلَئِن سَأَلْتَهُم مَّنْ خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ وَسَخَّرَ ٱلشَّمْسَ وَٱلْقَمَرَ لَيَقُولُنَّ ٱللَّهُ ۖ فَأَنَّىٰ يُؤْفَكُونَ"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tafsir.app/tabari/52/24",
+      "title": "الطبري، جامع البيان، الطور 24–25"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/26",
+      "title": "الطبري، جامع البيان، الطور 26–28"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/29",
+      "title": "الطبري، جامع البيان، الطور 29–31"
+    },
+    {
+      "url": "https://tafsir.app/ibn-katheer/52/29",
+      "title": "ابن كثير، تفسير القرآن العظيم، الطور 29–34"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/32",
+      "title": "الطبري، جامع البيان، الطور 32–34"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/35",
+      "title": "الطبري، جامع البيان، الطور 35–36"
+    },
+    {
+      "url": "https://tafsir.app/ibn-katheer/52/35",
+      "title": "ابن كثير، تفسير القرآن العظيم، الطور 35–43"
+    },
+    {
+      "url": "https://sunnah.com/bukhari:4854",
+      "title": "صحيح البخاري، حديث جبير بن مطعم 4854"
+    }
+  ],
+  "notes": [
+    "Sole 13–24 source is actual branch HEAD cb6676d0..., readback exact bafa9d7a4c711c1172e386bd82afdf9ed310676a; another shortened reference e53b9454 reported elsewhere returned GitHub 422 as unavailable in this repository. No content from other draft merged, no duplicate verses.",
+    "Direct actual source texts: Tabari52:24–25,26–28,29–31,32–34,35–36 and Ibn Kathir52:29–34,35–43. Bukhari4854 primary hadith directly checked. Avoided unverified cause story, distinguished medical stigma from Quranic allegation, preserved Tabari alternate readings of 35 and Ibn Kathir's explicit creator argument, no pseudoscientific claim.",
+    "All 12 headings and 14 body groups literal LOCAL_QURAN. No independent editorial or human scholarly approval."
+  ],
+  "sourceDraftBytes": 43932,
+  "sourceDraftSha256": "92b9aae526e6ebb315e8a26ad1037196158f0dda7841522970740468f534cb21",
+  "next": "37–49. Total 36/49,144 sections,13 remain. No publish/sign."
+}
