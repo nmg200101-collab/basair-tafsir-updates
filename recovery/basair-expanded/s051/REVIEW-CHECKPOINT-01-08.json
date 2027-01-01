@@ -1,0 +1,715 @@
+{
+  "status": "HOLD checkpoint; mapping reviewed/contextually selected, not applied or signed",
+  "base": "222a1a528fbf63fc8e4489ebbfe42a31eb5df1df",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "scope": "intro/thread and ayah 1–8 source reading; 8 headings + 37 body groups; pending exact literal application/readback",
+  "rows": [
+    {
+      "ayah": 1,
+      "group": 0,
+      "original": "وَالذَّارِيَاتِ ذَرْوًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          1,
+          "وَٱلذَّٰرِيَـٰتِ ذَرْوًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 1,
+      "group": 1,
+      "original": "وَالذَّارِيَاتِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          1,
+          "وَٱلذَّٰرِيَـٰتِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 1,
+      "group": 2,
+      "original": "ذَرْوًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          1,
+          "ذَرْوًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 1,
+      "group": 3,
+      "original": "وَتَصْرِيفِ الرِّيَاحِ وَالسَّحَابِ الْمُسَخَّرِ بَيْنَ السَّمَاءِ وَالْأَرْضِ لَآيَاتٍ لِقَوْمٍ يَعْقِلُونَ",
+      "reference": [
+        "البقرة",
+        "164"
+      ],
+      "canonical": [
+        [
+          2,
+          164,
+          "وَتَصْرِيفِ ٱلرِّيَـٰحِ وَٱلسَّحَابِ ٱلْمُسَخَّرِ بَيْنَ ٱلسَّمَآءِ وَٱلْأَرْضِ لَـَٔايَـٰتٍ لِّقَوْمٍ يَعْقِلُونَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 1,
+      "group": 4,
+      "original": "وَهُوَ الَّذِي يُرْسِلُ الرِّيَاحَ بُشْرًا بَيْنَ يَدَيْ رَحْمَتِهِ",
+      "reference": [
+        "الأعراف",
+        "57"
+      ],
+      "canonical": [
+        [
+          7,
+          57,
+          "وَهُوَ ٱلَّذِى يُرْسِلُ ٱلرِّيَـٰحَ بُشْرًۢا بَيْنَ يَدَىْ رَحْمَتِهِۦ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 2,
+      "group": 0,
+      "original": "فَالْحَامِلَاتِ وِقْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          2,
+          "فَٱلْحَـٰمِلَـٰتِ وِقْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 2,
+      "group": 1,
+      "original": "فَالْحَامِلَاتِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          2,
+          "فَٱلْحَـٰمِلَـٰتِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 2,
+      "group": 2,
+      "original": "وِقْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          2,
+          "وِقْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 2,
+      "group": 3,
+      "original": "حَتَّىٰ إِذَا أَقَلَّتْ سَحَابًا ثِقَالًا سُقْنَاهُ لِبَلَدٍ مَيِّتٍ",
+      "reference": [
+        "الأعراف",
+        "57"
+      ],
+      "canonical": [
+        [
+          7,
+          57,
+          "حَتَّىٰٓ إِذَآ أَقَلَّتْ سَحَابًا ثِقَالًا سُقْنَـٰهُ لِبَلَدٍ مَّيِّتٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 2,
+      "group": 4,
+      "original": "هُوَ الَّذِي يُرِيكُمُ الْبَرْقَ خَوْفًا وَطَمَعًا وَيُنْشِئُ السَّحَابَ الثِّقَالَ",
+      "reference": [
+        "الرعد",
+        "12"
+      ],
+      "canonical": [
+        [
+          13,
+          12,
+          "هُوَ ٱلَّذِى يُرِيكُمُ ٱلْبَرْقَ خَوْفًا وَطَمَعًا وَيُنشِئُ ٱلسَّحَابَ ٱلثِّقَالَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 3,
+      "group": 0,
+      "original": "فَالْجَارِيَاتِ يُسْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          3,
+          "فَٱلْجَـٰرِيَـٰتِ يُسْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 3,
+      "group": 1,
+      "original": "فَالْجَارِيَاتِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          3,
+          "فَٱلْجَـٰرِيَـٰتِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 3,
+      "group": 2,
+      "original": "يُسْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          3,
+          "يُسْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 3,
+      "group": 3,
+      "original": "وَمِنْ آيَاتِهِ الْجَوَارِ فِي الْبَحْرِ كَالْأَعْلَامِ",
+      "reference": [
+        "الشورى",
+        "32"
+      ],
+      "canonical": [
+        [
+          42,
+          32,
+          "وَمِنْ ءَايَـٰتِهِ ٱلْجَوَارِ فِى ٱلْبَحْرِ كَٱلْأَعْلَـٰمِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 3,
+      "group": 4,
+      "original": "وَسَخَّرَ لَكُمُ الْفُلْكَ لِتَجْرِيَ فِي الْبَحْرِ بِأَمْرِهِ",
+      "reference": [
+        "إبراهيم",
+        "32"
+      ],
+      "canonical": [
+        [
+          14,
+          32,
+          "وَسَخَّرَ لَكُمُ ٱلْفُلْكَ لِتَجْرِىَ فِى ٱلْبَحْرِ بِأَمْرِهِۦ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 4,
+      "group": 0,
+      "original": "فَالْمُقَسِّمَاتِ أَمْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          4,
+          "فَٱلْمُقَسِّمَـٰتِ أَمْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 4,
+      "group": 1,
+      "original": "الْمُقَسِّمَاتِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          4,
+          "فَٱلْمُقَسِّمَـٰتِ"
+        ]
+      ],
+      "note": "Full word includes فَ; replace or unbracket lexical expression"
+    },
+    {
+      "ayah": 4,
+      "group": 2,
+      "original": "أَمْرًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          4,
+          "أَمْرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 4,
+      "group": 3,
+      "original": "بَلْ عِبَادٌ مُكْرَمُونَ ۝ لَا يَسْبِقُونَهُ بِالْقَوْلِ وَهُمْ بِأَمْرِهِ يَعْمَلُونَ",
+      "reference": [
+        "الأنبياء",
+        "26"
+      ],
+      "canonical": [
+        [
+          21,
+          26,
+          "بَلْ عِبَادٌ مُّكْرَمُونَ"
+        ],
+        [
+          21,
+          27,
+          "لَا يَسْبِقُونَهُۥ بِٱلْقَوْلِ وَهُم بِأَمْرِهِۦ يَعْمَلُونَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 4,
+      "group": 4,
+      "original": "لَا يَعْصُونَ اللَّهَ مَا أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ",
+      "reference": [
+        "التحريم",
+        "6"
+      ],
+      "canonical": [
+        [
+          66,
+          6,
+          "لَّا يَعْصُونَ ٱللَّهَ مَآ أَمَرَهُمْ وَيَفْعَلُونَ مَا يُؤْمَرُونَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 0,
+      "original": "إِنَّمَا تُوعَدُونَ لَصَادِقٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "إِنَّمَا تُوعَدُونَ لَصَادِقٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 1,
+      "original": "إِنَّمَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "إِنَّمَا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 2,
+      "original": "تُوعَدُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "تُوعَدُونَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 3,
+      "original": "لَصَادِقٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "لَصَادِقٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 4,
+      "original": "إِنَّ وَعْدَ اللَّهِ حَقٌّ فَلَا تَغُرَّنَّكُمُ الْحَيَاةُ الدُّنْيَا",
+      "reference": [
+        "لقمان",
+        "33"
+      ],
+      "canonical": [
+        [
+          31,
+          33,
+          "إِنَّ وَعْدَ ٱللَّهِ حَقٌّ ۖ فَلَا تَغُرَّنَّكُمُ ٱلْحَيَوٰةُ ٱلدُّنْيَا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 5,
+      "group": 5,
+      "original": "إِنَّمَا تُوعَدُونَ لَوَاقِعٌ",
+      "reference": [
+        "المرسلات",
+        "7"
+      ],
+      "canonical": [
+        [
+          77,
+          7,
+          "إِنَّمَا تُوعَدُونَ لَوَٰقِعٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 0,
+      "original": "وَإِنَّ الدِّينَ لَوَاقِعٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          6,
+          "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 1,
+      "original": "لَصَادِقٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "لَصَادِقٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 2,
+      "original": "لَوَاقِعٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          6,
+          "لَوَٰقِعٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 3,
+      "original": "الدِّينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          6,
+          "ٱلدِّينَ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 4,
+      "original": "لَوَاقِعٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          6,
+          "لَوَٰقِعٌ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 5,
+      "original": "مَالِكِ يَوْمِ الدِّينِ",
+      "reference": [
+        "الفاتحة",
+        "4"
+      ],
+      "canonical": [
+        [
+          1,
+          4,
+          "مَـٰلِكِ يَوْمِ ٱلدِّينِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 6,
+      "original": "يَوْمَئِذٍ يُوَفِّيهِمُ اللَّهُ دِينَهُمُ الْحَقَّ",
+      "reference": [
+        "النور",
+        "25"
+      ],
+      "canonical": [
+        [
+          24,
+          25,
+          "يَوْمَئِذٍ يُوَفِّيهِمُ ٱللَّهُ دِينَهُمُ ٱلْحَقَّ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 6,
+      "group": 7,
+      "original": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ ۝ وَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُ",
+      "reference": [
+        "الزلزلة",
+        "7"
+      ],
+      "canonical": [
+        [
+          99,
+          7,
+          "فَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُۥ"
+        ],
+        [
+          99,
+          8,
+          "وَمَن يَعْمَلْ مِثْقَالَ ذَرَّةٍ شَرًّا يَرَهُۥ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 7,
+      "group": 0,
+      "original": "وَالسَّمَاءِ ذَاتِ الْحُبُكِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          7,
+          "وَٱلسَّمَآءِ ذَاتِ ٱلْحُبُكِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 7,
+      "group": 1,
+      "original": "وَالسَّمَاءِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          7,
+          "وَٱلسَّمَآءِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 7,
+      "group": 2,
+      "original": "ذَاتِ الْحُبُكِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          7,
+          "ذَاتِ ٱلْحُبُكِ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 7,
+      "group": 3,
+      "original": "مَا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِنْ تَفَاوُتٍ",
+      "reference": [
+        "الملك",
+        "3"
+      ],
+      "canonical": [
+        [
+          67,
+          3,
+          "مَّا تَرَىٰ فِى خَلْقِ ٱلرَّحْمَـٰنِ مِن تَفَـٰوُتٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 7,
+      "group": 4,
+      "original": "أَفَلَمْ يَنْظُرُوا إِلَى السَّمَاءِ فَوْقَهُمْ كَيْفَ بَنَيْنَاهَا وَزَيَّنَّاهَا وَمَا لَهَا مِنْ فُرُوجٍ",
+      "reference": [
+        "ق",
+        "6"
+      ],
+      "canonical": [
+        [
+          50,
+          6,
+          "أَفَلَمْ يَنظُرُوٓا۟ إِلَى ٱلسَّمَآءِ فَوْقَهُمْ كَيْفَ بَنَيْنَـٰهَا وَزَيَّنَّـٰهَا وَمَا لَهَا مِن فُرُوجٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 0,
+      "original": "إِنَّكُمْ لَفِي قَوْلٍ مُخْتَلِفٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          8,
+          "إِنَّكُمْ لَفِى قَوْلٍ مُّخْتَلِفٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 1,
+      "original": "إِنَّكُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          8,
+          "إِنَّكُمْ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 2,
+      "original": "لَفِي قَوْلٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          8,
+          "لَفِى قَوْلٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 3,
+      "original": "مُخْتَلِفٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          8,
+          "مُّخْتَلِفٍ"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 4,
+      "original": "أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ وَلَوْ كَانَ مِنْ عِنْدِ غَيْرِ اللَّهِ لَوَجَدُوا فِيهِ اخْتِلَافًا كَثِيرًا",
+      "reference": [
+        "النساء",
+        "82"
+      ],
+      "canonical": [
+        [
+          4,
+          82,
+          "أَفَلَا يَتَدَبَّرُونَ ٱلْقُرْءَانَ ۚ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ ٱللَّهِ لَوَجَدُوا۟ فِيهِ ٱخْتِلَـٰفًا كَثِيرًا"
+        ]
+      ],
+      "note": null
+    },
+    {
+      "ayah": 8,
+      "group": 5,
+      "original": "وَقَالُوا أَضْغَاثُ أَحْلَامٍ بَلِ افْتَرَاهُ بَلْ هُوَ شَاعِرٌ",
+      "reference": [
+        "الأنبياء",
+        "5"
+      ],
+      "canonical": [
+        [
+          21,
+          5,
+          "بَلْ قَالُوٓا۟ أَضْغَـٰثُ أَحْلَـٰمٍۭ بَلِ ٱفْتَرَىٰهُ بَلْ هُوَ شَاعِرٌ"
+        ]
+      ],
+      "note": "Correction of actual Quran word: بل قالوا not وقالوا"
+    }
+  ],
+  "sourceLinks": [
+    "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya1.html",
+    "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya1.html",
+    "https://quran.ksu.edu.sa/tafseer/qortobi/sura51-aya2.html",
+    "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya3.html",
+    "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya3.html",
+    "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya4.html",
+    "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya6.html",
+    "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya7.html",
+    "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya8.html",
+    "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya8.html",
+    "https://ibn-achour.com/books/tahrir/51",
+    "https://e-quran.com/pages/tafseer/tanweer/51/5.html",
+    "https://dorar.net/h/uN998RNn/osoul"
+  ],
+  "next": "Verify all canonical substrings literally and apply correction to separate reviewed 1–8 copy; continue 9–16. Preserve original raw."
+}
