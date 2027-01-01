@@ -1,0 +1,137 @@
+{
+  "status": "PROVISIONAL R90 unsigned — independent reviewer pass, awaiting independent release integration, no signature/feed/publication",
+  "branch": "recovery/basair-expanded-s091-20270101",
+  "authorSource": {
+    "commit": "1e95cfe74a22b1f09cd23ba8caa824d929cb545d",
+    "sha256": "72894604bd5b7b9098852d1618cf9a36e293c6e72eb6b9b2939198eaeee08510"
+  },
+  "canonical": {
+    "gzipBlob": "01a4d7facd10d80780f73f0d07469daf1ff6df45",
+    "decompressedSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+    "surahs": 114,
+    "ayahs": 6236,
+    "exactFullAyahGroups": 32,
+    "headings": 15,
+    "body": 17,
+    "errors": 0
+  },
+  "independentReview": {
+    "commit": "a68c03bdc983b7e8e448403d8959fa9daaf851bf",
+    "sha256": "fde5619cdc56080ff91b8d37c647c6de9ddcc3abd054e92343cad40ddf98074d",
+    "reviewedAyahs": 15,
+    "sections": 60,
+    "intro": true,
+    "thread": true,
+    "sourceCitationChecks": "Every ayah and both metadata sections, 15 explicit separation labels/reference groups; all 32 Quran quotations recertified by exact match, unquoted references checked by canonical verse",
+    "edits": 8,
+    "sourceReversalExact": true,
+    "outputs": [
+      {
+        "path": "independent-anchored-edits.json",
+        "commit": "6f9bfe73817c12f4d86561aea88e577c850de5c4",
+        "readback": true,
+        "blob": "f6a7684354b2b77a8994336f1e91d6b10bbb439c",
+        "sha256": "5d92ea7b9231e64ba82b533a36245f81d000be314496b30b35ea0779709f592b",
+        "bytes": 2776
+      },
+      {
+        "path": "reviewed-stage2-complete.json",
+        "commit": "f60274d174dad231dfd0559a202aead66d686d88",
+        "readback": true,
+        "blob": "3ae7010b72594ea081ecf1d2bb6b617ed033d5c7",
+        "sha256": "d8c2337feee3e7f003d4e0fbd0c3f5436f8e258a0463e5d001e744c803c032af",
+        "bytes": 63722
+      }
+    ]
+  },
+  "contract": {
+    "reference": "basair-tafsir-updates @901920bc8a532f61c12d2e190d500f461c03e15f",
+    "actualValidator": "p121/owner-qa/modules/tafsir/p445/p445-expanded.js",
+    "sha256": "57377c49204e6a8c0514074d4aa14a1b0f0410d5eb62de3517dd0bb88ace508e",
+    "r89FeedSha256": "63053bf22c23f5f1ccc2882d8664a137ec5b40ec35d805b049e993280946b16b"
+  },
+  "packages": [
+    {
+      "path": "recovery/basair-expanded/s091/unsigned-r90/modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-ayah-r90.json",
+      "commit": "0ddefab06cd02319e5e0ebc6f982eeb38ff6b726",
+      "blob": "cc7d714dd460b05fc9730c55da79b07371a4b089",
+      "exactReadback": true,
+      "sha256": "c8948ac7ef61849214b6a7a33ca01fc56252f971686df6f6376189fd946bc1da",
+      "bytes": 70799
+    },
+    {
+      "path": "recovery/basair-expanded/s091/unsigned-r90/modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-surah_intro-r90.json",
+      "commit": "3e1344c8504a6c22d6e87b476754c28eeafdcf9a",
+      "blob": "8cdcce30fe364a25a5b55dd80740e220ed03cebb",
+      "exactReadback": true,
+      "sha256": "240641376f6b6a9023595e26235ad92f41a1f64c7d688b85031bd44c4cbc3ee7",
+      "bytes": 5190
+    },
+    {
+      "path": "recovery/basair-expanded/s091/unsigned-r90/modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-surah_thread-r90.json",
+      "commit": "7fea710453def667ecf750efae0781bc8c5a4bca",
+      "blob": "5b1717ea4baf6bb5216f63302b249edbcc36502d",
+      "exactReadback": true,
+      "sha256": "4ffef1af6793e0bbaf96d94ee05cc35228ec0145bf27381dbf2b8371084129fb",
+      "bytes": 4392
+    },
+    {
+      "path": "recovery/basair-expanded/s091/unsigned-r90/DESCRIPTORS-ONLY-UNSIGNED.json",
+      "commit": "2ed3e8da52729dfd41de7ad346084e8326715097",
+      "sha256": "7e3825552f33668f5a05dfd2c990f263ab769bf4611200384b5923d2b04cfb67",
+      "bytes": 2466
+    }
+  ],
+  "actualFunctionValidation": [
+    {
+      "id": "basair-expanded-s091-ayah-r90",
+      "rows": 15,
+      "rawBytes": 70799,
+      "requiredHash": "c8948ac7ef61849214b6a7a33ca01fc56252f971686df6f6376189fd946bc1da",
+      "tamperRejected": true
+    },
+    {
+      "id": "basair-expanded-s091-surah_intro-r90",
+      "rows": 1,
+      "rawBytes": 5190,
+      "requiredHash": "240641376f6b6a9023595e26235ad92f41a1f64c7d688b85031bd44c4cbc3ee7",
+      "tamperRejected": true
+    },
+    {
+      "id": "basair-expanded-s091-surah_thread-r90",
+      "rows": 1,
+      "rawBytes": 4392,
+      "requiredHash": "4ffef1af6793e0bbaf96d94ee05cc35228ec0145bf27381dbf2b8371084129fb",
+      "tamperRejected": true
+    }
+  ],
+  "githubPostreadComparison": [
+    {
+      "section": "ayah",
+      "exact": true,
+      "shaOK": true
+    },
+    {
+      "section": "surah_intro",
+      "exact": true,
+      "shaOK": true
+    },
+    {
+      "section": "surah_thread",
+      "exact": true,
+      "shaOK": true
+    }
+  ],
+  "r89DescriptorComparison": {
+    "oldCount": 216,
+    "oldDescriptorsExact": true,
+    "priorS091Absent": true,
+    "prospectiveS091OnlyCount": 219,
+    "deltaAyahs": 15
+  },
+  "limitations": [
+    "Actual P445 validate and verifyCatalog()/compareCatalog() bodies executed with a UTF-8/SHA adapter in hosted JS. No signed feed validation or Android/IndexedDB import for provisional unsigned output.",
+    "Independent digital scientific/source review, not full human scholarly certification. All author content preserved except 8 documented anchors and Markdown boundary/administrative marker removal. Publication requires separate gate and authorization.",
+    "No signature, no feed edits, no merge or publish; no CI or cost."
+  ]
+}
