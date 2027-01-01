@@ -1,0 +1,292 @@
+{
+  "schema": "basair-expanded-original-draft-v1",
+  "surah": 91,
+  "name": "الشمس",
+  "pathway": "05",
+  "status": "HOLD -- authorship draft, distinct independent review required",
+  "base": "901920bc8a532f61c12d2e190d500f461c03e15f",
+  "existingSearch": {
+    "catalogR89": "S091 absent",
+    "githubBranchSearch": "s091 no existing branch",
+    "libraryTitleSearch": "no expanded tafsir draft",
+    "conversationSearch": "23 results on 2 pages (سورة الشمس (91)); only concise release report, no authored expanded S091; recent path05 ends Fajr. Not a proof about inaccessible records."
+  },
+  "canonicalCorpusSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "counts": {
+    "ayahs": 15,
+    "sections": 60,
+    "headings": 15,
+    "quoteGroups": 32,
+    "bodyQuoteGroups": 17,
+    "chars": 37342
+  },
+  "sourceDraftBytes": 65414,
+  "sourceDraftSha256": "72894604bd5b7b9098852d1618cf9a36e293c6e72eb6b9b2939198eaeee08510",
+  "canonicalMapping": [
+    {
+      "ayah": 1,
+      "section": "heading",
+      "source": "91:1",
+      "text": "وَٱلشَّمْسِ وَضُحَىٰهَا"
+    },
+    {
+      "ayah": 1,
+      "section": "التدبر والمعرفة",
+      "source": "10:5",
+      "text": "هُوَ ٱلَّذِى جَعَلَ ٱلشَّمْسَ ضِيَآءً وَٱلْقَمَرَ نُورًا وَقَدَّرَهُۥ مَنَازِلَ لِتَعْلَمُوا۟ عَدَدَ ٱلسِّنِينَ وَٱلْحِسَابَ ۚ مَا خَلَقَ ٱللَّهُ ذَٰلِكَ إِلَّا بِٱلْحَقِّ ۚ يُفَصِّلُ ٱلْءَايَـٰتِ لِقَوْمٍ يَعْلَمُونَ"
+    },
+    {
+      "ayah": 2,
+      "section": "heading",
+      "source": "91:2",
+      "text": "وَٱلْقَمَرِ إِذَا تَلَىٰهَا"
+    },
+    {
+      "ayah": 2,
+      "section": "التدبر والمعرفة",
+      "source": "36:39",
+      "text": "وَٱلْقَمَرَ قَدَّرْنَـٰهُ مَنَازِلَ حَتَّىٰ عَادَ كَٱلْعُرْجُونِ ٱلْقَدِيمِ"
+    },
+    {
+      "ayah": 3,
+      "section": "heading",
+      "source": "91:3",
+      "text": "وَٱلنَّهَارِ إِذَا جَلَّىٰهَا"
+    },
+    {
+      "ayah": 3,
+      "section": "التدبر والمعرفة",
+      "source": "78:11",
+      "text": "وَجَعَلْنَا ٱلنَّهَارَ مَعَاشًا"
+    },
+    {
+      "ayah": 4,
+      "section": "heading",
+      "source": "91:4",
+      "text": "وَٱلَّيْلِ إِذَا يَغْشَىٰهَا"
+    },
+    {
+      "ayah": 4,
+      "section": "التدبر والمعرفة",
+      "source": "25:47",
+      "text": "وَهُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلَّيْلَ لِبَاسًا وَٱلنَّوْمَ سُبَاتًا وَجَعَلَ ٱلنَّهَارَ نُشُورًا"
+    },
+    {
+      "ayah": 5,
+      "section": "heading",
+      "source": "91:5",
+      "text": "وَٱلسَّمَآءِ وَمَا بَنَىٰهَا"
+    },
+    {
+      "ayah": 5,
+      "section": "التدبر والمعرفة",
+      "source": "51:47",
+      "text": "وَٱلسَّمَآءَ بَنَيْنَـٰهَا بِأَيْي۟دٍ وَإِنَّا لَمُوسِعُونَ"
+    },
+    {
+      "ayah": 6,
+      "section": "heading",
+      "source": "91:6",
+      "text": "وَٱلْأَرْضِ وَمَا طَحَىٰهَا"
+    },
+    {
+      "ayah": 6,
+      "section": "التدبر والمعرفة",
+      "source": "67:15",
+      "text": "هُوَ ٱلَّذِى جَعَلَ لَكُمُ ٱلْأَرْضَ ذَلُولًا فَٱمْشُوا۟ فِى مَنَاكِبِهَا وَكُلُوا۟ مِن رِّزْقِهِۦ ۖ وَإِلَيْهِ ٱلنُّشُورُ"
+    },
+    {
+      "ayah": 7,
+      "section": "heading",
+      "source": "91:7",
+      "text": "وَنَفْسٍ وَمَا سَوَّىٰهَا"
+    },
+    {
+      "ayah": 7,
+      "section": "التدبر والمعرفة",
+      "source": "95:4",
+      "text": "لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِىٓ أَحْسَنِ تَقْوِيمٍ"
+    },
+    {
+      "ayah": 8,
+      "section": "heading",
+      "source": "91:8",
+      "text": "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَىٰهَا"
+    },
+    {
+      "ayah": 8,
+      "section": "التدبر والمعرفة",
+      "source": "76:3",
+      "text": "إِنَّا هَدَيْنَـٰهُ ٱلسَّبِيلَ إِمَّا شَاكِرًا وَإِمَّا كَفُورًا"
+    },
+    {
+      "ayah": 9,
+      "section": "heading",
+      "source": "91:9",
+      "text": "قَدْ أَفْلَحَ مَن زَكَّىٰهَا"
+    },
+    {
+      "ayah": 9,
+      "section": "التدبر والمعرفة",
+      "source": "87:14",
+      "text": "قَدْ أَفْلَحَ مَن تَزَكَّىٰ"
+    },
+    {
+      "ayah": 9,
+      "section": "التدبر والمعرفة",
+      "source": "87:15",
+      "text": "وَذَكَرَ ٱسْمَ رَبِّهِۦ فَصَلَّىٰ"
+    },
+    {
+      "ayah": 10,
+      "section": "heading",
+      "source": "91:10",
+      "text": "وَقَدْ خَابَ مَن دَسَّىٰهَا"
+    },
+    {
+      "ayah": 10,
+      "section": "التدبر والمعرفة",
+      "source": "39:53",
+      "text": "قُلْ يَـٰعِبَادِىَ ٱلَّذِينَ أَسْرَفُوا۟ عَلَىٰٓ أَنفُسِهِمْ لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ ۚ إِنَّ ٱللَّهَ يَغْفِرُ ٱلذُّنُوبَ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ"
+    },
+    {
+      "ayah": 11,
+      "section": "heading",
+      "source": "91:11",
+      "text": "كَذَّبَتْ ثَمُودُ بِطَغْوَىٰهَآ"
+    },
+    {
+      "ayah": 11,
+      "section": "التدبر والمعرفة",
+      "source": "26:141",
+      "text": "كَذَّبَتْ ثَمُودُ ٱلْمُرْسَلِينَ"
+    },
+    {
+      "ayah": 12,
+      "section": "heading",
+      "source": "91:12",
+      "text": "إِذِ ٱنۢبَعَثَ أَشْقَىٰهَا"
+    },
+    {
+      "ayah": 12,
+      "section": "التدبر والمعرفة",
+      "source": "54:29",
+      "text": "فَنَادَوْا۟ صَاحِبَهُمْ فَتَعَاطَىٰ فَعَقَرَ"
+    },
+    {
+      "ayah": 13,
+      "section": "heading",
+      "source": "91:13",
+      "text": "فَقَالَ لَهُمْ رَسُولُ ٱللَّهِ نَاقَةَ ٱللَّهِ وَسُقْيَـٰهَا"
+    },
+    {
+      "ayah": 13,
+      "section": "التدبر والمعرفة",
+      "source": "26:155",
+      "text": "قَالَ هَـٰذِهِۦ نَاقَةٌ لَّهَا شِرْبٌ وَلَكُمْ شِرْبُ يَوْمٍ مَّعْلُومٍ"
+    },
+    {
+      "ayah": 13,
+      "section": "التدبر والمعرفة",
+      "source": "26:156",
+      "text": "وَلَا تَمَسُّوهَا بِسُوٓءٍ فَيَأْخُذَكُمْ عَذَابُ يَوْمٍ عَظِيمٍ"
+    },
+    {
+      "ayah": 14,
+      "section": "heading",
+      "source": "91:14",
+      "text": "فَكَذَّبُوهُ فَعَقَرُوهَا فَدَمْدَمَ عَلَيْهِمْ رَبُّهُم بِذَنۢبِهِمْ فَسَوَّىٰهَا"
+    },
+    {
+      "ayah": 14,
+      "section": "التدبر والمعرفة",
+      "source": "11:66",
+      "text": "فَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا صَـٰلِحًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَمِنْ خِزْىِ يَوْمِئِذٍ ۗ إِنَّ رَبَّكَ هُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ"
+    },
+    {
+      "ayah": 15,
+      "section": "heading",
+      "source": "91:15",
+      "text": "وَلَا يَخَافُ عُقْبَـٰهَا"
+    },
+    {
+      "ayah": 15,
+      "section": "التدبر والمعرفة",
+      "source": "21:23",
+      "text": "لَا يُسْـَٔلُ عَمَّا يَفْعَلُ وَهُمْ يُسْـَٔلُونَ"
+    }
+  ],
+  "sourceReferences": [
+    {
+      "name": "الطبري، جامع البيان، تفسير الشمس 1–8",
+      "url": "https://tafsir.app/tabari/91/1"
+    },
+    {
+      "name": "الطبري، جامع البيان، تفسير الشمس 9–15",
+      "url": "https://tafsir.app/tabari/91/9"
+    },
+    {
+      "name": "الطبري، جامع البيان، تفسير الشمس 9–15",
+      "url": "https://tafsir.app/tabari/91/11"
+    },
+    {
+      "name": "ابن كثير، تفسير القرآن العظيم، تفسير الشمس 1–10",
+      "url": "https://tafsir.app/ibn-katheer/91/1"
+    },
+    {
+      "name": "ابن كثير، تفسير القرآن العظيم، تفسير الشمس 1–10",
+      "url": "https://tafsir.app/ibn-katheer/91/9"
+    },
+    {
+      "name": "ابن كثير، تفسير القرآن العظيم، تفسير الشمس 11–15",
+      "url": "https://tafsir.app/ibn-katheer/91/11"
+    },
+    {
+      "name": "ابن عاشور، التحرير والتنوير، تفسير الشمس 1–8",
+      "url": "https://tafsir.app/ibn-aashoor/91/1"
+    },
+    {
+      "name": "ابن عاشور، التحرير والتنوير، تفسير الشمس 9–10",
+      "url": "https://tafsir.app/ibn-aashoor/91/9"
+    },
+    {
+      "name": "السعدي، تيسير الكريم الرحمن، الشمس 1",
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura91-aya1.html"
+    },
+    {
+      "name": "السعدي، تيسير الكريم الرحمن، الشمس 9",
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura91-aya9.html"
+    },
+    {
+      "name": "السعدي، تيسير الكريم الرحمن، الشمس 10",
+      "url": "https://quran.ksu.edu.sa/tafseer/saadi/sura91-aya10.html"
+    },
+    {
+      "name": "السعدي، تيسير الكريم الرحمن، الشمس 14",
+      "url": "https://tafsir.app/saadi/91/14"
+    },
+    {
+      "name": "صحيح مسلم، حديث 2650، رواية عمران بن حصين",
+      "url": "https://dorar.net/h/Ykbq3HnP?osoul=1"
+    },
+    {
+      "name": "صحيح مسلم، حديث 2722، دعاء زيد بن أرقم",
+      "url": "https://dorar.net/h/5BabH1eE/osoul"
+    },
+    {
+      "name": "صحيح البخاري 4942 وصحيح مسلم 2855، حديث عبد الله بن زمعة",
+      "url": "https://dorar.net/h/iG1ZPkuK?osoul=1"
+    }
+  ],
+  "sourceClaimNotes": [
+    "Tabari 91:1-8: duha options, moon following in observed phase, pronoun views, creation of heaven/earth/soul, meaning of inspiration.",
+    "Ibn Kathir 91:1-10: duha, moon following, jalaa pronouns, maa source/relative, earth basṭ, fitrah, knowledge and decree, dual tazkiya interpretations.",
+    "Tabari 91:9-15: tazkiya and dass, qasam answer, taghwa meaning options, companion and group, suqya, collective participation and consequence.",
+    "Ibn Ashur 91:1-8,9-10: ordered scenes, contrast, meanings of success/privation, qasam answer alternatives, connection to Thamud.",
+    "Saadi 91:1,9,10,14 actual texts: sunshine benefit, positive/negative purification, punishment among guilty.",
+    "Ibn Kathir 91:11-15 includes Bukhari4942 Muslim2855, no weak report adopted; hadith exact primary source text separately verified via Dorar collection. Muslim2650 and2722 checked separately with primary text transcription.",
+    "All 15 headings and 17 body quoted spans injected directly from actual LOCAL_QURAN; 32 literal groups in exact order. Unquoted Quran references also grounded in canonical corpus fetched by verse number; no invented quotations. Distinct theological and exegetical interpretations preserved, not a comprehensive scholarly review."
+  ],
+  "noSigning": true,
+  "noPublication": true
+}
