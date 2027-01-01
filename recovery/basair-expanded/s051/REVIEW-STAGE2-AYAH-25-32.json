@@ -1,0 +1,740 @@
+{
+  "sourceRaw": "6b4340029c1fa5a07b5af8bb8df9fa36f9e9b19b",
+  "reviewedCommit": "c4480c9b322c7c714460d752b2b54f91f8576d85",
+  "reviewedBlob": "4c243073166db493d3172c0a1caa62b88f7d7ac9",
+  "status": "digital editorial review only",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "heads": 8,
+  "sections": 32,
+  "bodyGroups": 41,
+  "bodySpans": 42,
+  "readbackExact": true,
+  "literalSpansVerified": true,
+  "rows": [
+    {
+      "ayah": 25,
+      "group": 0,
+      "original": "إِذْ دَخَلُوا عَلَيْهِ فَقَالُوا سَلَامًا قَالَ سَلَامٌ قَوْمٌ مُنْكَرُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          25,
+          "إِذْ دَخَلُوا۟ عَلَيْهِ فَقَالُوا۟ سَلَـٰمًا ۖ قَالَ سَلَـٰمٌ قَوْمٌ مُّنكَرُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 1,
+      "original": "قَوْمٌ مُنْكَرُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          25,
+          "قَوْمٌ مُّنكَرُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 2,
+      "original": "سَلَامًا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          25,
+          "سَلَـٰمًا"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 3,
+      "original": "سَلَامٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          25,
+          "سَلَـٰمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 4,
+      "original": "قَوْمٌ مُنْكَرُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          25,
+          "قَوْمٌ مُّنكَرُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 5,
+      "original": "وَإِذَا حُيِّيتُمْ بِتَحِيَّةٍ فَحَيُّوا بِأَحْسَنَ مِنْهَا أَوْ رُدُّوهَا",
+      "reference": [
+        "النساء",
+        "86"
+      ],
+      "canonical": [
+        [
+          4,
+          86,
+          "وَإِذَا حُيِّيتُم بِتَحِيَّةٍ فَحَيُّوا۟ بِأَحْسَنَ مِنْهَآ أَوْ رُدُّوهَآ"
+        ]
+      ]
+    },
+    {
+      "ayah": 25,
+      "group": 6,
+      "original": "فَإِذَا دَخَلْتُمْ بُيُوتًا فَسَلِّمُوا عَلَىٰ أَنْفُسِكُمْ تَحِيَّةً مِنْ عِنْدِ اللَّهِ مُبَارَكَةً طَيِّبَةً",
+      "reference": [
+        "النور",
+        "61"
+      ],
+      "canonical": [
+        [
+          24,
+          61,
+          "فَإِذَا دَخَلْتُم بُيُوتًا فَسَلِّمُوا۟ عَلَىٰٓ أَنفُسِكُمْ تَحِيَّةً مِّنْ عِندِ ٱللَّهِ مُبَـٰرَكَةً طَيِّبَةً"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 0,
+      "original": "فَرَاغَ إِلَىٰ أَهْلِهِ فَجَاءَ بِعِجْلٍ سَمِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          26,
+          "فَرَاغَ إِلَىٰٓ أَهْلِهِۦ فَجَآءَ بِعِجْلٍ سَمِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 1,
+      "original": "فَرَاغَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          26,
+          "فَرَاغَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 2,
+      "original": "إِلَىٰ أَهْلِهِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          26,
+          "إِلَىٰٓ أَهْلِهِۦ"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 3,
+      "original": "فَجَاءَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          26,
+          "فَجَآءَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 4,
+      "original": "بِعِجْلٍ سَمِينٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          26,
+          "بِعِجْلٍ سَمِينٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 26,
+      "group": 5,
+      "original": "فَمَا لَبِثَ أَنْ جَاءَ بِعِجْلٍ حَنِيذٍ",
+      "reference": [
+        "هود",
+        "69"
+      ],
+      "canonical": [
+        [
+          11,
+          69,
+          "فَمَا لَبِثَ أَن جَآءَ بِعِجْلٍ حَنِيذٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 27,
+      "group": 0,
+      "original": "فَقَرَّبَهُ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          27,
+          "فَقَرَّبَهُۥٓ إِلَيْهِمْ قَالَ أَلَا تَأْكُلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 27,
+      "group": 1,
+      "original": "فَقَرَّبَهُ إِلَيْهِمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          27,
+          "فَقَرَّبَهُۥٓ إِلَيْهِمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 27,
+      "group": 2,
+      "original": "أَلَا تَأْكُلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          27,
+          "أَلَا تَأْكُلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 27,
+      "group": 3,
+      "original": "وَقُولُوا لِلنَّاسِ حُسْنًا",
+      "reference": [
+        "البقرة",
+        "83"
+      ],
+      "canonical": [
+        [
+          2,
+          83,
+          "وَقُولُوا۟ لِلنَّاسِ حُسْنًا"
+        ]
+      ]
+    },
+    {
+      "ayah": 27,
+      "group": 4,
+      "original": "قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَا أَذًى",
+      "reference": [
+        "البقرة",
+        "263"
+      ],
+      "canonical": [
+        [
+          2,
+          263,
+          "قَوْلٌ مَّعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِّن صَدَقَةٍ يَتْبَعُهَآ أَذًى"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 0,
+      "original": "فَأَوْجَسَ مِنْهُمْ خِيفَةً قَالُوا لَا تَخَفْ وَبَشَّرُوهُ بِغُلَامٍ عَلِيمٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          28,
+          "فَأَوْجَسَ مِنْهُمْ خِيفَةً ۖ قَالُوا۟ لَا تَخَفْ ۖ وَبَشَّرُوهُ بِغُلَـٰمٍ عَلِيمٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 1,
+      "original": "فَأَوْجَسَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          28,
+          "فَأَوْجَسَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 2,
+      "original": "لَا تَخَفْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          28,
+          "لَا تَخَفْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 3,
+      "original": "وَبَشَّرُوهُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          28,
+          "وَبَشَّرُوهُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 4,
+      "original": "بِغُلَامٍ عَلِيمٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          28,
+          "بِغُلَـٰمٍ عَلِيمٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 5,
+      "original": "فَلَمَّا رَأَىٰ أَيْدِيَهُمْ لَا تَصِلُ إِلَيْهِ نَكِرَهُمْ وَأَوْجَسَ مِنْهُمْ خِيفَةً قَالُوا لَا تَخَفْ إِنَّا أُرْسِلْنَا إِلَىٰ قَوْمِ لُوطٍ",
+      "reference": [
+        "هود",
+        "70"
+      ],
+      "canonical": [
+        [
+          11,
+          70,
+          "فَلَمَّا رَءَآ أَيْدِيَهُمْ لَا تَصِلُ إِلَيْهِ نَكِرَهُمْ وَأَوْجَسَ مِنْهُمْ خِيفَةً ۚ قَالُوا۟ لَا تَخَفْ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمِ لُوطٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 28,
+      "group": 6,
+      "original": "فَبَشَّرْنَاهَا بِإِسْحَاقَ وَمِنْ وَرَاءِ إِسْحَاقَ يَعْقُوبَ",
+      "reference": [
+        "هود",
+        "71"
+      ],
+      "canonical": [
+        [
+          11,
+          71,
+          "فَبَشَّرْنَـٰهَا بِإِسْحَـٰقَ وَمِن وَرَآءِ إِسْحَـٰقَ يَعْقُوبَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 0,
+      "original": "فَأَقْبَلَتِ امْرَأَتُهُ فِي صَرَّةٍ فَصَكَّتْ وَجْهَهَا وَقَالَتْ عَجُوزٌ عَقِيمٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          29,
+          "فَأَقْبَلَتِ ٱمْرَأَتُهُۥ فِى صَرَّةٍ فَصَكَّتْ وَجْهَهَا وَقَالَتْ عَجُوزٌ عَقِيمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 1,
+      "original": "فِي صَرَّةٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          29,
+          "فِى صَرَّةٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 2,
+      "original": "فَصَكَّتْ وَجْهَهَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          29,
+          "فَصَكَّتْ وَجْهَهَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 3,
+      "original": "عَجُوزٌ عَقِيمٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          29,
+          "عَجُوزٌ عَقِيمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 4,
+      "original": "قَالَتْ يَا وَيْلَتَىٰ أَأَلِدُ وَأَنَا عَجُوزٌ وَهَٰذَا بَعْلِي شَيْخًا إِنَّ هَٰذَا لَشَيْءٌ عَجِيبٌ",
+      "reference": [
+        "هود",
+        "72"
+      ],
+      "canonical": [
+        [
+          11,
+          72,
+          "قَالَتْ يَـٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَـٰذَا بَعْلِى شَيْخًا ۖ إِنَّ هَـٰذَا لَشَىْءٌ عَجِيبٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 29,
+      "group": 5,
+      "original": "رَبِّ أَنَّىٰ يَكُونُ لِي غُلَامٌ وَكَانَتِ امْرَأَتِي عَاقِرًا وَقَدْ بَلَغْتُ مِنَ الْكِبَرِ عِتِيًّا",
+      "reference": [
+        "مريم",
+        "8"
+      ],
+      "canonical": [
+        [
+          19,
+          8,
+          "رَبِّ أَنَّىٰ يَكُونُ لِى غُلَـٰمٌ وَكَانَتِ ٱمْرَأَتِى عَاقِرًا وَقَدْ بَلَغْتُ مِنَ ٱلْكِبَرِ عِتِيًّا"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 0,
+      "original": "قَالُوا كَذَٰلِكِ قَالَ رَبُّكِ إِنَّهُ هُوَ الْحَكِيمُ الْعَلِيمُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          30,
+          "قَالُوا۟ كَذَٰلِكِ قَالَ رَبُّكِ ۖ إِنَّهُۥ هُوَ ٱلْحَكِيمُ ٱلْعَلِيمُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 1,
+      "original": "كَذَٰلِكِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          30,
+          "كَذَٰلِكِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 2,
+      "original": "قَالَ رَبُّكِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          30,
+          "قَالَ رَبُّكِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 3,
+      "original": "إِنَّهُ هُوَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          30,
+          "إِنَّهُۥ هُوَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 4,
+      "original": "الْحَكِيمُ الْعَلِيمُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          30,
+          "ٱلْحَكِيمُ ٱلْعَلِيمُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 5,
+      "original": "قَالَ كَذَٰلِكَ قَالَ رَبُّكَ هُوَ عَلَيَّ هَيِّنٌ",
+      "reference": [
+        "مريم",
+        "9"
+      ],
+      "canonical": [
+        [
+          19,
+          9,
+          "قَالَ كَذَٰلِكَ قَالَ رَبُّكَ هُوَ عَلَىَّ هَيِّنٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 30,
+      "group": 6,
+      "original": "وَاللَّهُ يَعْلَمُ وَأَنْتُمْ لَا تَعْلَمُونَ",
+      "reference": [
+        "البقرة",
+        "216"
+      ],
+      "canonical": [
+        [
+          2,
+          216,
+          "وَٱللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 31,
+      "group": 0,
+      "original": "قَالَ فَمَا خَطْبُكُمْ أَيُّهَا الْمُرْسَلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          31,
+          "قَالَ فَمَا خَطْبُكُمْ أَيُّهَا ٱلْمُرْسَلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 31,
+      "group": 1,
+      "original": "فَمَا خَطْبُكُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          31,
+          "فَمَا خَطْبُكُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 31,
+      "group": 2,
+      "original": "خَطْبُكُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          31,
+          "خَطْبُكُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 31,
+      "group": 3,
+      "original": "أَيُّهَا الْمُرْسَلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          31,
+          "أَيُّهَا ٱلْمُرْسَلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 31,
+      "group": 4,
+      "original": "قَالَ فَمَا خَطْبُكُمْ أَيُّهَا الْمُرْسَلُونَ ۝ قَالُوا إِنَّا أُرْسِلْنَا إِلَىٰ قَوْمٍ مُجْرِمِينَ",
+      "reference": [
+        "الحجر",
+        "57"
+      ],
+      "canonical": [
+        [
+          15,
+          57,
+          "قَالَ فَمَا خَطْبُكُمْ أَيُّهَا ٱلْمُرْسَلُونَ"
+        ],
+        [
+          15,
+          58,
+          "قَالُوٓا۟ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمٍ مُّجْرِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 0,
+      "original": "قَالُوا إِنَّا أُرْسِلْنَا إِلَىٰ قَوْمٍ مُجْرِمِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          32,
+          "قَالُوٓا۟ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمٍ مُّجْرِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 1,
+      "original": "إِنَّا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          32,
+          "إِنَّآ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 2,
+      "original": "أُرْسِلْنَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          32,
+          "أُرْسِلْنَآ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 3,
+      "original": "قَوْمٍ مُجْرِمِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          32,
+          "قَوْمٍ مُّجْرِمِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 4,
+      "original": "قَالُوا لَا تَخَفْ إِنَّا أُرْسِلْنَا إِلَىٰ قَوْمِ لُوطٍ",
+      "reference": [
+        "هود",
+        "70"
+      ],
+      "canonical": [
+        [
+          11,
+          70,
+          "قَالُوا۟ لَا تَخَفْ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمِ لُوطٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 32,
+      "group": 5,
+      "original": "وَلُوطًا إِذْ قَالَ لِقَوْمِهِ إِنَّكُمْ لَتَأْتُونَ الْفَاحِشَةَ مَا سَبَقَكُمْ بِهَا مِنْ أَحَدٍ مِنَ الْعَالَمِينَ",
+      "reference": [
+        "العنكبوت",
+        "28"
+      ],
+      "canonical": [
+        [
+          29,
+          28,
+          "وَلُوطًا إِذْ قَالَ لِقَوْمِهِۦٓ إِنَّكُمْ لَتَأْتُونَ ٱلْفَـٰحِشَةَ مَا سَبَقَكُم بِهَا مِنْ أَحَدٍ مِّنَ ٱلْعَـٰلَمِينَ"
+        ]
+      ]
+    }
+  ],
+  "sourceLinks": {
+    "25": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya25.html",
+      "https://e-quran.com/pages/tafseer/tanweer/51/25.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya25.html"
+    ],
+    "26": [
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya26.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya26.html"
+    ],
+    "27": [
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya24.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya27.html",
+      "https://sunna.alifta.gov.sa/BookToc/ViewMatnPage?BookID=1&mainId=9337",
+      "https://www.islamweb.net/ar/library/content/53/5291/?idfrom=&idto=&start="
+    ],
+    "28": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya28.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya28.html"
+    ],
+    "29": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya29.html"
+    ],
+    "30": [
+      "https://quran.com/ar/adh-dhariyat/30/tafsirs/ar-tafseer-al-saddi"
+    ],
+    "31": [
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya31.html"
+    ],
+    "32": [
+      "https://quranenc.com/ar/browse/arabic_saadi/51",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya32.html"
+    ]
+  },
+  "notes": [
+    "Literal Uthmani restoration, cross-verse 15:57–58 split. No semantic Quran-word error found.",
+    "Verified Tabari and Ibn Ashour on unknown guests, Ibn Kathir directly supports stronger nominative greeting. Saadi/Ibn Kathir on hidden swift food preparation and hospitality etiquette. Bukhari 6018 verified Abu Huraira via official Al-Ifta. Legal diversity directly confirmed by Nawawi in verified chapter of Luqata; corrected bibliographic chapter (not legal conclusion).",
+    "Tabari states Isaac and transmits Mujahid's Ishmael view; Ibn Kathir cross-refers Hud 70–73. Source preserves contextual preference without consensus. 29 Tabari Sara/cry/slapping, no claim of age; 30–32 actual Saadi and Ibn Kathir verify meaning. Historical divine punishment is explicitly not individual authorization for violence; applications remain interpretive.",
+    "No human specialist approval."
+  ],
+  "next": 33
+}
