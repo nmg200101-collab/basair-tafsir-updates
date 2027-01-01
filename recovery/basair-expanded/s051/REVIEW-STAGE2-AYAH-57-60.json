@@ -1,0 +1,504 @@
+{
+  "sourceRaw": "f9950b860fac243c0fa48b16a78ccfeeb2032077",
+  "reviewedCommit": "92ea85a6ee5d86d9f18ceb633a68598b0097eaaf",
+  "reviewedBlob": "10c3f844d6781a70bd7de0260d45d4a8aa338688",
+  "status": "digital editorial review only",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "heads": 4,
+  "sections": 16,
+  "bodyGroups": 29,
+  "bodySpans": 30,
+  "readbackExact": true,
+  "literalSpansVerified": true,
+  "rows": [
+    {
+      "ayah": 57,
+      "group": 0,
+      "original": "مَا أُرِيدُ مِنْهُمْ مِنْ رِزْقٍ وَمَا أُرِيدُ أَنْ يُطْعِمُونِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          57,
+          "مَآ أُرِيدُ مِنْهُم مِّن رِّزْقٍ وَمَآ أُرِيدُ أَن يُطْعِمُونِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 1,
+      "original": "مَا أُرِيدُ مِنْهُمْ مِنْ رِزْقٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          57,
+          "مَآ أُرِيدُ مِنْهُم مِّن رِّزْقٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 2,
+      "original": "وَمَا أُرِيدُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          57,
+          "وَمَآ أُرِيدُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 3,
+      "original": "أَنْ يُطْعِمُونِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          57,
+          "أَن يُطْعِمُونِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 4,
+      "original": "يَا أَيُّهَا النَّاسُ أَنْتُمُ الْفُقَرَاءُ إِلَى اللَّهِ وَاللَّهُ هُوَ الْغَنِيُّ الْحَمِيدُ",
+      "reference": [
+        "فاطر",
+        "15"
+      ],
+      "canonical": [
+        [
+          35,
+          15,
+          "يَـٰٓأَيُّهَا ٱلنَّاسُ أَنتُمُ ٱلْفُقَرَآءُ إِلَى ٱللَّهِ ۖ وَٱللَّهُ هُوَ ٱلْغَنِىُّ ٱلْحَمِيدُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 5,
+      "original": "إِنْ تَكْفُرُوا فَإِنَّ اللَّهَ غَنِيٌّ عَنْكُمْ",
+      "reference": [
+        "الزمر",
+        "7"
+      ],
+      "canonical": [
+        [
+          39,
+          7,
+          "إِن تَكْفُرُوا۟ فَإِنَّ ٱللَّهَ غَنِىٌّ عَنكُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 57,
+      "group": 6,
+      "original": "مَنْ عَمِلَ صَالِحًا فَلِنَفْسِهِ وَمَنْ أَسَاءَ فَعَلَيْهَا",
+      "reference": [
+        "فصلت",
+        "46"
+      ],
+      "canonical": [
+        [
+          41,
+          46,
+          "مَّنْ عَمِلَ صَـٰلِحًا فَلِنَفْسِهِۦ ۖ وَمَنْ أَسَآءَ فَعَلَيْهَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 0,
+      "original": "إِنَّ اللَّهَ هُوَ الرَّزَّاقُ ذُو الْقُوَّةِ الْمَتِينُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          58,
+          "إِنَّ ٱللَّهَ هُوَ ٱلرَّزَّاقُ ذُو ٱلْقُوَّةِ ٱلْمَتِينُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 1,
+      "original": "إِنَّ اللَّهَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          58,
+          "إِنَّ ٱللَّهَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 2,
+      "original": "هُوَ الرَّزَّاقُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          58,
+          "هُوَ ٱلرَّزَّاقُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 3,
+      "original": "الرَّزَّاقُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          58,
+          "ٱلرَّزَّاقُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 4,
+      "original": "ذُو الْقُوَّةِ الْمَتِينُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          58,
+          "ذُو ٱلْقُوَّةِ ٱلْمَتِينُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 5,
+      "original": "وَكَأَيِّنْ مِنْ دَابَّةٍ لَا تَحْمِلُ رِزْقَهَا اللَّهُ يَرْزُقُهَا وَإِيَّاكُمْ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "reference": [
+        "العنكبوت",
+        "60"
+      ],
+      "canonical": [
+        [
+          29,
+          60,
+          "وَكَأَيِّن مِّن دَآبَّةٍ لَّا تَحْمِلُ رِزْقَهَا ٱللَّهُ يَرْزُقُهَا وَإِيَّاكُمْ ۚ وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 6,
+      "original": "اللَّهُ لَطِيفٌ بِعِبَادِهِ يَرْزُقُ مَنْ يَشَاءُ وَهُوَ الْقَوِيُّ الْعَزِيزُ",
+      "reference": [
+        "الشورى",
+        "19"
+      ],
+      "canonical": [
+        [
+          42,
+          19,
+          "ٱللَّهُ لَطِيفٌۢ بِعِبَادِهِۦ يَرْزُقُ مَن يَشَآءُ ۖ وَهُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 58,
+      "group": 7,
+      "original": "وَابْتَغُوا مِنْ فَضْلِ اللَّهِ وَاذْكُرُوا اللَّهَ كَثِيرًا لَعَلَّكُمْ تُفْلِحُونَ",
+      "reference": [
+        "الجمعة",
+        "10"
+      ],
+      "canonical": [
+        [
+          62,
+          10,
+          "وَٱبْتَغُوا۟ مِن فَضْلِ ٱللَّهِ وَٱذْكُرُوا۟ ٱللَّهَ كَثِيرًا لَّعَلَّكُمْ تُفْلِحُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 0,
+      "original": "فَإِنَّ لِلَّذِينَ ظَلَمُوا ذَنُوبًا مِثْلَ ذَنُوبِ أَصْحَابِهِمْ فَلَا يَسْتَعْجِلُونِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "فَإِنَّ لِلَّذِينَ ظَلَمُوا۟ ذَنُوبًا مِّثْلَ ذَنُوبِ أَصْحَـٰبِهِمْ فَلَا يَسْتَعْجِلُونِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 1,
+      "original": "فَلَا يَسْتَعْجِلُونِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "فَلَا يَسْتَعْجِلُونِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 2,
+      "original": "فَإِنَّ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "فَإِنَّ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 3,
+      "original": "لِلَّذِينَ ظَلَمُوا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "لِلَّذِينَ ظَلَمُوا۟"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 4,
+      "original": "ذَنُوبًا مِثْلَ ذَنُوبِ أَصْحَابِهِمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "ذَنُوبًا مِّثْلَ ذَنُوبِ أَصْحَـٰبِهِمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 5,
+      "original": "فَلَا يَسْتَعْجِلُونِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          59,
+          "فَلَا يَسْتَعْجِلُونِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 6,
+      "original": "وَيَسْتَعْجِلُونَكَ بِالْعَذَابِ وَلَنْ يُخْلِفَ اللَّهُ وَعْدَهُ",
+      "reference": [
+        "الحج",
+        "47"
+      ],
+      "canonical": [
+        [
+          22,
+          47,
+          "وَيَسْتَعْجِلُونَكَ بِٱلْعَذَابِ وَلَن يُخْلِفَ ٱللَّهُ وَعْدَهُۥ"
+        ]
+      ]
+    },
+    {
+      "ayah": 59,
+      "group": 7,
+      "original": "فَهَلْ يَنْتَظِرُونَ إِلَّا مِثْلَ أَيَّامِ الَّذِينَ خَلَوْا مِنْ قَبْلِهِمْ",
+      "reference": [
+        "يونس",
+        "102"
+      ],
+      "canonical": [
+        [
+          10,
+          102,
+          "فَهَلْ يَنتَظِرُونَ إِلَّا مِثْلَ أَيَّامِ ٱلَّذِينَ خَلَوْا۟ مِن قَبْلِهِمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 0,
+      "original": "فَوَيْلٌ لِلَّذِينَ كَفَرُوا مِنْ يَوْمِهِمُ الَّذِي يُوعَدُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "فَوَيْلٌ لِّلَّذِينَ كَفَرُوا۟ مِن يَوْمِهِمُ ٱلَّذِى يُوعَدُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 1,
+      "original": "فَوَيْلٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "فَوَيْلٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 2,
+      "original": "لِلَّذِينَ كَفَرُوا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "لِّلَّذِينَ كَفَرُوا۟"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 3,
+      "original": "مِنْ يَوْمِهِمُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "مِن يَوْمِهِمُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 4,
+      "original": "الَّذِي يُوعَدُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "ٱلَّذِى يُوعَدُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 5,
+      "original": "إِنَّمَا تُوعَدُونَ لَصَادِقٌ ۝ وَإِنَّ الدِّينَ لَوَاقِعٌ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          5,
+          "إِنَّمَا تُوعَدُونَ لَصَادِقٌ"
+        ],
+        [
+          51,
+          6,
+          "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 6,
+      "original": "فَوَيْلٌ لِلَّذِينَ كَفَرُوا مِنْ يَوْمِهِمُ الَّذِي يُوعَدُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          60,
+          "فَوَيْلٌ لِّلَّذِينَ كَفَرُوا۟ مِن يَوْمِهِمُ ٱلَّذِى يُوعَدُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 7,
+      "original": "فَوَيْلٌ لِلَّذِينَ كَفَرُوا مِنْ مَشْهَدِ يَوْمٍ عَظِيمٍ",
+      "reference": [
+        "مريم",
+        "37"
+      ],
+      "canonical": [
+        [
+          19,
+          37,
+          "فَوَيْلٌ لِّلَّذِينَ كَفَرُوا۟ مِن مَّشْهَدِ يَوْمٍ عَظِيمٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 8,
+      "original": "وَذَرِ الَّذِينَ اتَّخَذُوا دِينَهُمْ لَعِبًا وَلَهْوًا وَغَرَّتْهُمُ الْحَيَاةُ الدُّنْيَا وَذَكِّرْ بِهِ أَنْ تُبْسَلَ نَفْسٌ بِمَا كَسَبَتْ",
+      "reference": [
+        "الأنعام",
+        "70"
+      ],
+      "canonical": [
+        [
+          6,
+          70,
+          "وَذَرِ ٱلَّذِينَ ٱتَّخَذُوا۟ دِينَهُمْ لَعِبًا وَلَهْوًا وَغَرَّتْهُمُ ٱلْحَيَوٰةُ ٱلدُّنْيَا ۚ وَذَكِّرْ بِهِۦٓ أَن تُبْسَلَ نَفْسٌۢ بِمَا كَسَبَتْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 60,
+      "group": 9,
+      "original": "قُلْ لِلَّذِينَ كَفَرُوا إِنْ يَنْتَهُوا يُغْفَرْ لَهُمْ مَا قَدْ سَلَفَ",
+      "reference": [
+        "الأنفال",
+        "38"
+      ],
+      "canonical": [
+        [
+          8,
+          38,
+          "قُل لِّلَّذِينَ كَفَرُوٓا۟ إِن يَنتَهُوا۟ يُغْفَرْ لَهُم مَّا قَدْ سَلَفَ"
+        ]
+      ]
+    }
+  ],
+  "sourceLinks": {
+    "57": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya57.html",
+      "https://saadi.islamenc.com/ar/browse/sura/51"
+    ],
+    "58": [
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya58.html"
+    ],
+    "59": [
+      "https://quran.com/ar/adh-dhariyat/59/tafsirs/ar-tafsir-al-tabari",
+      "https://qurantafseer.org/surah/51/60?book=3"
+    ],
+    "60": [
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya60.html"
+    ]
+  },
+  "notes": [
+    "Literal Uthmani restoration; internal 51:5–6 quote split; exact explicit Fussilat41:46 matched rather than similar Jathiyah45:15. No semantic Quran-word error found.",
+    "57 verified Tabari on provision/feeding of creatures and Saadi on divine independence; author distinguishes ordinary obligations from divine need. 58 Saadi verifies providence/strength/resurrection. 59 Tabari's open-vowel dhanub means great bucket/share, not plural sins; Saadi supports warning and opportunity for repentance. 60 Saadi identifies Judgment Day. Original careful practical interpretation retained.",
+    "No human specialist approval. Final author editorial footer retained in original raw only."
+  ],
+  "next": "complete digital review; no signing/publication"
+}
