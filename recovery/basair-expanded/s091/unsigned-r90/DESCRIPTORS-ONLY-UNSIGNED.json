@@ -1,0 +1,47 @@
+[
+  {
+    "version": "expanded-shams-v1",
+    "revision": 90,
+    "surah": 91,
+    "from": 1,
+    "to": 15,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة في مسائل الأحكام والعقيدة والحديث؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+    "date": "2027-01-01",
+    "id": "basair-expanded-s091-ayah-r90",
+    "section": "ayah",
+    "size": 70799,
+    "sha256": "c8948ac7ef61849214b6a7a33ca01fc56252f971686df6f6376189fd946bc1da",
+    "assetPath": "modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-ayah-r90.json"
+  },
+  {
+    "version": "expanded-shams-v1",
+    "revision": 90,
+    "surah": 91,
+    "from": 1,
+    "to": 15,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة في مسائل الأحكام والعقيدة والحديث؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+    "date": "2027-01-01",
+    "id": "basair-expanded-s091-surah_intro-r90",
+    "section": "surah_intro",
+    "size": 5190,
+    "sha256": "240641376f6b6a9023595e26235ad92f41a1f64c7d688b85031bd44c4cbc3ee7",
+    "assetPath": "modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-surah_intro-r90.json"
+  },
+  {
+    "version": "expanded-shams-v1",
+    "revision": 90,
+    "surah": 91,
+    "from": 1,
+    "to": 15,
+    "editor": "مشروع بصائر القرآن — التأليف بمساعدة الذكاء الاصطناعي",
+    "review": "تأليف كامل ومراجعة تحريرية رقمية للشواهد والمصحف ومراجعة مصدرية مركزة في مسائل الأحكام والعقيدة والحديث؛ لم يخضع لاعتماد شرعي بشري شامل، وليس فتوى.",
+    "date": "2027-01-01",
+    "id": "basair-expanded-s091-surah_thread-r90",
+    "section": "surah_thread",
+    "size": 4392,
+    "sha256": "4ffef1af6793e0bbaf96d94ee05cc35228ec0145bf27381dbf2b8371084129fb",
+    "assetPath": "modules/tafsir/expanded/expanded-shams-v1/basair-expanded-s091-surah_thread-r90.json"
+  }
+]
