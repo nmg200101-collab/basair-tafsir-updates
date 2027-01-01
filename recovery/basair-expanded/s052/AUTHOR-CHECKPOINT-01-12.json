@@ -1,0 +1,223 @@
+{
+  "schema": "basair-expanded-authoring-draft-checkpoint-v1",
+  "surah": 52,
+  "name": "الطور",
+  "pathway": "04",
+  "range": [
+    1,
+    12
+  ],
+  "base": "901920bc8a532f61c12d2e190d500f461c03e15f",
+  "canonicalCorpusSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "originalSourceSearch": {
+    "branchQueries": "s052 absent in both repositories",
+    "libraryTitleSearch": "no relevant files",
+    "conversationSearch": "21 matches in two pages for سورة الطور (52), no source draft title",
+    "latestPath04": "last accessible authored conversation ends S051, final 41–60",
+    "limitation": "No assertion about unavailable records."
+  },
+  "counts": {
+    "headings": 12,
+    "sections": 48,
+    "quotes": 25,
+    "bodyQuotes": 13,
+    "chars": 27957
+  },
+  "intro": true,
+  "thread": true,
+  "threadRanges": "1–8,9–16,17–28,29–34,35–43,44–47,48–49",
+  "quotes": [
+    {
+      "ayah": 1,
+      "section": "heading",
+      "source": "52:1",
+      "text": "وَٱلطُّورِ"
+    },
+    {
+      "ayah": 1,
+      "section": "التدبر والمعرفة",
+      "source": "19:52",
+      "text": "وَنَـٰدَيْنَـٰهُ مِن جَانِبِ ٱلطُّورِ ٱلْأَيْمَنِ وَقَرَّبْنَـٰهُ نَجِيًّا"
+    },
+    {
+      "ayah": 2,
+      "section": "heading",
+      "source": "52:2",
+      "text": "وَكِتَـٰبٍ مَّسْطُورٍ"
+    },
+    {
+      "ayah": 2,
+      "section": "التدبر والمعرفة",
+      "source": "68:1",
+      "text": "نٓ ۚ وَٱلْقَلَمِ وَمَا يَسْطُرُونَ"
+    },
+    {
+      "ayah": 3,
+      "section": "heading",
+      "source": "52:3",
+      "text": "فِى رَقٍّ مَّنشُورٍ"
+    },
+    {
+      "ayah": 3,
+      "section": "التدبر والمعرفة",
+      "source": "17:13",
+      "text": "وَكُلَّ إِنسَـٰنٍ أَلْزَمْنَـٰهُ طَـٰٓئِرَهُۥ فِى عُنُقِهِۦ ۖ وَنُخْرِجُ لَهُۥ يَوْمَ ٱلْقِيَـٰمَةِ كِتَـٰبًا يَلْقَىٰهُ مَنشُورًا"
+    },
+    {
+      "ayah": 4,
+      "section": "heading",
+      "source": "52:4",
+      "text": "وَٱلْبَيْتِ ٱلْمَعْمُورِ"
+    },
+    {
+      "ayah": 5,
+      "section": "heading",
+      "source": "52:5",
+      "text": "وَٱلسَّقْفِ ٱلْمَرْفُوعِ"
+    },
+    {
+      "ayah": 5,
+      "section": "التدبر والمعرفة",
+      "source": "21:32",
+      "text": "وَجَعَلْنَا ٱلسَّمَآءَ سَقْفًا مَّحْفُوظًا ۖ وَهُمْ عَنْ ءَايَـٰتِهَا مُعْرِضُونَ"
+    },
+    {
+      "ayah": 6,
+      "section": "heading",
+      "source": "52:6",
+      "text": "وَٱلْبَحْرِ ٱلْمَسْجُورِ"
+    },
+    {
+      "ayah": 6,
+      "section": "التدبر والمعرفة",
+      "source": "81:6",
+      "text": "وَإِذَا ٱلْبِحَارُ سُجِّرَتْ"
+    },
+    {
+      "ayah": 7,
+      "section": "heading",
+      "source": "52:7",
+      "text": "إِنَّ عَذَابَ رَبِّكَ لَوَٰقِعٌ"
+    },
+    {
+      "ayah": 7,
+      "section": "التدبر والمعرفة",
+      "source": "51:5",
+      "text": "إِنَّمَا تُوعَدُونَ لَصَادِقٌ"
+    },
+    {
+      "ayah": 7,
+      "section": "التدبر والمعرفة",
+      "source": "51:6",
+      "text": "وَإِنَّ ٱلدِّينَ لَوَٰقِعٌ"
+    },
+    {
+      "ayah": 8,
+      "section": "heading",
+      "source": "52:8",
+      "text": "مَّا لَهُۥ مِن دَافِعٍ"
+    },
+    {
+      "ayah": 8,
+      "section": "التدبر والمعرفة",
+      "source": "70:1",
+      "text": "سَأَلَ سَآئِلٌۢ بِعَذَابٍ وَاقِعٍ"
+    },
+    {
+      "ayah": 8,
+      "section": "التدبر والمعرفة",
+      "source": "70:2",
+      "text": "لِّلْكَـٰفِرِينَ لَيْسَ لَهُۥ دَافِعٌ"
+    },
+    {
+      "ayah": 8,
+      "section": "التدبر والمعرفة",
+      "source": "70:3",
+      "text": "مِّنَ ٱللَّهِ ذِى ٱلْمَعَارِجِ"
+    },
+    {
+      "ayah": 9,
+      "section": "heading",
+      "source": "52:9",
+      "text": "يَوْمَ تَمُورُ ٱلسَّمَآءُ مَوْرًا"
+    },
+    {
+      "ayah": 9,
+      "section": "التدبر والمعرفة",
+      "source": "69:14",
+      "text": "وَحُمِلَتِ ٱلْأَرْضُ وَٱلْجِبَالُ فَدُكَّتَا دَكَّةً وَٰحِدَةً"
+    },
+    {
+      "ayah": 10,
+      "section": "heading",
+      "source": "52:10",
+      "text": "وَتَسِيرُ ٱلْجِبَالُ سَيْرًا"
+    },
+    {
+      "ayah": 10,
+      "section": "التدبر والمعرفة",
+      "source": "18:47",
+      "text": "وَيَوْمَ نُسَيِّرُ ٱلْجِبَالَ وَتَرَى ٱلْأَرْضَ بَارِزَةً وَحَشَرْنَـٰهُمْ فَلَمْ نُغَادِرْ مِنْهُمْ أَحَدًا"
+    },
+    {
+      "ayah": 11,
+      "section": "heading",
+      "source": "52:11",
+      "text": "فَوَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ"
+    },
+    {
+      "ayah": 12,
+      "section": "heading",
+      "source": "52:12",
+      "text": "ٱلَّذِينَ هُمْ فِى خَوْضٍ يَلْعَبُونَ"
+    },
+    {
+      "ayah": 12,
+      "section": "التدبر والمعرفة",
+      "source": "74:45",
+      "text": "وَكُنَّا نَخُوضُ مَعَ ٱلْخَآئِضِينَ"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://tafsir.app/tabari/52/1",
+      "title": "الطبري، جامع البيان، الطور 1–8"
+    },
+    {
+      "url": "https://tafsir.app/ibn-katheer/52/1",
+      "title": "ابن كثير، تفسير القرآن العظيم، الطور 1–8"
+    },
+    {
+      "url": "https://tafsir.app/ibn-aashoor/52/1",
+      "title": "ابن عاشور، التحرير والتنوير، الطور 1–8"
+    },
+    {
+      "url": "https://tafsir.app/saadi/52/7",
+      "title": "السعدي، تيسير الكريم الرحمن، الطور 7"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/9",
+      "title": "الطبري، جامع البيان، الطور 9–10"
+    },
+    {
+      "url": "https://tafsir.app/tabari/52/11",
+      "title": "الطبري، جامع البيان، الطور 11–14"
+    },
+    {
+      "url": "https://sunnah.com/bukhari:3207",
+      "title": "صحيح البخاري 3207، حديث المعراج"
+    },
+    {
+      "url": "https://sunnah.com/muslim:463a",
+      "title": "صحيح مسلم 463a، قراءة الطور في المغرب"
+    }
+  ],
+  "notes": [
+    "Classical texts directly read: Tabari52:1 (1–8), Tabari52:9 (9–10), Tabari52:11 (11–14), Ibn Kathir52:1 (including later lines5–8), Ibn Ashur52:1, Saadi52:7. Preserved alternative meanings of the written book, sky and sea; no speculative geographical or physical claim.",
+    "Verified Bukhari3207 on the heavenly house; Muslim463a on reciting Al-Tur in Maghrib. No weak or unsupported narrative detail promoted.",
+    "All 12 headings and 13 body quotes directly injected from actual canonical corpus. Interpretation and applications distinguished. Not independent editorial or human religious approval."
+  ],
+  "sourceDraftBytes": 49221,
+  "sourceDraftSha256": "c52653c9e78f5e97c3ce3f1c7a703c144a359790bb62c443c70fba92042fc2d8",
+  "next": "13–24 without repeating intro, thread or earlier ayahs. Total 49; 37 remain. No signing/publication."
+}
