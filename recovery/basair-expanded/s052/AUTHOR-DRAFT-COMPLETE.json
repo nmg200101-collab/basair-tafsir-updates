@@ -1,0 +1,54 @@
+{
+  "surah": 52,
+  "range": [
+    1,
+    49
+  ],
+  "status": "HOLD independent review",
+  "canonical_sha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "headings": 49,
+  "sections": 196,
+  "body_quotes": 60,
+  "intro": 1,
+  "thread": 1,
+  "source_chars": 104512,
+  "source_files": [
+    {
+      "file": "author-draft-01-12.md",
+      "range": [
+        1,
+        12
+      ],
+      "sha256": "c52653c9e78f5e97c3ce3f1c7a703c144a359790bb62c443c70fba92042fc2d8",
+      "commit": "151906befdcc9606e9b2a4b6641079594d7a1abb"
+    },
+    {
+      "file": "author-draft-13-24.md",
+      "range": [
+        13,
+        24
+      ],
+      "sha256": "cdb15663d2c51a3f0ff7c3b1b52e16e9e6682819a73326e5b147a87d4ca6a67d",
+      "commit": "cb6676d0d02a4a3e1518a70e9502570dc5eb5d57"
+    },
+    {
+      "file": "author-draft-25-36.md",
+      "range": [
+        25,
+        36
+      ],
+      "sha256": "92b9aae526e6ebb315e8a26ad1037196158f0dda7841522970740468f534cb21",
+      "commit": "4691a3628fb3a397ffdff09f9267458dc32b26af"
+    },
+    {
+      "file": "author-draft-37-49.md",
+      "range": [
+        37,
+        49
+      ],
+      "sha256": "69e9e498f9339156403f9bddb1823e1901e8098c3b9243e07a9ebc01d6de6c2f"
+    }
+  ],
+  "dedup": "One canonical branch and exactly one source per verse; retain cb6676d0 for 13–24, do not merge an unverified alternate e53b9454 report. Earlier three original files unchanged.",
+  "review": "Digital source consultation and literal Quran validation are author checks only; independently review meanings, rhetoric, contextual references and applications before packaging; no public feed mutation."
+}
