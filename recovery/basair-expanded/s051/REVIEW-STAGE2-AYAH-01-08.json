@@ -1,0 +1,30 @@
+{
+  "commit": "85696102f949b48b7212645014ef8a5753ef19bc",
+  "blob": "5d87fded05d4d9bce0fbf8f20c22e62d6416aa36",
+  "originalRaw": "d29226f776273dcfb6c6180f5d5ad6efac5f0afb",
+  "status": "digitally-reviewed-1-8; no human scholarly approval",
+  "sourceCanonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "headingCount": 8,
+  "sections": 32,
+  "allHeadingsExact": true,
+  "bodyGroups": 37,
+  "bodySpans": 39,
+  "allLiteralSpansVerified": true,
+  "exactReadback": true,
+  "sourceCorrections": [
+    "21:5 original وَقَالُوا → canonical بَلْ قَالُوٓا۟; true wording error",
+    "51:4 single word partial prefix restored: فَٱلْمُقَسِّمَـٰتِ",
+    "21:26–27 and 99:7–8 each split into literal source spans; no synthetic marker",
+    "31:33 literal punctuation/orthography",
+    "All headings and body citations use verified LOCAL_QURAN exact spans; original unchanged"
+  ],
+  "editorial": [
+    "Intro name/60 verses verified against Ibn Ashour introduction; thematic scope/previous-surah link explicitly interpretive and original preserved.",
+    "Tabari/Kathir/Saadi: wind, clouds, angels; Tabari's ships vs Saadi's stars retained as distinct valid attributions. Qurtubi sources 2/4; Ibn Ashour 51:5 grammatical ma relative supported. Tabari 51:6–8 lexical interpretations checked, Saadi 51:7–8 supports message. The oath prohibition supported by Bukhari 2679 Muslim1646; no source text copied beyond author quotation/paraphrase.",
+    "All personal/social/educational applications remain authored reflection not transmitted commentary. No new scholarly attribution, no wholesale reauthoring."
+  ],
+  "notVerified": [
+    "Not a human specialist acceptance, no critical-edition page verification; digital source web versions only. Remaining 9–60 not reviewed in this stage."
+  ],
+  "next": 9
+}
