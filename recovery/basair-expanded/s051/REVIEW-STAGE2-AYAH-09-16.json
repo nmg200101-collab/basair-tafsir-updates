@@ -1,0 +1,829 @@
+{
+  "sourceRaw": "d29226f776273dcfb6c6180f5d5ad6efac5f0afb",
+  "reviewedCommit": "dee96fe892a30464a4f566f7d24c85837b3577c1",
+  "reviewedBlob": "f1a2e8047aa74ca4daef9a0d44765ac454735b96",
+  "status": "digital editorial review only",
+  "canonicalSha256": "b90da5812ea1060d9c5e14be170e5fe37f9a1be0da571c3de97162ec3ab54e2e",
+  "heads": 8,
+  "sections": 32,
+  "bodyGroups": 47,
+  "bodySpans": 49,
+  "readbackExact": true,
+  "literalSpansVerified": true,
+  "rows": [
+    {
+      "ayah": 9,
+      "group": 0,
+      "original": "يُؤْفَكُ عَنْهُ مَنْ أُفِكَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          9,
+          "يُؤْفَكُ عَنْهُ مَنْ أُفِكَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 9,
+      "group": 1,
+      "original": "عَنْهُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          9,
+          "عَنْهُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 9,
+      "group": 2,
+      "original": "يُؤْفَكُ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          9,
+          "يُؤْفَكُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 9,
+      "group": 3,
+      "original": "مَنْ أُفِكَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          9,
+          "مَنْ أُفِكَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 9,
+      "group": 4,
+      "original": "فَلَمَّا زَاغُوا أَزَاغَ اللَّهُ قُلُوبَهُمْ",
+      "reference": [
+        "الصف",
+        "5"
+      ],
+      "canonical": [
+        [
+          61,
+          5,
+          "فَلَمَّا زَاغُوٓا۟ أَزَاغَ ٱللَّهُ قُلُوبَهُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 9,
+      "group": 5,
+      "original": "وَالَّذِينَ اهْتَدَوْا زَادَهُمْ هُدًى وَآتَاهُمْ تَقْوَاهُمْ",
+      "reference": [
+        "محمد",
+        "17"
+      ],
+      "canonical": [
+        [
+          47,
+          17,
+          "وَٱلَّذِينَ ٱهْتَدَوْا۟ زَادَهُمْ هُدًى وَءَاتَىٰهُمْ تَقْوَىٰهُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 0,
+      "original": "قُتِلَ الْخَرَّاصُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          10,
+          "قُتِلَ ٱلْخَرَّٰصُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 1,
+      "original": "قُتِلَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          10,
+          "قُتِلَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 2,
+      "original": "قُتِلَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          10,
+          "قُتِلَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 3,
+      "original": "الْخَرَّاصُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          10,
+          "ٱلْخَرَّٰصُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 4,
+      "original": "إِنْ يَتَّبِعُونَ إِلَّا الظَّنَّ وَإِنْ هُمْ إِلَّا يَخْرُصُونَ",
+      "reference": [
+        "الأنعام",
+        "116"
+      ],
+      "canonical": [
+        [
+          6,
+          116,
+          "إِن يَتَّبِعُونَ إِلَّا ٱلظَّنَّ وَإِنْ هُمْ إِلَّا يَخْرُصُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 10,
+      "group": 5,
+      "original": "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِ عِلْمٌ",
+      "reference": [
+        "الإسراء",
+        "36"
+      ],
+      "canonical": [
+        [
+          17,
+          36,
+          "وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ"
+        ]
+      ]
+    },
+    {
+      "ayah": 11,
+      "group": 0,
+      "original": "الَّذِينَ هُمْ فِي غَمْرَةٍ سَاهُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          11,
+          "ٱلَّذِينَ هُمْ فِى غَمْرَةٍ سَاهُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 11,
+      "group": 1,
+      "original": "فِي غَمْرَةٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          11,
+          "فِى غَمْرَةٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 11,
+      "group": 2,
+      "original": "سَاهُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          11,
+          "سَاهُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 11,
+      "group": 3,
+      "original": "اقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَهُمْ فِي غَفْلَةٍ مُعْرِضُونَ",
+      "reference": [
+        "الأنبياء",
+        "1"
+      ],
+      "canonical": [
+        [
+          21,
+          1,
+          "ٱقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ وَهُمْ فِى غَفْلَةٍ مُّعْرِضُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 11,
+      "group": 4,
+      "original": "يَعْلَمُونَ ظَاهِرًا مِنَ الْحَيَاةِ الدُّنْيَا وَهُمْ عَنِ الْآخِرَةِ هُمْ غَافِلُونَ",
+      "reference": [
+        "الروم",
+        "7"
+      ],
+      "canonical": [
+        [
+          30,
+          7,
+          "يَعْلَمُونَ ظَـٰهِرًا مِّنَ ٱلْحَيَوٰةِ ٱلدُّنْيَا وَهُمْ عَنِ ٱلْءَاخِرَةِ هُمْ غَـٰفِلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 0,
+      "original": "يَسْأَلُونَ أَيَّانَ يَوْمُ الدِّينِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          12,
+          "يَسْـَٔلُونَ أَيَّانَ يَوْمُ ٱلدِّينِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 1,
+      "original": "يَسْأَلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          12,
+          "يَسْـَٔلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 2,
+      "original": "أَيَّانَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          12,
+          "أَيَّانَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 3,
+      "original": "يَوْمُ الدِّينِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          12,
+          "يَوْمُ ٱلدِّينِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 4,
+      "original": "يَسْأَلُ أَيَّانَ يَوْمُ الْقِيَامَةِ",
+      "reference": [
+        "القيامة",
+        "6"
+      ],
+      "canonical": [
+        [
+          75,
+          6,
+          "يَسْـَٔلُ أَيَّانَ يَوْمُ ٱلْقِيَـٰمَةِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 5,
+      "original": "يَسْأَلُونَكَ عَنِ السَّاعَةِ أَيَّانَ مُرْسَاهَا",
+      "reference": [
+        "الأعراف",
+        "187"
+      ],
+      "canonical": [
+        [
+          7,
+          187,
+          "يَسْـَٔلُونَكَ عَنِ ٱلسَّاعَةِ أَيَّانَ مُرْسَىٰهَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 12,
+      "group": 6,
+      "original": "إِنَّ اللَّهَ عِنْدَهُ عِلْمُ السَّاعَةِ",
+      "reference": [
+        "لقمان",
+        "34"
+      ],
+      "canonical": [
+        [
+          31,
+          34,
+          "إِنَّ ٱللَّهَ عِندَهُۥ عِلْمُ ٱلسَّاعَةِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 0,
+      "original": "يَوْمَ هُمْ عَلَى النَّارِ يُفْتَنُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          13,
+          "يَوْمَ هُمْ عَلَى ٱلنَّارِ يُفْتَنُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 1,
+      "original": "يُفْتَنُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          13,
+          "يُفْتَنُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 2,
+      "original": "يَوْمَ هُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          13,
+          "يَوْمَ هُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 3,
+      "original": "عَلَى النَّارِ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          13,
+          "عَلَى ٱلنَّارِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 4,
+      "original": "يُفْتَنُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          13,
+          "يُفْتَنُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 5,
+      "original": "يَوْمَ يُسْحَبُونَ فِي النَّارِ عَلَىٰ وُجُوهِهِمْ ذُوقُوا مَسَّ سَقَرَ",
+      "reference": [
+        "القمر",
+        "48"
+      ],
+      "canonical": [
+        [
+          54,
+          48,
+          "يَوْمَ يُسْحَبُونَ فِى ٱلنَّارِ عَلَىٰ وُجُوهِهِمْ ذُوقُوا۟ مَسَّ سَقَرَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 13,
+      "group": 6,
+      "original": "هَٰذِهِ جَهَنَّمُ الَّتِي يُكَذِّبُ بِهَا الْمُجْرِمُونَ",
+      "reference": [
+        "الرحمن",
+        "43"
+      ],
+      "canonical": [
+        [
+          55,
+          43,
+          "هَـٰذِهِۦ جَهَنَّمُ ٱلَّتِى يُكَذِّبُ بِهَا ٱلْمُجْرِمُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 0,
+      "original": "ذُوقُوا فِتْنَتَكُمْ هَٰذَا الَّذِي كُنْتُمْ بِهِ تَسْتَعْجِلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "ذُوقُوا۟ فِتْنَتَكُمْ هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تَسْتَعْجِلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 1,
+      "original": "هَٰذَا الَّذِي كُنْتُمْ بِهِ تَسْتَعْجِلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "هَـٰذَا ٱلَّذِى كُنتُم بِهِۦ تَسْتَعْجِلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 2,
+      "original": "ذُوقُوا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "ذُوقُوا۟"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 3,
+      "original": "فِتْنَتَكُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "فِتْنَتَكُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 4,
+      "original": "هَٰذَا",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "هَـٰذَا"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 5,
+      "original": "كُنْتُمْ بِهِ تَسْتَعْجِلُونَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          14,
+          "كُنتُم بِهِۦ تَسْتَعْجِلُونَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 6,
+      "original": "وَيَسْتَعْجِلُونَكَ بِالْعَذَابِ وَلَنْ يُخْلِفَ اللَّهُ وَعْدَهُ",
+      "reference": [
+        "الحج",
+        "47"
+      ],
+      "canonical": [
+        [
+          22,
+          47,
+          "وَيَسْتَعْجِلُونَكَ بِٱلْعَذَابِ وَلَن يُخْلِفَ ٱللَّهُ وَعْدَهُۥ"
+        ]
+      ]
+    },
+    {
+      "ayah": 14,
+      "group": 7,
+      "original": "أَتَىٰ أَمْرُ اللَّهِ فَلَا تَسْتَعْجِلُوهُ",
+      "reference": [
+        "النحل",
+        "1"
+      ],
+      "canonical": [
+        [
+          16,
+          1,
+          "أَتَىٰٓ أَمْرُ ٱللَّهِ فَلَا تَسْتَعْجِلُوهُ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 0,
+      "original": "إِنَّ الْمُتَّقِينَ فِي جَنَّاتٍ وَعُيُونٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          15,
+          "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّـٰتٍ وَعُيُونٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 1,
+      "original": "إِنَّ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          15,
+          "إِنَّ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 2,
+      "original": "الْمُتَّقِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          15,
+          "ٱلْمُتَّقِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 3,
+      "original": "فِي جَنَّاتٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          15,
+          "فِى جَنَّـٰتٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 4,
+      "original": "وَعُيُونٍ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          15,
+          "وَعُيُونٍ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 5,
+      "original": "إِنَّ الْمُتَّقِينَ فِي جَنَّاتٍ وَنَهَرٍ ۝ فِي مَقْعَدِ صِدْقٍ عِنْدَ مَلِيكٍ مُقْتَدِرٍ",
+      "reference": [
+        "القمر",
+        "54"
+      ],
+      "canonical": [
+        [
+          54,
+          54,
+          "إِنَّ ٱلْمُتَّقِينَ فِى جَنَّـٰتٍ وَنَهَرٍ"
+        ],
+        [
+          54,
+          55,
+          "فِى مَقْعَدِ صِدْقٍ عِندَ مَلِيكٍ مُّقْتَدِرٍۭ"
+        ]
+      ]
+    },
+    {
+      "ayah": 15,
+      "group": 6,
+      "original": "إِنَّ لِلْمُتَّقِينَ مَفَازًا ۝ حَدَائِقَ وَأَعْنَابًا",
+      "reference": [
+        "النبأ",
+        "31"
+      ],
+      "canonical": [
+        [
+          78,
+          31,
+          "إِنَّ لِلْمُتَّقِينَ مَفَازًا"
+        ],
+        [
+          78,
+          32,
+          "حَدَآئِقَ وَأَعْنَـٰبًا"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 0,
+      "original": "آخِذِينَ مَا آتَاهُمْ رَبُّهُمْ إِنَّهُمْ كَانُوا قَبْلَ ذَٰلِكَ مُحْسِنِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "ءَاخِذِينَ مَآ ءَاتَىٰهُمْ رَبُّهُمْ ۚ إِنَّهُمْ كَانُوا۟ قَبْلَ ذَٰلِكَ مُحْسِنِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 1,
+      "original": "آخِذِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "ءَاخِذِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 2,
+      "original": "آخِذِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "ءَاخِذِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 3,
+      "original": "مَا آتَاهُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "مَآ ءَاتَىٰهُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 4,
+      "original": "رَبُّهُمْ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "رَبُّهُمْ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 5,
+      "original": "قَبْلَ ذَٰلِكَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "قَبْلَ ذَٰلِكَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 6,
+      "original": "مُحْسِنِينَ",
+      "reference": null,
+      "canonical": [
+        [
+          51,
+          16,
+          "مُحْسِنِينَ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 7,
+      "original": "كُلُوا وَاشْرَبُوا هَنِيئًا بِمَا أَسْلَفْتُمْ فِي الْأَيَّامِ الْخَالِيَةِ",
+      "reference": [
+        "الحاقة",
+        "24"
+      ],
+      "canonical": [
+        [
+          69,
+          24,
+          "كُلُوا۟ وَٱشْرَبُوا۟ هَنِيٓـًٔۢا بِمَآ أَسْلَفْتُمْ فِى ٱلْأَيَّامِ ٱلْخَالِيَةِ"
+        ]
+      ]
+    },
+    {
+      "ayah": 16,
+      "group": 8,
+      "original": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ",
+      "reference": [
+        "الرحمن",
+        "60"
+      ],
+      "canonical": [
+        [
+          55,
+          60,
+          "هَلْ جَزَآءُ ٱلْإِحْسَـٰنِ إِلَّا ٱلْإِحْسَـٰنُ"
+        ]
+      ]
+    }
+  ],
+  "sourceLinks": {
+    "9": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya9.html",
+      "https://khzanah.com/books/42/text/ar/203"
+    ],
+    "10": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya10.html"
+    ],
+    "11": [
+      "https://tafsir.app/tabari/51/10"
+    ],
+    "12": [
+      "https://tafsir.app/tabari/51/10",
+      "https://quran.ksu.edu.sa/tafseer/saadi/sura51-aya12.html"
+    ],
+    "13": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya13.html"
+    ],
+    "14": [
+      "https://quran.ksu.edu.sa/tafseer/tabary/sura51-aya14.html",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya14.html"
+    ],
+    "15": [
+      "https://tafsir.app/tabari/51/16",
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya15.html"
+    ],
+    "16": [
+      "https://quran.ksu.edu.sa/tafseer/katheer/sura51-aya16.html",
+      "https://tafsir.app/tabari/51/16",
+      "https://tafsir.app/saadi/51/16"
+    ]
+  },
+  "notes": [
+    "No underlying semantic Quran-word correction found in 9–16; restored literal Uthmani spelling and contextual selection, split two multi-ayah quotations Qamar54–55 and Naba31–32.",
+    "Tabari confirms Quran as referent 9; Saadi confirms turning away from evidence. Tabari explicitly includes fortune-tellers, skeptics, liars 10; 11–12 matching cited text. 13 Tabari chooses burning/punishment; 14–15 Tabari/Ibn Kathir support meaning; 16 Ibn Kathir weighs Tabari's interpretation of obligations vs receiving reward, prefers latter due syntax; Saadi independently confirms preference. Preserve both readings and qualification.",
+    "Personal applications remain interpretive, no unsupported attribution added. Source versions digital, not human scholarly approval."
+  ],
+  "next": 17
+}
